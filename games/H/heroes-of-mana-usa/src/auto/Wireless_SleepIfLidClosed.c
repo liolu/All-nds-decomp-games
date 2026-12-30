@@ -1,0 +1,24 @@
+#include "m2c.h"
+
+M2C_UNK PM_GoSleepMode(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK TrsModeSet(M2C_UNK, M2C_UNK);      /* extern */
+extern M2C_UNK data_ov121_020f6d40;
+extern M2C_UNK data_ov121_020f77c4;
+
+u32 Wireless_SleepIfLidClosed(void) {
+    s32 temp_r0;
+    u32 temp_r0_2;
+
+    temp_r0_2 = (u32) (M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA4C) << 0x1F) >> 0x1F;
+    if (temp_r0_2 != 0) {
+        return temp_r0_2;
+    }
+    temp_r0 = (s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF;
+    if (temp_r0 != 1) {
+        return (u32) temp_r0;
+    }
+    TrsModeSet(7, 0);
+    PM_GoSleepMode(0xC, 0, 0);
+    M2C_FIELD(&data_ov121_020f77c4, s32 *, 4) = 1;
+    return (u32) &data_ov121_020f77c4;
+}

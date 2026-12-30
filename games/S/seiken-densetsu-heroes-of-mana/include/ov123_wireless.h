@@ -33,21 +33,21 @@ extern s32 data_ov123_020de560;
 extern u8 data_ov123_020de57c[];
 extern char data_ov123_020de604[];
 
-s32 func_ov123_020a5b44(s32 arg0, s32 arg1);
-void func_ov123_020a5b30(EntList *a0);
-u32 func_ov123_020a5b70(void);
-s32 func_ov123_020a907c(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
-s32 func_ov123_020a9188(BssDesc *arg0, s32 arg1);
-s32 func_ov123_020a8d44(void);
-s32 func_ov123_020a8844(EntList *a, EntList *b, u32 *out);
-s32 func_ov123_020a5ab8(char *arg0, u8 *arg1);
-void func_ov123_020a5858(void);
-void func_0200ddf8(u32 arg0);
-void func_ov123_020a8cfc(void *);
+s32 WifiSetup_Calloc(s32 arg0, s32 arg1);
+void WifiSetup_Free(EntList *a0);
+u32 WifiSetup_GetTimeMs(void);
+s32 WifiSetupLink_StartSearch(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
+s32 WifiSetupLink_CopyApList(BssDesc *arg0, s32 arg1);
+s32 WifiSetupLink_PopEvent(void);
+s32 WifiSetup_PickSetupAccessPoint(EntList *a, EntList *b, u32 *out);
+s32 WifiSetup_FormatMacAddress(char *arg0, u8 *arg1);
+void WifiSetup_NotifyState(void);
+void OS_Sleep(u32 arg0);
+void WifiSetupLink_PostEvent(void *);
 void OS_CreateAlarm(void *a);
 void OS_SetAlarm(void *a, u32 lo, u32 hi, void *fn, s32 arg);
-void func_02010104(void *a);
-void func_02023b94(void *, const void *, s32);
-char *func_020274c0(char *dest, const char *src);
+void OS_CancelAlarm(void *a);
+void memcpy(void *, const void *, s32);
+char *strcpy(char *dest, const char *src);
 
 #endif

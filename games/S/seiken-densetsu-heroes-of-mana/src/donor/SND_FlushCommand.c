@@ -16,11 +16,11 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void OS_SpinWait(u32 cycles);
 extern void DC_FlushRange(register const void *startAddr, register u32 nBytes);
-extern s32 func_02012788(s32 fifotag, u32 data, BOOL err);
+extern s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 extern struct SNDCommand data_0203aaa0[256];
 extern struct SNDCommand *data_0203a7f0[8 + 1];
 extern struct SNDCommand *data_0203a7d4;
@@ -31,16 +31,16 @@ extern u32 data_0203a7ec;
 extern void RequestCommandProc(void);
 extern const struct SNDCommand *SND_RecvCommandReply(u32 flags);
 BOOL SND_FlushCommand(u32 flags) {
-    OSIntrMode oldirq = func_02010560();
+    OSIntrMode oldirq = OS_DisableInterrupts();
 
     if (data_0203a7d4 == ((void *) 0)) {
-        (void) func_02010574(oldirq);
+        (void) OS_RestoreInterrupts(oldirq);
         return 1;
     }
 
     if (data_0203a7e8 >= 8) {
         if ((flags & 0x1) == 0) {
-            (void) func_02010574(oldirq);
+            (void) OS_RestoreInterrupts(oldirq);
             return 0;
         }
 
@@ -51,19 +51,19 @@ BOOL SND_FlushCommand(u32 flags) {
 
     DC_FlushRange(data_0203aaa0, sizeof(data_0203aaa0));
 
-    s32 result = func_02012788(7, (u32) data_0203a7d4, 0);
+    s32 result = PXI_SendWordByFifo(7, (u32) data_0203a7d4, 0);
     if (result < 0) {
         if ((flags & 0x1) == 0) {
-            (void) func_02010574(oldirq);
+            (void) OS_RestoreInterrupts(oldirq);
             return 0;
         }
 
-        result = func_02012788(7, (u32) data_0203a7d4, 0);
+        result = PXI_SendWordByFifo(7, (u32) data_0203a7d4, 0);
         while (result < 0) {
-            (void) func_02010574(oldirq);
+            (void) OS_RestoreInterrupts(oldirq);
             OS_SpinWait(100);
-            oldirq = func_02010560();
-            result = func_02012788(7, (u32) data_0203a7d4, 0);
+            oldirq = OS_DisableInterrupts();
+            result = PXI_SendWordByFifo(7, (u32) data_0203a7d4, 0);
         }
     }
 
@@ -82,7 +82,7 @@ BOOL SND_FlushCommand(u32 flags) {
     data_0203a7e8++;
     data_0203a7ec++;
 
-    (void) func_02010574(oldirq);
+    (void) OS_RestoreInterrupts(oldirq);
     return 1;
 }
 extern void RequestCommandProc(void);

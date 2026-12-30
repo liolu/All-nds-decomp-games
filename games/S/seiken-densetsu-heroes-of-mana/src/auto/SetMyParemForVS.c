@@ -42,7 +42,7 @@ extern u8 data_ov003_020b11d4[], data_ov003_020b11d5[];
 void MIi_CpuClear16(s32, void *, s32);
 void OS_GetOwnerInfo(Info *);
 void MIi_CpuCopy16(void *, void *, s32);
-s32 func_02002954(s32);
+s32 Kuni_CountFacilities(s32);
 u8 *GetCanSelMapInVS(void);
 void OS_FreeToHeap(u32, s32, void *);
 u8 GetCanSelMapNoVS(s32, s32);
@@ -64,7 +64,7 @@ void SetMyParemForVS(void) {
     data_ov003_020b11d7[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->f8.a;
     data_ov003_020b11d8[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.lo;
     data_ov003_020b11d9[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.mid;
-    r                                                       = func_02002954(0);
+    r                                                       = Kuni_CountFacilities(0);
     if (data_ov000_0204d468->s38 == 0x18) {
         r = 8;
     }

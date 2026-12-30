@@ -6,8 +6,8 @@ typedef unsigned char u8;
 typedef int s32;
 typedef volatile u32 vu32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct OSContext {
     u32 cpsr;
     u32 r[13];
@@ -56,11 +56,11 @@ extern void OS_SleepThread(OSThreadQueue *queue);
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 extern OSThreadQueue OSi_IrqThreadQueue;
 void OS_WaitIrq(BOOL clear, u32 irqFlags) {
-    u32 irq = func_02010560();
+    u32 irq = OS_DisableInterrupts();
     if (clear) {
         (*(vu32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3FF8)) &= ~irqFlags;
     }
-    func_02010574(irq);
+    OS_RestoreInterrupts(irq);
 
     if (irqFlags & (*(vu32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3FF8))) {
         return;

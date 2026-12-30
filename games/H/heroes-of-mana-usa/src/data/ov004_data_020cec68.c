@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c62ac[];
-extern u8 func_ov004_020c6398[];
-extern u8 func_ov004_020c63c4[];
-extern u8 func_ov004_020c63f8[];
-extern u8 func_ov004_020c6434[];
-extern u8 func_ov004_020c64e8[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 CameraMotionEvent_TouchStatic[];
+extern u8 CameraMotionEvent_Destruct[];
+extern u8 CameraMotionEvent_DeleteDtor[];
+extern u8 CameraMotionEvent_IsFinished[];
+extern u8 CameraMotionEvent_Update[];
+extern u8 CameraMotionEvent_Draw[];
 
-u32 data_ov004_020cec68[14] = {(u32) &func_ov004_020c6398,
-                               (u32) &func_ov004_020c63c4,
-                               (u32) &func_ov004_020c62ac,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c63f8,
-                               (u32) &func_ov004_020c6434,
-                               (u32) &func_ov004_020c64e8,
+u32 data_ov004_020cec68[14] = {(u32) &CameraMotionEvent_Destruct,
+                               (u32) &CameraMotionEvent_DeleteDtor,
+                               (u32) &CameraMotionEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &CameraMotionEvent_IsFinished,
+                               (u32) &CameraMotionEvent_Update,
+                               (u32) &CameraMotionEvent_Draw,
                                0x00000000,
                                0x00000000};

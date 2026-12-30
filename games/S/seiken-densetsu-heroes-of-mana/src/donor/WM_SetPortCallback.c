@@ -4,8 +4,8 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern void MI_CpuFill8(void *dest, u8 value, u32 size);
 typedef void (*UnkWmCallbackFunc)(void *arg);
 typedef struct UnkWmStatus {
@@ -99,10 +99,10 @@ u32 WM_SetPortCallback(u16 port, UnkWmCallbackFunc callback, void *arg) {
         OS_GetMacAddress(cbParam.macAddress);
     }
 
-    enabled = func_02010560();
+    enabled = OS_DisableInterrupts();
     result  = WMi_CheckInitialized();
     if (result != 0) {
-        func_02010574(enabled);
+        OS_RestoreInterrupts(enabled);
         return result;
     }
     p                             = WMi_GetSystemWork();
@@ -113,6 +113,6 @@ u32 WM_SetPortCallback(u16 port, UnkWmCallbackFunc callback, void *arg) {
         cbParam.myAid              = WM_GetAID();
         callback(&cbParam);
     }
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }

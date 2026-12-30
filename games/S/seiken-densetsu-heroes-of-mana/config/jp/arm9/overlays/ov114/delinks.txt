@@ -4,127 +4,127 @@
     .data       start:0x020e1160 end:0x020e11a0 kind:data align:32
     .bss        start:0x020e11a0 end:0x020e1740 kind:bss align:32
 
-src/auto/func_ov114_020dd648.c:
+src/auto/SaveSelect_StepRandom.c:
     complete
     .text       start:0x020dd648 end:0x020dd660
 
-src/auto/func_ov114_020dd660.c:
+src/auto/SaveSelect_WaitFrames.c:
     complete
     .text       start:0x020dd660 end:0x020dd678
 
-src/auto/func_ov114_020df75c.c:
+src/auto/SaveSelect_ClearMainSprites.c:
     complete
     .text       start:0x020df75c end:0x020df774
 
-src/auto/func_ov114_020df774.c:
+src/auto/SaveSelect_ClearSubSprites.c:
     complete
     .text       start:0x020df774 end:0x020df78c
 
-src/auto/func_ov114_020dc6c8.c:
+src/auto/SaveSelect_CheckCardAtBoot.c:
     complete
     .text       start:0x020dc6c8 end:0x020dc6e4
 
-src/auto/func_ov114_020de1f4.c:
+src/auto/SaveSelect_MakeTextKeyFlat.c:
     complete
     .text       start:0x020de1f4 end:0x020de210
 
-src/auto/func_ov114_020e015c.c:
+src/auto/SaveSelect_RestoreSaveData.c:
     complete
     .text       start:0x020e015c end:0x020e0178
 
-src/auto/func_ov114_020de1d4.c:
+src/auto/SaveSelect_MakeTextKey.c:
     complete
     .text       start:0x020de1d4 end:0x020de1f4
 
-src/auto/func_ov114_020dd214.c:
+src/auto/SaveSelect_TransferMainOam.c:
     complete
     .text       start:0x020dd214 end:0x020dd240
 
-src/auto/func_ov114_020dd61c.c:
+src/auto/SaveSelect_InitRandom.c:
     complete
     .text       start:0x020dd61c end:0x020dd648
 
-src/auto/func_ov114_020dd240.c:
+src/auto/SaveSelect_TransferSubOam.c:
     complete
     .text       start:0x020dd240 end:0x020dd270
 
-src/auto/func_ov114_020e02a8.c:
+src/auto/SaveSelect_ScanSaveSlots.c:
     complete
     .text       start:0x020e02a8 end:0x020e02d8
 
-src/auto/func_ov114_020dd5e8.c:
+src/auto/SaveSelect_CheckLidSleep.c:
     complete
     .text       start:0x020dd5e8 end:0x020dd61c
 
-src/auto/func_ov114_020e0178.c:
+src/auto/SaveSelect_UnlockBackup.c:
     complete
     .text       start:0x020e0178 end:0x020e01ac
 
-src/auto/func_ov114_020e00f0.c:
+src/auto/SaveSelect_ChecksumSavePayload.c:
     complete
     .text       start:0x020e00f0 end:0x020e012c
 
-src/auto/func_ov114_020dfba8.c:
+src/auto/SaveSelect_DrawMainByMode.c:
     complete
     .text       start:0x020dfba8 end:0x020dfbf4
 
-src/auto/func_ov114_020dfbf4.c:
+src/auto/SaveSelect_DrawSubByMode.c:
     complete
     .text       start:0x020dfbf4 end:0x020dfc40
 
-src/auto/func_ov114_020dd71c.c:
+src/auto/SaveSelect_FadeOut.c:
     complete
     .text       start:0x020dd71c end:0x020dd784
 
-src/auto/func_ov114_020df78c.c:
+src/auto/SaveSelect_DrawChoiceScreen.c:
     complete
     .text       start:0x020df78c end:0x020df824
 
-src/auto/func_ov114_020dd678.c:
+src/auto/SaveSelect_FadeIn.c:
     complete
     .text       start:0x020dd678 end:0x020dd71c
 
-src/auto/func_ov114_020df6ac.c:
+src/auto/SaveSelect_DrawPlayTime.c:
     complete
     .text       start:0x020df6ac end:0x020df75c
 
-src/auto/func_ov114_020dffe4.c:
+src/auto/SaveSelect_ShowCorruptDataMessage.c:
     complete
     .text       start:0x020dffe4 end:0x020e00a0
 
-src/auto/func_ov114_020dcd50.c:
+src/auto/SaveSelect_ClearVideoMemory.c:
     complete
     .text       start:0x020dcd50 end:0x020dce1c
 
-src/auto/func_ov114_020dd784.c:
+src/auto/SaveSelect_FrameHookStub.c:
     complete
     .text       start:0x020dd784 end:0x020dd788
 
-src/auto/func_ov114_020dd788.c:
+src/auto/SaveSelect_RunFrame.c:
     complete
     .text       start:0x020dd788 end:0x020dd834
 
-src/auto/func_ov114_020dcca4.c:
+src/auto/SaveSelect_SetBgPriorities.c:
     complete
     .text       start:0x020dcca4 end:0x020dcd50
 
-src/auto/func_ov114_020de210.c:
+src/auto/SaveSelect_DrawMessage.c:
     complete
     .text       start:0x020de210 end:0x020de274
 
-src/auto/func_ov114_020de274.c:
+src/auto/SaveSelect_DrawMessageSprites.c:
     complete
     .text       start:0x020de274 end:0x020de2d8
 
-src/auto/func_ov114_020de2d8.c:
+src/auto/SaveSelect_DrawScenarioNameBg.c:
     complete
     .text       start:0x020de2d8 end:0x020de33c
 
-src/auto/func_ov114_020de33c.c:
+src/auto/SaveSelect_DrawScenarioSummary.c:
     complete
     .text       start:0x020de33c end:0x020de3a8
 
-src/auto/func_ov114_020de3a8.c:
+src/auto/SaveSelect_DrawScenarioNameSprites.c:
     complete
     .text       start:0x020de3a8 end:0x020de418
 
@@ -168,135 +168,135 @@ src/data/ov114_rodata_020e0778.c:
     complete
     .rodata     start:0x020e0778 end:0x020e082c
 
-src/auto/func_ov114_020e00a0.c:
+src/auto/SaveSelect_DecryptSaveData.c:
     complete
     .text       start:0x020e00a0 end:0x020e00f0
 
-src/auto/func_ov114_020de198.c:
+src/auto/SaveSelect_FreeBuffers.c:
     complete
     .text       start:0x020de198 end:0x020de1d4
 
-src/auto/func_ov114_020dd270.c:
+src/auto/SaveSelect_ResetOamBuffer.c:
     complete
     .text       start:0x020dd270 end:0x020dd2b0
 
-src/auto/func_ov114_020de0e0.c:
+src/auto/SaveSelect_AllocBuffers.c:
     complete
     .text       start:0x020de0e0 end:0x020de198
 
-src/auto/func_ov114_020dd4a8.c:
+src/auto/SaveSelect_PushOam.c:
     complete
     .text       start:0x020dd4a8 end:0x020dd538
 
-src/auto/func_ov114_020e012c.c:
+src/auto/SaveSelect_ChecksumSaveHeader.c:
     complete
     .text       start:0x020e012c end:0x020e015c
 
-src/auto/func_ov114_020dff38.c:
+src/auto/SaveSelect_ShowReadErrorForever.c:
     complete
     .text       start:0x020dff38 end:0x020dffe4
 
-src/auto/func_ov114_020dece8.c:
+src/auto/SaveSelect_DrawNumberSprites.c:
     complete
     .text       start:0x020dece8 end:0x020dee20
 
-src/auto/func_ov114_020e02d8.c:
+src/auto/SaveSelect_LoadSlot.c:
     complete
     .text       start:0x020e02d8 end:0x020e050c
 
-src/auto/func_ov114_020dd8d8.c:
+src/auto/SaveSelect_PollStylusTouch.c:
     complete
     .text       start:0x020dd8d8 end:0x020dd92c
 
-src/auto/func_ov114_020dd834.c:
+src/auto/SaveSelect_WaitButtonRelease.c:
     complete
     .text       start:0x020dd834 end:0x020dd8d8
 
-src/auto/func_ov114_020de058.c:
+src/auto/SaveSelect_InitState.c:
     complete
     .text       start:0x020de058 end:0x020de0e0
 
-src/auto/func_ov114_020df25c.c:
+src/auto/SaveSelect_DrawSummaryScrollbar.c:
     complete
     .text       start:0x020df25c end:0x020df400
 
-src/auto/func_ov114_020df400.c:
+src/auto/SaveSelect_ScrollSummaryLine.c:
     complete
     .text       start:0x020df400 end:0x020df4e8
 
-src/auto/func_ov114_020e01ac.c:
+src/auto/SaveSelect_LockBackup.c:
     complete
     .text       start:0x020e01ac end:0x020e02a8
 
-src/auto/func_ov114_020dc6e4.c:
+src/auto/SaveSelect_Run.c:
     complete
     .text       start:0x020dc6e4 end:0x020dc868
 
-src/auto/func_ov114_020dcac8.c:
+src/auto/SaveSelect_LoadScenarioPicture.c:
     complete
     .text       start:0x020dcac8 end:0x020dcca4
 
-src/auto/func_ov114_020dc868.c:
+src/auto/SaveSelect_LoadBackgrounds.c:
     complete
     .text       start:0x020dc868 end:0x020dcac8
 
-src/auto/func_ov114_020dfc40.c:
+src/auto/SaveSelect_EnterMode.c:
     complete
     .text       start:0x020dfc40 end:0x020dff38
 
-src/auto/func_ov114_020dd538.c:
+src/auto/SaveSelect_HitTestButtons.c:
     complete
     .text       start:0x020dd538 end:0x020dd5e8
 
-src/auto/func_ov114_020dc600.c:
+src/auto/SaveSelect_ShowFatalError.c:
     complete
     .text       start:0x020dc600 end:0x020dc6c8
 
-src/auto/func_ov114_020dce1c.c:
+src/auto/SaveSelect_InitVideo.c:
     complete
     .text       start:0x020dce1c end:0x020dd214
 
-src/auto/func_ov114_020df824.c:
+src/auto/SaveSelect_DrawSlotList.c:
     complete
     .text       start:0x020df824 end:0x020dfba8
 
-src/auto/func_ov114_020e050c.c:
+src/auto/SaveSelect_ReadSlotHeaders.c:
     complete
     .text       start:0x020e050c end:0x020e0778
 
-src/auto/func_ov114_020de418.c:
+src/auto/SaveSelect_ClearTextTilemapRect.c:
     complete
     .text       start:0x020de418 end:0x020de500
 
-src/auto/func_ov114_020df4e8.c:
+src/auto/SaveSelect_DrawDetailScreen.c:
     complete
     .text       start:0x020df4e8 end:0x020df6ac
 
-src/auto/func_ov114_020de500.c:
+src/auto/SaveSelect_RenderStringTiles.c:
     complete
     .text       start:0x020de500 end:0x020de838
 
-src/auto/func_ov114_020deac8.c:
+src/auto/SaveSelect_DrawSkanaTextToObj.c:
     complete
     .text       start:0x020deac8 end:0x020dece8
 
-src/auto/func_ov114_020dee20.c:
+src/auto/SaveSelect_IsButtonPressed.c:
     complete
     .text       start:0x020dee20 end:0x020deef0
 
-src/auto/func_ov114_020deef0.c:
+src/auto/SaveSelect_DragSummaryScrollbar.c:
     complete
     .text       start:0x020deef0 end:0x020df25c
 
-src/auto/func_ov114_020de838.c:
+src/auto/SaveSelect_DrawSkanaTextToBg.c:
     complete
     .text       start:0x020de838 end:0x020deac8
 
-src/auto/func_ov114_020dd92c.c:
+src/auto/SaveSelect_MainLoop.c:
     complete
     .text       start:0x020dd92c end:0x020de058
 
-src/auto/func_ov114_020dd2b0.c:
+src/auto/SaveSelect_DrawAnimCell.c:
     complete
     .text       start:0x020dd2b0 end:0x020dd4a8
 

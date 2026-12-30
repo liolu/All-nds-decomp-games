@@ -4,7 +4,7 @@
 
 M2C_UNK PutOffItem(s32, s32);
 M2C_UNK DeleteItemOne(s32, M2C_UNK);
-M2C_UNK func_0200273c(s32, M2C_UNK);
+M2C_UNK Units_RecalcEquipStats(s32, M2C_UNK);
 extern s32 *data_02038538;
 
 void PutOnItem(s32 arg0, s32 arg1) {
@@ -15,6 +15,6 @@ void PutOnItem(s32 arg0, s32 arg1) {
         PutOffItem(arg0, temp_r6 - 1);
         DeleteItemOne(arg1, 1);
         M2C_FIELD((arg0 + (temp_r6 - 1)), s8 *, 0xC) = (s8) arg1;
-        func_0200273c(arg0, 1);
+        Units_RecalcEquipStats(arg0, 1);
     }
 }

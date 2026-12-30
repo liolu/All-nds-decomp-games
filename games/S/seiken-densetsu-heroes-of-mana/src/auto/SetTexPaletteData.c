@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK MIi_CpuClear16(M2C_UNK, void *, M2C_UNK);   /* extern */
-void *func_0200f948(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 extern M2C_UNK data_ov003_020a4740;
 
 typedef struct {
@@ -40,7 +40,7 @@ void SetTexPaletteData(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r6 = arg2;
     temp_r5 = arg3;
     if (((Global *) data_ov000_0204d468)->flag == 0) {
-        obj = func_0200f948(0, -1, 0x10);
+        obj = OS_AllocFromHeap(0, -1, 0x10);
         MIi_CpuClear16(0, obj, 0x10);
         obj->f8.flag                           = temp_r5;
         obj->f0                                = temp_r8;

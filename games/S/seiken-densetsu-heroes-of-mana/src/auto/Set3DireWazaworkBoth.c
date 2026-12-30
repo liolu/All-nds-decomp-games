@@ -30,7 +30,7 @@ typedef struct {
     Rec *tab;
 } T;
 extern T *data_02038538;
-void *func_0200f948(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 s32 FX_Atan2Idx(s32, s32);
 s32 FX_Sqrt(s32);
 void MIi_CpuCopy16(void *, void *, s32);
@@ -52,7 +52,7 @@ void Set3DireWazaworkBoth(O *o) {
     s32 m;
     s32 d;
 
-    obj = func_0200f948(0, -1, 0xC);
+    obj = OS_AllocFromHeap(0, -1, 0xC);
     v.x = o->x * 0x10;
     v.y = o->y * 0x10;
     v.z = o->z * 0x10;
@@ -71,11 +71,11 @@ void Set3DireWazaworkBoth(O *o) {
         t2   = (t2 * 0x8D) / 100;
         t1   = (t1 * 0x8D) / 100;
         d2   = FX_Sqrt(((t2 * t2) >> 4) + ((t1 * t1) >> 4)) / 0x400;
-        obj2 = func_0200f948(0, -1, 0xC);
+        obj2 = OS_AllocFromHeap(0, -1, 0xC);
         MIi_CpuCopy16(obj, obj2, 0xC);
         ang += 0x1800;
         SetOneFlyArmWork(&v, ang, 0x12C, 0x400, d2, o->f, obj2);
-        obj2 = func_0200f948(0, -1, 0xC);
+        obj2 = OS_AllocFromHeap(0, -1, 0xC);
         MIi_CpuCopy16(obj, obj2, 0xC);
         SetOneFlyArmWork(&v, ang - 0x3000, 0x12C, 0x400, d2, o->f, obj2);
     }

@@ -4,8 +4,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef volatile u32 vu32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern BOOL OS_IsRunOnEmulator(void);
 extern BOOL IsCommandAvailable(void);
 
@@ -18,9 +18,9 @@ BOOL IsCommandAvailable(void) {
     if (!OS_IsRunOnEmulator()) {
         return 1;
     }
-    enabled              = func_02010560();
+    enabled              = OS_DisableInterrupts();
     *(vu32 *) 0x04fff200 = 0x10;
     result               = *(vu32 *) 0x04fff200;
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
     return result ? 1 : 0;
 }

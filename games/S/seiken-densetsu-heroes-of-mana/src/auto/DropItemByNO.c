@@ -7,7 +7,7 @@ typedef struct Ana {
 } Ana;
 Ana *ReadAnaFile(s32, s32 *, s32 *);
 void SetDropItemByData(void *);
-void func_02010910(void);
+void OS_Terminate(void);
 void OS_FreeToHeap(u32, s32, void *);
 void DropItemByNO(s32 no) {
     s32 args[4];
@@ -21,12 +21,12 @@ void DropItemByNO(s32 no) {
         if (no < a->count) {
             SetDropItemByData(a->items + no * 12);
         } else {
-            func_02010910();
+            OS_Terminate();
         }
         if (a != 0) {
             OS_FreeToHeap(0, -1, a);
         }
     } else {
-        func_02010910();
+        OS_Terminate();
     }
 }

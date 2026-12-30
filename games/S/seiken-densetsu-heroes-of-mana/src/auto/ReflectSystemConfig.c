@@ -1,21 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_02003734(u8, M2C_UNK);                 /* extern */
-M2C_UNK func_0200378c(u8, M2C_UNK);                 /* extern */
-M2C_UNK func_02003bc0(M2C_UNK);                     /* extern */
+M2C_UNK Sound_SetBgmVolume(u8, M2C_UNK);                 /* extern */
+M2C_UNK Sound_SetSeVolume(u8, M2C_UNK);                 /* extern */
+M2C_UNK NNS_SndSetMonoFlag(M2C_UNK);                     /* extern */
 extern void *data_02038538;
 extern u8 data_ov000_0204c658[];
 extern u8 data_ov000_0204c660[];
 
 void ReflectSystemConfig(void) {
-    func_02003734(
+    Sound_SetBgmVolume(
         data_ov000_0204c658[(u32) (M2C_FIELD(M2C_FIELD(data_02038538, void **, 0x2C), s32 *, 0x108C) << 0x17) >> 0x1D], 0xA);
-    func_0200378c(
+    Sound_SetSeVolume(
         data_ov000_0204c660[(u32) (M2C_FIELD(M2C_FIELD(data_02038538, void **, 0x2C), s32 *, 0x108C) << 0x1A) >> 0x1D], 0xA);
     if (((u32) (M2C_FIELD(M2C_FIELD(data_02038538, void **, 0x2C), s32 *, 0x108C) << 0x13) >> 0x1C) & 2) {
-        func_02003bc0(1);
+        NNS_SndSetMonoFlag(1);
     } else {
-        func_02003bc0(0);
+        NNS_SndSetMonoFlag(0);
     }
 }

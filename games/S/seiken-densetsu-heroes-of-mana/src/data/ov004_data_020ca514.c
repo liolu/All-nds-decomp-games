@@ -1,33 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020be6ec[];
-extern u8 func_ov004_020be6f4[];
-extern u8 func_ov004_020be6fc[];
-extern u8 func_ov004_020be704[];
-extern u8 func_ov004_020c3e68[];
-extern u8 func_ov004_020c3fbc[];
-extern u8 func_ov004_020c3ff8[];
-extern u8 func_ov004_020c403c[];
-extern u8 func_ov004_020c4078[];
-extern u8 func_ov004_020c4110[];
-extern u8 func_ov004_020c4114[];
-extern u8 func_ov004_020c4144[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 UnitMotionEvent_TouchStatic[];
+extern u8 UnitMotionEvent_Destruct[];
+extern u8 UnitMotionEvent_DeleteDtor[];
+extern u8 UnitMotionEvent_IsFinished[];
+extern u8 UnitMotionEvent_Update[];
+extern u8 UnitMotionEvent_Draw[];
+extern u8 UnitMotionEventClass_CreateInstance[];
+extern u8 UnitMotionEventClass_GetName[];
 
-u32 data_ov004_020ca514[4]  = {(u32) &func_ov004_020c4144, (u32) &func_ov004_020c4114, 0x00000000, 0x00000000};
-u32 data_ov004_020ca524[14] = {(u32) &func_ov004_020c3fbc,
-                               (u32) &func_ov004_020c3ff8,
-                               (u32) &func_ov004_020c3e68,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020be6ec,
-                               (u32) &func_ov004_020be6f4,
-                               (u32) &func_ov004_020be6fc,
-                               (u32) &func_ov004_020be704,
-                               (u32) &func_ov004_020c403c,
-                               (u32) &func_ov004_020c4078,
-                               (u32) &func_ov004_020c4110,
+u32 data_ov004_020ca514[4]  = {(u32) &UnitMotionEventClass_GetName, (u32) &UnitMotionEventClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ca524[14] = {(u32) &UnitMotionEvent_Destruct,
+                               (u32) &UnitMotionEvent_DeleteDtor,
+                               (u32) &UnitMotionEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &UnitMotionEvent_IsFinished,
+                               (u32) &UnitMotionEvent_Update,
+                               (u32) &UnitMotionEvent_Draw,
                                0x00000000,
                                0x00000000};

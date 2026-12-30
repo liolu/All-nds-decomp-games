@@ -3,27 +3,27 @@
     .ctor       start:0x020d1acc end:0x020d1acc kind:rodata align:4
     .bss        start:0x020d1ae0 end:0x020d1ae0 kind:bss align:32
 
-src/auto/func_ov008_020d0140.c:
+src/auto/Scenario3_ResumeTimerIfFlag4C.c:
     complete
     .text       start:0x020d0140 end:0x020d0164
 
-src/auto/func_ov008_020d0164.c:
+src/auto/Scenario3_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0164 end:0x020d01cc
 
-src/auto/func_ov008_020d01cc.c:
+src/auto/Scenario3_SetupLevelSettings.c:
     complete
     .text       start:0x020d01cc end:0x020d052c
 
-src/auto/func_ov008_020d052c.c:
+src/auto/Scenario3_GetLevelParam94.c:
     complete
     .text       start:0x020d052c end:0x020d0578
 
-src/auto/func_ov008_020d0578.c:
+src/auto/Scenario3_GetLevelParam98.c:
     complete
     .text       start:0x020d0578 end:0x020d05c4
 
-src/auto/func_ov008_020d05c4.c:
+src/auto/Scenario3_GetLevelParam9C.c:
     complete
     .text       start:0x020d05c4 end:0x020d0610
 
@@ -35,6 +35,6 @@ src/data/ov008_rodata_020d1ab0.c:
     complete
     .rodata     start:0x020d1ab0 end:0x020d1acc
 
-src/auto/func_ov008_020d0610.c:
+src/auto/Scenario3_Main.c:
     complete
     .text       start:0x020d0610 end:0x020d1a94

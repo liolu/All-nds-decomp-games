@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 
-extern int func_02010560();
-extern void func_02010574(int mask);
+extern int OS_DisableInterrupts();
+extern void OS_RestoreInterrupts(int mask);
 extern int OSi_ThreadInfo[];
 typedef unsigned int u32;
 extern u32 OS_EnableInterrupts(void);
@@ -13,10 +13,10 @@ extern void OSi_IdleThreadProc(void *arg);
 int OS_SetSwitchThreadCallback(int arg0) {
     int mask;
     int old;
-    mask                = func_02010560();
+    mask                = OS_DisableInterrupts();
     old                 = OSi_ThreadInfo[0x3];
     OSi_ThreadInfo[0x3] = arg0;
-    func_02010574(mask);
+    OS_RestoreInterrupts(mask);
     return old;
 }
 

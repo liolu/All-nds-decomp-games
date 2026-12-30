@@ -18,13 +18,13 @@ inline u32 PMi_MakeData1(u32 bit, u32 seq, u32 command, u32 data) {
 inline u32 PMi_MakeData2(u32 bit, u32 seq, u32 data) {
     return (bit) | ((seq) << 16) | ((data) & 0xffff);
 }
-extern BOOL func_02017a74(void);
+extern BOOL PMi_Lock(void);
 extern PMiWork data_0203c464;
-extern BOOL func_02017a74(void);
+extern BOOL PMi_Lock(void);
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg) {
     u32 pxi_send_data;
 
-    if (!func_02017a74()) {
+    if (!PMi_Lock()) {
         return 1;
     }
 

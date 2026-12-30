@@ -1,34 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020c4f1c[];
-extern u8 func_ov004_020c4f34[];
-extern u8 func_ov004_020c4f48[];
-extern u8 func_ov004_020c4f68[];
-extern u8 func_ov004_020c4f7c[];
-extern u8 func_ov004_020c4f90[];
-extern u8 func_ov004_020c53c0[];
-extern u8 func_ov004_020c541c[];
-extern u8 func_ov004_020c54c0[];
-extern u8 func_ov004_020c551c[];
-extern u8 func_ov004_020c5530[];
-extern u8 func_ov004_020c5590[];
-extern u8 func_ov004_020c5610[];
-extern u8 func_ov004_020c5618[];
+extern u8 CclPaletteView_GetColorCount[];
+extern u8 CclPaletteView_GetColors[];
+extern u8 CclPaletteView_GetColor[];
+extern u8 CclPaletteView_ForwardSlot3[];
+extern u8 CclPaletteView_ForwardSlot4[];
+extern u8 CclPaletteView_GetPalette[];
+extern u8 SpritePaletteSet_Destruct[];
+extern u8 SpritePaletteSet_DeleteDtor[];
+extern u8 SpritePaletteSet_SetColor[];
+extern u8 SpritePaletteSet_Refresh[];
+extern u8 CclPaletteView_GetRgba[];
+extern u8 SpritePaletteSet_GetRgba[];
+extern u8 SpritePaletteSet_GetCount[];
+extern u8 SpritePaletteSet_GetPalette[];
 
-u32 data_ov004_020ca80c[16] = {(u32) &func_ov004_020c53c0,
-                               (u32) &func_ov004_020c541c,
-                               (u32) &func_ov004_020c4f1c,
-                               (u32) &func_ov004_020c4f34,
-                               (u32) &func_ov004_020c4f48,
-                               (u32) &func_ov004_020c4f68,
-                               (u32) &func_ov004_020c4f7c,
-                               (u32) &func_ov004_020c4f90,
-                               (u32) &func_ov004_020c54c0,
-                               (u32) &func_ov004_020c551c,
-                               (u32) &func_ov004_020c5530,
-                               (u32) &func_ov004_020c5590,
-                               (u32) &func_ov004_020c5610,
-                               (u32) &func_ov004_020c5618,
+u32 data_ov004_020ca80c[16] = {(u32) &SpritePaletteSet_Destruct,
+                               (u32) &SpritePaletteSet_DeleteDtor,
+                               (u32) &CclPaletteView_GetColorCount,
+                               (u32) &CclPaletteView_GetColors,
+                               (u32) &CclPaletteView_GetColor,
+                               (u32) &CclPaletteView_ForwardSlot3,
+                               (u32) &CclPaletteView_ForwardSlot4,
+                               (u32) &CclPaletteView_GetPalette,
+                               (u32) &SpritePaletteSet_SetColor,
+                               (u32) &SpritePaletteSet_Refresh,
+                               (u32) &CclPaletteView_GetRgba,
+                               (u32) &SpritePaletteSet_GetRgba,
+                               (u32) &SpritePaletteSet_GetCount,
+                               (u32) &SpritePaletteSet_GetPalette,
                                0x00000000,
                                0x00000000};

@@ -6,7 +6,7 @@ M2C_UNK MIi_CpuCopy16(s32, void *, u16);
 
 M2C_UNK MIi_CpuClearFast(M2C_UNK, void *, M2C_UNK);
 
-s32 func_0201fa74(s32, void *, M2C_UNK);
+s32 MBi_ReadIconInfo(s32, void *, M2C_UNK);
 
 s32 mystrlen(s32);
 
@@ -16,12 +16,12 @@ void MBi_MakeGameInfo(void *arg0, void *arg1, s32 arg2) {
 
     MIi_CpuClear16(0, arg0, 0x4C0);
     M2C_FIELD(arg0, s8 *, 0x4B2) = 0;
-    if (func_0201fa74(M2C_FIELD(arg1, s32 *, 0xC), arg0, 1) == 0) {
+    if (MBi_ReadIconInfo(M2C_FIELD(arg1, s32 *, 0xC), arg0, 1) == 0) {
         var_r7 = 1;
     } else {
         var_r7 = 0;
     }
-    if (func_0201fa74(M2C_FIELD(arg1, s32 *, 0x10), arg0, 0) == 0) {
+    if (MBi_ReadIconInfo(M2C_FIELD(arg1, s32 *, 0x10), arg0, 0) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

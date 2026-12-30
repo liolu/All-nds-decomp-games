@@ -2,13 +2,13 @@
 /* near start: 5 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
 extern u8 *data_02038538;
-s32 func_02002414(s32);
+s32 Units_FindByTagId(s32);
 void PutOffItem(u8 *, s32);
 void PutOnItem(u8 *, s32);
 void EquipItem(s32 a, s32 item) {
     s32 idx;
     if (item != 0) {
-        idx = func_02002414(a);
+        idx = Units_FindByTagId(a);
         if (idx != -1) {
             u8 *base = *(u8 **) (data_02038538 + 0x24) + idx * 0x34;
             if (item < 0) {

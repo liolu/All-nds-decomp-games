@@ -3,7 +3,7 @@
 extern M2C_UNK OSi_SystemCallbackInSwitchThread;
 extern M2C_UNK OSi_ThreadInfo;
 
-s32 func_0200faf0(void);
+s32 OS_GetProcMode(void);
 void *OS_SelectThread(void);
 s32 OS_SaveContext(void *arg0);
 void OS_LoadContext(void *arg0);
@@ -18,7 +18,7 @@ void OSi_RescheduleThread(void) {
         return;
     }
     if (*(u16 *) (info + 2) == 0) {
-        if (func_0200faf0() != 0x12) {
+        if (OS_GetProcMode() != 0x12) {
             goto switch_thread;
         }
     }

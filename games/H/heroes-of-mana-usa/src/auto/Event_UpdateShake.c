@@ -1,0 +1,42 @@
+#include "m2c.h"
+
+s32 _s32_div_f(s32, s32);                        /* extern */
+s32 Event_RandomBelow(u16);                       /* extern */
+
+typedef struct {
+    u32 bit0 : 1;
+    u32 bit1 : 1;
+    u32 rest : 30;
+    s32 f4;
+    s32 f8;
+    s32 fc;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+} Obj;
+
+void Event_UpdateShake(Obj *p) {
+    s32 var;
+    s32 t1;
+    s32 t2;
+
+    if (!p->bit0) {
+        return;
+    }
+    if (p->bit1 == 0) {
+        var = p->f10;
+    } else {
+        var = p->fc - p->f10;
+    }
+    t1     = _s32_div_f(p->f4 * Event_RandomBelow((u16) var), p->fc);
+    t2     = _s32_div_f(p->f8 * Event_RandomBelow((u16) var), p->fc);
+    p->f14 = t1;
+    p->f18 = t2;
+    if (p->f10 < p->fc) {
+        p->f10 = p->f10 + 1;
+        return;
+    }
+    if (p->bit1) {
+        p->bit0 = 0;
+    }
+}

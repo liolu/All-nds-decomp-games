@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020c8e58[];
-extern u8 func_ov004_020c8e7c[];
-extern u8 func_ov004_020c8ea8[];
-extern u8 func_ov004_020c8fb4[];
-extern u8 func_ov004_020c8fbc[];
+extern u8 CmpFile_Destruct[];
+extern u8 CmpFile_DeleteDtor[];
+extern u8 CmpFile_Load[];
+extern u8 CmpFile_GetData[];
+extern u8 CmpFile_GetSize[];
 
-u32 data_ov004_020cf5f4[5] = {(u32) &func_ov004_020c8e58, (u32) &func_ov004_020c8e7c, (u32) &func_ov004_020c8ea8,
-                              (u32) &func_ov004_020c8fb4, (u32) &func_ov004_020c8fbc};
+u32 data_ov004_020cf5f4[5] = {(u32) &CmpFile_Destruct, (u32) &CmpFile_DeleteDtor, (u32) &CmpFile_Load, (u32) &CmpFile_GetData,
+                              (u32) &CmpFile_GetSize};

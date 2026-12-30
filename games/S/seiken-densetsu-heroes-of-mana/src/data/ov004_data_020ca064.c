@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020c1d80[];
-extern u8 func_ov004_020c1d8c[];
-extern u8 func_ov004_020c1e34[];
-extern u8 func_ov004_020c1f08[];
-extern u8 func_ov004_020c1f1c[];
-extern u8 func_ov004_020c1f38[];
-extern u8 func_ov004_020c2044[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 NceMotionEventData_TouchStatic[];
+extern u8 NceMotionEventData_CreateEvent[];
+extern u8 NceMotionEventData_Load[];
+extern u8 NceMotionEventData_Destruct[];
+extern u8 NceMotionEventData_DeleteDtor[];
+extern u8 NceMotionEventDataClass_CreateInstance[];
+extern u8 NceMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ca064[4] = {(u32) &func_ov004_020c2044, (u32) &func_ov004_020c1f38, 0x00000000, 0x00000000};
-u32 data_ov004_020ca074[9] = {(u32) &func_ov004_020c1f08,
-                              (u32) &func_ov004_020c1f1c,
-                              (u32) &func_ov004_020c1d80,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c1e34,
-                              (u32) &func_ov004_020c1d8c,
+u32 data_ov004_020ca064[4] = {(u32) &NceMotionEventDataClass_GetName, (u32) &NceMotionEventDataClass_CreateInstance,
+                              0x00000000, 0x00000000};
+u32 data_ov004_020ca074[9] = {(u32) &NceMotionEventData_Destruct,
+                              (u32) &NceMotionEventData_DeleteDtor,
+                              (u32) &NceMotionEventData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &NceMotionEventData_Load,
+                              (u32) &NceMotionEventData_CreateEvent,
                               0x00000000,
                               0x00000000};

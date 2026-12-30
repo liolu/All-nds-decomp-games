@@ -11,8 +11,8 @@ typedef unsigned long long int u64;
 typedef signed long long int s64;
 typedef char *va_list;
 typedef __typeof__(sizeof(0)) size_t;
-extern void *func_02021398(const void *arr, int value, size_t size);
-extern unsigned func_02024c28(const char *str);
+extern void *memchr(const void *arr, int value, size_t size);
+extern unsigned strlen(const char *str);
 typedef struct Format {
     u8 justify;
     u8 sign;
@@ -31,26 +31,26 @@ typedef struct OutputWorkspace {
 typedef u32 (*Writer)(void *context, const char *data, u32 count);
 extern const char data_02036084[];
 extern const char data_02036088[];
-extern char *func_02024ed4(const char *, int);
-extern unsigned int func_02024c28(const char *);
-extern void *func_02021398(const void *, int, u32);
-extern unsigned int func_020212a0(char *, const u16 *, unsigned int);
-extern char *func_020214e0(char *start, va_list *args, Format *out);
+extern char *strchr(const char *, int);
+extern unsigned int strlen(const char *);
+extern void *memchr(const void *, int, u32);
+extern unsigned int wcstombs(char *, const u16 *, unsigned int);
+extern char *MSL_ParsePrintfFormat(char *start, va_list *args, Format *out);
 extern char *long2str(long num, char *buf, Format f);
-extern char *func_02021cbc(u64 value, char *end, Format f);
+extern char *longlong2str(u64 value, char *end, Format f);
 extern char *double2hex(double value, char *end, Format f);
 extern char *float2str(double x, char *end, Format fmt);
 extern int __pformatter(Writer write, void *context, const char *format, va_list ap);
-extern char *func_020214e0(char *start, va_list *args, Format *out);
+extern char *MSL_ParsePrintfFormat(char *start, va_list *args, Format *out);
 extern char *long2str(long num, char *buf, Format f);
-extern char *func_02021cbc(u64 value, char *end, Format f);
+extern char *longlong2str(u64 value, char *end, Format f);
 extern char *double2hex(double value, char *end, Format f);
 extern char *float2str(double x, char *end, Format fmt);
 static inline char *Small(s32 n, char *end, const Format *f) {
     return long2str(n, end, *f);
 }
 static inline char *Large(u64 n, char *end, const Format *f) {
-    return func_02021cbc(n, end, *f);
+    return longlong2str(n, end, *f);
 }
 int __pformatter(Writer write, void *context, const char *format, va_list ap) {
     OutputWorkspace workspace;
@@ -67,9 +67,9 @@ int __pformatter(Writer write, void *context, const char *format, va_list ap) {
         goto done;
     }
     do {
-        percent = func_02024ed4(format, '%');
+        percent = strchr(format, '%');
         if (!percent) {
-            length = func_02024c28(format);
+            length = strlen(format);
             count += length;
             if (length && !write(context, format, length)) {
                 return -1;
@@ -81,7 +81,7 @@ int __pformatter(Writer write, void *context, const char *format, va_list ap) {
         if (length && !write(context, format, length)) {
             return -1;
         }
-        format = func_020214e0((char *) percent, &ap, &workspace.info);
+        format = MSL_ParsePrintfFormat((char *) percent, &ap, &workspace.info);
         switch (workspace.info.conversion) {
             case 'd':
             case 'i':
@@ -209,7 +209,7 @@ int __pformatter(Writer write, void *context, const char *format, va_list ap) {
                     if (!value) {
                         value = (const u16 *) data_02036084;
                     }
-                    if ((s32) func_020212a0(workspace.buffer, value, 512) < 0) {
+                    if ((s32) wcstombs(workspace.buffer, value, 512) < 0) {
                         goto invalid;
                     }
                     text = workspace.buffer;
@@ -228,12 +228,12 @@ int __pformatter(Writer write, void *context, const char *format, va_list ap) {
                 } else if (workspace.info.precisionSet) {
                     const char *end;
                     length = workspace.info.precision;
-                    end    = func_02021398(text, 0, length);
+                    end    = memchr(text, 0, length);
                     if (end) {
                         length = end - text;
                     }
                 } else {
-                    length = func_02024c28(text);
+                    length = strlen(text);
                 }
                 break;
             case 'n': {
@@ -279,7 +279,7 @@ int __pformatter(Writer write, void *context, const char *format, va_list ap) {
                 goto invalid;
             default:
             invalid: {
-                int remainder = func_02024c28(percent);
+                int remainder = strlen(percent);
                 if (remainder && !write(context, percent, remainder)) {
                     return -1;
                 }

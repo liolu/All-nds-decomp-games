@@ -28,7 +28,7 @@ static inline void OS_SetTimerControl(OSTimer id, u16 control) {
     *((REGType16 *) ((u32) & (*(REGType16v *) 0x4000102) + id * 4)) = control;
 }
 typedef u64 OSTick;
-extern OSTick func_0200f510(void);
+extern OSTick OS_GetTick(void);
 typedef void (*OSAlarmHandler)(void *);
 struct OSiAlarm {
     OSAlarmHandler handler;
@@ -48,7 +48,7 @@ extern void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *
 extern OSIrqMask OS_EnableIrqMask(OSIrqMask mask);
 #pragma thumb off
 void OSi_SetTimer(OSAlarm *alarm) {
-    OSTick tick = func_0200f510();
+    OSTick tick = OS_GetTick();
 
     OS_SetTimerControl(OS_TIMER_1, 0);
 

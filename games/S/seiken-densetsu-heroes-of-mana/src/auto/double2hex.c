@@ -35,8 +35,8 @@ typedef struct B6 {
 extern const B6 data_02037ed4;
 extern const B5 data_02037edc, data_02037ee4, data_02037ef4, data_02037efc;
 extern const B4 data_02037eec, data_02037ef0, data_02037f04, data_02037f08;
-extern void func_0202d968(DecForm *, double, DecDigits *);
-extern double func_0202c724(double);
+extern void __num2dec(DecForm *, double, DecDigits *);
+extern double fabs(double);
 char *double2hex(double x, char *end, FmtSpec spec) {
     char *p = end;
     DecForm f;
@@ -53,8 +53,8 @@ char *double2hex(double x, char *end, FmtSpec spec) {
     }
     f.mode    = 0;
     f.ndigits = 32;
-    func_0202d968(&f, ld, &d);
-    if (0.0 == func_0202c724(x)) {
+    __num2dec(&f, ld, &d);
+    if (0.0 == fabs(x)) {
         p = end - 6;
         __memcpy(p, &data_02037ed4, 6);
         return p;

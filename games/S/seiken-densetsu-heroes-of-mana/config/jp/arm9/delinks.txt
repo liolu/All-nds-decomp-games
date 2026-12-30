@@ -18,7 +18,7 @@ src/nitro/init/crt0_3.c:
     complete
     .text       start:0x02000a78 end:0x02000b60
 
-src/auto/func_02000b64.c:
+src/auto/_start_AutoloadDoneCallback.c:
     complete
     .text       start:0x02000b64 end:0x02000b68
 
@@ -54,15 +54,15 @@ src/nitro/init/version_dwc.cpp:
     complete
     .text       start:0x02000c10 end:0x02000c48
 
-src/auto/func_02000ee0.c:
+src/auto/FS_LoadOverlay.c:
     complete
     .text       start:0x02000ee0 end:0x02000f44
 
-src/auto/func_02000f44.c:
+src/auto/Sys_LoadOverlayByIndex.c:
     complete
     .text       start:0x02000f44 end:0x02000f78
 
-src/auto/func_02000f78.c:
+src/auto/Sys_UnloadOverlayByIndex.c:
     complete
     .text       start:0x02000f78 end:0x02000fa0
 
@@ -70,79 +70,79 @@ src/nitro/os/os_china.c:
     complete
     .text       start:0x02000fa0 end:0x02000fbc
 
-src/auto/func_02000fbc.c:
+src/auto/Sys_InitMainHeap.c:
     complete
     .text       start:0x02000fbc end:0x0200105c
 
-src/auto/func_0200105c.c:
+src/auto/Sys_InitGameDatabase.c:
     complete
     .text       start:0x0200105c end:0x0200109c
 
-src/auto/func_020011dc.c:
+src/auto/Sys_AllocGameDatabase.c:
     complete
     .text       start:0x020011dc end:0x020013ac
 
-src/auto/func_020013ac.c:
+src/auto/Sys_FreeGameDatabase.c:
     complete
     .text       start:0x020013ac end:0x02001598
 
-src/auto/func_02001a80.c:
+src/auto/Save_ResetSystemData.c:
     complete
     .text       start:0x02001a80 end:0x02001b1c
 
-src/auto/func_02001b1c.c:
+src/auto/Save_ClearRecordSlots.c:
     complete
     .text       start:0x02001b1c end:0x02001ba0
 
-src/auto/func_020026c4.c:
+src/auto/Save_ClearTransientFlags.c:
     complete
     .text       start:0x020026c4 end:0x020026d4
 
-src/auto/func_020026d4.c:
+src/auto/Save_ClearUnitTempFlags.c:
     complete
     .text       start:0x020026d4 end:0x02002708
 
-src/auto/func_02002994.c:
+src/auto/Kuni_AddFacilityType.c:
     complete
     .text       start:0x02002994 end:0x020029dc
 
-src/auto/func_02002d98.c:
+src/auto/File_OpenSkanaArchive.c:
     complete
     .text       start:0x02002d98 end:0x02002e48
 
-src/auto/func_02002e48.c:
+src/auto/File_LoadSkanaEntry.c:
     complete
     .text       start:0x02002e48 end:0x02002eb0
 
-src/auto/func_02002fe4.c:
+src/auto/File_LoadSkanaEntryLz.c:
     complete
     .text       start:0x02002fe4 end:0x02003040
 
-src/auto/func_02003664.c:
+src/auto/Sound_InitSystem.c:
     complete
     .text       start:0x02003664 end:0x02003724
 
-src/auto/func_02003724.c:
+src/auto/Sound_SetStereoDefault.c:
     complete
     .text       start:0x02003724 end:0x02003734
 
-src/auto/func_02003734.c:
+src/auto/Sound_SetBgmVolume.c:
     complete
     .text       start:0x02003734 end:0x0200378c
 
-src/auto/func_0200378c.c:
+src/auto/Sound_SetSeVolume.c:
     complete
     .text       start:0x0200378c end:0x020037e8
 
-src/auto/func_02003914.c:
+src/auto/Sound_StopBgm.c:
     complete
     .text       start:0x02003914 end:0x02003948
 
-src/auto/func_02003b68.c:
+src/auto/Sound_GetCurrentBgm.c:
     complete
     .text       start:0x02003b68 end:0x02003b7c
 
-src/auto/func_02003b7c.c:
+src/auto/SndMain_EndSleep.c:
     complete
     .text       start:0x02003b7c end:0x02003b88
 
@@ -182,7 +182,7 @@ src/nnsys/snd/player_6.c:
     complete
     .text       start:0x02004420 end:0x02004448
 
-src/auto/func_02004448.c:
+src/auto/NNS_SndPlayerSetSeqNo.c:
     complete
     .text       start:0x02004448 end:0x02004464
 
@@ -190,19 +190,19 @@ src/nnsys/snd/player_7.c:
     complete
     .text       start:0x020044f0 end:0x02004500
 
-src/auto/func_02004500.c:
+src/auto/NNS_SndPlayerSetVolume.c:
     complete
     .text       start:0x02004500 end:0x02004510
 
-src/auto/func_02004568.c:
+src/auto/NNS_SndHandleReleaseSeq.c:
     complete
     .text       start:0x02004568 end:0x02004580
 
-src/auto/func_02004580.c:
+src/auto/NNS_SndHandleInit.c:
     complete
     .text       start:0x02004580 end:0x0200458c
 
-src/auto/func_020045f8.c:
+src/auto/NNS_SndPlayerStopSeq.c:
     complete
     .text       start:0x020045f8 end:0x02004608
 
@@ -214,7 +214,7 @@ src/nnsys/snd/main_3.c:
     complete
     .text       start:0x020046d4 end:0x02004744
 
-src/auto/func_02004744.c:
+src/auto/SndStrm_BeginSleep.c:
     complete
     .text       start:0x02004744 end:0x02004790
 
@@ -226,7 +226,7 @@ src/nnsys/snd/stream_2.c:
     complete
     .text       start:0x02004984 end:0x02004a00
 
-src/auto/func_02004a00.c:
+src/auto/NNS_SndStrmInit.c:
     complete
     .text       start:0x02004a00 end:0x02004a80
 
@@ -234,19 +234,19 @@ src/nnsys/snd/capture.c:
     complete
     .text       start:0x02004d64 end:0x02004d84
 
-src/auto/func_02004d84.c:
+src/auto/NNS_SndCaptureCreateThread.c:
     complete
     .text       start:0x02004d84 end:0x02004e18
 
-src/auto/func_02004e18.c:
+src/auto/SymbolDisposeCallback.c:
     complete
     .text       start:0x02004e18 end:0x02004e24
 
-src/auto/func_02004e24.c:
+src/auto/FatDisposeCallback.c:
     complete
     .text       start:0x02004e24 end:0x02004e30
 
-src/auto/func_02004e30.c:
+src/auto/InfoDisposeCallback.c:
     complete
     .text       start:0x02004e30 end:0x02004e3c
 
@@ -254,7 +254,7 @@ src/nnsys/snd/sndarc.c:
     complete
     .text       start:0x02004e3c end:0x02004ea0
 
-src/auto/func_02004ea0.c:
+src/auto/NNS_SndArcReadFile.c:
     complete
     .text       start:0x02004ea0 end:0x02004f18
 
@@ -262,7 +262,7 @@ src/nnsys/snd/sndarc_2.c:
     complete
     .text       start:0x02004f18 end:0x02004f68
 
-src/auto/func_02005224.c:
+src/auto/NNS_SndArcGetCurrent.c:
     complete
     .text       start:0x02005224 end:0x02005234
 
@@ -274,7 +274,7 @@ src/nnsys/snd/heap.c:
     complete
     .text       start:0x0200558c end:0x020055ac
 
-src/auto/func_02005630.c:
+src/auto/SndHeap_InitSection.c:
     complete
     .text       start:0x02005630 end:0x02005640
 
@@ -290,7 +290,7 @@ src/nnsys/snd/sndarc_loader.c:
     complete
     .text       start:0x020059f8 end:0x02005a18
 
-src/auto/func_020065d0.c:
+src/auto/CancelMemoryStream.c:
     complete
     .text       start:0x020065d0 end:0x020065d4
 
@@ -298,11 +298,11 @@ src/nnsys/snd/sndarc_stream.c:
     complete
     .text       start:0x020065d4 end:0x020065f0
 
-src/auto/func_020065f0.c:
+src/auto/CloseMemoryStream.c:
     complete
     .text       start:0x020065f0 end:0x020065f4
 
-src/auto/func_020065f4.c:
+src/auto/OpenMemoryStream.c:
     complete
     .text       start:0x020065f4 end:0x02006620
 
@@ -314,7 +314,7 @@ src/nnsys/snd/sndarc_stream_3.c:
     complete
     .text       start:0x02007214 end:0x02007264
 
-src/auto/func_02007378.c:
+src/auto/SndArcStrm_ShutdownPlayer.c:
     complete
     .text       start:0x02007378 end:0x020073dc
 
@@ -322,11 +322,11 @@ src/nnsys/snd/sndarc_stream_4.c:
     complete
     .text       start:0x02007478 end:0x020074b4
 
-src/auto/func_020077d8.c:
+src/auto/NNSi_SndFaderIsFinished.c:
     complete
     .text       start:0x020077d8 end:0x020077f0
 
-src/auto/func_020077f0.c:
+src/auto/NNSi_SndFaderUpdate.c:
     complete
     .text       start:0x020077f0 end:0x02007808
 
@@ -338,11 +338,11 @@ src/nnsys/snd/fader_2.c:
     complete
     .text       start:0x0200783c end:0x02007888
 
-src/auto/func_0200789c.c:
+src/auto/NNS_FndGetNextListObject.c:
     complete
     .text       start:0x0200789c end:0x020078b4
 
-src/auto/func_02007a78.c:
+src/auto/NNS_FndInitList.c:
     complete
     .text       start:0x02007a78 end:0x02007a90
 
@@ -350,7 +350,7 @@ src/nnsys/fnd/heapcommon.c:
     complete
     .text       start:0x02007a90 end:0x02007aa8
 
-src/auto/func_02007aa8.c:
+src/auto/NNSi_FndInitHeapHead.c:
     complete
     .text       start:0x02007aa8 end:0x02007b34
 
@@ -358,7 +358,7 @@ src/nnsys/fnd/heapcommon_2.c:
     complete
     .text       start:0x02007b34 end:0x02007b5c
 
-src/auto/func_02007c3c.c:
+src/auto/NNS_FndDestroyExpHeap.c:
     complete
     .text       start:0x02007c3c end:0x02007c48
 
@@ -374,7 +374,7 @@ src/nnsys/fnd/frameheap.c:
     complete
     .text       start:0x0200822c end:0x02008238
 
-src/auto/func_0200949c.c:
+src/auto/Sys_BootEmptyHook.c:
     complete
     .text       start:0x0200949c end:0x020094a0
 
@@ -382,7 +382,7 @@ src/nitro/gx/gx_4.c:
     complete
     .text       start:0x020095a8 end:0x020095f0
 
-src/auto/func_020094cc.c:
+src/auto/GXS_SetGraphicsMode.c:
     complete
     .text       start:0x020094cc end:0x020094e8
 
@@ -410,11 +410,11 @@ src/nitro/gx/gx_vramcnt_7.c:
     complete
     .text       start:0x02009afc end:0x02009b48
 
-src/auto/func_02009ae8.c:
+src/auto/GX_ResetBankForSubBG.c:
     complete
     .text       start:0x02009ae8 end:0x02009afc
 
-src/auto/func_02009ad4.c:
+src/auto/GX_ResetBankForSubOBJ.c:
     complete
     .text       start:0x02009ad4 end:0x02009ae8
 
@@ -422,79 +422,79 @@ src/nitro/gx/gx_vramcnt_8.c:
     complete
     .text       start:0x02009aac end:0x02009ad4
 
-src/auto/func_02009a84.c:
+src/auto/GX_ResetBankForSubOBJExtPltt.c:
     complete
     .text       start:0x02009a84 end:0x02009aac
 
-src/auto/func_0200998c.c:
+src/auto/GX_DisableBankForBG.c:
     complete
     .text       start:0x0200998c end:0x020099a0
 
-src/auto/func_02009978.c:
+src/auto/GX_DisableBankForOBJ.c:
     complete
     .text       start:0x02009978 end:0x0200998c
 
-src/auto/func_02009954.c:
+src/auto/GX_DisableBankForBGExtPltt.c:
     complete
     .text       start:0x02009954 end:0x02009978
 
-src/auto/func_02009930.c:
+src/auto/GX_DisableBankForOBJExtPltt.c:
     complete
     .text       start:0x02009930 end:0x02009954
 
-src/auto/func_0200991c.c:
+src/auto/GX_DisableBankForTex.c:
     complete
     .text       start:0x0200991c end:0x02009930
 
-src/auto/func_02009908.c:
+src/auto/GX_DisableBankForTexPltt.c:
     complete
     .text       start:0x02009908 end:0x0200991c
 
-src/auto/func_020098f4.c:
+src/auto/GX_DisableBankForClearImage.c:
     complete
     .text       start:0x020098f4 end:0x02009908
 
-src/auto/func_020098e0.c:
+src/auto/GX_DisableBankForARM7.c:
     complete
     .text       start:0x020098e0 end:0x020098f4
 
-src/auto/func_020098cc.c:
+src/auto/GX_DisableBankForLCDC.c:
     complete
     .text       start:0x020098cc end:0x020098e0
 
-src/auto/func_020098b8.c:
+src/auto/GX_DisableBankForSubBG.c:
     complete
     .text       start:0x020098b8 end:0x020098cc
 
-src/auto/func_020098a4.c:
+src/auto/GX_DisableBankForSubOBJ.c:
     complete
     .text       start:0x020098a4 end:0x020098b8
 
-src/auto/func_0200987c.c:
+src/auto/GX_DisableBankForSubBGExtPltt.c:
     complete
     .text       start:0x0200987c end:0x020098a4
 
-src/auto/func_02009854.c:
+src/auto/GX_DisableBankForSubOBJExtPltt.c:
     complete
     .text       start:0x02009854 end:0x0200987c
 
-src/auto/func_0200ae00.c:
+src/auto/G2S_GetBG0ScrPtr.c:
     complete
     .text       start:0x0200ae00 end:0x0200ae20
 
-src/auto/func_0200adac.c:
+src/auto/G2S_GetBG1ScrPtr.c:
     complete
     .text       start:0x0200adac end:0x0200adcc
 
-src/auto/func_0200ab40.c:
+src/auto/G2S_GetBG0CharPtr.c:
     complete
     .text       start:0x0200ab40 end:0x0200ab60
 
-src/auto/func_0200aaec.c:
+src/auto/G2S_GetBG1CharPtr.c:
     complete
     .text       start:0x0200aaec end:0x0200ab0c
 
-src/auto/func_0200af18.c:
+src/auto/G2x_SetBlendAlpha_.c:
     complete
     .text       start:0x0200af18 end:0x0200af34
 
@@ -530,55 +530,55 @@ src/nitro/gx/gx_load2d.c:
     complete
     .text       start:0x0200c454 end:0x0200c6ac
 
-src/auto/func_0200c32c.c:
+src/auto/GX_LoadBG0Scr.c:
     complete
     .text       start:0x0200c32c end:0x0200c394
 
-src/auto/func_0200c2c4.c:
+src/auto/GXS_LoadBG0Scr.c:
     complete
     .text       start:0x0200c2c4 end:0x0200c32c
 
-src/auto/func_0200c25c.c:
+src/auto/GX_LoadBG1Scr.c:
     complete
     .text       start:0x0200c25c end:0x0200c2c4
 
-src/auto/func_0200c1f4.c:
+src/auto/GXS_LoadBG1Scr.c:
     complete
     .text       start:0x0200c1f4 end:0x0200c25c
 
-src/auto/func_0200c18c.c:
+src/auto/GX_LoadBG2Scr.c:
     complete
     .text       start:0x0200c18c end:0x0200c1f4
 
-src/auto/func_0200c124.c:
+src/auto/GX_LoadBG3Scr.c:
     complete
     .text       start:0x0200c124 end:0x0200c18c
 
-src/auto/func_0200c0bc.c:
+src/auto/GXS_LoadBG3Scr.c:
     complete
     .text       start:0x0200c0bc end:0x0200c124
 
-src/auto/func_0200c054.c:
+src/auto/GX_LoadBG0Char.c:
     complete
     .text       start:0x0200c054 end:0x0200c0bc
 
-src/auto/func_0200bfec.c:
+src/auto/GXS_LoadBG0Char.c:
     complete
     .text       start:0x0200bfec end:0x0200c054
 
-src/auto/func_0200bf84.c:
+src/auto/GX_LoadBG1Char.c:
     complete
     .text       start:0x0200bf84 end:0x0200bfec
 
-src/auto/func_0200bf1c.c:
+src/auto/GXS_LoadBG1Char.c:
     complete
     .text       start:0x0200bf1c end:0x0200bf84
 
-src/auto/func_0200beb4.c:
+src/auto/GX_LoadBG2Char.c:
     complete
     .text       start:0x0200beb4 end:0x0200bf1c
 
-src/auto/func_0200be4c.c:
+src/auto/GX_LoadBG3Char.c:
     complete
     .text       start:0x0200be4c end:0x0200beb4
 
@@ -590,7 +590,7 @@ src/nitro/gx/gx_load2d_10.c:
     complete
     .text       start:0x0200ba44 end:0x0200ba90
 
-src/auto/func_0200cc00.c:
+src/auto/Sdk_EmptyStubC560.c:
     complete
     .text       start:0x0200cc00 end:0x0200cc04
 
@@ -602,7 +602,7 @@ src/nitro/os/os_interrupt.c:
     complete
     .text       start:0x0200ced4 end:0x0200ceec
 
-src/auto/func_0200d180.c:
+src/auto/OS_LockByWord.c:
     complete
     .text       start:0x0200d180 end:0x0200d190
 
@@ -614,7 +614,7 @@ src/nitro/os/os_spinLock_5.c:
     complete
     .text       start:0x0200cfb8 end:0x0200d020
 
-src/auto/func_0200cfa0.c:
+src/auto/OSi_AllocateCardBus.c:
     complete
     .text       start:0x0200cfa0 end:0x0200cfb8
 
@@ -622,7 +622,7 @@ src/nitro/os/os_spinLock_6.c:
     complete
     .text       start:0x0200cf88 end:0x0200cfa0
 
-src/auto/func_0200cf80.c:
+src/auto/OS_ReadOwnerOfLockWord.c:
     complete
     .text       start:0x0200cf80 end:0x0200cf88
 
@@ -638,7 +638,7 @@ src/nitro/os/os_thread_2.c:
     complete
     .text       start:0x0200e934 end:0x0200e968
 
-src/auto/func_0200dd08.c:
+src/auto/OS_IsThreadAvailable.c:
     complete
     .text       start:0x0200dd08 end:0x0200dd18
 
@@ -650,7 +650,7 @@ src/nitro/os/os_thread_10.c:
     complete
     .text       start:0x0200e1a0 end:0x0200e208
 
-src/auto/func_0200e18c.c:
+src/auto/OS_IsThreadTerminated.c:
     complete
     .text       start:0x0200e18c end:0x0200e1a0
 
@@ -710,11 +710,11 @@ src/nitro/os/os_alloc.c:
     complete
     .text       start:0x0200fb3c end:0x0200fb80
 
-src/auto/func_0200f580.c:
+src/auto/Sys_CheckHeapStub.c:
     complete
     .text       start:0x0200f580 end:0x0200f584
 
-src/auto/func_0200fb80.c:
+src/auto/OS_GetDTCMAddress.c:
     complete
     .text       start:0x0200fb80 end:0x0200fb94
 
@@ -722,7 +722,7 @@ src/nitro/os/os_timer.c:
     complete
     .text       start:0x0200fdcc end:0x0200fde8
 
-src/auto/func_0200ff30.c:
+src/auto/OS_IsTickAvailable.c:
     complete
     .text       start:0x0200ff30 end:0x0200ff40
 
@@ -730,7 +730,7 @@ src/nitro/os/os_tick_2.c:
     complete
     .text       start:0x0200fde8 end:0x0200fdf8
 
-src/auto/func_020103d8.c:
+src/auto/OS_IsAlarmAvailable.c:
     complete
     .text       start:0x020103d8 end:0x020103e8
 
@@ -742,11 +742,11 @@ src/nitro/os/os_system.c:
     complete
     .text       start:0x0201054c end:0x02010560
 
-src/auto/func_02010560.c:
+src/auto/OS_DisableInterrupts.c:
     complete
     .text       start:0x02010560 end:0x02010574
 
-src/auto/func_02010574.c:
+src/auto/OS_RestoreInterrupts.c:
     complete
     .text       start:0x02010574 end:0x0201058c
 
@@ -754,7 +754,7 @@ src/nitro/os/os_system_2.c:
     complete
     .text       start:0x0201058c end:0x020105b8
 
-src/auto/func_020105c4.c:
+src/auto/OS_GetProcMode.c:
     complete
     .text       start:0x020105c4 end:0x020105d0
 
@@ -858,7 +858,7 @@ src/nitro/snd/snd_bank.c:
     complete
     .text       start:0x02012490 end:0x020124dc
 
-src/auto/func_02012290.c:
+src/auto/SND_GetWaveDataCount.c:
     complete
     .text       start:0x02012290 end:0x02012298
 
@@ -878,7 +878,7 @@ src/nitro/fs/fs_command_default_3.c:
     complete
     .text       start:0x02012bc4 end:0x02012bec
 
-src/auto/func_02012bbc.c:
+src/auto/Sdk_ReturnZero25f0.c:
     complete
     .text       start:0x02012bbc end:0x02012bc4
 
@@ -910,7 +910,7 @@ src/nitro/fs/fs_file.c:
     complete
     .text       start:0x020147b8 end:0x020147f4
 
-src/auto/func_020143f0.c:
+src/auto/FS_CloseFile.c:
     complete
     .text       start:0x020143f0 end:0x02014438
 
@@ -918,7 +918,7 @@ src/nitro/fs/fs_file_4.c:
     complete
     .text       start:0x020142c4 end:0x02014320
 
-src/auto/func_020142b4.c:
+src/auto/FS_ReadFile.c:
     complete
     .text       start:0x020142b4 end:0x020142c4
 
@@ -926,7 +926,7 @@ src/nitro/fs/fs_rom.c:
     complete
     .text       start:0x02014afc end:0x02014b24
 
-src/auto/FSi_WriteDummyCallback.c:
+src/auto/FSi_ReadDummyCallback.c:
     complete
     .text       start:0x02014a10 end:0x02014a18
 
@@ -934,7 +934,7 @@ src/nitro/fs/fs_rom_2.c:
     complete
     .text       start:0x02014a18 end:0x02014aa8
 
-src/auto/FSi_ReadDummyCallback.c:
+src/auto/FSi_WriteDummyCallback.c:
     complete
     .text       start:0x02014aa8 end:0x02014ab0
 
@@ -954,7 +954,7 @@ src/nitro/fs/fs_overlay_4.c:
     complete
     .text       start:0x02014b78 end:0x02014b94
 
-src/auto/func_02015720.c:
+src/auto/DGT_Hash1Reset.c:
     complete
     .text       start:0x02015720 end:0x02015760
 
@@ -970,7 +970,7 @@ src/nitro/spi/tp_5.c:
     complete
     .text       start:0x020166fc end:0x0201671c
 
-src/auto/func_02016478.c:
+src/auto/TP_GetLatestIndexInAuto.c:
     complete
     .text       start:0x02016478 end:0x02016488
 
@@ -1006,15 +1006,15 @@ src/nitro/spi/pm_9.c:
     complete
     .text       start:0x02016fd8 end:0x02017014
 
-src/auto/func_02016f48.c:
+src/auto/PMi_SendLEDPatternCommand.c:
     complete
     .text       start:0x02016f48 end:0x02016f84
 
-src/auto/func_02016ebc.c:
+src/auto/PM_GetLEDPattern.c:
     complete
     .text       start:0x02016ebc end:0x02016ef8
 
-src/auto/func_02016ea8.c:
+src/auto/PMi_PrependList.c:
     complete
     .text       start:0x02016ea8 end:0x02016ebc
 
@@ -1026,11 +1026,11 @@ src/nitro/spi/pm_11.c:
     complete
     .text       start:0x02016db4 end:0x02016e14
 
-src/auto/func_02016d9c.c:
+src/auto/PM_DeletePreSleepCallback.c:
     complete
     .text       start:0x02016d9c end:0x02016db4
 
-src/auto/func_02016d84.c:
+src/auto/PM_DeletePostSleepCallback.c:
     complete
     .text       start:0x02016d84 end:0x02016d9c
 
@@ -1054,7 +1054,7 @@ src/nitro/card/card_common.c:
     complete
     .text       start:0x02018654 end:0x02018690
 
-src/auto/func_02018644.c:
+src/auto/CARD_Enable.c:
     complete
     .text       start:0x02018644 end:0x02018654
 
@@ -1066,7 +1066,7 @@ src/nitro/card/card_backup.c:
     complete
     .text       start:0x02018d88 end:0x02018dc4
 
-src/auto/func_02018c34.c:
+src/auto/CARD_WaitBackupAsync.c:
     complete
     .text       start:0x02018c34 end:0x02018c40
 
@@ -1074,7 +1074,7 @@ src/nitro/card/card_rom_2.c:
     complete
     .text       start:0x020190b4 end:0x020190cc
 
-src/auto/func_02019870.c:
+src/auto/CARDi_Request.c:
     complete
     .text       start:0x02019870 end:0x020199c4
 
@@ -1094,7 +1094,7 @@ src/nitro/wm/wm_sync.c:
     complete
     .text       start:0x0201aeb8 end:0x0201af04
 
-src/auto/func_0201ad70.c:
+src/auto/WM_ReadStatus.c:
     complete
     .text       start:0x0201ad70 end:0x0201add8
 
@@ -1154,7 +1154,7 @@ src/nitro/wm/wm_ks.c:
     complete
     .text       start:0x0201cbec end:0x0201cc18
 
-src/auto/func_0201cbe0.c:
+src/auto/WM_EndKeySharing.c:
     complete
     .text       start:0x0201cbe0 end:0x0201cbec
 
@@ -1278,19 +1278,19 @@ src/msl/math_2.c:
     complete
     .text       start:0x020234c8 end:0x020234e0
 
-src/auto/func_020234e0.c:
+src/auto/malloc.c:
     complete
     .text       start:0x020234e0 end:0x020234f8
 
-src/auto/func_020234f8.c:
+src/auto/MSL_Free.c:
     complete
     .text       start:0x020234f8 end:0x0202350c
 
-src/auto/func_02023574.c:
+src/auto/MSL_Abs.c:
     complete
     .text       start:0x02023574 end:0x02023580
 
-src/auto/func_02023580.c:
+src/auto/__msl_assertion_failed.c:
     complete
     .text       start:0x02023580 end:0x020235bc
 
@@ -1306,7 +1306,7 @@ src/msl/mbstring.c:
     complete
     .text       start:0x02023a2c end:0x02023a64
 
-src/auto/func_02023a64.c:
+src/auto/__wctomb_noconv.c:
     complete
     .text       start:0x02023a64 end:0x02023a78
 
@@ -1318,7 +1318,7 @@ src/msl/mem.c:
     complete
     .text       start:0x02023c00 end:0x02023c14
 
-src/auto/func_02025da0.c:
+src/auto/__FileWrite.c:
     complete
     .text       start:0x02025da0 end:0x02025dcc
 
@@ -1330,19 +1330,19 @@ src/msl/rand_2.c:
     complete
     .text       start:0x02025fe4 end:0x02026018
 
-src/auto/func_02026018.c:
+src/auto/MSL_SetRandSeed.c:
     complete
     .text       start:0x02026018 end:0x02026028
 
-src/auto/func_020274a4.c:
+src/auto/strlen.c:
     complete
     .text       start:0x020274a4 end:0x020274c0
 
-src/auto/func_02028b24.c:
+src/auto/atof.c:
     complete
     .text       start:0x02028b24 end:0x02028b34
 
-src/auto/func_020294c8.c:
+src/auto/atol.c:
     complete
     .text       start:0x020294c8 end:0x020294dc
 
@@ -1358,7 +1358,7 @@ src/msl/ansi_fp.c:
     complete
     .text       start:0x0202ccd4 end:0x0202cd14
 
-src/auto/func_0202e178.c:
+src/auto/__sys_alloc.c:
     complete
     .text       start:0x0202e178 end:0x0202e190
 
@@ -1366,11 +1366,11 @@ src/lib/OSi_FreeStackAlloc_2.c:
     complete
     .text       start:0x0202e190 end:0x0202e1a8
 
-src/auto/func_0202e210.c:
+src/auto/MSL_StricmpThunk.c:
     complete
     .text       start:0x0202e210 end:0x0202e21c
 
-src/auto/func_0202f274.c:
+src/auto/MSL_ReturnIntMax.c:
     complete
     .text       start:0x0202f274 end:0x0202f27c
 
@@ -1390,15 +1390,15 @@ src/auto/_dneq.c:
     complete
     .text       start:0x0202f4e0 end:0x0202f56c
 
-src/auto/func_020303e8.c:
+src/auto/_fp_init.c:
     complete
     .text       start:0x020303e8 end:0x020303ec
 
-src/auto/func_020304a8.c:
+src/auto/__close_console.c:
     complete
     .text       start:0x020304a8 end:0x020304b0
 
-src/auto/func_02031608.c:
+src/auto/MSL_UnexpectedStub.c:
     complete
     .text       start:0x02031608 end:0x0203160c
 
@@ -1406,79 +1406,79 @@ src/auto/__end__catch.c:
     complete
     .text       start:0x02031990 end:0x020319b8
 
-src/auto/func_020319b8.c:
+src/auto/MSL_BadExceptionDeletingDtor.c:
     complete
     .text       start:0x020319b8 end:0x020319cc
 
-src/auto/func_020319cc.c:
+src/auto/MSL_BadExceptionWhat.c:
     complete
     .text       start:0x020319cc end:0x020319d8
 
-src/auto/func_020319d8.c:
+src/auto/_ZSt17__throw_bad_allocv.c:
     complete
     .text       start:0x020319d8 end:0x02031a18
 
-src/auto/func_02031a18.c:
+src/auto/_ZNSt9bad_allocD1Ev.c:
     complete
     .text       start:0x02031a18 end:0x02031a1c
 
-src/auto/func_02031a80.c:
+src/auto/MSL_OperatorDelete.c:
     complete
     .text       start:0x02031a80 end:0x02031a94
 
-src/auto/func_02031ac0.c:
+src/auto/MSL_OperatorDeleteArray.c:
     complete
     .text       start:0x02031ac0 end:0x02031acc
 
-src/auto/func_02031acc.c:
+src/auto/MSL_BadAllocDeletingDtor.c:
     complete
     .text       start:0x02031acc end:0x02031ae0
 
-src/auto/func_02031ae0.c:
+src/auto/MSL_BadAllocWhat.c:
     complete
     .text       start:0x02031ae0 end:0x02031aec
 
-src/auto/func_02031e0c.c:
+src/auto/MSL_DeleteArray.c:
     complete
     .text       start:0x02031e0c end:0x02031e40
 
-src/auto/func_02031e40.c:
+src/auto/MSL_ExceptionBaseDtor.c:
     complete
     .text       start:0x02031e40 end:0x02031e44
 
-src/auto/func_02031e44.c:
+src/auto/MSL_ExceptionDtorA.c:
     complete
     .text       start:0x02031e44 end:0x02031e58
 
-src/auto/func_02031e58.c:
+src/auto/MSL_ExceptionDeletingDtorA.c:
     complete
     .text       start:0x02031e58 end:0x02031e74
 
-src/auto/func_02031e74.c:
+src/auto/MSL_ExceptionBaseObjectDtorB.c:
     complete
     .text       start:0x02031e74 end:0x02031e88
 
-src/auto/func_02031e88.c:
+src/auto/MSL_ExceptionDtorB.c:
     complete
     .text       start:0x02031e88 end:0x02031e9c
 
-src/auto/func_02031e9c.c:
+src/auto/MSL_ExceptionDeletingDtorB.c:
     complete
     .text       start:0x02031e9c end:0x02031eb8
 
-src/auto/func_02031eb8.c:
+src/auto/MSL_DefaultTerminate.c:
     complete
     .text       start:0x02031eb8 end:0x02031ec4
 
-src/auto/func_02031ec4.c:
+src/auto/MSL_DefaultUnexpected.c:
     complete
     .text       start:0x02031ec4 end:0x02031ed0
 
-src/auto/func_02031ed0.c:
+src/auto/_ZSt9terminatev.c:
     complete
     .text       start:0x02031ed0 end:0x02031ee8
 
-src/auto/func_02031ee8.c:
+src/auto/MSL_CallUnexpectedHandler.c:
     complete
     .text       start:0x02031ee8 end:0x02031f00
 
@@ -1486,7 +1486,7 @@ src/msl/__register_global_object_2.c:
     complete
     .text       start:0x02031f00 end:0x02031f20
 
-src/auto/func_020321ec.c:
+src/auto/_Z16__SkipUnwindInfoPc.c:
     complete
     .text       start:0x020321ec end:0x0203221c
 
@@ -1502,11 +1502,11 @@ src/nitro/mi/mi_memory.c:
     complete
     .text       start:0x02010e50 end:0x02010e84
 
-src/auto/func_02002708.c:
+src/auto/Save_ClearKuniRosterDirty.c:
     complete
     .text       start:0x02002708 end:0x0200273c
 
-src/auto/func_02003948.c:
+src/auto/Sound_LoadSoundSet.c:
     complete
     .text       start:0x02003948 end:0x02003b68
 
@@ -1522,15 +1522,15 @@ src/nitro/snd/snd_interface_5.c:
     complete
     .text       start:0x020113d0 end:0x02011454
 
-src/auto/func_0202b504.c:
+src/auto/wcslen.c:
     complete
     .text       start:0x0202b504 end:0x0202b520
 
-src/auto/func_02030734.c:
+src/auto/_Z13CurrentActionPK14ActionIterator.c:
     complete
     .text       start:0x02030734 end:0x02030750
 
-src/donor/func_020083e0.c:
+src/donor/MTX_Identity22_.c:
     complete
     .text       start:0x020083e0 end:0x020083f8
 
@@ -1546,35 +1546,35 @@ src/nitro/ctrdg/ctrdg_4.c:
     complete
     .text       start:0x02022558 end:0x0202258c
 
-src/donor/func_02023b94.c:
+src/donor/memcpy.c:
     complete
     .text       start:0x02023b94 end:0x02023bb4
 
-src/donor/func_02023c14.c:
+src/donor/memchr.c:
     complete
     .text       start:0x02023c14 end:0x02023c40
 
-src/donor/func_02025fb8.c:
+src/donor/sprintf.c:
     complete
     .text       start:0x02025fb8 end:0x02025fe4
 
-src/donor/func_0202771c.c:
+src/donor/strncmp.c:
     complete
     .text       start:0x0202771c end:0x02027750
 
-src/donor/func_0202c6fc.c:
+src/donor/copysign.c:
     complete
     .text       start:0x0202c6fc end:0x0202c724
 
-src/donor/func_0202c724.c:
+src/donor/fabs.c:
     complete
     .text       start:0x0202c724 end:0x0202c744
 
-src/donor/func_0202d968.c:
+src/donor/__num2dec.c:
     complete
     .text       start:0x0202d968 end:0x0202da10
 
-src/donor/func_0202e14c.c:
+src/donor/scalbn.c:
     complete
     .text       start:0x0202e14c end:0x0202e178
 
@@ -1582,7 +1582,7 @@ src/donor/_d2f.c:
     complete
     .text       start:0x0202e534 end:0x0202e638
 
-src/donor/func_02030474.c:
+src/donor/__write_console.c:
     complete
     .text       start:0x02030474 end:0x020304a8
 
@@ -1590,15 +1590,15 @@ src/msl/__destroy_global_chain_2.c:
     complete
     .text       start:0x02031b18 end:0x02031b5c
 
-src/donor/func_02023c40.c:
+src/donor/__memrchr.c:
     complete
     .text       start:0x02023c40 end:0x02023c6c
 
-src/donor/func_0200093c.c:
+src/donor/INITi_CpuClear32.c:
     complete
     .text       start:0x0200093c end:0x02000950
 
-src/donor/func_02004b7c.c:
+src/donor/NNSi_SndCaptureBeginSleep.c:
     complete
     .text       start:0x02004b7c end:0x02004bd4
 
@@ -1662,7 +1662,7 @@ src/donor/FreeTail.c:
     complete
     .text       start:0x0200827c end:0x020082ac
 
-src/donor/func_020082ac.c:
+src/donor/FrmHeap_FreeHead.c:
     complete
     .text       start:0x020082ac end:0x020082c4
 
@@ -1702,7 +1702,7 @@ src/nitro/fx/fx_cp_3.c:
     complete
     .text       start:0x02008f08 end:0x02008f34
 
-src/donor/func_02008e20.c:
+src/donor/FX_ModS32.c:
     complete
     .text       start:0x02008e20 end:0x02008e78
 
@@ -1742,7 +1742,7 @@ src/nitro/gx/gx_vramcnt_9.c:
     complete
     .text       start:0x020099a0 end:0x02009a84
 
-src/donor/func_0200ae20.c:
+src/donor/G2_GetBG0ScrPtr.c:
     complete
     .text       start:0x0200ae20 end:0x0200ae54
 
@@ -1750,7 +1750,7 @@ src/nitro/gx/gx_bgcnt.c:
     complete
     .text       start:0x0200ab94 end:0x0200adac
 
-src/donor/func_0200ab60.c:
+src/donor/G2_GetBG0CharPtr.c:
     complete
     .text       start:0x0200ab60 end:0x0200ab94
 
@@ -1838,11 +1838,11 @@ src/nitro/os/os_spinLock_3.c:
     complete
     .text       start:0x0200d060 end:0x0200d0e0
 
-src/donor/func_0200cef8.c:
+src/donor/OS_GetLockID.c:
     complete
     .text       start:0x0200cef8 end:0x0200cf50
 
-src/donor/func_0200cf50.c:
+src/donor/OS_ReleaseLockID.c:
     complete
     .text       start:0x0200cf50 end:0x0200cf80
 
@@ -1854,7 +1854,7 @@ src/nitro/os/os_printf_4.c:
     complete
     .text       start:0x0200dbe4 end:0x0200dc14
 
-src/donor/func_0200db9c.c:
+src/donor/OS_SNPrintf.c:
     complete
     .text       start:0x0200db9c end:0x0200dbcc
 
@@ -1862,11 +1862,11 @@ src/donor/OSi_InsertLinkToQueue.c:
     complete
     .text       start:0x0200e968 end:0x0200e9e0
 
-src/donor/func_0200e8e0.c:
+src/donor/OSi_RemoveSpecifiedLinkFromQueue.c:
     complete
     .text       start:0x0200e8e0 end:0x0200e934
 
-src/donor/func_0200df60.c:
+src/donor/OS_SetThreadStackWarningOffset.c:
     complete
     .text       start:0x0200df60 end:0x0200df7c
 
@@ -1874,15 +1874,15 @@ src/nitro/os/os_thread_15.c:
     complete
     .text       start:0x0200dd90 end:0x0200ddd8
 
-src/donor/func_0200ecf8.c:
+src/donor/OS_SendMessage.c:
     complete
     .text       start:0x0200ecf8 end:0x0200eda0
 
-src/donor/func_0200ec4c.c:
+src/donor/OS_ReceiveMessage.c:
     complete
     .text       start:0x0200ec4c end:0x0200ecf8
 
-src/donor/func_0200eb98.c:
+src/donor/OS_JamMessage.c:
     complete
     .text       start:0x0200eb98 end:0x0200ec4c
 
@@ -1890,15 +1890,15 @@ src/donor/OS_ReadMessage.c:
     complete
     .text       start:0x0200eb14 end:0x0200eb98
 
-src/donor/func_0200eed4.c:
+src/donor/OS_UnlockMutex.c:
     complete
     .text       start:0x0200eed4 end:0x0200ef44
 
-src/donor/func_0200ee18.c:
+src/donor/OS_TryLockMutex.c:
     complete
     .text       start:0x0200ee18 end:0x0200ee8c
 
-src/donor/func_0200f0f4.c:
+src/donor/OS_AllocFromArenaLo.c:
     complete
     .text       start:0x0200f0f4 end:0x0200f17c
 
@@ -1910,23 +1910,23 @@ src/donor/OS_FreeToHeap.c:
     complete
     .text       start:0x0200f8d4 end:0x0200f948
 
-src/donor/func_0200f7dc.c:
+src/donor/OS_InitAlloc.c:
     complete
     .text       start:0x0200f7dc end:0x0200f898
 
-src/donor/func_0200f73c.c:
+src/donor/OS_CreateHeap.c:
     complete
     .text       start:0x0200f73c end:0x0200f7dc
 
-src/donor/func_0200f584.c:
+src/donor/OS_CheckHeap.c:
     complete
     .text       start:0x0200f584 end:0x0200f73c
 
-src/donor/func_0200fb94.c:
+src/donor/OS_EnableProtectionUnit.c:
     complete
     .text       start:0x0200fb94 end:0x0200fba4
 
-src/donor/func_0200fba4.c:
+src/donor/OS_DisableProtectionUnit.c:
     complete
     .text       start:0x0200fba4 end:0x0200fbb4
 
@@ -1942,7 +1942,7 @@ src/nitro/os/os_exception.c:
     complete
     .text       start:0x0200fc4c end:0x0200fc60
 
-src/donor/func_0201019c.c:
+src/donor/OS_SetPeriodicAlarm.c:
     complete
     .text       start:0x0201019c end:0x02010210
 
@@ -1966,7 +1966,7 @@ src/nitro/os/os_vramExclusive.c:
     complete
     .text       start:0x02010758 end:0x020107e0
 
-src/donor/func_02010910.c:
+src/donor/OS_Terminate.c:
     complete
     .text       start:0x02010910 end:0x02010924
 
@@ -1986,7 +1986,7 @@ src/donor/SND_StopTimer.c:
     complete
     .text       start:0x0201157c end:0x020115ec
 
-src/donor/func_02011454.c:
+src/donor/SND_SetupChannelPcm.c:
     complete
     .text       start:0x02011454 end:0x020114ac
 
@@ -2038,11 +2038,11 @@ src/nitro/pxi/pxi_fifo_2.c:
     complete
     .text       start:0x0201283c end:0x02012864
 
-src/donor/func_02012788.c:
+src/donor/PXI_SendWordByFifo.c:
     complete
     .text       start:0x02012788 end:0x0201283c
 
-src/donor/func_02012664.c:
+src/donor/PXIi_HandlerRecvFifoNotEmpty.c:
     complete
     .text       start:0x02012664 end:0x02012788
 
@@ -2086,7 +2086,7 @@ src/donor/FS_LoadArchive.c:
     complete
     .text       start:0x02013a20 end:0x02013a98
 
-src/donor/func_02013958.c:
+src/donor/FS_UnloadArchive.c:
     complete
     .text       start:0x02013958 end:0x02013a20
 
@@ -2118,7 +2118,7 @@ src/donor/FS_SeekFile.c:
     complete
     .text       start:0x02014248 end:0x020142b4
 
-src/donor/func_020141f4.c:
+src/donor/FS_ChangeDir.c:
     complete
     .text       start:0x020141f4 end:0x02014248
 
@@ -2126,7 +2126,7 @@ src/nitro/fs/fs_overlay.c:
     complete
     .text       start:0x02015164 end:0x02015180
 
-src/donor/func_020150f8.c:
+src/donor/FS_GetOverlayFileID.c:
     complete
     .text       start:0x020150f8 end:0x02015120
 
@@ -2134,7 +2134,7 @@ src/donor/FSi_LoadOverlayInfoCore.c:
     complete
     .text       start:0x02014fe8 end:0x020150f8
 
-src/donor/func_02014e3c.c:
+src/donor/FS_LoadOverlayImageAsync.c:
     complete
     .text       start:0x02014e3c end:0x02014ed4
 
@@ -2146,11 +2146,11 @@ src/lib/DGT_Hash2GetDigest_2.c:
     complete
     .text       start:0x020157f8 end:0x020159f4
 
-src/donor/func_02016988.c:
+src/donor/TP_GetUserInfo.c:
     complete
     .text       start:0x02016988 end:0x02016a34
 
-src/donor/func_02016208.c:
+src/donor/TP_CalcCalibrateParam.c:
     complete
     .text       start:0x02016208 end:0x02016478
 
@@ -2162,11 +2162,11 @@ src/nitro/spi/pm_7.c:
     complete
     .text       start:0x02017374 end:0x020173ec
 
-src/donor/func_02017ac4.c:
+src/donor/RtcWaitBusy.c:
     complete
     .text       start:0x02017ac4 end:0x02017adc
 
-src/donor/func_02018358.c:
+src/donor/RTC_GetDayOfWeek.c:
     complete
     .text       start:0x02018358 end:0x02018430
 
@@ -2186,7 +2186,7 @@ src/nitro/card/card_rom.c:
     complete
     .text       start:0x02019738 end:0x020197d8
 
-src/donor/func_020196e0.c:
+src/donor/CARDi_SetCardDma.c:
     complete
     .text       start:0x020196e0 end:0x02019738
 
@@ -2214,7 +2214,7 @@ src/donor/WM_GetMPReceiveBufferSize.c:
     complete
     .text       start:0x0201ac10 end:0x0201acf8
 
-src/donor/func_0201ab0c.c:
+src/donor/WM_ReadMPData.c:
     complete
     .text       start:0x0201ab0c end:0x0201ac10
 
@@ -2226,7 +2226,7 @@ src/nitro/wm/wm_sync_4.c:
     complete
     .text       start:0x0201a8f0 end:0x0201aa38
 
-src/donor/func_0201a784.c:
+src/donor/WM_GetOtherElements.c:
     complete
     .text       start:0x0201a784 end:0x0201a8f0
 
@@ -2242,7 +2242,7 @@ src/nitro/wm/wm_standard_7.c:
     complete
     .text       start:0x0201b2b0 end:0x0201b3b0
 
-src/donor/func_0201b130.c:
+src/donor/WM_StartScanEx.c:
     complete
     .text       start:0x0201b130 end:0x0201b2b0
 
@@ -2250,15 +2250,15 @@ src/nitro/wm/wm_standard_9.c:
     complete
     .text       start:0x0201af04 end:0x0201b0e8
 
-src/donor/func_0201bafc.c:
+src/donor/WMi_StartMP.c:
     complete
     .text       start:0x0201bafc end:0x0201bc80
 
-src/donor/func_0201b9ec.c:
+src/donor/WM_StartMP.c:
     complete
     .text       start:0x0201b9ec end:0x0201ba58
 
-src/donor/func_0201bd08.c:
+src/donor/WM_SetDCFData.c:
     complete
     .text       start:0x0201bd08 end:0x0201bde4
 
@@ -2290,67 +2290,67 @@ src/nitro/wm/wm_etc_6.c:
     complete
     .text       start:0x0201cc78 end:0x0201ccf8
 
-src/donor/func_0201e290.c:
+src/donor/MB_CommResponseRequest.c:
     complete
     .text       start:0x0201e290 end:0x0201e38c
 
-src/donor/func_0201dd3c.c:
+src/donor/MBi_CommParentCallback.c:
     complete
     .text       start:0x0201dd3c end:0x0201e204
 
-src/donor/func_0201d82c.c:
+src/donor/MBi_CommParentRecvDataPerChild.c:
     complete
     .text       start:0x0201d82c end:0x0201dd3c
 
-src/donor/func_0201d730.c:
+src/donor/MBi_CommParentSendMsg.c:
     complete
     .text       start:0x0201d730 end:0x0201d774
 
-src/donor/func_0201d220.c:
+src/donor/MBi_CommParentSendBlock.c:
     complete
     .text       start:0x0201d220 end:0x0201d4e4
 
-src/donor/func_0201d094.c:
+src/donor/MBi_CommParentSendData.c:
     complete
     .text       start:0x0201d094 end:0x0201d220
 
-src/donor/func_0201d010.c:
+src/donor/MBi_calc_sendblock.c:
     complete
     .text       start:0x0201d010 end:0x0201d094
 
-src/donor/func_0201f238.c:
+src/donor/MB_GetSegmentLength.c:
     complete
     .text       start:0x0201f238 end:0x0201f2bc
 
-src/donor/func_0201e9dc.c:
+src/donor/MBi_MakeDownloadFileInfo.c:
     complete
     .text       start:0x0201e9dc end:0x0201ea60
 
-src/donor/func_0201e824.c:
+src/donor/MBi_SetSegmentInfo.c:
     complete
     .text       start:0x0201e824 end:0x0201e9dc
 
-src/donor/func_0201e674.c:
+src/donor/MBi_get_blockinfo.c:
     complete
     .text       start:0x0201e674 end:0x0201e748
 
-src/donor/func_0201e5c4.c:
+src/donor/MBi_IsAbleToRecv.c:
     complete
     .text       start:0x0201e5c4 end:0x0201e674
 
-src/donor/func_0201e4b0.c:
+src/donor/IsAbleToLoad.c:
     complete
     .text       start:0x0201e4b0 end:0x0201e5c4
 
-src/donor/func_0201f2bc.c:
+src/donor/MBi_calc_cksum.c:
     complete
     .text       start:0x0201f2bc end:0x0201f304
 
-src/donor/func_0201fa74.c:
+src/donor/MBi_ReadIconInfo.c:
     complete
     .text       start:0x0201fa74 end:0x0201fb28
 
-src/donor/func_0201f9f0.c:
+src/donor/MB_UpdateGameInfoMember.c:
     complete
     .text       start:0x0201f9f0 end:0x0201fa74
 
@@ -2358,31 +2358,31 @@ src/donor/mystrlen.c:
     complete
     .text       start:0x0201f9c8 end:0x0201f9f0
 
-src/donor/func_02021b08.c:
+src/donor/changeScanChannel.c:
     complete
     .text       start:0x02021b08 end:0x02021b84
 
-src/donor/func_020207c8.c:
+src/donor/MBi_GetBeaconPeriodDispersion.c:
     complete
     .text       start:0x020207c8 end:0x02020840
 
-src/donor/func_02021c28.c:
+src/donor/MBi_AttachCacheBuffer.c:
     complete
     .text       start:0x02021c28 end:0x02021c9c
 
-src/donor/func_02021b84.c:
+src/donor/MBi_ReadFromCache.c:
     complete
     .text       start:0x02021b84 end:0x02021c28
 
-src/donor/func_02021f64.c:
+src/donor/MBi_TaskThread.c:
     complete
     .text       start:0x02021f64 end:0x0202207c
 
-src/donor/func_02021edc.c:
+src/donor/MBi_InitTaskThread.c:
     complete
     .text       start:0x02021edc end:0x02021f64
 
-src/donor/func_020222c8.c:
+src/donor/MBi_MakeParentSendBuffer.c:
     complete
     .text       start:0x020222c8 end:0x02022350
 
@@ -2418,19 +2418,19 @@ src/lib/CTRDGi_IsAgbCartridge_2.c:
     complete
     .text       start:0x020231f4 end:0x020232a0
 
-src/donor/func_0202350c.c:
+src/donor/__flush_all.c:
     complete
     .text       start:0x0202350c end:0x02023574
 
-src/donor/func_020235f0.c:
+src/donor/__flush_buffer.c:
     complete
     .text       start:0x020235f0 end:0x02023678
 
-src/donor/func_02023928.c:
+src/donor/fflush.c:
     complete
     .text       start:0x02023928 end:0x02023a10
 
-src/donor/func_02023a10.c:
+src/donor/mbtowc.c:
     complete
     .text       start:0x02023a10 end:0x02023a2c
 
@@ -2438,15 +2438,15 @@ src/lib/acsvhl.c:
     complete
     .text       start:0x02023b1c end:0x02023b94
 
-src/donor/func_02023c6c.c:
+src/donor/memcmp.c:
     complete
     .text       start:0x02023c6c end:0x02023cac
 
-src/donor/func_02023cac.c:
+src/donor/__fill_mem.c:
     complete
     .text       start:0x02023cac end:0x02023d5c
 
-src/donor/func_02023d5c.c:
+src/donor/MSL_ParsePrintfFormat.c:
     complete
     .text       start:0x02023d5c end:0x020242ec
 
@@ -2454,7 +2454,7 @@ src/msl/printf.c:
     complete
     .text       start:0x02024cf4 end:0x02024e18
 
-src/donor/func_02025f28.c:
+src/donor/vsnprintf.c:
     complete
     .text       start:0x02025f28 end:0x02025f90
 
@@ -2466,7 +2466,7 @@ src/msl/scanf.c:
     complete
     .text       start:0x02027274 end:0x020272f8
 
-src/donor/func_020272f8.c:
+src/donor/vsscanf.c:
     complete
     .text       start:0x020272f8 end:0x0202734c
 
@@ -2474,59 +2474,59 @@ src/msl/scanf_2.c:
     complete
     .text       start:0x0202734c end:0x02027374
 
-src/donor/func_02027374.c:
+src/donor/raise.c:
     complete
     .text       start:0x02027374 end:0x020274a4
 
-src/donor/func_020274c0.c:
+src/donor/strcpy.c:
     complete
     .text       start:0x020274c0 end:0x02027588
 
-src/donor/func_02027588.c:
+src/donor/strncpy.c:
     complete
     .text       start:0x02027588 end:0x020275d8
 
-src/donor/func_020275d8.c:
+src/donor/strcat.c:
     complete
     .text       start:0x020275d8 end:0x02027608
 
-src/donor/func_02027608.c:
+src/donor/strcmp.c:
     complete
     .text       start:0x02027608 end:0x0202771c
 
-src/donor/func_02027750.c:
+src/donor/strchr.c:
     complete
     .text       start:0x02027750 end:0x0202778c
 
-src/donor/func_02029368.c:
+src/donor/strtoul.c:
     complete
     .text       start:0x02029368 end:0x02029400
 
-src/donor/func_02029400.c:
+src/donor/strtol.c:
     complete
     .text       start:0x02029400 end:0x020294c8
 
-src/donor/func_02029560.c:
+src/donor/wmemchr.c:
     complete
     .text       start:0x02029560 end:0x02029588
 
-src/donor/func_0202a3cc.c:
+src/donor/round_decimal__wide.c:
     complete
     .text       start:0x0202a3cc end:0x0202a4f0
 
-src/donor/func_0202b42c.c:
+src/donor/__wStringWrite.c:
     complete
     .text       start:0x0202b42c end:0x0202b46c
 
-src/donor/func_0202b46c.c:
+src/donor/swprintf.c:
     complete
     .text       start:0x0202b46c end:0x0202b494
 
-src/donor/func_0202b520.c:
+src/donor/wcscpy.c:
     complete
     .text       start:0x0202b520 end:0x0202b540
 
-src/donor/func_0202b540.c:
+src/donor/wcschr.c:
     complete
     .text       start:0x0202b540 end:0x0202b574
 
@@ -2534,11 +2534,11 @@ src/msl/s_frexp.c:
     complete
     .text       start:0x0202c904 end:0x0202c9c0
 
-src/donor/func_0202cc18.c:
+src/donor/__must_round.c:
     complete
     .text       start:0x0202cc18 end:0x0202cc84
 
-src/donor/func_0202cde0.c:
+src/donor/__timesdec.c:
     complete
     .text       start:0x0202cde0 end:0x0202cf64
 
@@ -2546,15 +2546,15 @@ src/donor/__str2dec.c:
     complete
     .text       start:0x0202cf64 end:0x0202d000
 
-src/donor/func_0202e034.c:
+src/donor/__msl_generic_count_bits64.c:
     complete
     .text       start:0x0202e034 end:0x0202e0c8
 
-src/donor/func_0202e0c8.c:
+src/donor/__signbitd.c:
     complete
     .text       start:0x0202e0c8 end:0x0202e0dc
 
-src/donor/func_0202e0dc.c:
+src/donor/__fpclassifyd.c:
     complete
     .text       start:0x0202e0dc end:0x0202e14c
 
@@ -2590,51 +2590,51 @@ src/donor/_s32_div_f.c:
     complete
     .text       start:0x0202fa9c end:0x0202fca8
 
-src/donor/func_020303ec.c:
+src/donor/sys_WriteChar.c:
     complete
     .text       start:0x020303ec end:0x02030400
 
-src/donor/func_02030400.c:
+src/donor/sys_ReadChar.c:
     complete
     .text       start:0x02030400 end:0x02030414
 
-src/donor/func_02030414.c:
+src/donor/MSL_SemihostingExit.c:
     complete
     .text       start:0x02030414 end:0x02030424
 
-src/donor/func_02030424.c:
+src/donor/__read_console.c:
     complete
     .text       start:0x02030424 end:0x02030474
 
-src/donor/func_020304b0.c:
+src/donor/_Z20__DecodeSignedNumberPcPl.c:
     complete
     .text       start:0x020304b0 end:0x0203053c
 
-src/donor/func_0203053c.c:
+src/donor/_Z22__DecodeUnsignedNumberPcPm.c:
     complete
     .text       start:0x0203053c end:0x020305c8
 
-src/donor/func_020305c8.c:
+src/donor/_Z12BinarySearchP19ExceptionTableIndexmPc.c:
     complete
     .text       start:0x020305c8 end:0x0203062c
 
-src/donor/func_0203062c.c:
+src/donor/_Z19FindExceptionRecordPcP13ExceptionInfo.c:
     complete
     .text       start:0x0203062c end:0x02030734
 
-src/donor/func_02031848.c:
+src/donor/_Z14SetupCatchInfoP12ThrowContextll.c:
     complete
     .text       start:0x02031848 end:0x020318a4
 
-src/donor/func_020320d0.c:
+src/donor/_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo.c:
     complete
     .text       start:0x020320d0 end:0x0203212c
 
-src/donor/func_0203221c.c:
+src/donor/_Z17__TransferControlP12ThrowContextP13ExceptionInfoPc.c:
     complete
     .text       start:0x0203221c end:0x0203224c
 
-src/auto/func_02008e78.c:
+src/auto/FX_DivS32.c:
     complete
     .text       start:0x02008e78 end:0x02008ed0
 
@@ -2646,11 +2646,11 @@ src/auto/OsCountZeroBits.c:
     complete
     .text       start:0x02010750 end:0x02010758
 
-src/auto/func_0200adcc.c:
+src/auto/G2_GetBG1ScrPtr.c:
     complete
     .text       start:0x0200adcc end:0x0200ae00
 
-src/auto/func_0200ab0c.c:
+src/auto/G2_GetBG1CharPtr.c:
     complete
     .text       start:0x0200ab0c end:0x0200ab40
 
@@ -2662,27 +2662,27 @@ src/auto/CTRDGi_SendtoPxi.c:
     complete
     .text       start:0x0202244c end:0x020224b0
 
-src/auto/func_0200d190.c:
+src/auto/OSi_DoLockByWord.c:
     complete
     .text       start:0x0200d190 end:0x0200d1e4
 
-src/auto/func_020105dc.c:
+src/auto/OS_WaitVBlankIntr.c:
     complete
     .text       start:0x020105dc end:0x02010604
 
-src/auto/func_020035ec.c:
+src/auto/Sys_WaitLidOpen.c:
     complete
     .text       start:0x020035ec end:0x02003664
 
-src/auto/func_0200229c.c:
+src/auto/Units_TickSlotCooldowns.c:
     complete
     .text       start:0x0200229c end:0x02002304
 
-src/auto/func_0200223c.c:
+src/auto/Units_FindFreeSlot.c:
     complete
     .text       start:0x0200223c end:0x0200229c
 
-src/auto/func_02003bc0.c:
+src/auto/NNS_SndSetMonoFlag.c:
     complete
     .text       start:0x02003bc0 end:0x02003bec
 
@@ -2694,7 +2694,7 @@ src/auto/InsertPlayerList.c:
     complete
     .text       start:0x02003f98 end:0x02003ff0
 
-src/auto/func_02004464.c:
+src/auto/NNS_SndPlayerSetTrackPitch.c:
     complete
     .text       start:0x02004464 end:0x0200448c
 
@@ -2702,103 +2702,103 @@ src/auto/NNS_SndPlayerSetChannelPriority.c:
     complete
     .text       start:0x0200448c end:0x020044b4
 
-src/auto/func_020044b4.c:
+src/auto/NNS_SndPlayerMoveVolume.c:
     complete
     .text       start:0x020044b4 end:0x020044f0
 
-src/auto/func_02004874.c:
+src/auto/SndStrm_ForceStopStrm.c:
     complete
     .text       start:0x02004874 end:0x020048f0
 
-src/auto/func_0200495c.c:
+src/auto/NNS_SndStrmStop.c:
     complete
     .text       start:0x0200495c end:0x02004984
 
-src/auto/func_020055ac.c:
+src/auto/SndHeap_NewSection.c:
     complete
     .text       start:0x020055ac end:0x020055f4
 
-src/auto/func_020055f4.c:
+src/auto/SndHeap_InitHeap.c:
     complete
     .text       start:0x020055f4 end:0x02005630
 
-src/auto/func_0200577c.c:
+src/auto/NNS_SndHeapCreate.c:
     complete
     .text       start:0x0200577c end:0x02005804
 
-src/auto/func_020059a8.c:
+src/auto/SingleWaveDisposeCallback.c:
     complete
     .text       start:0x020059a8 end:0x020059f8
 
-src/auto/func_02005a18.c:
+src/auto/WaveArcDisposeCallback.c:
     complete
     .text       start:0x02005a18 end:0x02005a50
 
-src/auto/func_02005a50.c:
+src/auto/BankDisposeCallback.c:
     complete
     .text       start:0x02005a50 end:0x02005a88
 
-src/auto/func_02005a88.c:
+src/auto/SeqDisposeCallback.c:
     complete
     .text       start:0x02005a88 end:0x02005ab8
 
-src/auto/func_02005c3c.c:
+src/auto/LoadWaveArc.c:
     complete
     .text       start:0x02005c3c end:0x02005cb4
 
-src/auto/func_02005cb4.c:
+src/auto/LoadBank.c:
     complete
     .text       start:0x02005cb4 end:0x02005d2c
 
-src/auto/func_02005d2c.c:
+src/auto/LoadSeqArc.c:
     complete
     .text       start:0x02005d2c end:0x02005da4
 
-src/auto/func_02005da4.c:
+src/auto/LoadSeq.c:
     complete
     .text       start:0x02005da4 end:0x02005e1c
 
-src/auto/func_02005e1c.c:
+src/auto/LoadFile.c:
     complete
     .text       start:0x02005e1c end:0x02005ebc
 
-src/auto/func_02005ebc.c:
+src/auto/NNSi_SndArcLoadWaveArc.c:
     complete
     .text       start:0x02005ebc end:0x02005f58
 
-src/auto/func_020060a0.c:
+src/auto/NNSi_SndArcLoadSeqArc.c:
     complete
     .text       start:0x020060a0 end:0x02006104
 
-src/auto/func_02006104.c:
+src/auto/NNSi_SndArcLoadSeq.c:
     complete
     .text       start:0x02006104 end:0x020061a0
 
-src/auto/func_020061a0.c:
+src/auto/NNS_SndArcLoadBank.c:
     complete
     .text       start:0x020061a0 end:0x020061d4
 
-src/auto/func_020061d4.c:
+src/auto/NNS_SndArcLoadSeqArc.c:
     complete
     .text       start:0x020061d4 end:0x02006208
 
-src/auto/func_02006208.c:
+src/auto/NNS_SndArcLoadSeq.c:
     complete
     .text       start:0x02006208 end:0x0200623c
 
-src/auto/func_020063fc.c:
+src/auto/NNS_SndArcPlayerStartSeqArc.c:
     complete
     .text       start:0x020063fc end:0x02006484
 
-src/auto/func_02006484.c:
+src/auto/NNS_SndArcPlayerStartSeq.c:
     complete
     .text       start:0x02006484 end:0x020064d0
 
-src/auto/func_020066ec.c:
+src/auto/SetupStreamFunction.c:
     complete
     .text       start:0x020066ec end:0x0200676c
 
-src/auto/func_02007140.c:
+src/auto/SndArcStrm_DisposeCallback.c:
     complete
     .text       start:0x02007140 end:0x020071e0
 
@@ -2806,23 +2806,23 @@ src/auto/FreeCommandBuffer.c:
     complete
     .text       start:0x020071e0 end:0x02007214
 
-src/auto/func_020072d4.c:
+src/auto/SndArcStrm_CreateThread.c:
     complete
     .text       start:0x020072d4 end:0x0200733c
 
-src/auto/func_0200733c.c:
+src/auto/SndArcStrm_FreeChannel.c:
     complete
     .text       start:0x0200733c end:0x02007378
 
-src/auto/func_020073dc.c:
+src/auto/SndArcStrm_ForceStopStrm.c:
     complete
     .text       start:0x020073dc end:0x02007478
 
-src/auto/func_020081b4.c:
+src/auto/NNS_FndFreeToFrmHeap.c:
     complete
     .text       start:0x020081b4 end:0x020081ec
 
-src/auto/func_02008394.c:
+src/auto/InitFrameHeap.c:
     complete
     .text       start:0x02008394 end:0x020083e0
 
@@ -2834,23 +2834,23 @@ src/auto/CTRDGi_LockByProcessor.c:
     complete
     .text       start:0x020224d8 end:0x02022558
 
-src/auto/func_020078b4.c:
+src/auto/NNS_FndRemoveListObject.c:
     complete
     .text       start:0x020078b4 end:0x0200791c
 
-src/auto/func_02008330.c:
+src/auto/FrmHeap_AllocFromHead.c:
     complete
     .text       start:0x02008330 end:0x02008394
 
-src/auto/func_020082c4.c:
+src/auto/FrmHeap_AllocFromTail.c:
     complete
     .text       start:0x020082c4 end:0x02008330
 
-src/auto/func_02003e90.c:
+src/auto/AllocSeqPlayer.c:
     complete
     .text       start:0x02003e90 end:0x02003f04
 
-src/auto/func_0202778c.c:
+src/auto/strstr.c:
     complete
     .text       start:0x0202778c end:0x020277f8
 
@@ -2858,27 +2858,27 @@ src/auto/ShutdownPlayer.c:
     complete
     .text       start:0x02003e04 end:0x02003e90
 
-src/auto/func_02004b00.c:
+src/auto/NNSi_SndCaptureEndSleep.c:
     complete
     .text       start:0x02004b00 end:0x02004b7c
 
-src/auto/func_02004608.c:
+src/auto/NNS_SndPlayerCreateHeap.c:
     complete
     .text       start:0x02004608 end:0x0200469c
 
-src/auto/func_020314dc.c:
+src/auto/_Z17IsInSpecificationPcP16ex_specification.c:
     complete
     .text       start:0x020314dc end:0x02031560
 
-src/auto/func_02008080.c:
+src/auto/InitExpHeap.c:
     complete
     .text       start:0x02008080 end:0x02008100
 
-src/auto/func_02003c1c.c:
+src/auto/NNS_SndInit.c:
     complete
     .text       start:0x02003c1c end:0x02003cbc
 
-src/auto/func_0200436c.c:
+src/auto/NNSi_SndPlayerInit.c:
     complete
     .text       start:0x0200436c end:0x02004420
 
@@ -2890,19 +2890,19 @@ src/auto/FindContainHeap.c:
     complete
     .text       start:0x02007b5c end:0x02007bc4
 
-src/auto/func_02004bd4.c:
+src/auto/NNSi_SndCaptureStop.c:
     complete
     .text       start:0x02004bd4 end:0x02004cc8
 
-src/auto/func_020064d0.c:
+src/auto/NNS_SndArcPlayerSetup.c:
     complete
     .text       start:0x020064d0 end:0x02006570
 
-src/auto/func_0202d384.c:
+src/auto/__equals_dec.c:
     complete
     .text       start:0x0202d384 end:0x0202d464
 
-src/auto/func_02007990.c:
+src/auto/NNS_FndPrependListObject.c:
     complete
     .text       start:0x02007990 end:0x020079ec
 
@@ -2910,31 +2910,31 @@ src/auto/NNS_FndAppendListObject.c:
     complete
     .text       start:0x020079ec end:0x02007a4c
 
-src/auto/func_020038ac.c:
+src/auto/Sound_PlayBgm.c:
     complete
     .text       start:0x020038ac end:0x02003914
 
-src/auto/func_02003864.c:
+src/auto/Sound_StopSe.c:
     complete
     .text       start:0x02003864 end:0x020038ac
 
-src/auto/func_02007bc4.c:
+src/auto/NNS_FndFreeToExpHeap.c:
     complete
     .text       start:0x02007bc4 end:0x02007c00
 
-src/auto/func_02002414.c:
+src/auto/Units_FindByTagId.c:
     complete
     .text       start:0x02002414 end:0x02002474
 
-src/auto/func_02007264.c:
+src/auto/RemoveCommandByPlayer.c:
     complete
     .text       start:0x02007264 end:0x020072d4
 
-src/auto/func_02006678.c:
+src/auto/OpenFileStream.c:
     complete
     .text       start:0x02006678 end:0x020066ec
 
-src/auto/func_02023bb4.c:
+src/auto/memmove.c:
     complete
     .text       start:0x02023bb4 end:0x02023c00
 
@@ -2942,7 +2942,7 @@ src/auto/OS_SetProtectionRegion2.c:
     complete
     .text       start:0x0200fbd0 end:0x0200fbd8
 
-src/auto/func_02002954.c:
+src/auto/Kuni_CountFacilities.c:
     complete
     .text       start:0x02002954 end:0x02002994
 
@@ -2954,19 +2954,19 @@ src/auto/OS_GetIrqFunction.c:
     complete
     .text       start:0x0200cdb8 end:0x0200ce44
 
-src/auto/func_0200769c.c:
+src/auto/NNS_SndArcStrmInit.c:
     complete
     .text       start:0x0200769c end:0x02007798
 
-src/auto/func_0200408c.c:
+src/auto/NNSi_SndPlayerStopSeq.c:
     complete
     .text       start:0x0200408c end:0x020040dc
 
-src/auto/func_02007c00.c:
+src/auto/NNS_FndAllocFromExpHeapEx.c:
     complete
     .text       start:0x02007c00 end:0x02007c3c
 
-src/auto/func_02004510.c:
+src/auto/NNS_SndPlayerCountPlayingSeqBySeqNo.c:
     complete
     .text       start:0x02004510 end:0x02004568
 
@@ -2982,7 +2982,7 @@ src/auto/MI_DmaCopy32.c:
     complete
     .text       start:0x02010d44 end:0x02010dc0
 
-src/auto/func_020029dc.c:
+src/auto/Kuni_RemoveFacilityType.c:
     complete
     .text       start:0x020029dc end:0x02002a5c
 
@@ -2990,11 +2990,11 @@ src/auto/NNS_FndAllocFromFrmHeapEx.c:
     complete
     .text       start:0x020081ec end:0x0200822c
 
-src/auto/func_0200458c.c:
+src/auto/NNS_SndPlayerStopSeqBySeqArcIdx.c:
     complete
     .text       start:0x0200458c end:0x020045f8
 
-src/auto/func_02001598.c:
+src/auto/File_LoadDatabaseTable.c:
     complete
     .text       start:0x02001598 end:0x020015cc
 
@@ -3038,19 +3038,19 @@ src/auto/WaitByLoop.c:
     complete
     .text       start:0x0200014e end:0x02000152
 
-src/auto/func_0202c744.c:
+src/auto/floor.c:
     complete
     .text       start:0x0202c744 end:0x0202c904
 
-src/auto/func_020018b8.c:
+src/auto/Kuni_InitAllNations.c:
     complete
     .text       start:0x020018b8 end:0x02001a80
 
-src/auto/func_02001ba0.c:
+src/auto/Kuni_LoadInitialNations.c:
     complete
     .text       start:0x02001ba0 end:0x02001d60
 
-src/auto/func_02023678.c:
+src/auto/__fwrite.c:
     complete
     .text       start:0x02023678 end:0x02023928
 
@@ -3062,15 +3062,15 @@ src/donor/__strtoul.c:
     complete
     .text       start:0x02028b34 end:0x02028f1c
 
-src/auto/func_02008404.c:
+src/auto/MTX_Rot22_.c:
     complete
     .text       start:0x02008404 end:0x02008410
 
-src/auto/func_020084e8.c:
+src/auto/MTX_RotX33_.c:
     complete
     .text       start:0x020084e8 end:0x02008504
 
-src/auto/func_020048f0.c:
+src/auto/NNS_SndStrmSetVolume.c:
     complete
     .text       start:0x020048f0 end:0x0200495c
 
@@ -3666,11 +3666,11 @@ src/data/main_rodata_020376b0.c:
     complete
     .rodata     start:0x020376b0 end:0x020376c0
 
-src/donor/func_02029b00.c:
+src/donor/long2str__wide.c:
     complete
     .text       start:0x02029b00 end:0x02029d50
 
-src/auto/func_0200109c.c:
+src/auto/File_LoadUnitParamTables.c:
     complete
     .text       start:0x0200109c end:0x020011dc
 
@@ -3678,11 +3678,11 @@ src/auto/NNS_SndHeapClear.c:
     complete
     .text       start:0x020056a8 end:0x02005764
 
-src/auto/func_02002650.c:
+src/auto/Kuni_AddUnitToRoster.c:
     complete
     .text       start:0x02002650 end:0x020026c4
 
-src/auto/func_020294dc.c:
+src/auto/fwide.c:
     complete
     .text       start:0x020294dc end:0x02029550
 
@@ -3690,7 +3690,7 @@ src/donor/MBi_MakeBlockInfoTable.c:
     complete
     .text       start:0x0201e748 end:0x0201e824
 
-src/auto/func_020023cc.c:
+src/auto/Kuni_FindUnitSlot.c:
     complete
     .text       start:0x020023cc end:0x02002414
 
@@ -3718,11 +3718,11 @@ src/data/main_rodata_02036c9c.c:
     complete
     .rodata     start:0x02036c9c end:0x02036ca0
 
-src/auto/func_02005b1c.c:
+src/auto/LoadWaveArcTable.c:
     complete
     .text       start:0x02005b1c end:0x02005c3c
 
-src/auto/func_0201562c.c:
+src/auto/DGT_Hash1SetSource.c:
     complete
     .text       start:0x0201562c end:0x02015720
 
@@ -3730,23 +3730,23 @@ src/auto/NNSi_SndPlayerAllocSeqPlayer.c:
     complete
     .text       start:0x02004140 end:0x020041ec
 
-src/auto/func_02005804.c:
+src/auto/LoadSingleWaves.c:
     complete
     .text       start:0x02005804 end:0x020058c8
 
-src/auto/func_02002b6c.c:
+src/auto/Items_AddToInventory.c:
     complete
     .text       start:0x02002b6c end:0x02002c20
 
-src/auto/func_02007e38.c:
+src/auto/ExpHeap_AllocFromHead.c:
     complete
     .text       start:0x02007e38 end:0x02007ef8
 
-src/auto/func_02002eb0.c:
+src/auto/File_FindSkanaEntry.c:
     complete
     .text       start:0x02002eb0 end:0x02002fe4
 
-src/auto/func_02031388.c:
+src/auto/_Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo.c:
     complete
     .text       start:0x02031388 end:0x020314dc
 
@@ -3758,23 +3758,23 @@ src/auto/NNSi_SndPlayerStartSeq.c:
     complete
     .text       start:0x020040dc end:0x02004134
 
-src/auto/func_02005500.c:
+src/auto/NNS_SndArcInitWithResult.c:
     complete
     .text       start:0x02005500 end:0x0200558c
 
-src/auto/func_020075c8.c:
+src/auto/NNS_SndArcStrmSetupPlayer.c:
     complete
     .text       start:0x020075c8 end:0x0200769c
 
-src/auto/func_02004a80.c:
+src/auto/NNSi_SndCaptureThread.c:
     complete
     .text       start:0x02004a80 end:0x02004b00
 
-src/auto/func_020037e8.c:
+src/auto/Sound_PlaySe.c:
     complete
     .text       start:0x020037e8 end:0x02003864
 
-src/auto/func_02023a94.c:
+src/auto/mbstowcs.c:
     complete
     .text       start:0x02023a94 end:0x02023b1c
 
@@ -3790,39 +3790,39 @@ src/auto/func_02025e10.c:
     complete
     .text       start:0x02025e10 end:0x02025f28
 
-src/auto/func_020058c8.c:
+src/auto/LoadSingleWave.c:
     complete
     .text       start:0x020058c8 end:0x020059a8
 
-src/auto/func_0203166c.c:
+src/auto/_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl.c:
     complete
     .text       start:0x0203166c end:0x02031848
 
-src/auto/func_020318a4.c:
+src/auto/_Z14__ThrowHandlerP12ThrowContext.c:
     complete
     .text       start:0x020318a4 end:0x02031990
 
-src/auto/func_02006300.c:
+src/auto/StartSeq.c:
     complete
     .text       start:0x02006300 end:0x020063fc
 
-src/auto/func_02002a5c.c:
+src/auto/Items_UnequipLeaderItems.c:
     complete
     .text       start:0x02002a5c end:0x02002b6c
 
-src/auto/func_0202d000.c:
+src/auto/__two_exp.c:
     complete
     .text       start:0x0202d000 end:0x0202d384
 
-src/auto/func_02005314.c:
+src/auto/NNS_SndArcSetup.c:
     complete
     .text       start:0x02005314 end:0x02005500
 
-src/auto/func_0200524c.c:
+src/auto/NNS_SndArcInitOnMemory.c:
     complete
     .text       start:0x0200524c end:0x02005314
 
-src/auto/func_020015cc.c:
+src/auto/Units_ResetForRetry.c:
     complete
     .text       start:0x020015cc end:0x020018b8
 
@@ -3830,7 +3830,7 @@ src/auto/MTX_Inverse43.c:
     complete
     .text       start:0x02008994 end:0x02008d28
 
-src/auto/func_0201ba58.c:
+src/auto/WM_StartMPEx.c:
     complete
     .text       start:0x0201ba58 end:0x0201bafc
 
@@ -3838,11 +3838,11 @@ src/auto/MBi_CommParentSendDLFileInfo.c:
     complete
     .text       start:0x0201d580 end:0x0201d730
 
-src/auto/func_02031f20.c:
+src/auto/__throw_catch_compare.c:
     complete
     .text       start:0x02031f20 end:0x020320d0
 
-src/auto/func_0203212c.c:
+src/auto/_Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo.c:
     complete
     .text       start:0x0203212c end:0x020321cc
 
@@ -3874,7 +3874,7 @@ src/auto/double2hex.c:
     complete
     .text       start:0x02024818 end:0x02024cf4
 
-src/auto/func_0202d464.c:
+src/auto/__less_dec.c:
     complete
     .text       start:0x0202d464 end:0x0202d544
 
@@ -3882,11 +3882,11 @@ src/donor/OSi_IrqCallback.c:
     complete
     .text       start:0x0200cb64 end:0x0200cc00
 
-src/donor/func_02015180.c:
+src/donor/DGT_Hash1ProcessBlock.c:
     complete
     .text       start:0x02015180 end:0x02015568
 
-src/donor/func_02015568.c:
+src/donor/DGT_Hash1GetDigest_R.c:
     complete
     .text       start:0x02015568 end:0x0201562c
 
@@ -3898,23 +3898,23 @@ src/donor/parse_format.c:
     complete
     .text       start:0x02026028 end:0x02026520
 
-src/donor/func_02028a44.c:
+src/donor/MSL_StrToDouble.c:
     complete
     .text       start:0x02028a44 end:0x02028b24
 
-src/donor/func_02029588.c:
+src/donor/parse_format__wide.c:
     complete
     .text       start:0x02029588 end:0x02029b00
 
-src/donor/func_0202b494.c:
+src/donor/vswprintf.c:
     complete
     .text       start:0x0202b494 end:0x0202b504
 
-src/donor/func_0202d544.c:
+src/donor/__minus_dec.c:
     complete
     .text       start:0x0202d544 end:0x0202d7e8
 
-src/donor/func_0202e1a8.c:
+src/donor/stricmp.c:
     complete
     .text       start:0x0202e1a8 end:0x0202e210
 
@@ -3922,7 +3922,7 @@ src/donor/_ll_ufrom_d.c:
     complete
     .text       start:0x0202e684 end:0x0202e710
 
-src/auto/func_0202d7e8.c:
+src/auto/__num2dec_internal.c:
     complete
     .text       start:0x0202d7e8 end:0x0202d968
 
@@ -3950,19 +3950,19 @@ src/donor/OS_VSNPrintf.c:
     complete
     .text       start:0x0200d2d4 end:0x0200db9c
 
-src/auto/func_02008238.c:
+src/auto/NNS_FndCreateFrmHeapEx.c:
     complete
     .text       start:0x02008238 end:0x0200827c
 
-src/auto/func_02007c48.c:
+src/auto/NNS_FndCreateExpHeapEx.c:
     complete
     .text       start:0x02007c48 end:0x02007c8c
 
-src/auto/func_02003040.c:
+src/auto/Gfx_ShowLogoScreens.c:
     complete
     .text       start:0x02003040 end:0x020035ec
 
-src/auto/func_02030750.cpp:
+src/auto/_Z10NextActionP14ActionIterator.cpp:
     complete
     .text       start:0x02030750 end:0x02030ad8
 
@@ -3970,11 +3970,11 @@ src/auto/__dec2num.c:
     complete
     .text       start:0x0202da10 end:0x0202e034
 
-src/auto/func_0200b854.c:
+src/auto/G3i_PerspectiveW_.c:
     complete
     .text       start:0x0200b854 end:0x0200ba44
 
-src/auto/func_02007d7c.c:
+src/auto/ExpHeap_AllocFromTail.c:
     complete
     .text       start:0x02007d7c end:0x02007e38
 
@@ -3994,7 +3994,7 @@ src/donor/__ieee754_pow.c:
     complete
     .text       start:0x0202b574 end:0x0202c6fc
 
-src/auto/func_02007ef8.c:
+src/auto/ExpHeap_AllocUsedBlock.c:
     complete
     .text       start:0x02007ef8 end:0x02008080
 
@@ -4002,11 +4002,11 @@ src/auto/__dorounddecup.c:
     complete
     .text       start:0x0202cc84 end:0x0202ccd4
 
-src/auto/func_02002304.c:
+src/auto/Units_RemoveUnit.c:
     complete
     .text       start:0x02002304 end:0x020023cc
 
-src/auto/func_0200791c.c:
+src/auto/NNS_FndInsertListObject.c:
     complete
     .text       start:0x0200791c end:0x02007990
 
@@ -4018,7 +4018,7 @@ src/auto/NNSi_SndArcLoadBank.c:
     complete
     .text       start:0x02005f58 end:0x020060a0
 
-src/auto/func_02002c20.c:
+src/auto/Items_ReturnToInventory.c:
     complete
     .text       start:0x02002c20 end:0x02002d98
 
@@ -4026,60 +4026,60 @@ src/auto/NNSi_SndPlayerMain.c:
     complete
     .text       start:0x020041ec end:0x0200436c
 
-src/auto/func_02006ff8.c:
+src/auto/OnDataEnd.c:
     complete
     .text       start:0x02006ff8 end:0x02007140
 
-src/auto/func_02031bb8.cpp:
+src/auto/MSL_ConstructNewArray.cpp:
     complete
     .text       start:0x02031bb8 end:0x02031c70
     .exception  start:0x020323ac end:0x020323c0
     .exceptix   start:0x02032818 end:0x02032824
 
-src/auto/func_02031c70.cpp:
+src/auto/__cxa_vec_ctor.cpp:
     complete
     .text       start:0x02031c70 end:0x02031d20
     .exception  start:0x020323c0 end:0x020323d4
     .exceptix   start:0x02032824 end:0x02032830
 
-src/auto/func_02031b5c.cpp:
+src/auto/MSL_DestroyArrayRange.cpp:
     complete
     .text       start:0x02031b5c end:0x02031bb8
     .exception  start:0x02032398 end:0x020323ac
     .exceptix   start:0x0203280c end:0x02032818
 
-src/auto/func_02031d20.cpp:
+src/auto/MSL_DestroyArray.cpp:
     complete
     .text       start:0x02031d20 end:0x02031db0
     .exception  start:0x020323d4 end:0x020323f9
     .exceptix   start:0x02032830 end:0x0203283c
 
-src/auto/func_02031db0.cpp:
+src/auto/__cxa_vec_cleanup.cpp:
     complete
     .text       start:0x02031db0 end:0x02031e0c
     .exception  start:0x020323fc end:0x02032410
     .exceptix   start:0x0203283c end:0x02032848
 
-src/auto/func_02031a94.cpp:
+src/auto/MSL_OperatorNewArray.cpp:
     complete
     .text       start:0x02031a94 end:0x02031ac0
     .exception  start:0x02032380 end:0x02032395
     .exceptix   start:0x020327d0 end:0x020327dc
     .data       start:0x02038284 end:0x02038295
 
-src/auto/func_0200273c.c:
+src/auto/Units_RecalcEquipStats.c:
     complete
     .text       start:0x0200273c end:0x02002954
 
-src/auto/func_0202a4f0.c:
+src/auto/float2str__wide.c:
     complete
     .text       start:0x0202a4f0 end:0x0202ab3c
 
-src/auto/func_0202ab3c.c:
+src/auto/__wpformatter.c:
     complete
     .text       start:0x0202ab3c end:0x0202b42c
 
-src/auto/func_02029d50.c:
+src/auto/longlong2str__wide.c:
     complete
     .text       start:0x02029d50 end:0x0202a034
 
@@ -4090,7 +4090,7 @@ src/auto/__strtold.c:
     .rodata     start:0x02037380 end:0x02037390
     .exceptix   start:0x02032584 end:0x02032590
 
-src/auto/func_02024538.c:
+src/auto/longlong2str.c:
     complete
     .text       start:0x02024538 end:0x02024818
 
@@ -4110,7 +4110,7 @@ src/auto/OS_InitThread.c:
     complete
     .text       start:0x0200e5b8 end:0x0200e714
 
-src/auto/func_02002474.c:
+src/auto/Units_CreateUnit.c:
     complete
     .text       start:0x02002474 end:0x02002650
 
@@ -4186,27 +4186,27 @@ src/auto/RLUnCompReadByCallbackWrite16bit.c:
     complete
     .text       start:0x0200050e end:0x02000512
 
-src/auto/func_020083f8.c:
+src/auto/MTX_Scale22_.c:
     complete
     .text       start:0x020083f8 end:0x02008404
 
-src/auto/func_02008504.c:
+src/auto/MTX_RotY33_.c:
     complete
     .text       start:0x02008504 end:0x02008520
 
-src/auto/func_02008668.c:
+src/auto/MTX_RotX43_.c:
     complete
     .text       start:0x02008668 end:0x02008686
 
-src/auto/func_02008688.c:
+src/auto/MTX_RotY43_.c:
     complete
     .text       start:0x02008688 end:0x020086a2
 
-src/auto/func_020086a4.c:
+src/auto/MTX_RotZ43_.c:
     complete
     .text       start:0x020086a4 end:0x020086be
 
-src/auto/func_0203224c.c:
+src/auto/__throw.c:
     complete
     .text       start:0x0203224c end:0x02032294
 
@@ -4222,7 +4222,7 @@ src/auto/__call_static_initializers.c:
     complete
     .text       start:0x02031aec end:0x02031b18
 
-src/auto/func_02031a1c.cpp:
+src/auto/MSL_OperatorNew.cpp:
     complete
     .text       start:0x02031a1c end:0x02031a80
 
@@ -4230,7 +4230,7 @@ src/auto/__strtoull.c:
     complete
     .text       start:0x02028f1c end:0x02029368
 
-src/auto/func_0202a034.c:
+src/auto/double2hex__wide.c:
     complete
     .text       start:0x0202a034 end:0x0202a3cc
 
@@ -4251,7 +4251,7 @@ src/auto/CTRDGi_InitModuleInfo.cpp:
     .text       start:0x02022874 end:0x02022a8c
     .bss        start:0x0203d9bc end:0x0203d9c0
 
-src/auto/func_02001d60.c:
+src/auto/Scenario_PlaceInitialUnits.c:
     complete
     .text       start:0x02001d60 end:0x0200223c
 
@@ -4259,11 +4259,11 @@ src/auto/game_main.c:
     complete
     .text       start:0x02000c48 end:0x02000ee0
 
-src/auto/func_02030ad8.cpp:
+src/auto/_Z11UnwindStackP12ThrowContextP13ExceptionInfoPc.cpp:
     complete
     .text       start:0x02030ad8 end:0x02031388
 
-src/auto/func_0203160c.cpp:
+src/auto/_Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc.cpp:
     complete
     .text       start:0x0203160c end:0x0203166c
 
@@ -4276,7 +4276,7 @@ src/auto/OS_InitLock.c:
     .text       start:0x0200d1e4 end:0x0200d2d4
     .bss        start:0x0203a430 end:0x0203a434
 
-src/auto/func_02020590.c:
+src/auto/MB_Init.c:
     complete
     .text       start:0x02020590 end:0x020207c8
 
@@ -4332,7 +4332,7 @@ src/donor/OSi_DoUnlockByWord.c:
     complete
     .text       start:0x0200d0f0 end:0x0200d180
 
-src/donor/func_0200ddf8.c:
+src/donor/OS_Sleep.c:
     complete
     .text       start:0x0200ddf8 end:0x0200dea4
 
@@ -4344,7 +4344,7 @@ src/donor/OS_YieldThread.c:
     complete
     .text       start:0x0200df7c end:0x0200e038
 
-src/donor/OSi_RescheduleThread.c:
+src/donor/OS_RescheduleThread.c:
     complete
     .text       start:0x0200e038 end:0x0200e058
 
@@ -4384,7 +4384,7 @@ src/donor/OS_CreateThread.c:
     complete
     .text       start:0x0200e4b0 end:0x0200e5b8
 
-src/donor/func_0200e714.c:
+src/donor/OSi_RescheduleThread.c:
     complete
     .text       start:0x0200e714 end:0x0200e800
 
@@ -4416,7 +4416,7 @@ src/donor/OS_SetCurrentHeap.c:
     complete
     .text       start:0x0200f898 end:0x0200f8d4
 
-src/donor/func_0200f948.c:
+src/donor/OS_AllocFromHeap.c:
     complete
     .text       start:0x0200f948 end:0x0200fa74
 
@@ -4428,11 +4428,11 @@ src/donor/OSi_DisplayExContext.c:
     complete
     .text       start:0x0200fcf0 end:0x0200fd5c
 
-src/donor/func_0200fdf8.c:
+src/donor/OS_GetTick.c:
     complete
     .text       start:0x0200fdf8 end:0x0200fea8
 
-src/donor/func_0200fea8.c:
+src/donor/OSi_CountUpTick.c:
     complete
     .text       start:0x0200fea8 end:0x0200ff30
 
@@ -4452,7 +4452,7 @@ src/donor/OS_InitAlarm.c:
     complete
     .text       start:0x020103e8 end:0x02010440
 
-src/donor/func_02010440.c:
+src/donor/OSi_SetTimer.c:
     complete
     .text       start:0x02010440 end:0x020104dc
 
@@ -4460,11 +4460,11 @@ src/donor/OS_InitVAlarm.c:
     complete
     .text       start:0x020104dc end:0x0201054c
 
-src/donor/func_020105b8.c:
+src/donor/OS_GetCpsrIrq.c:
     complete
     .text       start:0x020105b8 end:0x020105c4
 
-src/donor/func_02010814.c:
+src/donor/OS_GetLowEntropyData.c:
     complete
     .text       start:0x02010814 end:0x02010904
 
@@ -4500,7 +4500,7 @@ src/donor/SND_FlushCommand.c:
     complete
     .text       start:0x02011ae0 end:0x02011ca0
 
-src/donor/func_02011ca0.c:
+src/donor/SND_PushCommand.c:
     complete
     .text       start:0x02011ca0 end:0x02011ce8
 
@@ -4568,7 +4568,7 @@ src/donor/FS_ConvertPathToFileID.c:
     complete
     .text       start:0x0201455c end:0x020145a0
 
-src/donor/func_02014788.c:
+src/donor/FS_InitFile.c:
     complete
     .text       start:0x02014788 end:0x020147b8
 
@@ -4584,11 +4584,11 @@ src/donor/FS_StartOverlay.c:
     complete
     .text       start:0x02014c98 end:0x02014d98
 
-src/donor/func_02014d98.c:
+src/donor/FSi_CompareDigest.c:
     complete
     .text       start:0x02014d98 end:0x02014e3c
 
-src/donor/func_02014ed4.c:
+src/donor/FS_LoadOverlayInfo.c:
     complete
     .text       start:0x02014ed4 end:0x02014fe8
 
@@ -4596,7 +4596,7 @@ src/donor/DGT_Hash2CalcHmac.c:
     complete
     .text       start:0x02015760 end:0x020157f8
 
-src/donor/func_02015ba0.c:
+src/donor/DGTi_CalcHmac.c:
     complete
     .text       start:0x02015ba0 end:0x02015d9c
 
@@ -4616,7 +4616,7 @@ src/donor/TP_RequestAutoSamplingStopAsync.c:
     complete
     .text       start:0x02016544 end:0x020165e8
 
-src/donor/func_020165e8.c:
+src/donor/TP_RequestAutoSamplingStartAsync.c:
     complete
     .text       start:0x020165e8 end:0x020166fc
 
@@ -4632,7 +4632,7 @@ src/donor/TP_SetCallback.c:
     complete
     .text       start:0x0201681c end:0x02016840
 
-src/donor/func_02016840.c:
+src/donor/TP_SetCalibrateParam.c:
     complete
     .text       start:0x02016840 end:0x02016988
 
@@ -4640,11 +4640,11 @@ src/donor/TPi_TpCallback.c:
     complete
     .text       start:0x02016ac4 end:0x02016d84
 
-src/donor/func_02016ef8.c:
+src/donor/PM_GetLEDPatternAsync.c:
     complete
     .text       start:0x02016ef8 end:0x02016f48
 
-src/donor/func_02016f84.c:
+src/donor/PMi_SendLEDPatternCommandAsync.c:
     complete
     .text       start:0x02016f84 end:0x02016fd8
 
@@ -4652,7 +4652,7 @@ src/donor/PMi_SetLCDPower.c:
     complete
     .text       start:0x02017014 end:0x02017104
 
-src/donor/func_02017104.c:
+src/donor/PM_GoSleepMode.c:
     complete
     .text       start:0x02017104 end:0x02017344
 
@@ -4692,7 +4692,7 @@ src/donor/CARD_IdentifyBackup.c:
     complete
     .text       start:0x02018c40 end:0x02018d88
 
-src/donor/func_02019150.c:
+src/donor/CARDi_ReadRom.c:
     complete
     .text       start:0x02019150 end:0x02019278
 
@@ -4708,7 +4708,7 @@ src/donor/CARDi_TryReadCardDma.c:
     complete
     .text       start:0x0201948c end:0x02019600
 
-src/donor/func_02019600.c:
+src/donor/CARDi_OnReadCard.c:
     complete
     .text       start:0x02019600 end:0x020196e0
 
@@ -4736,7 +4736,7 @@ src/donor/WM_StepDataSharing.c:
     complete
     .text       start:0x0201c590 end:0x0201c910
 
-src/donor/func_0201c910.c:
+src/donor/WM_EndDataSharing.c:
     complete
     .text       start:0x0201c910 end:0x0201c964
 
@@ -4748,7 +4748,7 @@ src/donor/MB_RegisterFile.c:
     complete
     .text       start:0x0201ea60 end:0x0201ed38
 
-src/donor/func_0201edcc.c:
+src/donor/MB_ReadSegment.c:
     complete
     .text       start:0x0201edcc end:0x0201f238
 
@@ -4820,7 +4820,7 @@ src/donor/MBi_SetRecvBufferFromChild.c:
     complete
     .text       start:0x0202218c end:0x020222c8
 
-src/donor/func_020225d4.c:
+src/donor/CTRDG_IsExisting.c:
     complete
     .text       start:0x020225d4 end:0x020226f0
 
@@ -4836,7 +4836,7 @@ src/donor/CTRDGi_TaskThread.c:
     complete
     .text       start:0x02022b5c end:0x02022c48
 
-src/donor/func_020232c8.c:
+src/donor/STD_CopyLString.c:
     complete
     .text       start:0x020232c8 end:0x02023330
 
@@ -5360,7 +5360,7 @@ src/donor/OS_EnableScheduler.c:
     complete
     .text       start:0x0200dd20 end:0x0200dd58
 
-src/donor/func_0200dd58.c:
+src/donor/OS_DisableScheduler.c:
     complete
     .text       start:0x0200dd58 end:0x0200dd90
 
@@ -5384,7 +5384,7 @@ src/donor/OS_InitException.c:
     complete
     .text       start:0x0200fd5c end:0x0200fdcc
 
-src/donor/func_02010104.c:
+src/donor/OS_CancelAlarm.c:
     complete
     .text       start:0x02010104 end:0x0201019c
 
@@ -5404,11 +5404,11 @@ src/donor/FS_SetDefaultDMA.c:
     complete
     .text       start:0x02014814 end:0x02014868
 
-src/donor/func_02014ab0.c:
+src/donor/FSi_ReadRomCallback.c:
     complete
     .text       start:0x02014ab0 end:0x02014afc
 
-src/donor/func_020160ac.c:
+src/donor/TP_CheckBusy.c:
     complete
     .text       start:0x020160ac end:0x020160c0
 
@@ -5416,7 +5416,7 @@ src/donor/TP_WaitBusy.c:
     complete
     .text       start:0x020160c0 end:0x020160d8
 
-src/donor/func_020160d8.c:
+src/donor/TP_GetCalibratedPoint.c:
     complete
     .text       start:0x020160d8 end:0x02016208
 
@@ -5424,7 +5424,7 @@ src/donor/TP_Init.c:
     complete
     .text       start:0x02016a34 end:0x02016ac4
 
-src/donor/func_02017684.c:
+src/donor/PMi_ReadRegisterAsync.c:
     complete
     .text       start:0x02017684 end:0x020176fc
 
@@ -5432,11 +5432,11 @@ src/donor/PM_SendUtilityCommandAsync.c:
     complete
     .text       start:0x020176fc end:0x02017770
 
-src/donor/func_02017770.c:
+src/donor/PMi_SendSleepStart.c:
     complete
     .text       start:0x02017770 end:0x02017828
 
-src/donor/func_02017828.c:
+src/donor/PMi_CommonCallback.c:
     complete
     .text       start:0x02017828 end:0x02017914
 
@@ -5444,7 +5444,7 @@ src/donor/PM_Init.c:
     complete
     .text       start:0x02017914 end:0x020179d8
 
-src/donor/func_020179d8.c:
+src/donor/PMi_CallCallbackAndUnlock.c:
     complete
     .text       start:0x020179d8 end:0x02017a2c
 
@@ -5452,7 +5452,7 @@ src/donor/PMi_WaitBusy.c:
     complete
     .text       start:0x02017a34 end:0x02017a74
 
-src/donor/func_02017a74.c:
+src/donor/PMi_Lock.c:
     complete
     .text       start:0x02017a74 end:0x02017ac4
 
@@ -5460,15 +5460,15 @@ src/donor/RTC_GetTime.c:
     complete
     .text       start:0x020180f0 end:0x02018134
 
-src/donor/func_02018134.c:
+src/donor/RTC_GetTimeAsync.c:
     complete
     .text       start:0x02018134 end:0x020181b0
 
-src/donor/func_020181b0.c:
+src/donor/RTC_GetDate.c:
     complete
     .text       start:0x020181b0 end:0x020181f4
 
-src/donor/func_020181f4.c:
+src/donor/RTC_GetDateAsync.c:
     complete
     .text       start:0x020181f4 end:0x0201826c
 
@@ -5504,7 +5504,7 @@ src/donor/WMi_GetStatusAddress.c:
     complete
     .text       start:0x02019d40 end:0x02019d70
 
-src/donor/func_02019d70.c:
+src/donor/WmClearFifoRecvFlag.c:
     complete
     .text       start:0x02019d70 end:0x02019d8c
 
@@ -5524,7 +5524,7 @@ src/donor/WMi_SetCallbackTable.c:
     complete
     .text       start:0x0201a444 end:0x0201a45c
 
-src/donor/func_0201a45c.c:
+src/donor/WM_Finish.c:
     complete
     .text       start:0x0201a45c end:0x0201a4e0
 
@@ -5624,7 +5624,7 @@ src/donor/CTRDG_Init.c:
     complete
     .text       start:0x02022a8c end:0x02022b5c
 
-src/donor/func_02022f6c.c:
+src/donor/MATH_QSort.c:
     complete
     .text       start:0x02022f6c end:0x020231f4
 

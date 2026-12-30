@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+M2C_UNK SceneCamera_RestoreSceneState();                      /* extern */
+extern M2C_UNK data_ov004_020ce478;
+
+void *SceneCamera_Destruct(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce478;
+    if (M2C_FIELD(arg0, u8 *, 0x34) != 0) {
+        SceneCamera_RestoreSceneState(arg0);
+    }
+    return arg0;
+}

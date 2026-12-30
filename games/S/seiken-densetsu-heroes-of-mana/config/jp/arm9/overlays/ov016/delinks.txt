@@ -3,51 +3,51 @@
     .ctor       start:0x020cd4c0 end:0x020cd4c0 kind:rodata align:4
     .bss        start:0x020cd4e0 end:0x020cd4e0 kind:bss align:32
 
-src/auto/func_ov016_020cb928.c:
+src/auto/Scenario11_RemoveChar7ItemF4.c:
     complete
     .text       start:0x020cb928 end:0x020cb948
 
-src/auto/func_ov016_020cb948.c:
+src/auto/Scenario11_UnlockMemoKeyword27.c:
     complete
     .text       start:0x020cb948 end:0x020cb96c
 
-src/auto/func_ov016_020cb96c.c:
+src/auto/Scenario11_GameOverUnit0Lost.c:
     complete
     .text       start:0x020cb96c end:0x020cb9d8
 
-src/auto/func_ov016_020cb9d8.c:
+src/auto/Scenario11_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cb9d8 end:0x020cba44
 
-src/auto/func_ov016_020cba44.c:
+src/auto/Scenario11_GameOverUnit7Lost.c:
     complete
     .text       start:0x020cba44 end:0x020cbab8
 
-src/auto/func_ov016_020cbab8.c:
+src/auto/Scenario11_GameOverUnit14Lost.c:
     complete
     .text       start:0x020cbab8 end:0x020cbb2c
 
-src/auto/func_ov016_020cb898.c:
+src/auto/Scenario11_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020cb898 end:0x020cb928
 
-src/auto/func_ov016_020cbb2c.c:
+src/auto/Scenario11_VanishUnitWithEffect.c:
     complete
     .text       start:0x020cbb2c end:0x020cbbdc
 
-src/auto/func_ov016_020cb260.c:
+src/auto/Scenario11_SetupLevelSettings.c:
     complete
     .text       start:0x020cb260 end:0x020cb7b4
 
-src/auto/func_ov016_020cb7b4.c:
+src/auto/Scenario11_GetLevelParam94.c:
     complete
     .text       start:0x020cb7b4 end:0x020cb800
 
-src/auto/func_ov016_020cb800.c:
+src/auto/Scenario11_GetLevelParam98.c:
     complete
     .text       start:0x020cb800 end:0x020cb84c
 
-src/auto/func_ov016_020cb84c.c:
+src/auto/Scenario11_GetLevelParam9C.c:
     complete
     .text       start:0x020cb84c end:0x020cb898
 
@@ -55,6 +55,6 @@ src/data/ov016_rodata_020cd450.c:
     complete
     .rodata     start:0x020cd450 end:0x020cd4c0
 
-src/auto/func_ov016_020cbbdc.c:
+src/auto/Scenario11_Main.c:
     complete
     .text       start:0x020cbbdc end:0x020cd450

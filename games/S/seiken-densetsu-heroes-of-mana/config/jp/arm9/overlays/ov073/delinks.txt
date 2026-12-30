@@ -11,7 +11,7 @@ src/data/ov073_rodata_020cb968.c:
     complete
     .rodata     start:0x020cb968 end:0x020cb978
 
-src/auto/func_ov073_020cb404.c:
+src/auto/Scenario68_ResetHeroEquipment.c:
     complete
     .text       start:0x020cb404 end:0x020cb4ec
 
@@ -23,10 +23,10 @@ src/data/ov073_rodata_020cb978.c:
     complete
     .rodata     start:0x020cb978 end:0x020cb984
 
-src/auto/func_ov073_020cb4ec.c:
+src/auto/Scenario68_Main.c:
     complete
     .text       start:0x020cb4ec end:0x020cb94c
 
-src/auto/func_ov073_020cb260.c:
+src/auto/Scenario68_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb404

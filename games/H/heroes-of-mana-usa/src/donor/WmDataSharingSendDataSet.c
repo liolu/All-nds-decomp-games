@@ -5,8 +5,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 typedef void (*UnkWmCallbackFunc)(void *arg);
 typedef struct UnkWmDataSet {
@@ -38,7 +38,7 @@ extern void WmDataSharingSetDataCallback(void *arg);
 extern void WmDataSharingSendDataSet(UnkWmDataSharingInfo *dsInfo, BOOL delayed);
 void WmDataSharingSetDataCallback(void *arg);
 void WmDataSharingSendDataSet(UnkWmDataSharingInfo *dsInfo, BOOL delayed) {
-    u32 enabled = func_0200fa98();
+    u32 enabled = OS_DisableInterrupts();
 
     if (dsInfo->ds[dsInfo->writeIndex].aidBitmap == 0) {
         u16 connectedAIDs = WMi_GetMPReadyAIDs();
@@ -59,7 +59,7 @@ void WmDataSharingSendDataSet(UnkWmDataSharingInfo *dsInfo, BOOL delayed) {
         if (delayed == 1) {
             dsInfo->ds[oldWI].aidBitmap &= ~1;
         }
-        func_0200faac(enabled);
+        OS_RestoreInterrupts(enabled);
 
         result = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, (u16 *) &dsInfo->ds[oldWI], dsInfo->dataSetLength,
                                       (u16) (dsInfo->aidBitmap & connectedAIDs), dsInfo->port, 1);
@@ -70,6 +70,6 @@ void WmDataSharingSendDataSet(UnkWmDataSharingInfo *dsInfo, BOOL delayed) {
             dsInfo->state = 5;
         }
     } else {
-        func_0200faac(enabled);
+        OS_RestoreInterrupts(enabled);
     }
 }

@@ -162,16 +162,16 @@ static inline void FS_FileListCut(FS_LinkedFile *list) {
         next->link.prev = prev;
     }
 }
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern void FSi_ReleaseCommand(FS_File *file, FS_CommandResult result);
 void FSi_ReleaseCommand(FS_File *file, FS_CommandResult result) {
-    u32 prevIRQState = func_0200fa98();
+    u32 prevIRQState = OS_DisableInterrupts();
     FS_FileListCut(&file->link);
     file->link.prev = 0;
     file->link.next = 0;
     file->status &= ~0x4F;
     file->result = result;
     OS_WakeupThread(&file->unk_18);
-    func_0200faac(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
 }

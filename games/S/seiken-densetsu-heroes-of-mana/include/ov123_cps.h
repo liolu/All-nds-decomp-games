@@ -61,14 +61,14 @@ extern OSThread data_ov123_020da89c;          /* scavenger_thread */
 extern u8 data_ov123_020db6e0[];              /* end of scavenger_stack */
 
 void OSi_ReferSymbol(void *symbol);
-u64 func_0200fdf8(void); /* OS_GetTick */
+u64 OS_GetTick(void); /* OS_GetTick */
 void OS_GetMacAddress(u8 *mac);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 void OS_WakeupThreadDirect(OSThread *thread);
-void func_ov123_0206c6b8();                /* empty_func */
-BOOL func_ov123_0206c6b0(void);            /* default_link_is_on */
-void func_ov123_0206939c(void *arg);       /* tcpip */
-void func_ov123_020680e0(void *arg);       /* scavenger */
+void empty_func();                /* empty_func */
+BOOL default_link_is_on(void);            /* default_link_is_on */
+void CPSi_RecvThread(void *arg);       /* tcpip */
+void scavenger(void *arg);       /* scavenger */
 
 static inline void MATH_InitRand32(MATHRandContext32 *context, u64 seed) {
     context->x   = seed;

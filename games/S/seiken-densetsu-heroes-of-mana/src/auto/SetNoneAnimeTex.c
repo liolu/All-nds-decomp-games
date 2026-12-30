@@ -49,7 +49,7 @@ M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);
 M2C_UNK ReadAnaFileOfsSize(s32, void *, s32);
 s32 SearchTexPalMap(u32);
 M2C_UNK SetTexPaletteData(s32, s32, u32, M2C_UNK);
-void *func_0200f948(M2C_UNK, M2C_UNK, s32);
+void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);
 void *getNewPattern(M2C_UNK);
 void *getNewPatternPalette(M2C_UNK, s32);
 
@@ -60,10 +60,10 @@ void SetNoneAnimeTex(Obj *o, s32 a, s32 b) {
     o->pat    = getNewPattern(b);
     o->pal    = getNewPatternPalette(b, a);
     o->count  = o->pat->list->cnt;
-    o->tex    = func_0200f948(0, -1, o->count * 0x14);
+    o->tex    = OS_AllocFromHeap(0, -1, o->count * 0x14);
     o->size   = *o->pat->sz;
     o->palmap = SearchTexPalMap(o->pal->c >> 5);
-    h         = func_0200f948(0, -1, o->size + 0xC);
+    h         = OS_AllocFromHeap(0, -1, o->size + 0xC);
     GX_BeginLoadTex();
     i = 0;
     if (i < o->count) {

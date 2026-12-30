@@ -13,9 +13,9 @@ double __ieee754_pow(double x, double y) {
     double _dmul(double, double);
     double _ddiv(double, double);
     double sqrt(double);
-    double func_0202c724(double);
+    double fabs(double);
     double _f2d(float);
-    double func_0202e14c(double, s32);
+    double scalbn(double, s32);
     s32 hx = (((s32 *) &(x))[1]), hy = (((s32 *) &(y))[1]), ix = hx & 0x7fffffff, iy = hy & 0x7fffffff;
     u32 lx = (((u32 *) &(x))[0]), ly = (((u32 *) &(y))[0]);
     s32 j;
@@ -78,7 +78,7 @@ double __ieee754_pow(double x, double y) {
             return sqrt(x);
         }
     }
-    ax = func_0202c724(x);
+    ax = fabs(x);
     if (lx == 0 && (ix == 0x7ff00000 || ix == 0 || ix == 0x3ff00000)) {
         z = ax;
         if (hy < 0) {
@@ -232,7 +232,7 @@ double __ieee754_pow(double x, double y) {
     j                   = (((s32 *) &(z))[1]);
     j += n << 20;
     if (((s32) j >> 20) <= 0) {
-        z = func_0202e14c(z, n);
+        z = scalbn(z, n);
     } else {
         (((s32 *) &(z))[1]) += n << 20;
     }

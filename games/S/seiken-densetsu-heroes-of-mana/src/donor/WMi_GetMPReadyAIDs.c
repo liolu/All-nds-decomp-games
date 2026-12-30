@@ -9,8 +9,8 @@ typedef signed short int s16;
 typedef signed long s32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -420,7 +420,7 @@ u16 WMi_GetMPReadyAIDs(void) {
     u16 mpReadyAidBitmap;
     OSIntrMode e;
 
-    e = func_02010560();
+    e = OS_DisableInterrupts();
 
     if (wmInitialized != ((void *) 0)) {
         status = wmInitialized->status;
@@ -430,7 +430,7 @@ u16 WMi_GetMPReadyAIDs(void) {
         mpReadyAidBitmap = 0;
     }
 
-    (void) func_02010574(e);
+    (void) OS_RestoreInterrupts(e);
 
     return mpReadyAidBitmap;
 }

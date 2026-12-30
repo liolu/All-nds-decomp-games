@@ -96,9 +96,9 @@ typedef struct NNSiG2dBitReader {
 extern const ObjectSize data_ov123_020d4eac[4][4];
 
 void MIi_CpuClearFast(u32 data, void *dst, u32 size);
-u32 func_ov123_0206b264(NNSiG2dBitReader *reader, int nBits);
-void func_ov123_0206a860(LC_INFO *i);
-u32 func_ov123_0206ac1c(u32 cx, u32 cy, u32 areaWidth, u32 areaHeight, u32 objWidth, u32 objHeight);
+u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, int nBits);
+void LetterChar(LC_INFO *i);
+u32 GetCharIndex1D(u32 cx, u32 cy, u32 areaWidth, u32 areaHeight, u32 objWidth, u32 objHeight);
 
 static inline void NNSi_G2dBitReaderInit(NNSiG2dBitReader *reader, const void *src) {
     reader->availableBits = 0;

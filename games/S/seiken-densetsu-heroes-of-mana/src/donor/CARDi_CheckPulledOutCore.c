@@ -6,16 +6,16 @@ typedef unsigned short u16;
 typedef int s32;
 typedef volatile u32 vu32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern void CARDi_PulledOutCallback(u32 tag, u32 data, BOOL err);
 extern void CARDi_CheckPulledOutCore(u32 id);
 void CARDi_PulledOutCallback(u32 tag, u32 data, BOOL err);
 void CARDi_CheckPulledOutCore(u32 id) {
     vu32 boot_id = *(u32 *) ((*(u16 *) 0x027FFC10 == 0) ? 0x027FF800 : 0x027FFC00);
     if (id != boot_id) {
-        u32 prevIRQState = func_02010560();
+        u32 prevIRQState = OS_DisableInterrupts();
         CARDi_PulledOutCallback(14, 17, 0);
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
 }

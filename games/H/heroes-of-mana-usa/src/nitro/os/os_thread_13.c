@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 
-extern int func_0200fa98(void);
-extern void func_0200faac(int);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int);
 extern void OSi_InsertThreadToList(void *);
 extern void OSi_RescheduleThread(void);
 typedef struct Node {
@@ -26,13 +26,13 @@ int OS_SetThreadPriority(Node *target, int newval) {
 
     prev = 0;
     cur  = OSi_SystemCallbackInSwitchThread.head;
-    intr = func_0200fa98();
+    intr = OS_DisableInterrupts();
     while (cur != 0 && cur != target) {
         prev = cur;
         cur  = cur->next;
     }
     if (cur == 0 || cur == &OSi_IdleThread) {
-        func_0200faac(intr);
+        OS_RestoreInterrupts(intr);
         return 0;
     }
     if (cur->value != newval) {
@@ -45,6 +45,6 @@ int OS_SetThreadPriority(Node *target, int newval) {
         OSi_InsertThreadToList(target);
         OSi_RescheduleThread();
     }
-    func_0200faac(intr);
+    OS_RestoreInterrupts(intr);
     return 1;
 }

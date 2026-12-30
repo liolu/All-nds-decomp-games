@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-void *func_0200f948(u32, s32, s32);
-void func_02010910(void);
+void *OS_AllocFromHeap(u32, s32, s32);
+void OS_Terminate(void);
 
 void *compressPlane(u32 *src, s32 size, s32 *len) {
     s32 nbits = size * 8;
-    u8 *buf   = func_0200f948(0, -1, size);
+    u8 *buf   = OS_AllocFromHeap(0, -1, size);
     u8 *p;
     s32 i;
     s32 run;
@@ -35,7 +35,7 @@ void *compressPlane(u32 *src, s32 size, s32 *len) {
                 (*len)++;
             }
             if (*len >= size - 1) {
-                func_02010910();
+                OS_Terminate();
             }
         }
     }

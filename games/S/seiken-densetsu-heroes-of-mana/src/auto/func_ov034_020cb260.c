@@ -1,6 +1,0 @@
-void EndScriptRoutine(void);
-void func_ov034_020cb260(void) {
-    for (;;) {
-        EndScriptRoutine();
-    }
-}

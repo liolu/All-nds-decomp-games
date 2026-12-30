@@ -21,9 +21,9 @@ typedef struct {
     u8 d[20];
 } Digest;
 extern u32 FSi_GetOverlayBinarySize(Ovl *);
-extern s32 func_02014d98(Digest *digest, u8 *addr, u32 size);
+extern s32 FSi_CompareDigest(Digest *digest, u8 *addr, u32 size);
 extern void MI_CpuFill8(u8 *addr, s32 v, u32 size);
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 extern void MIi_UncompressBackward(u8 *);
 extern void DC_FlushRange(u8 *, u32);
 extern Digest data_0203850c[];
@@ -34,12 +34,12 @@ void FS_StartOverlay(Ovl *p) {
         s32 ret = 0;
         if (p->flag & 2) {
             if (p->id < (u32) (data_0203850c_end - data_0203850c)) {
-                ret = func_02014d98(&data_0203850c[p->id], p->ram_address, size);
+                ret = FSi_CompareDigest(&data_0203850c[p->id], p->ram_address, size);
             }
         }
         if (ret == 0) {
             MI_CpuFill8(p->ram_address, 0, size);
-            func_02010910();
+            OS_Terminate();
             return;
         }
     }

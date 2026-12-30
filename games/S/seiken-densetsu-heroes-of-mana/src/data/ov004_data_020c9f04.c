@@ -1,35 +1,36 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b654c[];
-extern u8 func_ov004_020c0d74[];
-extern u8 func_ov004_020c0d80[];
-extern u8 func_ov004_020c0dbc[];
-extern u8 func_ov004_020c0e6c[];
-extern u8 func_ov004_020c0e70[];
-extern u8 func_ov004_020c0e98[];
-extern u8 func_ov004_020c0eac[];
-extern u8 func_ov004_020c0ec0[];
-extern u8 func_ov004_020c0edc[];
-extern u8 func_ov004_020c0fe0[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 ObjMotionEventData_TouchStatic[];
+extern u8 ObjMotionEventData_CreateEvent[];
+extern u8 ObjMotionEventData_Load[];
+extern u8 AxisSource_Destruct[];
+extern u8 AxisSource_Load[];
+extern u8 AxisSource_DeleteDtor[];
+extern u8 ObjMotionEventData_Destruct[];
+extern u8 ObjMotionEventData_DeleteDtor[];
+extern u8 ObjMotionEventDataClass_CreateInstance[];
+extern u8 ObjMotionEventDataClass_GetName[];
 
-u32 data_ov004_020c9f04[4] = {(u32) &func_ov004_020c0fe0, (u32) &func_ov004_020c0edc, 0x00000000, 0x00000000};
-u32 data_ov004_020c9f14[8] = {(u32) &func_ov004_020c0e6c,
-                              (u32) &func_ov004_020c0e98,
-                              (u32) &func_ov004_020b654c,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c0e70,
+u32 data_ov004_020c9f04[4] = {(u32) &ObjMotionEventDataClass_GetName, (u32) &ObjMotionEventDataClass_CreateInstance,
+                              0x00000000, 0x00000000};
+u32 data_ov004_020c9f14[8] = {(u32) &AxisSource_Destruct,
+                              (u32) &AxisSource_DeleteDtor,
+                              (u32) &SharedPtrCtrl_GetZero,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &AxisSource_Load,
                               0x00000000,
                               0x00000000};
-u32 data_ov004_020c9f34[9] = {(u32) &func_ov004_020c0eac,
-                              (u32) &func_ov004_020c0ec0,
-                              (u32) &func_ov004_020c0d74,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c0dbc,
-                              (u32) &func_ov004_020c0d80,
+u32 data_ov004_020c9f34[9] = {(u32) &ObjMotionEventData_Destruct,
+                              (u32) &ObjMotionEventData_DeleteDtor,
+                              (u32) &ObjMotionEventData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &ObjMotionEventData_Load,
+                              (u32) &ObjMotionEventData_CreateEvent,
                               0x00000000,
                               0x00000000};

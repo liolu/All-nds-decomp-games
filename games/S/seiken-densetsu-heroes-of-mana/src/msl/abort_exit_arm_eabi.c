@@ -2,14 +2,14 @@
 #include "m2c.h"
 
 void exit(M2C_UNK);
-void func_02027374(M2C_UNK);
+void raise(M2C_UNK);
 extern M2C_UNK __console_exit;
 M2C_UNK __exit(M2C_UNK);
 
 M2C_UNK __destroy_global_chain();
 
 void abort(void) {
-    func_02027374(1);
+    raise(1);
     M2C_FIELD(&__console_exit, s32 *, 0xC) = 1;
     exit(1);
 }

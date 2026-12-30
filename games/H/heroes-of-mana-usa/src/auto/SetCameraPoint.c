@@ -25,8 +25,8 @@ extern u8 data_02030644[];
 extern s32 FX_Atan2Idx(s32, s32);
 extern s32 FX_Sqrt(s32);
 extern void MTX_MultVec33(void *, void *, void *);
-extern void func_020085a4(void *, s32, s32);
-extern void func_020085c0(void *, s32, s32);
+extern void MTX_RotX33_(void *, s32, s32);
+extern void MTX_RotY33_(void *, s32, s32);
 
 void SetCameraPoint(void) {
     s32 v[3];
@@ -56,14 +56,14 @@ void SetCameraPoint(void) {
         s32 q = -c->pitch;
         s32 i;
         i = ((u16) ((q << 16) / 1200) >> 4) * 2;
-        func_020085a4(m, *(s16 *) (data_02030644 + i * 2), *(s16 *) (data_02030644 + (i + 1) * 2));
+        MTX_RotX33_(m, *(s16 *) (data_02030644 + i * 2), *(s16 *) (data_02030644 + (i + 1) * 2));
         v[0] = 0;
         v[1] = (data_ov000_02051548->dist * 0x84000) / 1000;
         v[2] = 0;
         MTX_MultVec33(v, m, o);
         q = -data_ov000_02051548->ang;
         i = ((u16) ((q << 16) / 1200) >> 4) * 2;
-        func_020085c0(m, *(s16 *) (data_02030644 + i * 2), *(s16 *) (data_02030644 + (i + 1) * 2));
+        MTX_RotY33_(m, *(s16 *) (data_02030644 + i * 2), *(s16 *) (data_02030644 + (i + 1) * 2));
         MTX_MultVec33(o, m, data_ov000_02051548->p);
         data_ov000_02051548->p[0] += data_ov000_02051548->t[0];
         data_ov000_02051548->p[1] += data_ov000_02051548->t[1];

@@ -1,63 +1,64 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c8634[];
-extern u8 func_ov004_020c8640[];
-extern u8 func_ov004_020c8684[];
-extern u8 func_ov004_020c86b0[];
-extern u8 func_ov004_020c86c4[];
-extern u8 func_ov004_020c86e0[];
-extern u8 func_ov004_020c870c[];
-extern u8 func_ov004_020c8724[];
-extern u8 func_ov004_020c877c[];
-extern u8 func_ov004_020c8790[];
-extern u8 func_ov004_020c87ac[];
-extern u8 func_ov004_020c87d0[];
-extern u8 func_ov004_020c881c[];
-extern u8 func_ov004_020c8820[];
-extern u8 func_ov004_020c8840[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 WaitEventData_TouchStatic[];
+extern u8 WaitEventData_CreateEvent[];
+extern u8 WaitEventData_Load[];
+extern u8 WaitEventData_Destruct[];
+extern u8 WaitEventData_DeleteDtor[];
+extern u8 WaitEventDataClass_CreateInstance[];
+extern u8 WaitEventDataClass_GetName[];
+extern u8 SoundEvent_TouchStatic[];
+extern u8 SoundEvent_Destruct[];
+extern u8 SoundEvent_DeleteDtor[];
+extern u8 SoundEvent_IsFinished[];
+extern u8 SoundEvent_Update[];
+extern u8 SoundEvent_Draw[];
+extern u8 SoundEventClass_CreateInstance[];
+extern u8 SoundEventClass_GetName[];
 
-u32 data_ov004_020cf464[4]  = {(u32) &func_ov004_020c870c, (u32) &func_ov004_020c86e0, 0x00000000, 0x00000000};
-u32 data_ov004_020cf474[9]  = {(u32) &func_ov004_020c86b0,
-                               (u32) &func_ov004_020c86c4,
-                               (u32) &func_ov004_020c8634,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c8684,
-                               (u32) &func_ov004_020c8640,
+u32 data_ov004_020cf464[4]  = {(u32) &WaitEventDataClass_GetName, (u32) &WaitEventDataClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020cf474[9]  = {(u32) &WaitEventData_Destruct,
+                               (u32) &WaitEventData_DeleteDtor,
+                               (u32) &WaitEventData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &WaitEventData_Load,
+                               (u32) &WaitEventData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf498[11] = {(u32) &func_ov004_020c8840,
-                               (u32) &func_ov004_020c8820,
+u32 data_ov004_020cf498[11] = {(u32) &SoundEventClass_GetName,
+                               (u32) &SoundEventClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf4c4[14] = {(u32) &func_ov004_020c877c,
-                               (u32) &func_ov004_020c8790,
-                               (u32) &func_ov004_020c8724,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c87ac,
-                               (u32) &func_ov004_020c87d0,
-                               (u32) &func_ov004_020c881c,
+u32 data_ov004_020cf4c4[14] = {(u32) &SoundEvent_Destruct,
+                               (u32) &SoundEvent_DeleteDtor,
+                               (u32) &SoundEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &SoundEvent_IsFinished,
+                               (u32) &SoundEvent_Update,
+                               (u32) &SoundEvent_Draw,
                                0x00000000,
                                0x00000000};

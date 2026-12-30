@@ -50,8 +50,8 @@ void MTX_MultVec33(void *, void *, void *);
 void Ring_SoundEffect(s32);
 void SetOneHitMarkWork(s32, void *, s32);
 void SetTrsDataForEtc(void *, s32);
-void func_020084e8(void *, s32, s32);
-void func_02008504(void *, s32, s32);
+void MTX_RotX33_(void *, s32, s32);
+void MTX_RotY33_(void *, s32, s32);
 extern s16 data_02032b88;
 extern Glob *data_ov000_0204d468;
 extern u16 data_ov003_020a3ad4[];
@@ -93,11 +93,11 @@ void PutOneHITmark(Obj *o, s32 idx, s32 flag) {
         }
         i = (u16) ((-data_ov000_0204d468->rotA << 16) / 1200) >> 4;
         i *= 2;
-        func_020084e8(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
+        MTX_RotX33_(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
         MTX_MultVec33(v, m, tmp);
         i = (u16) ((-data_ov000_0204d468->rotB << 16) / 1200) >> 4;
         i *= 2;
-        func_02008504(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
+        MTX_RotY33_(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
         MTX_MultVec33(tmp, m, v);
         out[0] = o->x + v[0];
         out[1] = v[1] + (o->y + o->w);

@@ -12,14 +12,14 @@ typedef struct {
     s32 w190;
 } Snd;
 extern Snd data_ov003_020b1220;
-void func_02010910(void);
+void OS_Terminate(void);
 void OS_FreeToHeap(s32, s32, void *);
 void SendOnePack(void);
 
 void OkSend(s32 arg0) {
     s32 n;
     if (arg0 == 0) {
-        func_02010910();
+        OS_Terminate();
     }
     n = data_ov003_020b1220.w190;
     if (n == 0) {

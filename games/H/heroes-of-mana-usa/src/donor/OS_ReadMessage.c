@@ -89,15 +89,15 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_0200fa98(void);
-extern OSIntrMode func_0200faac(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 #pragma thumb off
 BOOL OS_ReadMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
-    OSIntrMode enabled = func_0200fa98();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     while (mq->usedCount == 0) {
         if (!(flags & 1)) {
-            (void) func_0200faac(enabled);
+            (void) OS_RestoreInterrupts(enabled);
             return 0;
         } else {
             OS_SleepThread(&mq->queueReceive);
@@ -108,6 +108,6 @@ BOOL OS_ReadMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
         *msg = mq->msgArray[mq->firstIndex];
     }
 
-    (void) func_0200faac(enabled);
+    (void) OS_RestoreInterrupts(enabled);
     return 1;
 }

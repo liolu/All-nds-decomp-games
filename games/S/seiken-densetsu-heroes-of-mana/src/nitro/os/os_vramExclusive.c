@@ -3,8 +3,8 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern u32 OSi_vramExclusive;
 extern u16 OSi_vramLockId[9];
 u32 OsCountZeroBits(register u32 value);
@@ -13,7 +13,7 @@ u32 OsCountZeroBits(register u32 value);
  * reused by tools/donor_match.py */
 void OSi_UnlockVram(u32 bank, u16 lockID) {
     u32 mask;
-    u32 enabled = func_02010560();
+    u32 enabled = OS_DisableInterrupts();
 
     mask = bank & OSi_vramExclusive & 0x1ff;
 
@@ -28,5 +28,5 @@ void OSi_UnlockVram(u32 bank, u16 lockID) {
             OSi_vramExclusive &= ~(1 << i);
         }
     }
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
 }

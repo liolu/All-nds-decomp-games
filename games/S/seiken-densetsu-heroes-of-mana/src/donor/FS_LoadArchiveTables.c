@@ -741,16 +741,16 @@ typedef struct FSFile {
 } FSFile;
 extern void FS_Init(u32 default_dma_no);
 extern BOOL FS_IsAvailable(void);
-extern void func_02014788(FSFile *p_file);
+extern void FS_InitFile(FSFile *p_file);
 extern int FSi_ReadFileCore(FSFile *p_file, void *dst, s32 len, BOOL async);
 extern BOOL FS_ConvertPathToFileID(FSFileID *p_file_id, const char *path);
 extern BOOL FS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 image_bottom, u32 file_index);
 extern BOOL FS_OpenFileFast(FSFile *p_file, FSFileID file_id);
 extern BOOL FS_OpenFile(FSFile *p_file, const char *path);
-extern BOOL func_020143f0(FSFile *p_file);
+extern BOOL FS_CloseFile(FSFile *p_file);
 extern BOOL FS_WaitAsync(FSFile *p_file);
 extern int FS_ReadFileAsync(FSFile *p_file, void *dst, s32 len);
-extern int func_020142b4(FSFile *p_file, void *dst, s32 len);
+extern int FS_ReadFile(FSFile *p_file, void *dst, s32 len);
 extern BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin);
 extern BOOL FS_ChangeDir(const char *path);
 static inline u32 const FS_GetFileImageTop(volatile const FSFile *p_file) {
@@ -1090,20 +1090,20 @@ u32 FS_LoadArchiveTables(FSArchive *p_arc, void *p_mem, u32 max_size) {
     if (total_size <= max_size) {
         u8 *p_cache = (u8 *) (((u32) ((u32) p_mem) + ((32) - 1)) & ~((32) - 1));
         FSFile tmp;
-        func_02014788(&tmp);
+        FS_InitFile(&tmp);
         if (FS_OpenFileDirect(&tmp, p_arc, p_arc->fat, p_arc->fat + p_arc->fat_size, (u32) ~0)) {
-            if (func_020142b4(&tmp, p_cache, (s32) p_arc->fat_size) < 0) {
+            if (FS_ReadFile(&tmp, p_cache, (s32) p_arc->fat_size) < 0) {
                 MI_CpuFill8(p_cache, 0x00, p_arc->fat_size);
             }
-            (void) func_020143f0(&tmp);
+            (void) FS_CloseFile(&tmp);
         }
         p_arc->fat = (u32) p_cache;
         p_cache += p_arc->fat_size;
         if (FS_OpenFileDirect(&tmp, p_arc, p_arc->fnt, p_arc->fnt + p_arc->fnt_size, (u32) ~0)) {
-            if (func_020142b4(&tmp, p_cache, (s32) p_arc->fnt_size) < 0) {
+            if (FS_ReadFile(&tmp, p_cache, (s32) p_arc->fnt_size) < 0) {
                 MI_CpuFill8(p_cache, 0x00, p_arc->fnt_size);
             }
-            (void) func_020143f0(&tmp);
+            (void) FS_CloseFile(&tmp);
         }
         p_arc->fnt        = (u32) p_cache;
         p_arc->load_mem   = p_mem;

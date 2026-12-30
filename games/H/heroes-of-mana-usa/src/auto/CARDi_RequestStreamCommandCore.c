@@ -6,11 +6,11 @@ M2C_UNK OS_WakeupThreadDirect(void *);                      /* extern */
 M2C_UNK DC_InvalidateRange(void *, u32);                 /* extern */
 M2C_UNK DC_FlushRange(void *, u32);                 /* extern */
 M2C_UNK DC_WaitWriteBufferEmpty();                            /* extern */
-s32 func_0200fa98();                                /* extern */
-M2C_UNK func_0200faac(s32);                         /* extern */
+s32 OS_DisableInterrupts();                                /* extern */
+M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
 M2C_UNK MI_CpuCopy8(void *, void *, u32);         /* extern */
 u32 CARD_GetBackupSectorSize();                                /* extern */
-s32 func_02017f90(void *, s32, s32);                /* extern */
+s32 CARDi_Request(void *, s32, s32);                /* extern */
 
 void CARDi_RequestStreamCommandCore(void *arg0) {
     s32 temp_r4_2;
@@ -64,9 +64,9 @@ loop_3:
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = (void *) M2C_FIELD(arg0, void **, 0x20);
                 break;
         }
-        if (func_02017f90(arg0, temp_r7, temp_r10) != 0) {
+        if (CARDi_Request(arg0, temp_r7, temp_r10) != 0) {
             if (temp_r4 == 2) {
-                if (func_02017f90(arg0, 9, 1) != 0) {
+                if (CARDi_Request(arg0, 9, 1) != 0) {
                     goto block_23;
                 }
             } else {
@@ -86,13 +86,13 @@ loop_3:
     }
     temp_r6_2                              = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x38);
     temp_r5                                = M2C_FIELD(arg0, volatile s32 *, 0x3C);
-    temp_r4_2                              = func_0200fa98();
+    temp_r4_2                              = OS_DisableInterrupts();
     M2C_FIELD(arg0, volatile s32 *, 0x114) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x114) & ~0x4C);
     OS_WakeupThread(arg0 + 0x10C);
     if (M2C_FIELD(arg0, volatile s32 *, 0x114) & 0x10) {
         OS_WakeupThreadDirect(arg0 + 0x44);
     }
-    func_0200faac(temp_r4_2);
+    OS_RestoreInterrupts(temp_r4_2);
     if (temp_r6_2 == NULL) {
         return;
     }

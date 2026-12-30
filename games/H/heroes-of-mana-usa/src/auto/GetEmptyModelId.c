@@ -13,13 +13,13 @@ typedef struct {
     Node *head;
 } Ctx;
 extern Ctx *data_ov000_02051548;
-extern u8 *func_0200ed38(u32, s32, s32);
+extern u8 *OS_AllocFromHeap(u32, s32, s32);
 extern void MIi_CpuClear16(s16, void *, s32);
 extern void OS_FreeToHeap(u32, s32, void *);
 
 s32 GetEmptyModelId(void) {
     Node *n = data_ov000_02051548->head;
-    u8 *buf = func_0200ed38(0, -1, 0x100);
+    u8 *buf = OS_AllocFromHeap(0, -1, 0x100);
     s32 i;
     MIi_CpuClear16(0, buf, 0x100);
     for (; n != 0; n = n->next) {

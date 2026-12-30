@@ -14,7 +14,7 @@ extern void MIi_CpuCopy16(void *, void *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern s32 SearchCanUseVramNo(u16, u16);
 extern s32 SetGageKazuOne(s32, u8 *);
-extern u8 *func_0200f948(s32, s32, s32);
+extern u8 *OS_AllocFromHeap(s32, s32, s32);
 extern Obj *SetNoAnimeObject(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *data_ov000_0204d46c;
 extern u8 data_ov003_020a1220[];
@@ -35,7 +35,7 @@ Obj *SetKazuByObj(s32 val, s32 x, s32 y, s32 kind, u32 flags, s32 a5, s32 bank, 
     s32 v5;
     Obj *o;
 
-    p   = func_0200f948(0, -1, 10);
+    p   = OS_AllocFromHeap(0, -1, 10);
     big = flags & 0xF;
     f   = 1;
     if (flags & 0xF0) {

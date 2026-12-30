@@ -23,7 +23,7 @@ enum {
 
 static inline int StartChildMultiplayer(MbChild *c) {
     u16 frequency = c->continuous == 0 ? MB_F1 : MB_F0;
-    return func_0201ba58(MBi_ChildCallback, c->mpbuf, c->recvSize, c->sendBuffer, c->sendSize, frequency, 0, 0, 0, 1, 1);
+    return WM_StartMPEx(MBi_ChildCallback, c->mpbuf, c->recvSize, c->sendBuffer, c->sendSize, frequency, 0, 0, 0, 1, 1);
 }
 
 static inline void PublishScan(MbChild *c, MbScanEvent *scan) {
@@ -100,7 +100,7 @@ void MBi_ChildCallback(void *argument) {
                     PublishScan(c, scan);
                     c->notify(4, e);
                     if (c->scanning) {
-                        if (c->changing && !func_02021b08((MbScanParam *) &data_0203d980)) {
+                        if (c->changing && !changeScanChannel((MbScanParam *) &data_0203d980)) {
                             MBi_CommEnd();
                         }
                         MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &data_0203d980));
@@ -109,7 +109,7 @@ void MBi_ChildCallback(void *argument) {
                 case 4:
                     c->notify(5, e);
                     if (c->scanning) {
-                        if (c->changing && !func_02021b08((MbScanParam *) &data_0203d980)) {
+                        if (c->changing && !changeScanChannel((MbScanParam *) &data_0203d980)) {
                             MBi_CommEnd();
                         }
                         MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &data_0203d980));
@@ -215,7 +215,7 @@ void MBi_ChildCallback(void *argument) {
         case 128:
             switch (e->reason) {
                 case 22:
-                    func_02010910();
+                    OS_Terminate();
                     return;
                 case 23:
                     return;

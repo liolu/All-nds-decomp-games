@@ -14,7 +14,7 @@ void WH_SetError(s32);
 u16 WM_GetAllowedChannel(void);
 u16 WM_GetDispersionScanPeriod(void);
 s32 WM_StartScan(void *, void *);
-void func_02010910(void);
+void OS_Terminate(void);
 extern u8 WH_StateOutStartScan;
 extern W data_ov003_020b22e0;
 extern u8 data_ov003_020b2360;
@@ -23,7 +23,7 @@ extern u8 data_ov003_020b23c0;
 s32 WH_StateInStartScan(void) {
     s32 r;
     s32 ch;
-    (void) (data_ov003_020b22e0.f10 == 2 || (func_02010910(), 0));
+    (void) (data_ov003_020b22e0.f10 == 2 || (OS_Terminate(), 0));
     ch = WM_GetAllowedChannel();
     if (ch == 0x8000) {
         WH_SetError(3);

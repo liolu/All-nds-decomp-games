@@ -31,7 +31,7 @@ typedef struct B5 {
 } B5;
 extern const B5 data_02037edc, data_02037ee4, data_02037ef4, data_02037efc;
 extern const B4 data_02037eec, data_02037ef0, data_02037f04, data_02037f08;
-extern void func_0202d968(DecForm *, double, DecDigits *);
+extern void __num2dec(DecForm *, double, DecDigits *);
 extern void round_decimal(DecDigits *, int);
 char *float2str(double x, char *end, FmtSpec spec) {
     int sign;
@@ -55,7 +55,7 @@ char *float2str(double x, char *end, FmtSpec spec) {
     }
     f.mode    = 0;
     f.ndigits = 32;
-    func_0202d968(&f, x, &d);
+    __num2dec(&f, x, &d);
     q = d.text + d.len;
     while (d.len > 1 && *--q == '0') {
         d.len--;

@@ -24,9 +24,9 @@ extern Gd *data_ov000_02051548;
 extern int data_ov003_020ad070[];
 extern void ReleaseSenarioScript(void);
 extern void MIi_CpuClear16(int, int, int);
-extern int func_0200d998(void);
+extern int OS_IsThreadAvailable(void);
 extern void OS_InitThread(void);
-extern void func_02000f44(int);
+extern void Sys_LoadOverlayByIndex(int);
 extern void OS_CreateThread(void *, int, int, int, int, int);
 
 void SetUpSenarioScript(int n) {
@@ -38,10 +38,10 @@ void SetUpSenarioScript(int n) {
         data_ov000_02051548->s38   = n;
         data_ov000_02051548->w758  = data_ov000_02051548->w75c;
         MIi_CpuClear16(0, data_ov000_02051548->w758, 0x1400);
-        if (func_0200d998() != 1) {
+        if (OS_IsThreadAvailable() != 1) {
             OS_InitThread();
         }
-        func_02000f44(n + 0x16);
+        Sys_LoadOverlayByIndex(n + 0x16);
         OS_CreateThread(data_ov000_02051548->thr, data_ov003_020ad070[n], 0x7B, data_ov000_02051548->w758 + 0x1400, 0x1400,
                         10);
         data_ov000_02051548->wc8_f = 0;

@@ -108,8 +108,8 @@ static inline u32 OS_GetThreadId(OSThread *thread) {
     return thread->id;
 }
 extern u32 OS_EnableIRQ(void);
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern u32 OS_EnableFIQ(void);
 extern u32 OS_DisableFIQ(void);
 extern u32 OS_RestoreFIQ(u32 fiq_flag);
@@ -208,103 +208,53 @@ extern UnkCardRom data_0210c5a0;
 extern BOOL data_0210bee0;
 extern void OS_Terminate(void);
 extern u32 OS_GetLockID(void);
-extern void func_02000b6c(const char *marker);
-extern void func_020787c4(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-extern void func_02078af4(OSThread *thread, u32 prio);
-extern void func_0207a180(u32 tag, void (*callback)(u32 tag, u32 data, BOOL err));
-extern BOOL func_0207a1cc(u32 tag, BOOL arm7);
 extern s32 PXI_SendWordByFifo(u32 tag, u32 data, BOOL err);
-extern void func_0207a074(void);
-extern s32 func_020779a4(u16 lockId);
-extern s32 func_020779c0(u16 lockId);
-extern void func_020673ec(u32 dma);
-extern u32 func_020798c0(void);
-extern void func_02067d60(u32 dma, const void *src, void *dst, u32 size);
-extern void func_02077480(u32 mask, void (*handler)(void));
-extern u32 func_02077650(u32 mask);
-extern u32 func_02077680(u32 mask);
-extern u32 func_020776b0(u32 mask);
 extern void WaitByLoop(s32 count);
-extern u32 func_0207bd04(void);
 static inline void CARDi_WaitAndLock(UnkCardCommon *p, UnkCardCallback callback, void *arg) {
-    u32 prevIRQState = func_02010560();
+    u32 prevIRQState = OS_DisableInterrupts();
     while (p->unk_114 & 4) {
         OS_SleepThread(&p->unk_10c);
     }
     p->unk_114 |= 4;
     p->unk_038 = callback;
     p->unk_03c = arg;
-    func_02010574(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
 }
 static inline void CARDi_EndTask(UnkCardCommon *p) {
     const UnkCardCallback callback = p->unk_038;
     void *const arg                = p->unk_03c;
     {
-        u32 prevIRQState = func_02010560();
+        u32 prevIRQState = OS_DisableInterrupts();
         p->unk_114 &= ~0x4C;
         OS_UnpauseThread(&p->unk_10c);
         if (p->unk_114 & 0x10) {
             OS_WakeupThreadDirect(&p->unk_044);
         }
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
     if (callback != 0) {
         callback(arg);
     }
 }
-extern void func_0205d3bc(UnkCardTask task);
-extern void func_0205d3f8(u16 lockId, u32 target);
-extern void func_0205d47c(u16 lockId, u32 target);
-extern void func_0205d508(void);
-extern BOOL func_0205d60c(void);
-extern void func_0205d61c(void);
-extern void func_0205d634(BOOL enable);
-extern BOOL func_0205d644(void);
-extern BOOL func_0205d690(void);
-extern u32 func_0205d6ac(void);
 extern void CARD_LockRom(u16 lockId);
 extern void CARD_UnlockRom(u16 lockId);
-extern void func_0205d6f8(u16 lockId);
-extern void func_0205d708(u16 lockId);
-extern void func_0205d718(u32 type);
-extern void func_0205d9a0(UnkCardCommon *common);
-extern BOOL func_0205db78(u32 src, u32 dst, u32 len, UnkCardCallback callback, void *arg, BOOL async, u32 req, u32 retry,
-                          u32 mode);
-extern u32 func_0205dc60(void);
-extern BOOL func_0205dc74(u32 type);
-extern BOOL func_0205ddac(void);
-extern BOOL func_0205ddb8(UnkCardRom *rom);
-extern void func_0205de44(u32 hi, u32 lo);
-extern void func_0205dea4(void);
-extern void func_0205def8(void);
-extern BOOL func_0205dfc8(UnkCardRom *rom);
-extern void func_0205e12c(UnkCardRom *rom);
-extern u32 func_0205e214(void);
-extern void func_0205e270(UnkCardCommon *common);
 extern void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, UnkCardCallback callback, void *arg, BOOL async);
 extern void CARD_Init(void);
-extern BOOL func_0205e464(void);
-extern void *func_0205e470(void);
 extern void func_0205e47c(u32 tag, u32 data, BOOL err);
 extern void CARDi_TaskThread(void *arg);
 extern BOOL func_0205e508(UnkCardCommon *common, u32 req, s32 retry);
-extern void func_0205e65c(void);
-extern void func_0205e688(u32 tag, u32 data, BOOL err);
 extern BOOL CARD_IsPulledOut(void);
-extern void func_0205e6ec(void);
-extern void func_0205e778(u32 id);
-extern void func_0205e7d8(u32 data, s32 wait);
 void func_0205e47c(u32 tag, u32 data, BOOL err);
 void CARDi_TaskThread(void *arg) {
     UnkCardCommon *const p = &cardi_common;
 
     for (;;) {
-        u32 prevIRQState = func_02010560();
+        u32 prevIRQState = OS_DisableInterrupts();
         while (!(p->unk_114 & 8)) {
             p->unk_104 = &p->unk_044;
             OS_SleepThread(0);
         }
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
         p->unk_040(p);
     }
 }

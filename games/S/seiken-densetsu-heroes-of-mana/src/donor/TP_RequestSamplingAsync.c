@@ -7,8 +7,8 @@ typedef signed long s32;
 typedef volatile u16 vu16;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef enum {
     PXI_FIFO_TAG_EX = 0,
     PXI_FIFO_TAG_USER_0,
@@ -30,7 +30,7 @@ typedef enum {
     PXI_FIFO_TAG_CTRDG_PHI,
     PXI_MAX_FIFO_TAG = 32
 } PXIFifoTag;
-extern int func_02012788(int fifotag, u32 data, BOOL err);
+extern int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 typedef enum {
     TP_REQUEST_COMMAND_SAMPLING      = 0x0,
     TP_REQUEST_COMMAND_AUTO_ON       = 0x1,
@@ -82,7 +82,7 @@ extern struct {
     vu16 command_flg;
 } data_0203c414;
 static inline BOOL TPi_SamplingNow(void) {
-    if (0 > func_02012788(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | 0x01000000 | (0 << 16) | (0x0000 << 8), 0)) {
+    if (0 > PXI_SendWordByFifo(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | 0x01000000 | (0 << 16) | (0x0000 << 8), 0)) {
         return 0;
     }
 
@@ -100,11 +100,11 @@ void TP_RequestSamplingAsync(void) {
 
     ((void) 0);
 
-    enabled = func_02010560();
+    enabled = OS_DisableInterrupts();
 
     if (TPi_SamplingNow() == 0) {
 
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         TPi_ErrorAtPxi(TP_REQUEST_COMMAND_SAMPLING);
         return;
     }
@@ -112,5 +112,5 @@ void TP_RequestSamplingAsync(void) {
     data_0203c414.command_flg |= TP_REQUEST_COMMAND_FLAG_SAMPLING;
     data_0203c414.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SAMPLING;
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 }

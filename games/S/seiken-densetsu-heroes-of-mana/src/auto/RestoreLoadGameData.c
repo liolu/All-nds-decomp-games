@@ -204,14 +204,14 @@ extern Data *data_02038538;
 extern Data8c *data_02038588;
 
 void ReleaseSenarioScript(void);
-void func_020018b8(void);
-void func_0200109c(s32);
-void func_0200273c(Unit *, s32);
+void Kuni_InitAllNations(void);
+void File_LoadUnitParamTables(s32);
+void Units_RecalcEquipStats(Unit *, s32);
 void ReleaseRetryData(void);
 void MIi_CpuClear16(u16, void *, u32);
 void MIi_CpuCopy16(const void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
-void *func_0200f948(s32, s32, u32);
+void *OS_AllocFromHeap(s32, s32, u32);
 
 void RestoreLoadGameData(SaveHead *s) {
     /* DECL-BEGIN */
@@ -229,7 +229,7 @@ void RestoreLoadGameData(SaveHead *s) {
     /* DECL-END */
 
     ReleaseSenarioScript();
-    func_020018b8();
+    Kuni_InitAllNations();
     data_ov000_0204d468->w1a0    = s->w0;
     data_ov000_0204d468->f14_21  = s->f4_0;
     data_ov000_0204d468->f8_11   = s->fc_2;
@@ -252,7 +252,7 @@ void RestoreLoadGameData(SaveHead *s) {
     data_ov000_0204d468->s774    = s->w38;
     s->w48                       = 0;
     MIi_CpuCopy16(s->a4c, &data_ov000_0204d468->s34, 0xcc);
-    func_0200109c(data_ov000_0204d468->s34.bd8_18 == 1);
+    File_LoadUnitParamTables(data_ov000_0204d468->s34.bd8_18 == 1);
 
     blk = s->blocks;
     su  = (SaveUnit *) ((u8 *) blk + ((s->f4_10 * sizeof(SaveBlock) + 3) & ~3));
@@ -301,7 +301,7 @@ void RestoreLoadGameData(SaveHead *s) {
         for (j = 0; j < 2; j++) {
             u->h14[j] = su->h28[j];
         }
-        func_0200273c(u, 0);
+        Units_RecalcEquipStats(u, 0);
         su++;
         u++;
     }
@@ -311,7 +311,7 @@ void RestoreLoadGameData(SaveHead *s) {
         OS_FreeToHeap(0, -1, data_ov000_0204d468->p680);
         data_ov000_0204d468->p680 = NULL;
     }
-    data_ov000_0204d468->p680 = func_0200f948(0, -1, sz);
+    data_ov000_0204d468->p680 = OS_AllocFromHeap(0, -1, sz);
     MIi_CpuCopy16(p, data_ov000_0204d468->p680, sz);
     p += sz;
     sz = (*(s32 *) p + 3) & ~3;
@@ -319,14 +319,14 @@ void RestoreLoadGameData(SaveHead *s) {
         OS_FreeToHeap(0, -1, data_ov000_0204d468->p684);
         data_ov000_0204d468->p684 = NULL;
     }
-    data_ov000_0204d468->p684 = func_0200f948(0, -1, sz);
+    data_ov000_0204d468->p684 = OS_AllocFromHeap(0, -1, sz);
     MIi_CpuCopy16(p, data_ov000_0204d468->p684, sz);
     p += sz;
 
     q    = (SaveNode *) p;
     link = &data_ov000_0204d468->p1ac;
     for (m = 0; m < s->f4_24; m++) {
-        *link = func_0200f948(0, -1, sizeof(Node));
+        *link = OS_AllocFromHeap(0, -1, sizeof(Node));
         MIi_CpuClear16(0, *link, sizeof(Node));
         (*link)->f14 = q->f14;
         (*link)->h0  = q->h0;
@@ -340,7 +340,7 @@ void RestoreLoadGameData(SaveHead *s) {
     MIi_CpuCopy16(p + 0x113c, data_02038538->buf30, 0x14);
     ReleaseRetryData();
     if (data_ov000_0204d468->s774 != 0) {
-        data_ov000_0204d468->p770 = func_0200f948(0, -1, data_ov000_0204d468->s774);
+        data_ov000_0204d468->p770 = OS_AllocFromHeap(0, -1, data_ov000_0204d468->s774);
         MIi_CpuClear16(0, data_ov000_0204d468->p770, data_ov000_0204d468->s774);
         MIi_CpuCopy16(p + 0x1150, data_ov000_0204d468->p770, data_ov000_0204d468->s774);
     }

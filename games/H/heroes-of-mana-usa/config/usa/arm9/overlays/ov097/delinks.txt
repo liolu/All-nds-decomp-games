@@ -2,18 +2,18 @@
     .ctor       start:0x020d1114 end:0x020d1114 kind:rodata align:4
     .bss        start:0x020d1120 end:0x020d1120 kind:bss align:32
 
-src/auto/func_ov097_020d0310.c:
+src/auto/Scenario92_ShowWinOrLose.c:
     complete
     .text       start:0x020d0310 end:0x020d0360
 
-src/auto/func_ov097_020d0140.c:
+src/auto/Scenario92_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d0298
 
-src/auto/func_ov097_020d0298.c:
+src/auto/Scenario92_SumEnemyHp.c:
     complete
     .text       start:0x020d0298 end:0x020d0310
 
-src/auto/func_ov097_020d0360.c:
+src/auto/Scenario92_Main.c:
     complete
     .text       start:0x020d0360 end:0x020d1114

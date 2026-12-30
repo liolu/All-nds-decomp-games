@@ -3,7 +3,7 @@
 #include "m2c.h"
 
 extern void MIi_CpuClear16(s32, u16 *, s32);
-extern u16 *func_0200ed38(s32, s32, s32);
+extern u16 *OS_AllocFromHeap(s32, s32, s32);
 extern u16 data_ov000_02050ae0[];
 
 u16 *ChgNumIPLtoUseFont(u16 *src, u16 *end, s32 *outLen) {
@@ -27,7 +27,7 @@ u16 *ChgNumIPLtoUseFont(u16 *src, u16 *end, s32 *outLen) {
     } while (var_r8 < 0x2E0);
     var_r4  = (u32) ((u8 *) end - (u8 *) var_r6) >> 1;
     temp_r9 = var_r4 * 2;
-    temp_r0 = func_0200ed38(0, -1, temp_r9 + 2);
+    temp_r0 = OS_AllocFromHeap(0, -1, temp_r9 + 2);
     MIi_CpuClear16(0, temp_r0, temp_r9 + 2);
     var_r1 = temp_r0;
     if (var_r4 != 0) {

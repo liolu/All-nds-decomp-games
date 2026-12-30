@@ -48,8 +48,8 @@ extern CardCommon cardi_common;
 extern OSiThreadInfo OSi_ThreadInfo;
 
 M2C_UNK OSi_ReferSymbol(s32);
-s32 func_0200fa98();
-M2C_UNK func_0200faac(s32);
+s32 OS_DisableInterrupts();
+M2C_UNK OS_RestoreInterrupts(s32);
 void OS_SleepThread(s32 arg0);
 extern void CARDi_SetTask(CardTask task);
 extern void CARDi_RequestStreamCommandCore(CardCommon *common);
@@ -60,14 +60,14 @@ s32 CARDi_RequestStreamCommand(void *src, void *dst, u32 size, CardCallback call
     s32 irqFlags;
 
     OSi_ReferSymbol(0x2000B80);
-    irqFlags = func_0200fa98();
+    irqFlags = OS_DisableInterrupts();
     while (((CardCommon *) common)->flags & 4) {
         OS_SleepThread((s32) & ((CardCommon *) common)->unk_10c);
     }
     ((CardCommon *) common)->flags |= 4;
     ((CardCommon *) common)->callback    = callback;
     ((CardCommon *) common)->callbackArg = callbackArg;
-    func_0200faac(irqFlags);
+    OS_RestoreInterrupts(irqFlags);
     ((CardCommon *) common)->src        = src;
     ((CardCommon *) common)->dst        = dst;
     ((CardCommon *) common)->size       = size;

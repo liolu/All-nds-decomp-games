@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b9f64[];
-extern u8 func_ov004_020b9ff0[];
-extern u8 func_ov004_020ba03c[];
-extern u8 func_ov004_020ba3ac[];
-extern u8 func_ov004_020ba3b8[];
-extern u8 func_ov004_020ba3e0[];
-extern u8 func_ov004_020ba410[];
-extern u8 func_ov004_020ba44c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 KeyingMotionData_CreatePlayer[];
+extern u8 KeyingMotionData_GetFrameCount[];
+extern u8 KeyingMotionData_Load[];
+extern u8 LightWaveMotionData_TouchStatic[];
+extern u8 LightWaveMotionData_Destruct[];
+extern u8 LightWaveMotionData_DeleteDtor[];
+extern u8 LightWaveMotionDataClass_CreateInstance[];
+extern u8 LightWaveMotionDataClass_GetName[];
 
-u32 data_ov004_020c9984[4]  = {(u32) &func_ov004_020ba44c, (u32) &func_ov004_020ba410, 0x00000000, 0x00000000};
-u32 data_ov004_020c9994[10] = {(u32) &func_ov004_020ba3b8,
-                               (u32) &func_ov004_020ba3e0,
-                               (u32) &func_ov004_020ba3ac,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020ba03c,
-                               (u32) &func_ov004_020b9f64,
-                               (u32) &func_ov004_020b9ff0,
+u32 data_ov004_020c9984[4]  = {(u32) &LightWaveMotionDataClass_GetName, (u32) &LightWaveMotionDataClass_CreateInstance,
+                               0x00000000, 0x00000000};
+u32 data_ov004_020c9994[10] = {(u32) &LightWaveMotionData_Destruct,
+                               (u32) &LightWaveMotionData_DeleteDtor,
+                               (u32) &LightWaveMotionData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingMotionData_Load,
+                               (u32) &KeyingMotionData_CreatePlayer,
+                               (u32) &KeyingMotionData_GetFrameCount,
                                0x00000000,
                                0x00000000};

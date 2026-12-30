@@ -5,8 +5,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct OSContext {
     u32 cpsr;
     u32 r[13];
@@ -70,15 +70,15 @@ typedef struct OSMutex {
     s32 count;
     OSMutexLinkedList list;
 } OSMutex;
-extern void func_0200e714(void);
+extern void OSi_RescheduleThread(void);
 extern OSThreadInfo OSi_ThreadInfo;
 extern OSThread OSi_IdleThread;
 extern void OSi_InsertThreadToList(OSThread *thread);
-extern void func_0200e714(void);
+extern void OSi_RescheduleThread(void);
 BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
     OSThread *t   = OSi_ThreadInfo.list;
     OSThread *pre = 0;
-    u32 prev      = func_02010560();
+    u32 prev      = OS_DisableInterrupts();
 
     while (t != 0 && t != thread) {
         pre = t;
@@ -86,7 +86,7 @@ BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
     }
 
     if (t == 0 || t == &OSi_IdleThread) {
-        func_02010574(prev);
+        OS_RestoreInterrupts(prev);
         return 0;
     }
 
@@ -98,9 +98,9 @@ BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
         }
         thread->priority = prio;
         OSi_InsertThreadToList(thread);
-        func_0200e714();
+        OSi_RescheduleThread();
     }
 
-    func_02010574(prev);
+    OS_RestoreInterrupts(prev);
     return 1;
 }

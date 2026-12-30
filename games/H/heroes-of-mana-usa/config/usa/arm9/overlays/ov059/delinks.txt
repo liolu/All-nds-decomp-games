@@ -11,7 +11,7 @@ src/data/ov059_rodata_020d07b8.c:
     complete
     .rodata     start:0x020d07b8 end:0x020d07d4
 
-src/auto/func_ov059_020d0140.c:
+src/auto/Scenario54_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d02c0
 
@@ -19,6 +19,6 @@ src/data/ov059_rodata_020d07ac.c:
     complete
     .rodata     start:0x020d07ac end:0x020d07b8
 
-src/auto/func_ov059_020d02c0.c:
+src/auto/Scenario54_Main.c:
     complete
     .text       start:0x020d02c0 end:0x020d079c

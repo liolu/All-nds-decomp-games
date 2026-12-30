@@ -108,12 +108,12 @@ typedef struct CpsSsl {
 
 extern const char *data_ov123_020d5178[6]; /* gCpsCertOids */
 
-int func_02023c6c(const void *a, const void *b, u32 size); /* memcmp */
-u32 func_020274a4(const char *s); /* strlen */
+int memcmp(const void *a, const void *b, u32 size); /* memcmp */
+u32 strlen(const char *s); /* strlen */
 void MI_CpuCopy8(const void *src, void *dst, u32 size);
-int func_ov123_0207324c(u8 **input); /* cert_item_len */
-void func_ov123_020731c8(char *out, const char *name, int length); /* make_dn */
-u32 func_ov123_02073138(const u8 *text, int tag); /* parse_time */
-int func_ov123_02072c0c(CpsSsl *ssl, u8 **input, int nesting, int ordinal, int mode);
+int cert_item_len(u8 **input); /* cert_item_len */
+void make_dn(char *out, const char *name, int length); /* make_dn */
+u32 parse_time(const u8 *text, int tag); /* parse_time */
+int cert_item(CpsSsl *ssl, u8 **input, int nesting, int ordinal, int mode);
 
 #endif

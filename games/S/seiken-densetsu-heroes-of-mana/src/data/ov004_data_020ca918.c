@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020c6870[];
-extern u8 func_ov004_020c6898[];
-extern u8 func_ov004_020c68f0[];
-extern u8 func_ov004_020c69ac[];
-extern u8 func_ov004_020c69c8[];
-extern u8 func_ov004_020c69d0[];
+extern u8 ArchiveRes_Destruct[];
+extern u8 ArchiveRes_DeleteDtor[];
+extern u8 ArchiveRes_ReadEntry[];
+extern u8 ArchiveRes_FreeBuffer[];
+extern u8 ArchiveRes_GetIndex[];
+extern u8 ArchiveRes_MakeBlob[];
 
-u32 data_ov004_020ca918[6] = {(u32) &func_ov004_020c6870, (u32) &func_ov004_020c6898, (u32) &func_ov004_020c68f0,
-                              (u32) &func_ov004_020c69ac, (u32) &func_ov004_020c69c8, (u32) &func_ov004_020c69d0};
+u32 data_ov004_020ca918[6] = {(u32) &ArchiveRes_Destruct,   (u32) &ArchiveRes_DeleteDtor, (u32) &ArchiveRes_ReadEntry,
+                              (u32) &ArchiveRes_FreeBuffer, (u32) &ArchiveRes_GetIndex,   (u32) &ArchiveRes_MakeBlob};

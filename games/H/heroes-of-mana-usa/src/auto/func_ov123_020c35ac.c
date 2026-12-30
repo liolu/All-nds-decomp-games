@@ -1,7 +1,0 @@
-#include "m2c.h"
-
-extern void *data_ov123_020e46b0;
-
-void func_ov123_020c35ac(s8 arg0) {
-    M2C_FIELD(data_ov123_020e46b0, s8 *, 0x4F6) = arg0;
-}

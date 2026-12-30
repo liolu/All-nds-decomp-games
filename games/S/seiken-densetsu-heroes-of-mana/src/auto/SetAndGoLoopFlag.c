@@ -11,12 +11,12 @@ typedef struct L {
     u32 p14;
     void *f18;
 } L;
-void func_ov004_020c6f8c(void *);
+void AikyoEffect_SetLoop(void *);
 
 void SetAndGoLoopFlag(L *l, u32 flag, s32 v) {
     void *t = l->f18;
     if (t != NULL) {
-        func_ov004_020c6f8c(t);
+        AikyoEffect_SetLoop(t);
     } else {
         l->flag = flag;
         l->f10  = v;

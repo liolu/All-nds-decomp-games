@@ -145,7 +145,7 @@ extern Event *data_ov109_020e54c0;
 
 void MIi_CpuCopy16(const void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
-void func_02002304(s32);
+void Units_RemoveUnit(s32);
 void objSetDistanceForOrder(Obj *, s32, s32);
 void SetTrsDataForEtc(void *, u32);
 void SetActionToATTACK(Obj *);
@@ -267,7 +267,7 @@ void commandToMove(Message *msg) {
                     RelifeCarisumaOne(&data_02038538->kuni[index], a);
                     break;
                 case 5:
-                    func_02002304(index);
+                    Units_RemoveUnit(index);
                     if (index == data_ov000_0204d468->kuni) {
                         refresh = 1;
                     }

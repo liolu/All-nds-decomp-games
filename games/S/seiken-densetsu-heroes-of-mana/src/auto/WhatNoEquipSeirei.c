@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
-extern int func_02002414(int);
+extern int Units_FindByTagId(int);
 typedef struct {
     char pad[0x24];
     char *tab;
@@ -11,7 +11,7 @@ typedef struct {
     unsigned f : 4;
 } U;
 int WhatNoEquipSeirei(int a) {
-    int i = func_02002414(a);
+    int i = Units_FindByTagId(a);
     int r = -1;
     if (i == -1) {
         return -1;

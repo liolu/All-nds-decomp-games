@@ -4,8 +4,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern u32 OS_DisableInterrupts_IrqAndFiq(void);
 extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 fiq_flag);
 extern s32 MI_SwapWord(u32 value, void *dst);
@@ -25,7 +25,7 @@ s32 OSi_DoTryLockByWord(u16 lockID, UnkLockWord *lockp, void (*ctrlFunc)(void), 
     if (disableFiq) {
         prev = OS_DisableInterrupts_IrqAndFiq();
     } else {
-        prev = func_0200fa98();
+        prev = OS_DisableInterrupts();
     }
 
     lastLockFlag = MI_SwapWord(lockID, &lockp->lockFlag);
@@ -39,7 +39,7 @@ s32 OSi_DoTryLockByWord(u16 lockID, UnkLockWord *lockp, void (*ctrlFunc)(void), 
     if (disableFiq) {
         OS_RestoreInterrupts_IrqAndFiq(prev);
     } else {
-        func_0200faac(prev);
+        OS_RestoreInterrupts(prev);
     }
     return lastLockFlag;
 }

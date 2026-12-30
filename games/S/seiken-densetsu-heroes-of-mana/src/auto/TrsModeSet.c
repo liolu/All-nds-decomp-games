@@ -52,7 +52,7 @@ void setObjParaAllFirst(void);
 void Clear_wmwork(void);
 void SetCallBackForVS_Trs(s32);
 void ReleaseWmWorksTrnsWork(void);
-void func_020105dc(void);
+void OS_WaitVBlankIntr(void);
 void SafeDisconnect(void);
 s32 WH_EndScan(void);
 
@@ -118,7 +118,7 @@ void TrsModeSet(u32 mode, s32 arg) {
             if (arg != 0 && data_ov000_0204d468->h != 0) {
                 i = 0;
                 do {
-                    func_020105dc();
+                    OS_WaitVBlankIntr();
                     i++;
                 } while (i < 120);
             }

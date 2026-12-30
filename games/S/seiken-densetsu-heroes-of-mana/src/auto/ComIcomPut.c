@@ -91,7 +91,7 @@ typedef struct {
 
 extern s16 data_ov003_020a2f8c[];
 extern s16 data_ov003_020a278c[];
-extern Oam *func_0200f948(s32, s32, s32);
+extern Oam *OS_AllocFromHeap(s32, s32, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern void setPutObjData(Oam *, u16, u16);
 extern void Aob2DataAnimation(void *, void *);
@@ -115,7 +115,7 @@ void ComIcomPut(Node **pp, s32 lo, s32 hi, s32 yoff) {
     s32 mv;
     u32 b;
     s32 ny;
-    oam = func_0200f948(0, -1, 0x14);
+    oam = OS_AllocFromHeap(0, -1, 0x14);
     n   = *pp;
     if (n == 0) {
         goto end;

@@ -3,7 +3,7 @@
     .ctor       start:0x020d137c end:0x020d137c kind:rodata align:4
     .bss        start:0x020d1380 end:0x020d1380 kind:bss align:32
 
-src/auto/func_ov035_020d0140.c:
+src/auto/Scenario30_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d01d0
 
@@ -15,6 +15,6 @@ src/data/ov035_rodata_020d1330.c:
     complete
     .rodata     start:0x020d1330 end:0x020d137c
 
-src/auto/func_ov035_020d01d0.c:
+src/auto/Scenario30_Main.c:
     complete
     .text       start:0x020d01d0 end:0x020d1318

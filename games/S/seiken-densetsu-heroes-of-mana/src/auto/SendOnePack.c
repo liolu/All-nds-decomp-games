@@ -21,7 +21,7 @@ typedef struct {
 } G;
 
 extern s32 WH_SendData(void *, u16, void *);
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 extern G *data_ov000_0204d468;
 extern u8 data_ov003_020b1290[];
 extern u8 OkSend[];
@@ -88,7 +88,7 @@ void SendOnePack(void) {
         }
         if (WH_SendData(data_ov003_020b1290, (u16) (data_ov003_020b1220.w190 + 0xC), OkSend) == 1) {
             if (data_ov003_020b1220.w70 & 0x80000000) {
-                func_02010910();
+                OS_Terminate();
             }
             data_ov003_020b1220.fl.a = 0;
         } else {

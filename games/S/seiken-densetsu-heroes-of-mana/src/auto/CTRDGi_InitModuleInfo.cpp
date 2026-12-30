@@ -11,7 +11,7 @@ extern void MI_DmaCopy16(s32, void *, void *, u32);
 extern void CTRDGi_RestoreAccessCycle(void *);
 extern void CTRDGi_UnlockByProcessor(u32, void *);
 extern void MIi_CpuCopy32(void *, void *, u32);
-extern s32 func_020225d4(void);
+extern s32 CTRDG_IsExisting(void);
 extern void DC_FlushAll(void);
 extern void CTRDGi_SendtoPxi(u32);
 extern void WaitByLoop(s32);
@@ -78,7 +78,7 @@ void CTRDGi_InitModuleInfo(void) {
         }
         dst->h6            = *(u16 *) (chp + 0xB0);
         dst->w8            = *(u32 *) (chp + 0xAC);
-        *(u8 *) 0x027FFF9B = func_020225d4() ? 1 : 0;
+        *(u8 *) 0x027FFF9B = CTRDG_IsExisting() ? 1 : 0;
         *(u8 *) 0x027FFF9A = 1;
     }
     MIi_CpuCopy32((void *) 0xFFFF0020, data_0203d9e4, 0x9C);

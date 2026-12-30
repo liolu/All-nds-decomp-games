@@ -1,71 +1,71 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov119_020edf94[];
-extern u8 func_ov119_020edff8[];
-extern u8 func_ov119_020ee01c[];
-extern u8 func_ov119_020ee12c[];
-extern u8 func_ov119_020ee14c[];
-extern u8 func_ov119_020ee190[];
-extern u8 func_ov119_020ee1d8[];
-extern u8 func_ov119_020ee220[];
-extern u8 func_ov119_020ee254[];
-extern u8 func_ov119_020ee288[];
-extern u8 func_ov119_020ee2dc[];
-extern u8 func_ov119_020ee330[];
-extern u8 func_ov119_020ee384[];
-extern u8 func_ov119_020ee3d8[];
-extern u8 func_ov119_020ee42c[];
-extern u8 func_ov119_020ee47c[];
-extern u8 func_ov119_020ee4dc[];
-extern u8 func_ov119_020ee52c[];
-extern u8 func_ov119_020ee57c[];
-extern u8 func_ov119_020ee5d8[];
-extern u8 func_ov119_020ee620[];
-extern u8 func_ov119_020ee654[];
-extern u8 func_ov119_020ee688[];
-extern u8 func_ov119_020ee6bc[];
-extern u8 func_ov119_020ee71c[];
-extern u8 func_ov119_020ee774[];
-extern u8 func_ov119_020ee794[];
-extern u8 func_ov119_020ee7b4[];
-extern u8 func_ov119_020ee7d4[];
-extern u8 func_ov119_020ee7f4[];
-extern u8 func_ov119_020ee814[];
-extern u8 func_ov119_020ee834[];
-extern u8 func_ov119_020ee8d0[];
-extern u8 func_ov119_020ee93c[];
-extern u8 func_ov119_020eeacc[];
-extern u8 func_ov119_020eec60[];
-extern u8 func_ov119_020eed6c[];
-extern u8 func_ov119_020eee2c[];
-extern u8 func_ov119_020eee94[];
-extern u8 func_ov119_020eeecc[];
-extern u8 func_ov119_020eef68[];
-extern u8 func_ov119_020eefb4[];
-extern u8 func_ov119_020ef054[];
-extern u8 func_ov119_020ef0fc[];
-extern u8 func_ov119_020ef744[];
-extern u8 func_ov119_020ef904[];
-extern u8 func_ov119_020ef9f4[];
-extern u8 func_ov119_020efb2c[];
-extern u8 func_ov119_020efc0c[];
-extern u8 func_ov119_020efc80[];
-extern u8 func_ov119_020efcb0[];
-extern u8 func_ov119_020efe48[];
-extern u8 func_ov119_020f007c[];
-extern u8 func_ov119_020f0150[];
-extern u8 func_ov119_020f0258[];
-extern u8 func_ov119_020f0454[];
-extern u8 func_ov119_020f0478[];
-extern u8 func_ov119_020f049c[];
-extern u8 func_ov119_020f0620[];
-extern u8 func_ov119_020f06b8[];
-extern u8 func_ov119_020f0718[];
-extern u8 func_ov119_020f0770[];
-extern u8 func_ov119_020f07d0[];
-extern u8 func_ov119_020f089c[];
-extern u8 func_ov119_020f0980[];
+extern u8 Event_Cmd00_EndThread[];
+extern u8 Event_Cmd01_Jump[];
+extern u8 Event_Cmd02_IfElseJump[];
+extern u8 Event_Cmd03_Nop3[];
+extern u8 Event_Cmd04_SetVar[];
+extern u8 Event_Cmd05_IncVar[];
+extern u8 Event_Cmd06_DecVar[];
+extern u8 Event_Cmd07_SetVarOne[];
+extern u8 Event_Cmd08_ClearVar[];
+extern u8 Event_Cmd09_AddVar[];
+extern u8 Event_Cmd0A_SubVar[];
+extern u8 Event_Cmd0B_AndVar[];
+extern u8 Event_Cmd0C_OrVar[];
+extern u8 Event_Cmd0D_XorVar[];
+extern u8 Event_Cmd0E_MulVar[];
+extern u8 Event_Cmd0F_DivVar[];
+extern u8 Event_Cmd10_ShiftLeftVar[];
+extern u8 Event_Cmd11_ShiftRightVar[];
+extern u8 Event_Cmd12_SetObjectFields048[];
+extern u8 Event_Cmd13_SetObjectFields08[];
+extern u8 Event_Cmd14_SetObjectField0[];
+extern u8 Event_Cmd15_SetObjectField4[];
+extern u8 Event_Cmd16_SetObjectField8[];
+extern u8 Event_Cmd17_CosVar[];
+extern u8 Event_Cmd18_SinVar[];
+extern u8 Event_Cmd19_Nop7[];
+extern u8 Event_Cmd1A_Nop3[];
+extern u8 Event_Cmd1B_Nop3[];
+extern u8 Event_Cmd1C_Nop2[];
+extern u8 Event_Cmd1D_Nop3[];
+extern u8 Event_Cmd1E_Nop1[];
+extern u8 Event_Cmd1F_WaitFrames[];
+extern u8 Event_Cmd20_SetBackground[];
+extern u8 Event_Cmd21_FadeFromBlack[];
+extern u8 Event_Cmd22_FadeToBlack[];
+extern u8 Event_Cmd23_ShowMessage[];
+extern u8 Event_Cmd26_ShowNextMessage[];
+extern u8 Event_Cmd24_WaitMessages[];
+extern u8 Event_Cmd25_EndEvent[];
+extern u8 Event_Cmd27_SetBgPosition[];
+extern u8 Event_Cmd28_SetTextOffset[];
+extern u8 Event_Cmd2F_SetTransition[];
+extern u8 Event_Cmd52_SetTransitionWithSound[];
+extern u8 Event_Cmd29_PaletteEffect[];
+extern u8 Event_Cmd2A_ShakePortraits[];
+extern u8 Event_Cmd2B_ShakeBackground[];
+extern u8 Event_Cmd2C_ScrollBackground[];
+extern u8 Event_Cmd2D_Music[];
+extern u8 Event_Cmd2E_SetMusicVolume[];
+extern u8 Event_Cmd30_PlaySound[];
+extern u8 Event_Cmd31_TouchAreaPrompt[];
+extern u8 Event_Cmd32_WaitInput[];
+extern u8 Event_Cmd33_WaitPaletteEffects[];
+extern u8 Event_Cmd3A_StartObjectScript[];
+extern u8 Event_Cmd3B_RunObjectScript[];
+extern u8 Event_Cmd3C_Yield[];
+extern u8 Event_CmdUnused_Yield[];
+extern u8 Event_Cmd45_ShowContinueCursor[];
+extern u8 Event_Cmd4B_PrepareCredits[];
+extern u8 Event_Cmd4C_StartCredits[];
+extern u8 Event_Cmd4D_WaitCreditsEnd[];
+extern u8 Event_Cmd4E_WaitCreditsPosition[];
+extern u8 Event_Cmd4F_ShowPortrait[];
+extern u8 Event_Cmd50_FadeOutPortrait[];
+extern u8 Event_Cmd51_StopSound[];
 
 u32 data_ov119_020f1be8[59] = {
     0x00000001, 0x00000003, 0x00000005, 0x00000002, 0x00000004, 0x00000001, 0x00000007, 0x0000002A, 0x00000001, 0x00000022,
@@ -74,25 +74,86 @@ u32 data_ov119_020f1be8[59] = {
     0x00000014, 0x000000CA, 0x0000007C, 0x00000006, 0x00000008, 0x0000001C, 0x000000BB, 0x000000CE, 0x00000081, 0x0000007D,
     0x000000BB, 0x00000030, 0x00000030, 0x0000007F, 0x00000037, 0x00000080, 0x000000BF, 0x000000BF, 0x000000CC, 0x0000007B,
     0x000000CF, 0x000000BF, 0x0000007A, 0x000000DD, 0x000000DE, 0x000000DF, 0x000000E0, 0x000000E1, 0x000000E2};
-u32 data_ov119_020f1cd4[83] = {
-    (u32) &func_ov119_020edf94, (u32) &func_ov119_020edff8, (u32) &func_ov119_020ee01c, (u32) &func_ov119_020ee12c,
-    (u32) &func_ov119_020ee14c, (u32) &func_ov119_020ee190, (u32) &func_ov119_020ee1d8, (u32) &func_ov119_020ee220,
-    (u32) &func_ov119_020ee254, (u32) &func_ov119_020ee288, (u32) &func_ov119_020ee2dc, (u32) &func_ov119_020ee330,
-    (u32) &func_ov119_020ee384, (u32) &func_ov119_020ee3d8, (u32) &func_ov119_020ee42c, (u32) &func_ov119_020ee47c,
-    (u32) &func_ov119_020ee4dc, (u32) &func_ov119_020ee52c, (u32) &func_ov119_020ee57c, (u32) &func_ov119_020ee5d8,
-    (u32) &func_ov119_020ee620, (u32) &func_ov119_020ee654, (u32) &func_ov119_020ee688, (u32) &func_ov119_020ee6bc,
-    (u32) &func_ov119_020ee71c, (u32) &func_ov119_020ee774, (u32) &func_ov119_020ee794, (u32) &func_ov119_020ee7b4,
-    (u32) &func_ov119_020ee7d4, (u32) &func_ov119_020ee7f4, (u32) &func_ov119_020ee814, (u32) &func_ov119_020ee834,
-    (u32) &func_ov119_020ee8d0, (u32) &func_ov119_020ee93c, (u32) &func_ov119_020eeacc, (u32) &func_ov119_020eec60,
-    (u32) &func_ov119_020eee2c, (u32) &func_ov119_020eee94, (u32) &func_ov119_020eed6c, (u32) &func_ov119_020eeecc,
-    (u32) &func_ov119_020eef68, (u32) &func_ov119_020ef0fc, (u32) &func_ov119_020ef744, (u32) &func_ov119_020ef904,
-    (u32) &func_ov119_020ef9f4, (u32) &func_ov119_020efb2c, (u32) &func_ov119_020efc0c, (u32) &func_ov119_020eefb4,
-    (u32) &func_ov119_020efc80, (u32) &func_ov119_020efcb0, (u32) &func_ov119_020efe48, (u32) &func_ov119_020f007c,
-    (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478,
-    (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0150, (u32) &func_ov119_020f0258,
-    (u32) &func_ov119_020f0454, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478,
-    (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478,
-    (u32) &func_ov119_020f0478, (u32) &func_ov119_020f049c, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478,
-    (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0478, (u32) &func_ov119_020f0620,
-    (u32) &func_ov119_020f06b8, (u32) &func_ov119_020f0718, (u32) &func_ov119_020f0770, (u32) &func_ov119_020f07d0,
-    (u32) &func_ov119_020f089c, (u32) &func_ov119_020f0980, (u32) &func_ov119_020ef054};
+u32 data_ov119_020f1cd4[83] = {(u32) &Event_Cmd00_EndThread,
+                               (u32) &Event_Cmd01_Jump,
+                               (u32) &Event_Cmd02_IfElseJump,
+                               (u32) &Event_Cmd03_Nop3,
+                               (u32) &Event_Cmd04_SetVar,
+                               (u32) &Event_Cmd05_IncVar,
+                               (u32) &Event_Cmd06_DecVar,
+                               (u32) &Event_Cmd07_SetVarOne,
+                               (u32) &Event_Cmd08_ClearVar,
+                               (u32) &Event_Cmd09_AddVar,
+                               (u32) &Event_Cmd0A_SubVar,
+                               (u32) &Event_Cmd0B_AndVar,
+                               (u32) &Event_Cmd0C_OrVar,
+                               (u32) &Event_Cmd0D_XorVar,
+                               (u32) &Event_Cmd0E_MulVar,
+                               (u32) &Event_Cmd0F_DivVar,
+                               (u32) &Event_Cmd10_ShiftLeftVar,
+                               (u32) &Event_Cmd11_ShiftRightVar,
+                               (u32) &Event_Cmd12_SetObjectFields048,
+                               (u32) &Event_Cmd13_SetObjectFields08,
+                               (u32) &Event_Cmd14_SetObjectField0,
+                               (u32) &Event_Cmd15_SetObjectField4,
+                               (u32) &Event_Cmd16_SetObjectField8,
+                               (u32) &Event_Cmd17_CosVar,
+                               (u32) &Event_Cmd18_SinVar,
+                               (u32) &Event_Cmd19_Nop7,
+                               (u32) &Event_Cmd1A_Nop3,
+                               (u32) &Event_Cmd1B_Nop3,
+                               (u32) &Event_Cmd1C_Nop2,
+                               (u32) &Event_Cmd1D_Nop3,
+                               (u32) &Event_Cmd1E_Nop1,
+                               (u32) &Event_Cmd1F_WaitFrames,
+                               (u32) &Event_Cmd20_SetBackground,
+                               (u32) &Event_Cmd21_FadeFromBlack,
+                               (u32) &Event_Cmd22_FadeToBlack,
+                               (u32) &Event_Cmd23_ShowMessage,
+                               (u32) &Event_Cmd24_WaitMessages,
+                               (u32) &Event_Cmd25_EndEvent,
+                               (u32) &Event_Cmd26_ShowNextMessage,
+                               (u32) &Event_Cmd27_SetBgPosition,
+                               (u32) &Event_Cmd28_SetTextOffset,
+                               (u32) &Event_Cmd29_PaletteEffect,
+                               (u32) &Event_Cmd2A_ShakePortraits,
+                               (u32) &Event_Cmd2B_ShakeBackground,
+                               (u32) &Event_Cmd2C_ScrollBackground,
+                               (u32) &Event_Cmd2D_Music,
+                               (u32) &Event_Cmd2E_SetMusicVolume,
+                               (u32) &Event_Cmd2F_SetTransition,
+                               (u32) &Event_Cmd30_PlaySound,
+                               (u32) &Event_Cmd31_TouchAreaPrompt,
+                               (u32) &Event_Cmd32_WaitInput,
+                               (u32) &Event_Cmd33_WaitPaletteEffects,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_Cmd3A_StartObjectScript,
+                               (u32) &Event_Cmd3B_RunObjectScript,
+                               (u32) &Event_Cmd3C_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_Cmd45_ShowContinueCursor,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_CmdUnused_Yield,
+                               (u32) &Event_Cmd4B_PrepareCredits,
+                               (u32) &Event_Cmd4C_StartCredits,
+                               (u32) &Event_Cmd4D_WaitCreditsEnd,
+                               (u32) &Event_Cmd4E_WaitCreditsPosition,
+                               (u32) &Event_Cmd4F_ShowPortrait,
+                               (u32) &Event_Cmd50_FadeOutPortrait,
+                               (u32) &Event_Cmd51_StopSound,
+                               (u32) &Event_Cmd52_SetTransitionWithSound};

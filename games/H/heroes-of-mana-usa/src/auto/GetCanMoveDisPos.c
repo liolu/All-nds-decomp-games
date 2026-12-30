@@ -27,7 +27,7 @@ typedef struct G {
     u16 f4f4;
 } G;
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 u8 *GetCanIsThereBoard(u32);
 void OS_FreeToHeap(u32, s32, void *);
@@ -54,7 +54,7 @@ s32 GetCanMoveDisPos(u8 *o, s32 *px, s32 *py, s32 *out, u32 mode) {
     x0     = *px;
     y0     = *py;
     *out   = result;
-    buf    = func_0200ed38(0, -1, 0x110);
+    buf    = OS_AllocFromHeap(0, -1, 0x110);
     MIi_CpuCopy16(o, buf, 0x110);
     dir  = 0;
     step = 0;

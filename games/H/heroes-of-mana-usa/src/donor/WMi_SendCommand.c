@@ -8,9 +8,9 @@ typedef s32 BOOL;
 typedef struct UnkMessageQueue {
     u32 unk_00[8];
 } UnkMessageQueue;
-extern BOOL func_0200e358(UnkMessageQueue *queue, void *msg, s32 flags);
+extern BOOL OS_SendMessage(UnkMessageQueue *queue, void *msg, s32 flags);
 extern void DC_StoreRange(void *ptr, u32 size);
-extern s32 func_020118cc(u32 tag, u32 data, BOOL err);
+extern s32 PXI_SendWordByFifo(u32 tag, u32 data, BOOL err);
 typedef char *va_list;
 extern u32 *WmGetCommandBuffer4Arm7(void);
 extern u32 WMi_SendCommand(u16 id, u16 paramNum, ...);
@@ -35,8 +35,8 @@ u32 WMi_SendCommand(u16 id, u16 paramNum, ...) {
     ((void) 0);
 
     DC_StoreRange(buf, 0x100);
-    result = func_020118cc(10, (u32) buf, 0);
-    func_0200e358(&bufMsgQ, buf, 1);
+    result = PXI_SendWordByFifo(10, (u32) buf, 0);
+    OS_SendMessage(&bufMsgQ, buf, 1);
     if (result < 0) {
         return 8;
     }

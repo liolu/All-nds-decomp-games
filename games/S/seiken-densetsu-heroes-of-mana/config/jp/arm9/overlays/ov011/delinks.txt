@@ -3,47 +3,47 @@
     .ctor       start:0x020cd838 end:0x020cd838 kind:rodata align:4
     .bss        start:0x020cd840 end:0x020cd840 kind:bss align:32
 
-src/auto/func_ov011_020cb7e0.c:
+src/auto/Scenario6_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cb7e0 end:0x020cb844
 
-src/auto/func_ov011_020cb778.c:
+src/auto/Scenario6_GameOverUnit0Lost.c:
     complete
     .text       start:0x020cb778 end:0x020cb7e0
 
-src/auto/func_ov011_020cb844.c:
+src/auto/Scenario6_GameOverUnit10Lost.c:
     complete
     .text       start:0x020cb844 end:0x020cb8b4
 
-src/auto/func_ov011_020cb8b4.c:
+src/auto/Scenario6_GameOverUnit30Lost.c:
     complete
     .text       start:0x020cb8b4 end:0x020cb924
 
-src/auto/func_ov011_020cb9d0.c:
+src/auto/Scenario6_TalkUnit30Alert.c:
     complete
     .text       start:0x020cb9d0 end:0x020cba78
 
-src/auto/func_ov011_020cb924.c:
+src/auto/Scenario6_TalkUnit10Alert.c:
     complete
     .text       start:0x020cb924 end:0x020cb9d0
 
-src/auto/func_ov011_020cb6a8.c:
+src/auto/Scenario6_UnlockMemoEntries.c:
     complete
     .text       start:0x020cb6a8 end:0x020cb778
 
-src/auto/func_ov011_020cb260.c:
+src/auto/Scenario6_SetupLevelSettings.c:
     complete
     .text       start:0x020cb260 end:0x020cb5c4
 
-src/auto/func_ov011_020cb5c4.c:
+src/auto/Scenario6_GetLevelParam94.c:
     complete
     .text       start:0x020cb5c4 end:0x020cb610
 
-src/auto/func_ov011_020cb610.c:
+src/auto/Scenario6_GetLevelParam98.c:
     complete
     .text       start:0x020cb610 end:0x020cb65c
 
-src/auto/func_ov011_020cb65c.c:
+src/auto/Scenario6_GetLevelParam9C.c:
     complete
     .text       start:0x020cb65c end:0x020cb6a8
 
@@ -55,6 +55,6 @@ src/data/ov011_rodata_020cd7cc.c:
     complete
     .rodata     start:0x020cd7cc end:0x020cd838
 
-src/auto/func_ov011_020cba78.c:
+src/auto/Scenario6_Main.c:
     complete
     .text       start:0x020cba78 end:0x020cd7b8

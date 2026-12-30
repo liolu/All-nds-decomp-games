@@ -93,10 +93,10 @@ extern Ov004Unit data_ov003_020acb90[];
 extern Ov004UnitS32 data_ov003_020acbd0[];
 extern Ov004UnitS32 data_ov003_020acbd4[];
 extern Ov004UnitS32 data_ov003_020acbd8[];
-void func_ov004_020bcb78(Obj *);
-void func_ov004_020bd014(Obj *);
-void func_ov004_020bd420(Obj *);
-Obj *func_ov004_020bc980(Obj *o, s32 id, s32 arg);
+void BattleUnit_LoadPaletteThunk(Obj *);
+void BattleUnit_UpdateDirectionVectors(Obj *);
+void BattleUnit_ApplyColorTint(Obj *);
+Obj *BattleUnit_Construct(Obj *o, s32 id, s32 arg);
 }
 
 #endif

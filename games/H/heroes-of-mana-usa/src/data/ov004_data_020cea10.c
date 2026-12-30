@@ -1,83 +1,83 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020bf658[];
-extern u8 func_ov004_020bf66c[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c5248[];
-extern u8 func_ov004_020c55f4[];
-extern u8 func_ov004_020c569c[];
-extern u8 func_ov004_020c574c[];
-extern u8 func_ov004_020c5760[];
-extern u8 func_ov004_020c579c[];
-extern u8 func_ov004_020c5c78[];
-extern u8 func_ov004_020c5cb0[];
-extern u8 func_ov004_020c5cc8[];
-extern u8 func_ov004_020c5ce0[];
-extern u8 func_ov004_020c5cf8[];
-extern u8 func_ov004_020c5d10[];
-extern u8 func_ov004_020c5d28[];
-extern u8 func_ov004_020c5d40[];
-extern u8 func_ov004_020c5d58[];
-extern u8 func_ov004_020c5d70[];
-extern u8 func_ov004_020c5d88[];
-extern u8 func_ov004_020c5da0[];
-extern u8 func_ov004_020c5db8[];
-extern u8 func_ov004_020c5dd0[];
-extern u8 func_ov004_020c5de8[];
-extern u8 func_ov004_020c5e00[];
-extern u8 func_ov004_020c5e18[];
-extern u8 func_ov004_020c5e30[];
-extern u8 func_ov004_020c5e38[];
-extern u8 func_ov004_020c5e3c[];
-extern u8 func_ov004_020c5e54[];
-extern u8 func_ov004_020c5f68[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_ObjModel_DeleteDtor[];
+extern u8 SharedPtrCtrl_ObjModel_Dtor[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 NceMotionEvent_TouchStatic[];
+extern u8 NceMotionEvent_Destruct[];
+extern u8 NceMotionEvent_DeleteDtor[];
+extern u8 SpriteModelProxy_DeleteDtor[];
+extern u8 NceMotionEvent_IsFinished[];
+extern u8 NceMotionEvent_Update[];
+extern u8 NceMotionEvent_Draw[];
+extern u8 SpriteModelProxy_Draw[];
+extern u8 SpriteModelProxy_Update[];
+extern u8 SpriteModelProxy_GetAnimFrame[];
+extern u8 SpriteModelProxy_GetAnimFrameCount[];
+extern u8 SpriteModelProxy_GetOrientationMtx[];
+extern u8 SpriteModelProxy_SetOrientationMtx[];
+extern u8 SpriteModelProxy_IsBillboard[];
+extern u8 SpriteModelProxy_SetBillboard[];
+extern u8 SpriteModelProxy_IsTranslucent[];
+extern u8 SpriteModelProxy_SetTranslucent[];
+extern u8 SpriteModelProxy_GetScale[];
+extern u8 SpriteModelProxy_SetScale[];
+extern u8 SpriteModelProxy_GetRotation[];
+extern u8 SpriteModelProxy_SetRotation[];
+extern u8 SpriteModelProxy_GetPosition[];
+extern u8 SpriteModelProxy_SetPosition[];
+extern u8 SpriteModelProxy_GetTextureAnim[];
+extern u8 SpriteModelProxy_SetTextureAnim[];
+extern u8 SpriteModelProxy_GetColor[];
+extern u8 SpriteModelProxy_SetColor[];
+extern u8 SpriteModelProxy_Destruct[];
 
-u32 data_ov004_020cea10[14] = {(u32) &func_ov004_020c55f4,
-                               (u32) &func_ov004_020c569c,
-                               (u32) &func_ov004_020c5248,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c5760,
-                               (u32) &func_ov004_020c579c,
-                               (u32) &func_ov004_020c5c78,
+u32 data_ov004_020cea10[14] = {(u32) &NceMotionEvent_Destruct,
+                               (u32) &NceMotionEvent_DeleteDtor,
+                               (u32) &NceMotionEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &NceMotionEvent_IsFinished,
+                               (u32) &NceMotionEvent_Update,
+                               (u32) &NceMotionEvent_Draw,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cea48[48] = {(u32) &func_ov004_020c5f68,
-                               (u32) &func_ov004_020c574c,
-                               (u32) &func_ov004_020c5e54,
-                               (u32) &func_ov004_020c5e3c,
-                               (u32) &func_ov004_020c5e38,
-                               (u32) &func_ov004_020c5e30,
-                               (u32) &func_ov004_020c5e18,
-                               (u32) &func_ov004_020c5e00,
-                               (u32) &func_ov004_020c5de8,
-                               (u32) &func_ov004_020c5dd0,
-                               (u32) &func_ov004_020c5db8,
-                               (u32) &func_ov004_020c5da0,
-                               (u32) &func_ov004_020c5d88,
-                               (u32) &func_ov004_020c5d70,
-                               (u32) &func_ov004_020c5d58,
-                               (u32) &func_ov004_020c5d40,
-                               (u32) &func_ov004_020c5d28,
-                               (u32) &func_ov004_020c5d10,
-                               (u32) &func_ov004_020c5cf8,
-                               (u32) &func_ov004_020c5ce0,
-                               (u32) &func_ov004_020c5cc8,
-                               (u32) &func_ov004_020c5cb0,
+u32 data_ov004_020cea48[48] = {(u32) &SpriteModelProxy_Destruct,
+                               (u32) &SpriteModelProxy_DeleteDtor,
+                               (u32) &SpriteModelProxy_SetColor,
+                               (u32) &SpriteModelProxy_GetColor,
+                               (u32) &SpriteModelProxy_SetTextureAnim,
+                               (u32) &SpriteModelProxy_GetTextureAnim,
+                               (u32) &SpriteModelProxy_SetPosition,
+                               (u32) &SpriteModelProxy_GetPosition,
+                               (u32) &SpriteModelProxy_SetRotation,
+                               (u32) &SpriteModelProxy_GetRotation,
+                               (u32) &SpriteModelProxy_SetScale,
+                               (u32) &SpriteModelProxy_GetScale,
+                               (u32) &SpriteModelProxy_SetTranslucent,
+                               (u32) &SpriteModelProxy_IsTranslucent,
+                               (u32) &SpriteModelProxy_SetBillboard,
+                               (u32) &SpriteModelProxy_IsBillboard,
+                               (u32) &SpriteModelProxy_SetOrientationMtx,
+                               (u32) &SpriteModelProxy_GetOrientationMtx,
+                               (u32) &SpriteModelProxy_GetAnimFrameCount,
+                               (u32) &SpriteModelProxy_GetAnimFrame,
+                               (u32) &SpriteModelProxy_Update,
+                               (u32) &SpriteModelProxy_Draw,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bf66c,
-                               (u32) &func_ov004_020bf658,
+                               (u32) &SharedPtrCtrl_ObjModel_Dtor,
+                               (u32) &SharedPtrCtrl_ObjModel_DeleteDtor,
                                0x00000000,
                                0x00000000,
                                0x00000000,

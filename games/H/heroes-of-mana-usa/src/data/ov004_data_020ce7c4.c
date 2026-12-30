@@ -1,45 +1,45 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020be9e4[];
-extern u8 func_ov004_020be9f8[];
-extern u8 func_ov004_020c4ec0[];
-extern u8 func_ov004_020c4ec4[];
-extern u8 func_ov004_020c4ecc[];
-extern u8 func_ov004_020c4ed4[];
-extern u8 func_ov004_020c4ed8[];
-extern u8 func_ov004_020c4ee0[];
-extern u8 func_ov004_020c4ee8[];
-extern u8 func_ov004_020c4eec[];
-extern u8 func_ov004_020c4ef4[];
-extern u8 func_ov004_020c4efc[];
-extern u8 func_ov004_020c4f00[];
-extern u8 func_ov004_020c4f18[];
-extern u8 func_ov004_020c4f1c[];
-extern u8 func_ov004_020c4f30[];
-extern u8 func_ov004_020c4f34[];
+extern u8 SharedPtrCtrl_TexPlayer_DeleteDtor[];
+extern u8 SharedPtrCtrl_TexPlayer_Dtor[];
+extern u8 NullTexAnimPlayer_Update[];
+extern u8 NullTexAnimPlayer_GetFrame[];
+extern u8 NullTexAnimPlayer_GetFrameCount[];
+extern u8 NullTexAnimPlayer_Reset[];
+extern u8 NullTexAnimPlayer_GetPalette[];
+extern u8 NullTexAnimPlayer_GetTexture[];
+extern u8 NullColorPlayer_Update[];
+extern u8 NullColorPlayer_GetFrame[];
+extern u8 NullColorPlayer_GetFrameCount[];
+extern u8 NullColorPlayer_Reset[];
+extern u8 NullColorPlayer_GetColor[];
+extern u8 NullColorPlayer_Destruct[];
+extern u8 NullColorPlayer_DeleteDtor[];
+extern u8 NullTexAnimPlayer_Destruct[];
+extern u8 NullTexAnimPlayer_DeleteDtor[];
 
-u32 data_ov004_020ce7c4[9]  = {(u32) &func_ov004_020c4f18,
-                               (u32) &func_ov004_020c4f1c,
-                               (u32) &func_ov004_020c4f00,
-                               (u32) &func_ov004_020c4efc,
-                               (u32) &func_ov004_020c4ef4,
-                               (u32) &func_ov004_020c4eec,
-                               (u32) &func_ov004_020c4ee8,
+u32 data_ov004_020ce7c4[9]  = {(u32) &NullColorPlayer_Destruct,
+                               (u32) &NullColorPlayer_DeleteDtor,
+                               (u32) &NullColorPlayer_GetColor,
+                               (u32) &NullColorPlayer_Reset,
+                               (u32) &NullColorPlayer_GetFrameCount,
+                               (u32) &NullColorPlayer_GetFrame,
+                               (u32) &NullColorPlayer_Update,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ce7e8[20] = {(u32) &func_ov004_020c4f30,
-                               (u32) &func_ov004_020c4f34,
-                               (u32) &func_ov004_020c4ee0,
-                               (u32) &func_ov004_020c4ed8,
-                               (u32) &func_ov004_020c4ed4,
-                               (u32) &func_ov004_020c4ecc,
-                               (u32) &func_ov004_020c4ec4,
-                               (u32) &func_ov004_020c4ec0,
+u32 data_ov004_020ce7e8[20] = {(u32) &NullTexAnimPlayer_Destruct,
+                               (u32) &NullTexAnimPlayer_DeleteDtor,
+                               (u32) &NullTexAnimPlayer_GetTexture,
+                               (u32) &NullTexAnimPlayer_GetPalette,
+                               (u32) &NullTexAnimPlayer_Reset,
+                               (u32) &NullTexAnimPlayer_GetFrameCount,
+                               (u32) &NullTexAnimPlayer_GetFrame,
+                               (u32) &NullTexAnimPlayer_Update,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020be9f8,
-                               (u32) &func_ov004_020be9e4,
+                               (u32) &SharedPtrCtrl_TexPlayer_Dtor,
+                               (u32) &SharedPtrCtrl_TexPlayer_DeleteDtor,
                                0x00000000,
                                0x00000000,
                                0x00000000,

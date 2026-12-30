@@ -52,7 +52,7 @@ typedef struct {
 extern FlyGlobal *data_ov000_0204d468;
 
 s32 CountFileKazu(s32 kind, KazuArg *arg);
-void *func_0200f948(s32 a, s32 b, u32 size);
+void *OS_AllocFromHeap(s32 a, s32 b, u32 size);
 void MIi_CpuClear16(u16 v, void *dst, u32 n);
 ObjRes *SearchObjPat(u16 id, s32 f);
 ObjRes *SearchObjPal(u16 id, s32 f);
@@ -75,7 +75,7 @@ void SetFlyArmTexAndPal(void) {
     ka.a                       = 10;
     ka.b                       = 0;
     data_ov000_0204d468->count = CountFileKazu(2, &ka);
-    arms                       = func_0200f948(0, -1, data_ov000_0204d468->count * sizeof(FlyArm));
+    arms                       = OS_AllocFromHeap(0, -1, data_ov000_0204d468->count * sizeof(FlyArm));
     MIi_CpuClear16(0, arms, data_ov000_0204d468->count * sizeof(FlyArm));
     arm = arms;
     for (i = 0; i < data_ov000_0204d468->count; i++) {
@@ -96,7 +96,7 @@ void SetFlyArmTexAndPal(void) {
         arm++;
     }
     data_ov000_0204d468->arms = arms;
-    tbl                       = func_0200f948(0, -1, 0x400);
+    tbl                       = OS_AllocFromHeap(0, -1, 0x400);
     v                         = 0x400;
     for (j = 0; j < 0x100; j++) {
         tbl[j] = v;

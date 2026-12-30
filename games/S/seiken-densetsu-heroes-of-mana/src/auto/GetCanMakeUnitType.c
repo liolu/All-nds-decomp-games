@@ -43,7 +43,7 @@ extern Gs *data_ov000_0204d468;
 extern Tbl *data_02038538;
 extern u8 data_ov003_020a3a44[];
 extern u8 data_ov003_020a3a4c[];
-void func_02010910(void);
+void OS_Terminate(void);
 
 s32 GetCanMakeUnitType(S *s, s32 *out) {
     s32 i;
@@ -121,7 +121,7 @@ s32 GetCanMakeUnitType(S *s, s32 *out) {
         }
         if (ok == 1) {
             if (out[0] >= 0x10) {
-                func_02010910();
+                OS_Terminate();
             }
             out[out[0] + 1] = i;
             out[0]++;

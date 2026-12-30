@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b654c[];
-extern u8 func_ov004_020b98e8[];
-extern u8 func_ov004_020b99d8[];
-extern u8 func_ov004_020b9a2c[];
-extern u8 func_ov004_020b9ab8[];
-extern u8 func_ov004_020b9abc[];
-extern u8 func_ov004_020b9ad0[];
-extern u8 func_ov004_020b9aec[];
-extern u8 func_ov004_020b9b08[];
-extern u8 func_ov004_020b9b24[];
-extern u8 func_ov004_020b9c50[];
-extern u8 func_ov004_020b9c68[];
-extern u8 func_ov004_020b9c70[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 KeyingColorKey_Destruct[];
+extern u8 KeyingColorKey_Load[];
+extern u8 KeyingColorKey_DeleteDtor[];
+extern u8 KeyingMotionPlayer_Destruct[];
+extern u8 KeyingMotionPlayer_DeleteDtor[];
+extern u8 KeyingMotionPlayer_GetPosition[];
+extern u8 KeyingMotionPlayer_GetRotation[];
+extern u8 KeyingMotionPlayer_GetScale[];
+extern u8 KeyingMotionPlayer_Reset[];
+extern u8 KeyingMotionPlayer_GetFrameCount[];
+extern u8 KeyingMotionPlayer_GetFrame[];
+extern u8 KeyingMotionPlayer_Update[];
 
-u32 data_ov004_020c98e0[8]  = {(u32) &func_ov004_020b98e8,
-                               (u32) &func_ov004_020b9a2c,
-                               (u32) &func_ov004_020b654c,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020b99d8,
+u32 data_ov004_020c98e0[8]  = {(u32) &KeyingColorKey_Destruct,
+                               (u32) &KeyingColorKey_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingColorKey_Load,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020c9900[11] = {(u32) &func_ov004_020b9ad0,
-                               (u32) &func_ov004_020b9aec,
-                               (u32) &func_ov004_020b9b08,
-                               (u32) &func_ov004_020b9c50,
-                               (u32) &func_ov004_020b9c68,
-                               (u32) &func_ov004_020b9c70,
-                               (u32) &func_ov004_020b9ab8,
-                               (u32) &func_ov004_020b9abc,
-                               (u32) &func_ov004_020b9b24,
+u32 data_ov004_020c9900[11] = {(u32) &KeyingMotionPlayer_GetPosition,
+                               (u32) &KeyingMotionPlayer_GetRotation,
+                               (u32) &KeyingMotionPlayer_GetScale,
+                               (u32) &KeyingMotionPlayer_GetFrameCount,
+                               (u32) &KeyingMotionPlayer_GetFrame,
+                               (u32) &KeyingMotionPlayer_Update,
+                               (u32) &KeyingMotionPlayer_Destruct,
+                               (u32) &KeyingMotionPlayer_DeleteDtor,
+                               (u32) &KeyingMotionPlayer_Reset,
                                0x00000000,
                                0x00000000};

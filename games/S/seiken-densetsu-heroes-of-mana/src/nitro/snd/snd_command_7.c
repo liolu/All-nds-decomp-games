@@ -9,7 +9,7 @@ M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK *);
 s32 PXI_IsCallbackReady(M2C_UNK, M2C_UNK);
 
 extern M2C_UNK PxiFifoCallback;
-s32 func_02012788(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 PXI_SendWordByFifo(M2C_UNK, M2C_UNK, M2C_UNK);
 
 void InitPXI(void) {
     PXI_SetFifoRecvCallback(7, &PxiFifoCallback);
@@ -27,5 +27,5 @@ void InitPXI(void) {
 void RequestCommandProc(void) {
     do {
 
-    } while (func_02012788(7, 0, 0) < 0);
+    } while (PXI_SendWordByFifo(7, 0, 0) < 0);
 }

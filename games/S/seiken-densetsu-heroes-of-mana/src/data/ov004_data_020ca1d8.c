@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020c2a60[];
-extern u8 func_ov004_020c2a6c[];
-extern u8 func_ov004_020c2aa8[];
-extern u8 func_ov004_020c2b00[];
-extern u8 func_ov004_020c2b14[];
-extern u8 func_ov004_020c2b30[];
-extern u8 func_ov004_020c2b6c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 CameraSettingEventData_TouchStatic[];
+extern u8 CameraSettingEventData_CreateEvent[];
+extern u8 CameraSettingEventData_Load[];
+extern u8 CameraSettingEventData_Destruct[];
+extern u8 CameraSettingEventData_DeleteDtor[];
+extern u8 CameraSettingEventDataClass_CreateInstance[];
+extern u8 CameraSettingEventDataClass_GetName[];
 
-u32 data_ov004_020ca1d8[4] = {(u32) &func_ov004_020c2b6c, (u32) &func_ov004_020c2b30, 0x00000000, 0x00000000};
-u32 data_ov004_020ca1e8[9] = {(u32) &func_ov004_020c2b00,
-                              (u32) &func_ov004_020c2b14,
-                              (u32) &func_ov004_020c2a60,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c2aa8,
-                              (u32) &func_ov004_020c2a6c,
+u32 data_ov004_020ca1d8[4] = {(u32) &CameraSettingEventDataClass_GetName, (u32) &CameraSettingEventDataClass_CreateInstance,
+                              0x00000000, 0x00000000};
+u32 data_ov004_020ca1e8[9] = {(u32) &CameraSettingEventData_Destruct,
+                              (u32) &CameraSettingEventData_DeleteDtor,
+                              (u32) &CameraSettingEventData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &CameraSettingEventData_Load,
+                              (u32) &CameraSettingEventData_CreateEvent,
                               0x00000000,
                               0x00000000};

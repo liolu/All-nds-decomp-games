@@ -119,8 +119,8 @@ void CancelTransTex2VramArm(Arm *);
 void ReleaseTexBefore(s32);
 void SetUseWaza(Obj110 *, s32, u16);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
-void func_020085a4(Mtx33 *, s32, s32);
-void func_020085c0(Mtx33 *, s32, s32);
+void MTX_RotX33_(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void SetFlyAnimation(Arm *, int, int);
 void Animation_FLYARMWORK(Arm *);
 
@@ -222,16 +222,16 @@ void FlyArmOneAnime(Fly **pp) {
                         v.z = 0;
                         v.y = 0x1000;
                         a   = (-w->x1e << 16) / 1200;
-                        func_020085a4(&m, SinIdx(a), CosIdx(a));
+                        MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
                         MTX_MultVec33(&v, &m, &o);
                         a = (-w->x1c << 16) / 1200;
-                        func_020085c0(&m, SinIdx(a), CosIdx(a));
+                        MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
                         MTX_MultVec33(&o, &m, &v);
                         a = (data_ov000_02051548->x1e0 << 16) / 1200;
-                        func_020085c0(&m, SinIdx(a), CosIdx(a));
+                        MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
                         MTX_MultVec33(&v, &m, &o);
                         a = (data_ov000_02051548->x1e4 << 16) / 1200;
-                        func_020085a4(&m, SinIdx(a), CosIdx(a));
+                        MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
                         MTX_MultVec33(&o, &m, &v);
                         if (v.y < 0) {
                             if (w->x60 != 0) {

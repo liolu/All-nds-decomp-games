@@ -1,6 +1,6 @@
-func_ov082_020d0140 kind:function(arm,size=0x1a4) addr:0x020d0140
-func_ov082_020d02e4 kind:function(arm,size=0x50) addr:0x020d02e4
-func_ov082_020d0334 kind:function(arm,size=0x4d4) addr:0x020d0334
+Scenario77_SetupBattle kind:function(arm,size=0x1a4) addr:0x020d0140
+Scenario77_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020d02e4
+Scenario77_Main kind:function(arm,size=0x4d4) addr:0x020d0334
 data_ov082_020d0808 kind:data(any) addr:0x020d0808
 data_ov082_020d081c kind:data(any) addr:0x020d081c ambiguous
 data_ov082_020d0824 kind:data(any) addr:0x020d0824

@@ -44,7 +44,7 @@ extern u8 *data_ov109_020e54c0;
 extern T3 *data_02038538;
 extern u8 *data_ov000_0204d468;
 
-void *func_0200f948(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void *ReadAnaFile(s32, void *, s32 *);
 void OS_FreeToHeap(s32, s32, void *);
@@ -67,7 +67,7 @@ Icon *SetUpUnitSymbolInShip(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     s32 ff;
     Ho *ho;
 
-    t = func_0200f948(0, -1, 0x10);
+    t = OS_AllocFromHeap(0, -1, 0x10);
     MIi_CpuClear16(0, t, 0x10);
     t->f8 &= ~1;
     t->wc = *(void **) (data_ov000_0204d468 + 0x4D4);

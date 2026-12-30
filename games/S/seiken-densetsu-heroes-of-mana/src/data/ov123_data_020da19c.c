@@ -1,43 +1,43 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov123_020cb26c[];
-extern u8 func_ov123_020cb274[];
-extern u8 func_ov123_020cb278[];
-extern u8 func_ov123_020cb320[];
-extern u8 func_ov123_020cb324[];
-extern u8 func_ov123_020cb338[];
-extern u8 func_ov123_020cb378[];
-extern u8 func_ov123_020cb438[];
-extern u8 func_ov123_020cb464[];
-extern u8 func_ov123_020cb468[];
-extern u8 func_ov123_020cb47c[];
-extern u8 func_ov123_020cb4f0[];
-extern u8 func_ov123_020cb510[];
-extern u8 func_ov123_020cb518[];
-extern u8 func_ov123_020cb520[];
-extern u8 func_ov123_020cb528[];
+extern u8 WifiSetupStream_ReturnZeroA[];
+extern u8 WifiSetupStream_EmptyHookC[];
+extern u8 WifiSetupStream_ReturnZeroB[];
+extern u8 WifiSetupCondition_Dtor[];
+extern u8 WifiSetupCondition_DeletingDtor[];
+extern u8 WifiSetupCondition_Deserialize[];
+extern u8 WifiSetupCondition_IsMet[];
+extern u8 WifiSetupCondition_Empty[];
+extern u8 WifiSetupEntry_Dtor[];
+extern u8 WifiSetupEntry_DeletingDtor[];
+extern u8 WifiSetupEntry_Deserialize[];
+extern u8 WifiSetupEntry_GetName[];
+extern u8 WifiSetupEntry_GetValue1C[];
+extern u8 WifiSetupEntry_GetValue20[];
+extern u8 WifiSetupEntry_GetValue24[];
+extern u8 WifiSetupEntry_Empty[];
 
-u32 data_ov123_020da19c[10] = {(u32) &func_ov123_020cb320,
-                               (u32) &func_ov123_020cb324,
-                               (u32) &func_ov123_020cb278,
-                               (u32) &func_ov123_020cb274,
-                               (u32) &func_ov123_020cb26c,
-                               (u32) &func_ov123_020cb338,
-                               (u32) &func_ov123_020cb378,
-                               (u32) &func_ov123_020cb438,
+u32 data_ov123_020da19c[10] = {(u32) &WifiSetupCondition_Dtor,
+                               (u32) &WifiSetupCondition_DeletingDtor,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
+                               (u32) &WifiSetupCondition_Deserialize,
+                               (u32) &WifiSetupCondition_IsMet,
+                               (u32) &WifiSetupCondition_Empty,
                                0x00000000,
                                0x00000000};
-u32 data_ov123_020da1c4[13] = {(u32) &func_ov123_020cb464,
-                               (u32) &func_ov123_020cb468,
-                               (u32) &func_ov123_020cb278,
-                               (u32) &func_ov123_020cb274,
-                               (u32) &func_ov123_020cb26c,
-                               (u32) &func_ov123_020cb47c,
-                               (u32) &func_ov123_020cb4f0,
-                               (u32) &func_ov123_020cb510,
-                               (u32) &func_ov123_020cb518,
-                               (u32) &func_ov123_020cb520,
-                               (u32) &func_ov123_020cb528,
+u32 data_ov123_020da1c4[13] = {(u32) &WifiSetupEntry_Dtor,
+                               (u32) &WifiSetupEntry_DeletingDtor,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
+                               (u32) &WifiSetupEntry_Deserialize,
+                               (u32) &WifiSetupEntry_GetName,
+                               (u32) &WifiSetupEntry_GetValue1C,
+                               (u32) &WifiSetupEntry_GetValue20,
+                               (u32) &WifiSetupEntry_GetValue24,
+                               (u32) &WifiSetupEntry_Empty,
                                0x00000000,
                                0x00000000};

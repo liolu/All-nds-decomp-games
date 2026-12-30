@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b654c[];
-extern u8 func_ov004_020bfcc8[];
-extern u8 func_ov004_020bfd4c[];
-extern u8 func_ov004_020bfd50[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 GlowEffectParam_Load[];
+extern u8 GlowEffectParam_Destruct[];
+extern u8 GlowEffectParam_DeleteDtor[];
 
-u32 data_ov004_020c9dd0[8] = {(u32) &func_ov004_020bfd4c,
-                              (u32) &func_ov004_020bfd50,
-                              (u32) &func_ov004_020b654c,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020bfcc8,
+u32 data_ov004_020c9dd0[8] = {(u32) &GlowEffectParam_Destruct,
+                              (u32) &GlowEffectParam_DeleteDtor,
+                              (u32) &SharedPtrCtrl_GetZero,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &GlowEffectParam_Load,
                               0x00000000,
                               0x00000000};

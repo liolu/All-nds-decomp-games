@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_02002414(s32);                             /* extern */
+s32 Units_FindByTagId(s32);                             /* extern */
 extern void *data_02038538;
 extern M2C_UNK data_ov003_020a8570;
 
@@ -9,7 +9,7 @@ s32 GetHpOrResource(s32 arg0) {
     s32 temp_r0;
     u16 var_r0;
 
-    temp_r0 = func_02002414(arg0);
+    temp_r0 = Units_FindByTagId(arg0);
     if (temp_r0 == -1) {
         var_r0 = 0;
     } else {

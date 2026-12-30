@@ -3,8 +3,8 @@
  * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 typedef struct UnkWmDataSet {
@@ -59,9 +59,9 @@ void WmDataSharingReceiveData(UnkWmDataSharingInfo *dsInfo, u16 aid, u16 *data) 
         }
     }
 
-    enabled = func_02010560();
+    enabled = OS_DisableInterrupts();
     dsInfo->ds[index].aidBitmap &= ~aidBit;
     dsInfo->ds[index].receivedBitmap |= aidBit;
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
 }
 u16 *WmGetSharedDataAddress(UnkWmDataSharingInfo *dsInfo, u32 aidBitmap, u16 *data, u32 aid);

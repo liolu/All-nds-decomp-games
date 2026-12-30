@@ -3,8 +3,8 @@
 
 static inline void StartMP(int option) {
     MbParentControl *c = *(MbParentControl *volatile *) &WM_DMA_NO.work.parentControl;
-    MBi_CheckWmErrcode(14, func_02019c80(MBi_ParentCallback, c->receive, c->receiveSize, (u8 *) c + 64, c->sendSize,
-                                         (u16) option, 0, 0, 0, 1, 1));
+    MBi_CheckWmErrcode(14, WM_StartMPEx(MBi_ParentCallback, c->receive, c->receiveSize, (u8 *) c + 64, c->sendSize,
+                                        (u16) option, 0, 0, 0, 1, 1));
 }
 
 void MBi_ParentCallback(MbEvent *event) {
@@ -163,7 +163,7 @@ void MBi_ParentCallback(MbEvent *event) {
                     WM_DMA_NO.work.parentControl->callback(33, event);
                     return;
                 case 22:
-                    func_0200fddc();
+                    OS_Terminate();
                     return;
                 case 23:
                     break;

@@ -370,7 +370,7 @@ void RedrawGaiaStoneKazu(s32);
 void RedrawTrentSeedKazu(s32);
 void ChgPalletToDarkByHP(Obj *);
 void releaseUnitIconWorkOne(Obj *);
-void func_02002304(s32, s32);
+void Units_RemoveUnit(s32, s32);
 void ReleaseObjWorkOne(Obj *);
 Obj *GetShipAooSt(s32);
 s32 GetHighPlace(s32, s32);
@@ -379,14 +379,14 @@ s32 SetNowDownId_i(s32, s32, s32);
 s32 calcUnitSikai(Unit *);
 void MakeObjWorkByOBJTRS_PARA_0(s32, void *, s32);
 void ObjAZtoAreaAZ(s32 *, s32 *);
-void func_02010910(void);
+void OS_Terminate(void);
 void changeAnimationObj(Obj *, s32, s32);
 void ChangeUnitIconOnBengine(Obj *);
 void OneMovePartysIconInAreaMapByMapXY(Obj *);
 void ChainAndAnchorSetOFF(Obj *);
 s8 GetHookObjNo(s32, s32);
 void changeAnchoMode(Obj *);
-u8 *func_0200f948(s32, s32, s32);
+u8 *OS_AllocFromHeap(s32, s32, s32);
 void StockAikyoEffect(s32, s32, s32, s32, u8 *);
 void OS_FreeToHeap(s32, s32, void *);
 void SetYUMIworkBoth(void *);
@@ -482,7 +482,7 @@ void ObjOneParaSet(Msg *msg) {
                             data_02038538->units[obj->unitno].c29 = -1;
                             data_02038538->units[obj->unitno].f6  = 0;
                         } else {
-                            func_02002304(obj->kuni, obj->unitno);
+                            Units_RemoveUnit(obj->kuni, obj->unitno);
                         }
                         ReleaseObjWorkOne(obj);
                         active  = 0;
@@ -566,7 +566,7 @@ void ObjOneParaSet(Msg *msg) {
                     }
                     obj0->c39 = ((PMove *) p)->f8;
                     if (obj0->c39 >= 0x11) {
-                        func_02010910();
+                        OS_Terminate();
                     }
                     if (!obj0->b29) {
                         changeAnimationObj(obj0, obj0->c39, obj0->f8);
@@ -616,7 +616,7 @@ void ObjOneParaSet(Msg *msg) {
                 n2 = 0;
                 if (((PAikyo *) p)->n != 0) {
                     n2 = (((PAikyo *) p)->n + 3) & ~3;
-                    bf = func_0200f948(0, -1, ((PAikyo *) p)->n);
+                    bf = OS_AllocFromHeap(0, -1, ((PAikyo *) p)->n);
                     for (i = 0; i < ((PAikyo *) p)->n; i++) {
                         bf[i] = ((u8 *) &((PAikyo *) p)->data)[i];
                     }

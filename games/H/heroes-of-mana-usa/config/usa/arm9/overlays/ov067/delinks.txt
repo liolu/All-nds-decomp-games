@@ -3,7 +3,7 @@
     .ctor       start:0x020d06ec end:0x020d06ec kind:rodata align:4
     .bss        start:0x020d0700 end:0x020d0700 kind:bss align:32
 
-src/auto/func_ov067_020d0140.c:
+src/auto/Scenario62_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d02a4
 
@@ -19,6 +19,6 @@ src/data/ov067_rodata_020d06e0.c:
     complete
     .rodata     start:0x020d06e0 end:0x020d06ec
 
-src/auto/func_ov067_020d02a4.c:
+src/auto/Scenario62_Main.c:
     complete
     .text       start:0x020d02a4 end:0x020d06b4

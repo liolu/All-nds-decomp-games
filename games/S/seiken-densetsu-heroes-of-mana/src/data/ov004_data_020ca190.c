@@ -1,33 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020be6ec[];
-extern u8 func_ov004_020be6f4[];
-extern u8 func_ov004_020be6fc[];
-extern u8 func_ov004_020be704[];
-extern u8 func_ov004_020c296c[];
-extern u8 func_ov004_020c29e8[];
-extern u8 func_ov004_020c29fc[];
-extern u8 func_ov004_020c2a18[];
-extern u8 func_ov004_020c2a20[];
-extern u8 func_ov004_020c2a24[];
-extern u8 func_ov004_020c2a28[];
-extern u8 func_ov004_020c2a48[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 CameraSettingEvent_TouchStatic[];
+extern u8 CameraSettingEvent_Destruct[];
+extern u8 CameraSettingEvent_DeleteDtor[];
+extern u8 CameraSettingEvent_IsFinished[];
+extern u8 CameraSettingEvent_Update[];
+extern u8 CameraSettingEvent_Draw[];
+extern u8 CameraSettingEventClass_CreateInstance[];
+extern u8 CameraSettingEventClass_GetName[];
 
-u32 data_ov004_020ca190[4]  = {(u32) &func_ov004_020c2a48, (u32) &func_ov004_020c2a28, 0x00000000, 0x00000000};
-u32 data_ov004_020ca1a0[14] = {(u32) &func_ov004_020c29e8,
-                               (u32) &func_ov004_020c29fc,
-                               (u32) &func_ov004_020c296c,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020be6ec,
-                               (u32) &func_ov004_020be6f4,
-                               (u32) &func_ov004_020be6fc,
-                               (u32) &func_ov004_020be704,
-                               (u32) &func_ov004_020c2a18,
-                               (u32) &func_ov004_020c2a20,
-                               (u32) &func_ov004_020c2a24,
+u32 data_ov004_020ca190[4]  = {(u32) &CameraSettingEventClass_GetName, (u32) &CameraSettingEventClass_CreateInstance,
+                               0x00000000, 0x00000000};
+u32 data_ov004_020ca1a0[14] = {(u32) &CameraSettingEvent_Destruct,
+                               (u32) &CameraSettingEvent_DeleteDtor,
+                               (u32) &CameraSettingEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &CameraSettingEvent_IsFinished,
+                               (u32) &CameraSettingEvent_Update,
+                               (u32) &CameraSettingEvent_Draw,
                                0x00000000,
                                0x00000000};

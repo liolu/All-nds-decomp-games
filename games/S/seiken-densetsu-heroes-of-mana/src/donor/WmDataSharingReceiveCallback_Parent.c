@@ -6,8 +6,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 typedef struct UnkWmPortRecvCallback {
     u16 apiid;
     u16 errcode;
@@ -73,14 +73,14 @@ void WmDataSharingReceiveCallback_Parent(void *arg) {
             case 0x1a: {
                 u16 aid     = cb->aid;
                 u32 aidBit  = 1U << aid;
-                u32 enabled = func_02010560();
+                u32 enabled = OS_DisableInterrupts();
                 u16 index   = dsInfo->writeIndex;
 
                 dsInfo->ds[index].aidBitmap &= ~aidBit;
                 if (dsInfo->doubleMode == 1) {
                     dsInfo->ds[(u16) ((index + 1) & 3)].aidBitmap &= ~aidBit;
                 }
-                func_02010574(enabled);
+                OS_RestoreInterrupts(enabled);
 
                 WmDataSharingSendDataSet(dsInfo, 0);
                 if (dsInfo->doubleMode == 1) {

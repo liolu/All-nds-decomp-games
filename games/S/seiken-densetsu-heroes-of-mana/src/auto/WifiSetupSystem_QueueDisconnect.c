@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+M2C_UNK WifiSetupSequencer_Push(s32, M2C_UNK);          /* extern */
+M2C_UNK WifiSetupSequencer_Clear(s32);                   /* extern */
+extern void *data_ov123_020dfca8;
+
+void WifiSetupSystem_QueueDisconnect(void) {
+    WifiSetupSequencer_Clear(M2C_FIELD(data_ov123_020dfca8, s32 *, 0x34bc));
+    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020dfca8, s32 *, 0x34bc), 8);
+    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020dfca8, s32 *, 0x34bc), 5);
+    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020dfca8, s32 *, 0x34bc), 2);
+}

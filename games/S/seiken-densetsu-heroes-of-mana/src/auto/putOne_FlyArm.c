@@ -74,8 +74,8 @@ extern s16 data_02034b88[];
 extern s32 data_ov003_020a3b64[];
 
 void ReleaseTexBefore(s32);
-void func_020084e8(Mtx33 *, s32, s32);
-void func_02008504(Mtx33 *, s32, s32);
+void MTX_RotX33_(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
 void G3_RotX(s32, s32);
 void G3_RotY(s32, s32);
@@ -151,10 +151,10 @@ void putOne_FlyArm(Fly *f) {
             v.y                          = 0x1770;
             v.z                          = 0;
             a                            = ((-(s32) data_ov000_0204d468->camX << 16) / 1200);
-            func_020084e8(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) data_ov000_0204d468->camY << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &v);
             pos.x = w->px + v.x;
             pos.y = w->py + v.y;
@@ -172,10 +172,10 @@ void putOne_FlyArm(Fly *f) {
             v.y                          = 0x1770;
             v.z                          = 0;
             a                            = ((-(s32) data_ov000_0204d468->camX << 16) / 1200);
-            func_020084e8(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) data_ov000_0204d468->camY << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &v);
             pos.x = w->px + v.x;
             pos.y = w->py + v.y;
@@ -191,11 +191,11 @@ void putOne_FlyArm(Fly *f) {
             v.z                          = 0;
             {
                 u16 b = ((-(s32) data_ov000_0204d468->camX << 16) / 1200);
-                func_020084e8(&m, SinIdx(b), CosIdx(b));
+                MTX_RotX33_(&m, SinIdx(b), CosIdx(b));
             }
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) data_ov000_0204d468->camY << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &v);
             {
                 s32 x, y, z;
@@ -215,23 +215,23 @@ void putOne_FlyArm(Fly *f) {
         case 3:
         case 6:
             a = ((-(s32) w->rotB << 16) / 1200);
-            func_020084e8(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             v.x = 0;
             v.y = 0x1000;
             v.z = 0;
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) w->rotA << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &s);
             *(volatile u32 *) 0x04000444 = 0;
             v.x                          = 0;
             v.y                          = 0x1770;
             v.z                          = 0;
             a                            = ((-(s32) data_ov000_0204d468->camX << 16) / 1200);
-            func_020084e8(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) data_ov000_0204d468->camY << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &v);
             pos.x = w->px + v.x;
             pos.y = w->py + v.y;
@@ -246,13 +246,13 @@ void putOne_FlyArm(Fly *f) {
             break;
         default:
             a = ((-(s32) w->rotB << 16) / 1200);
-            func_020084e8(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             v.x = 0;
             v.y = 0x1000;
             v.z = 0;
             MTX_MultVec33(&v, &m, &out);
             a = ((-(s32) w->rotA << 16) / 1200);
-            func_02008504(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&out, &m, &s);
             pos.x = w->px;
             pos.y = w->py;

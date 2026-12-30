@@ -63,15 +63,15 @@ typedef struct {
 extern GS *data_ov000_0204d468;
 extern HS data_ov003_020b1388;
 
-void func_ov121_020ee220(s32 a, s32 b);
+void Wireless_OpenScreen(s32 a, s32 b);
 void ResetRequestTRS(s32 a);
 void InitTrsCommand(void);
 void SetTrsObjCommand(s32 a, s32 b, s32 c, s32 d);
 void VBlankIntrWaitInGame(void);
-s32 func_ov121_020e7db8(void);
+s32 Wireless_UpdateLobbyInput(void);
 s32 CallTrsForLoop(void);
 s32 EndTransCheck(void);
-void func_ov121_020ee468(s32 a);
+void Wireless_CloseScreen(s32 a);
 void ReleaseTrsData(void);
 void ana_InitDisplay3D(void);
 s32 checkConnectParent(void);
@@ -82,7 +82,7 @@ void TrsAnchorCondition(void);
 void convertPlane1bitToFULL(void);
 
 s32 CorrectData2PlayerVS(void) {
-    func_ov121_020ee220(0x8000, 0x40000000);
+    Wireless_OpenScreen(0x8000, 0x40000000);
     ResetRequestTRS(0);
     ResetRequestTRS(3);
     ResetRequestTRS(4);
@@ -92,7 +92,7 @@ s32 CorrectData2PlayerVS(void) {
         VBlankIntrWaitInGame();
         SetTrsObjCommand(10, 14, 0, 0);
         while (1) {
-            if (func_ov121_020e7db8() == 14) {
+            if (Wireless_UpdateLobbyInput() == 14) {
                 data_ov003_020b1388.obj->fn();
                 return 0;
             }
@@ -108,7 +108,7 @@ s32 CorrectData2PlayerVS(void) {
                 break;
             }
         }
-        func_ov121_020ee468(0x8000);
+        Wireless_CloseScreen(0x8000);
         ReleaseTrsData();
         ana_InitDisplay3D();
         data_ov000_0204d468->w14.mode = 0;
@@ -124,7 +124,7 @@ s32 CorrectData2PlayerVS(void) {
                 data_ov003_020b1388.obj->fn();
                 return 0;
             }
-            if (func_ov121_020e7db8() == 14) {
+            if (Wireless_UpdateLobbyInput() == 14) {
                 data_ov003_020b1388.obj->fn();
                 return 0;
             }
@@ -142,7 +142,7 @@ s32 CorrectData2PlayerVS(void) {
                 data_ov003_020b1388.obj->fn();
                 return 0;
             }
-            if (func_ov121_020e7db8() == 14) {
+            if (Wireless_UpdateLobbyInput() == 14) {
                 data_ov003_020b1388.obj->fn();
                 return 0;
             }
@@ -154,7 +154,7 @@ s32 CorrectData2PlayerVS(void) {
                 break;
             }
         }
-        func_ov121_020ee468(0x8000);
+        Wireless_CloseScreen(0x8000);
         ana_InitDisplay3D();
         data_ov000_0204d468->w14.mode = 1;
         data_ov000_0204d468->f1cc     = 1;

@@ -64,9 +64,9 @@ extern Obj data_ov003_020acb90[];
 extern UA data_ov003_020acc78[];
 
 void SetCameraObject(Obj *, s32);
-void func_02000f44(s32);
+void Sys_LoadOverlayByIndex(s32);
 void InShipRoutine(u32);
-void func_02000f78(s32);
+void Sys_UnloadOverlayByIndex(s32);
 void SetTrsObjCommand(s32, s32, s32, s32);
 void TrsGodbeastCallToChild(s32, s32);
 
@@ -89,9 +89,9 @@ s32 IntoShipInner(void) {
         }
     }
     if (data_ov000_0204d468->w4.mode == 0) {
-        func_02000f44(0x14);
+        Sys_LoadOverlayByIndex(0x14);
         InShipRoutine(data_ov000_0204d468->w14.x);
-        func_02000f78(0x14);
+        Sys_UnloadOverlayByIndex(0x14);
     }
     g = data_ov000_0204d468;
     if (g->w4.kind == 0x19) {

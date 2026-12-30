@@ -4,6 +4,8 @@
 
 Les 9 276 fonctions du jeu ont toutes un nom (7 001 s'appelaient encore `func_xxxxxxxx`). Ces fiches les rangent par sujet : à quoi elles servent, où elles sont, et comment s'en servir dans un mod.
 
+Versions [USA](../../../heroes-of-mana-usa/docs/fonctions/README.md) et [Japon](../../../../S/seiken-densetsu-heroes-of-mana/docs/fonctions/README.md) : mêmes noms, autres adresses.
+
 ## Par où commencer
 
 | Je veux... | Fiche |

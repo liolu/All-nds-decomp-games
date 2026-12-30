@@ -8,6 +8,8 @@ Nintendo DS, game code `AHEE`. Matching decompilation with Metrowerks mwccarm (c
 
 No game assets in this repository: see `extract/README.md`.
 
+Function names and mod recipes with the addresses of this version: [docs/fonctions](docs/fonctions/README.md) (français).
+
 ## Progress
 
 <!-- progress:start -->
@@ -23,7 +25,7 @@ No game assets in this repository: see `extract/README.md`.
 | Other libraries | 9 | 9/9 | 0.08% |
 | Game code: `src/data/` | 3510 | 0/0 | 0.00% |
 
-*Updated 2026-12-27 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

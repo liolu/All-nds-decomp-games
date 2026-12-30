@@ -10,8 +10,8 @@ typedef struct {
 } Q;
 s32 FS_SeekFile(void *, s32, s32);
 s32 GetFilePosForSkana(s32, Q *, s32 *);
-void func_0200fddc(void);
-s32 func_0201360c(void *, void *, s32);
+void OS_Terminate(void);
+s32 FS_ReadFile(void *, void *, s32);
 extern u8 data_02036744[];
 extern u8 *data_ov000_02051550;
 
@@ -30,10 +30,10 @@ void SetUpStringReadHeaderPos(void) {
         pos                                        = GetFilePosForSkana(3, &q, &out);
         ((s32 *) (data_ov000_02051550 + 0x238))[i] = pos;
         if (FS_SeekFile(data_02036744, pos, 0) == 0) {
-            func_0200fddc();
+            OS_Terminate();
         }
-        if (func_0201360c(data_02036744, data_ov000_02051550 + 0x278 + off, 0xc) == 0) {
-            func_0200fddc();
+        if (FS_ReadFile(data_02036744, data_ov000_02051550 + 0x278 + off, 0xc) == 0) {
+            OS_Terminate();
         }
         i++;
         off += 0xc;
@@ -44,9 +44,9 @@ void SetUpStringReadHeaderPos(void) {
     pos                                    = GetFilePosForSkana(3, &q, &out);
     *(s32 *) (data_ov000_02051550 + 0x228) = pos;
     if (FS_SeekFile(data_02036744, pos, 0) == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
-    if (func_0201360c(data_02036744, data_ov000_02051550 + 0x22c, 0xc) == 0) {
-        func_0200fddc();
+    if (FS_ReadFile(data_02036744, data_ov000_02051550 + 0x22c, 0xc) == 0) {
+        OS_Terminate();
     }
 }

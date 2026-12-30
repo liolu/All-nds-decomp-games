@@ -8,8 +8,8 @@ typedef struct {
 } Icon;
 
 void Ana_TPRecvCallback(void);
-void func_ov004_020cb6d8(void);
-void func_ov004_020cb714(void);
+void AikyoEffect_HideAll(void);
+void AikyoEffect_ShowAll(void);
 void TP_SetCallback(void *);
 void CloseNowInputScMode(void);
 void deleteUPDOWNIcon(void);
@@ -86,7 +86,7 @@ void changeToModeOfGetSomeUNIT(void) {
 
     old = data_ov000_02051548->b4_18;
     if (data_ov000_02051548->b10_29) {
-        func_ov004_020cb6d8();
+        AikyoEffect_HideAll();
     }
     if (!data_ov000_02051548->b10_29) {
         data_ov000_02051548->b4_18 = 1;
@@ -223,6 +223,6 @@ void changeToModeOfGetSomeUNIT(void) {
         data_ov000_02051548->b4_18 = old;
     }
     if (data_ov000_02051548->b10_29) {
-        func_ov004_020cb714();
+        AikyoEffect_ShowAll();
     }
 }

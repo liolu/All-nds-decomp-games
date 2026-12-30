@@ -22,7 +22,7 @@ typedef struct Bow {
     u8 _aliaspad[0x4000];
 } Bow;
 
-void *func_0200f948();
+void *OS_AllocFromHeap();
 s32 FX_Atan2Idx();
 s32 FX_Sqrt();
 s32 VEC_Mag();
@@ -50,7 +50,7 @@ void SetBOWGUNworkBoth(Bow *bow, s32 extra1, s32 extra2, s32 extra3) {
     tx    = bow->tx;
     tz    = bow->tz;
     ty    = bow->ty;
-    work  = func_0200f948(0, -1, 0xc);
+    work  = OS_AllocFromHeap(0, -1, 0xc);
     pos.x = bow->sx << 4;
     pos.y = bow->sy << 4;
     pos.z = bow->sz << 4;

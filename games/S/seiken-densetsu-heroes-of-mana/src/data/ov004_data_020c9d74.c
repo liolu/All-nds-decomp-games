@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020bf540[];
-extern u8 func_ov004_020bf564[];
-extern u8 func_ov004_020bf5e4[];
-extern u8 func_ov004_020bf5f0[];
-extern u8 func_ov004_020bf5f8[];
-extern u8 func_ov004_020bf83c[];
-extern u8 func_ov004_020bf84c[];
-extern u8 func_ov004_020bf854[];
-extern u8 func_ov004_020bf85c[];
-extern u8 func_ov004_020bf880[];
-extern u8 func_ov004_020bf8a0[];
+extern u8 ObjMotion_Destruct[];
+extern u8 ObjMotion_DeleteDtor[];
+extern u8 ObjMotion_GetDuration[];
+extern u8 ObjMotion_GetFrame[];
+extern u8 ObjMotion_Update[];
+extern u8 NullMotionPlayer_Update[];
+extern u8 NullMotionPlayer_GetFrame[];
+extern u8 NullMotionPlayer_GetFrameCount[];
+extern u8 NullMotionPlayer_GetScale[];
+extern u8 NullMotionPlayer_GetRotation[];
+extern u8 NullMotionPlayer_GetPosition[];
 
-u32 data_ov004_020c9d74[7] = {(u32) &func_ov004_020bf540,
-                              (u32) &func_ov004_020bf564,
-                              (u32) &func_ov004_020bf5e4,
-                              (u32) &func_ov004_020bf5f0,
-                              (u32) &func_ov004_020bf5f8,
+u32 data_ov004_020c9d74[7] = {(u32) &ObjMotion_Destruct,
+                              (u32) &ObjMotion_DeleteDtor,
+                              (u32) &ObjMotion_GetDuration,
+                              (u32) &ObjMotion_GetFrame,
+                              (u32) &ObjMotion_Update,
                               0x00000000,
                               0x00000000};
-u32 data_ov004_020c9d90[8] = {(u32) &func_ov004_020bf8a0,
-                              (u32) &func_ov004_020bf880,
-                              (u32) &func_ov004_020bf85c,
-                              (u32) &func_ov004_020bf854,
-                              (u32) &func_ov004_020bf84c,
-                              (u32) &func_ov004_020bf83c,
+u32 data_ov004_020c9d90[8] = {(u32) &NullMotionPlayer_GetPosition,
+                              (u32) &NullMotionPlayer_GetRotation,
+                              (u32) &NullMotionPlayer_GetScale,
+                              (u32) &NullMotionPlayer_GetFrameCount,
+                              (u32) &NullMotionPlayer_GetFrame,
+                              (u32) &NullMotionPlayer_Update,
                               0x00000000,
                               0x00000000};

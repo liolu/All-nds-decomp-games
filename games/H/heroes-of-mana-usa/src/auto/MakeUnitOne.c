@@ -98,8 +98,8 @@ extern S *data_ov000_02051548;
 extern u8 data_ov003_020a7b84[];
 
 void SetTrsObjCommand(u32, u32, u32, u32);
-s32 func_02002474(s32, s32, s32);
-s32 func_02002650(void *, s32);
+s32 Units_CreateUnit(s32, s32, s32);
+s32 Kuni_AddUnitToRoster(void *, s32);
 s32 GetCreateUnitSpeed(void *, s32);
 void RedrawTrentSeedKazu(s32);
 void SetKUNI_paras(void *, s32);
@@ -116,9 +116,9 @@ s32 MakeUnitOne(P *pl, s32 k) {
         SetTrsObjCommand(1, pl->w4.lo, k, 0);
         return 1;
     }
-    a = func_02002474(k, 0xFFF, pl->w4.lo);
+    a = Units_CreateUnit(k, 0xFFF, pl->w4.lo);
     if (a != 0xFFFF) {
-        r4 = func_02002650(pl, a);
+        r4 = Kuni_AddUnitToRoster(pl, a);
         if (r4 == -1) {
             data_0203673c->ents[a].w0.f0 = 0;
             return 0;

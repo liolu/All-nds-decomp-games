@@ -16,11 +16,11 @@ typedef struct {
     P4_t *field_10;
     P5_t *field_14;
 } A0_t;
-extern void func_02014788(void *obj);
+extern void FS_InitFile(void *obj);
 extern int FS_FindArchive(void *a, int b);
 extern int FS_OpenFileDirect(void *self, int a1, int a2, int a3, int a4);
-extern int func_020142b4(void *self, int b, int c);
-extern int func_020143f0(void *self);
+extern int FS_ReadFile(void *self, int b, int c);
+extern int FS_CloseFile(void *self);
 int MBi_ReloadCache(A0_t *a0) {
     P4_t *p4 = a0->field_10;
     P5_t *p5 = a0->field_14;
@@ -29,14 +29,14 @@ int MBi_ReloadCache(A0_t *a0) {
     int fc;
     int v0;
 
-    func_02014788(local);
+    FS_InitFile(local);
     v0   = p4->field_0;
     node = FS_FindArchive((char *) p5 + 0x10, p5->field_14);
     if (FS_OpenFileDirect(local, node, v0, v0 + p4->field_4, -1) != 0) {
-        if (func_020142b4(local, p4->field_8, p4->field_4) == p4->field_4) {
+        if (FS_ReadFile(local, p4->field_8, p4->field_4) == p4->field_4) {
             p4->field_c = 2;
         }
-        func_020143f0(local);
+        FS_CloseFile(local);
     }
     fc = p4->field_c;
     if (fc != 2) {

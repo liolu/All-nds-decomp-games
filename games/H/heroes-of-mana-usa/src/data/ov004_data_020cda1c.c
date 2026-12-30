@@ -1,74 +1,74 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bc948[];
-extern u8 func_ov004_020bc954[];
-extern u8 func_ov004_020bc9ec[];
-extern u8 func_ov004_020bca04[];
-extern u8 func_ov004_020bca0c[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020bcb38[];
-extern u8 func_ov004_020bcb3c[];
-extern u8 func_ov004_020bcb5c[];
-extern u8 func_ov004_020bcb68[];
-extern u8 func_ov004_020bcbf4[];
-extern u8 func_ov004_020bcc44[];
-extern u8 func_ov004_020bcd68[];
-extern u8 func_ov004_020bcd7c[];
-extern u8 func_ov004_020bcd80[];
-extern u8 func_ov004_020bcda8[];
-extern u8 func_ov004_020bcdd8[];
-extern u8 func_ov004_020bce0c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 KeyingFCurvePlayer_GetValue[];
+extern u8 KeyingFCurvePlayer_Reset[];
+extern u8 KeyingFCurvePlayer_GetFrameCount[];
+extern u8 KeyingFCurvePlayer_GetFrame[];
+extern u8 KeyingFCurvePlayer_Update[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 KeyingFCurvePlayer_Destruct[];
+extern u8 KeyingFCurvePlayer_DeleteDtor[];
+extern u8 KeyingFCurveData_TouchStatic[];
+extern u8 KeyingFCurveData_CreatePlayer[];
+extern u8 KeyingFCurveData_GetFrameCount[];
+extern u8 KeyingFCurveData_Load[];
+extern u8 SharedPtrCtrl_KeyingFCurve_DeleteDtor[];
+extern u8 SharedPtrCtrl_KeyingFCurve_Dtor[];
+extern u8 KeyingFCurveData_Destruct[];
+extern u8 KeyingFCurveData_DeleteDtor[];
+extern u8 KeyingFCurveDataClass_CreateInstance[];
+extern u8 KeyingFCurveDataClass_GetName[];
 
-u32 data_ov004_020cda1c[9]  = {(u32) &func_ov004_020bcb38,
-                               (u32) &func_ov004_020bcb3c,
-                               (u32) &func_ov004_020bc948,
-                               (u32) &func_ov004_020bc954,
-                               (u32) &func_ov004_020bc9ec,
-                               (u32) &func_ov004_020bca04,
-                               (u32) &func_ov004_020bca0c,
+u32 data_ov004_020cda1c[9]  = {(u32) &KeyingFCurvePlayer_Destruct,
+                               (u32) &KeyingFCurvePlayer_DeleteDtor,
+                               (u32) &KeyingFCurvePlayer_GetValue,
+                               (u32) &KeyingFCurvePlayer_Reset,
+                               (u32) &KeyingFCurvePlayer_GetFrameCount,
+                               (u32) &KeyingFCurvePlayer_GetFrame,
+                               (u32) &KeyingFCurvePlayer_Update,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cda40[19] = {(u32) &func_ov004_020bce0c,
-                               (u32) &func_ov004_020bcdd8,
+u32 data_ov004_020cda40[19] = {(u32) &KeyingFCurveDataClass_GetName,
+                               (u32) &KeyingFCurveDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cda8c[20] = {(u32) &func_ov004_020bcd80,
-                               (u32) &func_ov004_020bcda8,
-                               (u32) &func_ov004_020bcb5c,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020bcc44,
-                               (u32) &func_ov004_020bcb68,
-                               (u32) &func_ov004_020bcbf4,
+u32 data_ov004_020cda8c[20] = {(u32) &KeyingFCurveData_Destruct,
+                               (u32) &KeyingFCurveData_DeleteDtor,
+                               (u32) &KeyingFCurveData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingFCurveData_Load,
+                               (u32) &KeyingFCurveData_CreatePlayer,
+                               (u32) &KeyingFCurveData_GetFrameCount,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcd7c,
-                               (u32) &func_ov004_020bcd68,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_KeyingFCurve_Dtor,
+                               (u32) &SharedPtrCtrl_KeyingFCurve_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000,

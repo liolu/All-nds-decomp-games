@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-s32 func_02010560();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_02010574(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 void *WMi_GetSystemWork();
 
@@ -12,13 +12,13 @@ s32 WM_SetIndCallback(s32 arg0) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = func_02010560();
+    temp_r5 = OS_DisableInterrupts();
     temp_r0 = WMi_CheckInitialized();
     if (temp_r0 != 0) {
-        func_02010574(temp_r5);
+        OS_RestoreInterrupts(temp_r5);
         return temp_r0;
     }
     M2C_FIELD(WMi_GetSystemWork(), s32 *, 0xC8) = arg0;
-    func_02010574(temp_r5);
+    OS_RestoreInterrupts(temp_r5);
     return 0;
 }

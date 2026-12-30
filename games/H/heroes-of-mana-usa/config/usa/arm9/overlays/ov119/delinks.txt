@@ -3,259 +3,259 @@
     .data       start:0x020f19e0 end:0x020f1e20 kind:data align:32
     .bss        start:0x020f1e20 end:0x020f2f60 kind:bss align:32
 
-src/auto/func_ov119_020eb1b0.c:
+src/auto/Event_StepRandom.c:
     complete
     .text       start:0x020eb1b0 end:0x020eb1c8
 
-src/auto/func_ov119_020ec1fc.c:
+src/auto/Event_InitTextStylePlain.c:
     complete
     .text       start:0x020ec1fc end:0x020ec218
 
-src/auto/func_ov119_020f13b8.c:
+src/auto/Event_ResetShake.c:
     complete
     .text       start:0x020f13b8 end:0x020f13d4
 
-src/auto/func_ov119_020ec1dc.c:
+src/auto/Event_InitTextStyle.c:
     complete
     .text       start:0x020ec1dc end:0x020ec1fc
 
-src/auto/func_ov119_020ee12c.c:
+src/auto/Event_Cmd03_Nop3.c:
     complete
     .text       start:0x020ee12c end:0x020ee14c
 
-src/auto/func_ov119_020ee774.c:
+src/auto/Event_Cmd19_Nop7.c:
     complete
     .text       start:0x020ee774 end:0x020ee794
 
-src/auto/func_ov119_020ee794.c:
+src/auto/Event_Cmd1A_Nop3.c:
     complete
     .text       start:0x020ee794 end:0x020ee7b4
 
-src/auto/func_ov119_020ee7b4.c:
+src/auto/Event_Cmd1B_Nop3.c:
     complete
     .text       start:0x020ee7b4 end:0x020ee7d4
 
-src/auto/func_ov119_020ee7d4.c:
+src/auto/Event_Cmd1C_Nop2.c:
     complete
     .text       start:0x020ee7d4 end:0x020ee7f4
 
-src/auto/func_ov119_020ee7f4.c:
+src/auto/Event_Cmd1D_Nop3.c:
     complete
     .text       start:0x020ee7f4 end:0x020ee814
 
-src/auto/func_ov119_020ee814.c:
+src/auto/Event_Cmd1E_Nop1.c:
     complete
     .text       start:0x020ee814 end:0x020ee834
 
-src/auto/func_ov119_020edff8.c:
+src/auto/Event_Cmd01_Jump.c:
     complete
     .text       start:0x020edff8 end:0x020ee01c
 
-src/auto/func_ov119_020eb184.c:
+src/auto/Event_InitRandom.c:
     complete
     .text       start:0x020eb184 end:0x020eb1b0
 
-src/auto/func_ov119_020ebaf8.c:
+src/auto/Event_CopyOamMain.c:
     complete
     .text       start:0x020ebaf8 end:0x020ebb24
 
-src/auto/func_ov119_020ebb24.c:
+src/auto/Event_CopyOamSub.c:
     complete
     .text       start:0x020ebb24 end:0x020ebb54
 
-src/auto/func_ov119_020efc80.c:
+src/auto/Event_Cmd30_PlaySound.c:
     complete
     .text       start:0x020efc80 end:0x020efcb0
 
-src/auto/func_ov119_020eb150.c:
+src/auto/Event_SleepIfLidClosed.c:
     complete
     .text       start:0x020eb150 end:0x020eb184
 
-src/auto/func_ov119_020ee220.c:
+src/auto/Event_Cmd07_SetVarOne.c:
     complete
     .text       start:0x020ee220 end:0x020ee254
 
-src/auto/func_ov119_020ee254.c:
+src/auto/Event_Cmd08_ClearVar.c:
     complete
     .text       start:0x020ee254 end:0x020ee288
 
-src/auto/func_ov119_020ee620.c:
+src/auto/Event_Cmd14_SetObjectField0.c:
     complete
     .text       start:0x020ee620 end:0x020ee654
 
-src/auto/func_ov119_020ee654.c:
+src/auto/Event_Cmd15_SetObjectField4.c:
     complete
     .text       start:0x020ee654 end:0x020ee688
 
-src/auto/func_ov119_020ee688.c:
+src/auto/Event_Cmd16_SetObjectField8.c:
     complete
     .text       start:0x020ee688 end:0x020ee6bc
 
-src/auto/func_ov119_020eba04.c:
+src/auto/Event_DrawSubSprites.c:
     complete
     .text       start:0x020eba04 end:0x020eba3c
 
-src/auto/func_ov119_020eee94.c:
+src/auto/Event_Cmd25_EndEvent.c:
     complete
     .text       start:0x020eee94 end:0x020eeecc
 
-src/auto/func_ov119_020eb9c8.c:
+src/auto/Event_DrawMainSprites.c:
     complete
     .text       start:0x020eb9c8 end:0x020eba04
 
-src/auto/func_ov119_020ee14c.c:
+src/auto/Event_Cmd04_SetVar.c:
     complete
     .text       start:0x020ee14c end:0x020ee190
 
-src/auto/func_ov119_020f0980.c:
+src/auto/Event_Cmd51_StopSound.c:
     complete
     .text       start:0x020f0980 end:0x020f09c4
 
-src/auto/func_ov119_020ee190.c:
+src/auto/Event_Cmd05_IncVar.c:
     complete
     .text       start:0x020ee190 end:0x020ee1d8
 
-src/auto/func_ov119_020ee1d8.c:
+src/auto/Event_Cmd06_DecVar.c:
     complete
     .text       start:0x020ee1d8 end:0x020ee220
 
-src/auto/func_ov119_020ee5d8.c:
+src/auto/Event_Cmd13_SetObjectFields08.c:
     complete
     .text       start:0x020ee5d8 end:0x020ee620
 
-src/auto/func_ov119_020eef68.c:
+src/auto/Event_Cmd28_SetTextOffset.c:
     complete
     .text       start:0x020eef68 end:0x020eefb4
 
-src/auto/func_ov119_020eb1c8.c:
+src/auto/Event_RandomBelow.c:
     complete
     .text       start:0x020eb1c8 end:0x020eb218
 
-src/auto/func_ov119_020ee42c.c:
+src/auto/Event_Cmd0E_MulVar.c:
     complete
     .text       start:0x020ee42c end:0x020ee47c
 
-src/auto/func_ov119_020ee4dc.c:
+src/auto/Event_Cmd10_ShiftLeftVar.c:
     complete
     .text       start:0x020ee4dc end:0x020ee52c
 
-src/auto/func_ov119_020ee52c.c:
+src/auto/Event_Cmd11_ShiftRightVar.c:
     complete
     .text       start:0x020ee52c end:0x020ee57c
 
-src/auto/func_ov119_020ee288.c:
+src/auto/Event_Cmd09_AddVar.c:
     complete
     .text       start:0x020ee288 end:0x020ee2dc
 
-src/auto/func_ov119_020ee2dc.c:
+src/auto/Event_Cmd0A_SubVar.c:
     complete
     .text       start:0x020ee2dc end:0x020ee330
 
-src/auto/func_ov119_020ee330.c:
+src/auto/Event_Cmd0B_AndVar.c:
     complete
     .text       start:0x020ee330 end:0x020ee384
 
-src/auto/func_ov119_020ee384.c:
+src/auto/Event_Cmd0C_OrVar.c:
     complete
     .text       start:0x020ee384 end:0x020ee3d8
 
-src/auto/func_ov119_020ee3d8.c:
+src/auto/Event_Cmd0D_XorVar.c:
     complete
     .text       start:0x020ee3d8 end:0x020ee42c
 
-src/auto/func_ov119_020f0718.c:
+src/auto/Event_Cmd4D_WaitCreditsEnd.c:
     complete
     .text       start:0x020f0718 end:0x020f0770
 
-src/auto/func_ov119_020ee57c.c:
+src/auto/Event_Cmd12_SetObjectFields048.c:
     complete
     .text       start:0x020ee57c end:0x020ee5d8
 
-src/auto/func_ov119_020f0770.c:
+src/auto/Event_Cmd4E_WaitCreditsPosition.c:
     complete
     .text       start:0x020f0770 end:0x020f07d0
 
-src/auto/func_ov119_020eee2c.c:
+src/auto/Event_Cmd24_WaitMessages.c:
     complete
     .text       start:0x020eee2c end:0x020eee94
 
-src/auto/func_ov119_020e9a40.c:
+src/auto/Event_Run.c:
     complete
     .text       start:0x020e9a40 end:0x020e9aac
 
-src/auto/func_ov119_020ee8d0.c:
+src/auto/Event_Cmd20_SetBackground.c:
     complete
     .text       start:0x020ee8d0 end:0x020ee93c
 
-src/auto/func_ov119_020f11ec.c:
+src/auto/Event_ResetAllPaletteEffects.c:
     complete
     .text       start:0x020f11ec end:0x020f1280
 
-src/auto/func_ov119_020f1280.c:
+src/auto/Event_UpdateAllPaletteEffects.c:
     complete
     .text       start:0x020f1280 end:0x020f1314
 
-src/auto/func_ov119_020eefb4.c:
+src/auto/Event_Cmd2F_SetTransition.c:
     complete
     .text       start:0x020eefb4 end:0x020ef054
 
-src/auto/func_ov119_020ef054.c:
+src/auto/Event_Cmd52_SetTransitionWithSound.c:
     complete
     .text       start:0x020ef054 end:0x020ef0fc
 
-src/auto/func_ov119_020f15b4.c:
+src/auto/Event_ClearVideo.c:
     complete
     .text       start:0x020f15b4 end:0x020f1660
 
-src/auto/func_ov119_020eb218.c:
+src/auto/Event_UploadMainBgExtPalettes.c:
     complete
     .text       start:0x020eb218 end:0x020eb2d0
 
-src/auto/func_ov119_020eb2d0.c:
+src/auto/Event_UploadSubBgExtPalettes.c:
     complete
     .text       start:0x020eb2d0 end:0x020eb394
 
-src/auto/func_ov119_020ecff0.c:
+src/auto/Event_ApplyMessageTransition.c:
     complete
     .text       start:0x020ecff0 end:0x020ed0bc
 
-src/auto/func_ov119_020eb4d0.c:
+src/auto/Event_FrameHookStub.c:
     complete
     .text       start:0x020eb4d0 end:0x020eb4d4
 
-src/auto/func_ov119_020edee4.c:
+src/auto/Event_WriteVariable.c:
     complete
     .text       start:0x020edee4 end:0x020edf20
 
-src/auto/func_ov119_020ede98.c:
+src/auto/Event_ReadVariable.c:
     complete
     .text       start:0x020ede98 end:0x020edee4
 
-src/auto/func_ov119_020ea778.c:
+src/auto/Event_LoadCreditsSlice.c:
     complete
     .text       start:0x020ea778 end:0x020ea90c
 
-src/auto/func_ov119_020ecc50.c:
+src/auto/Event_DrawMessageFrame.c:
     complete
     .text       start:0x020ecc50 end:0x020eccf0
 
-src/auto/func_ov119_020f1508.c:
+src/auto/Event_SetBgPriorities.c:
     complete
     .text       start:0x020f1508 end:0x020f15b4
 
-src/auto/func_ov119_020ec218.c:
+src/auto/Event_ShowMessage.c:
     complete
     .text       start:0x020ec218 end:0x020ec278
 
-src/auto/func_ov119_020ec278.c:
+src/auto/Event_DrawSpeakerName.c:
     complete
     .text       start:0x020ec278 end:0x020ec2dc
 
-src/auto/func_ov119_020ea734.c:
+src/auto/Event_InitCreditsBg.c:
     complete
     .text       start:0x020ea734 end:0x020ea778
 
-src/auto/func_ov119_020edda4.c:
+src/auto/Event_FreeScriptObjects.c:
     complete
     .text       start:0x020edda4 end:0x020ede70
 
@@ -475,7 +475,7 @@ src/data/ov119_bss_020f2f58.c:
     complete
     .bss        start:0x020f2f58 end:0x020f2f60
 
-src/auto/func_ov119_020efe48.c:
+src/auto/Event_Cmd32_WaitInput.c:
     complete
     .text       start:0x020efe48 end:0x020f0590
     .bss        start:0x020f2f48 end:0x020f2f58
@@ -512,31 +512,31 @@ src/data/ov119_data_020f1be8.c:
     complete
     .data       start:0x020f1be8 end:0x020f1e20
 
-src/auto/func_ov119_020f13d4.c:
+src/auto/Event_UpdateShakes.c:
     complete
     .text       start:0x020f13d4 end:0x020f1450
 
-src/auto/func_ov119_020eb4d4.c:
+src/auto/Event_UpdateFrame.c:
     complete
     .text       start:0x020eb4d4 end:0x020eb5e8
 
-src/auto/func_ov119_020eba7c.c:
+src/auto/Event_MainLoop.c:
     complete
     .text       start:0x020eba7c end:0x020ebaf8
 
-src/auto/func_ov119_020f1314.c:
+src/auto/Event_UpdateShake.c:
     complete
     .text       start:0x020f1314 end:0x020f13b8
 
-src/auto/func_ov119_020e9d50.c:
+src/auto/Event_FreeBuffers.c:
     complete
     .text       start:0x020e9d50 end:0x020e9e9c
 
-src/auto/func_ov119_020ebb54.c:
+src/auto/Event_ClearOam.c:
     complete
     .text       start:0x020ebb54 end:0x020ebb9c
 
-src/auto/func_ov119_020f0a40.c:
+src/auto/Event_RunObjectInit.c:
     complete
     .text       start:0x020f0a40 end:0x020f0b08
 
@@ -552,242 +552,242 @@ src/data/ov119_bss_020f2114.c:
     complete
     .bss        start:0x020f2114 end:0x020f211c
 
-src/auto/func_ov119_020f07d0.c:
+src/auto/Event_Cmd4F_ShowPortrait.c:
     complete
     .text       start:0x020f07d0 end:0x020f089c
 
-src/auto/func_ov119_020e9c4c.c:
+src/auto/Event_AllocBuffers.c:
     complete
     .text       start:0x020e9c4c end:0x020e9d50
 
-src/auto/func_ov119_020f0e64.c:
+src/auto/Event_AddSubtractColor.c:
     complete
     .text       start:0x020f0e64 end:0x020f108c
 
-src/auto/func_ov119_020ede70.c:
+src/auto/Event_GetLabelOffset.c:
     complete
     .text       start:0x020ede70 end:0x020ede98
 
-src/auto/func_ov119_020edf20.c:
+src/auto/Event_ReadOperandU16.c:
     complete
     .text       start:0x020edf20 end:0x020edf58
 
-src/auto/func_ov119_020edf58.c:
+src/auto/Event_ReadOperandValue.c:
     complete
     .text       start:0x020edf58 end:0x020edf94
 
-src/auto/func_ov119_020eba3c.c:
+src/auto/Event_IsScreenTapped.c:
     complete
     .text       start:0x020eba3c end:0x020eba7c
 
-src/auto/func_ov119_020f1450.c:
+src/auto/Event_UpdateBgScrolls.c:
     complete
     .text       start:0x020f1450 end:0x020f1508
 
-src/auto/func_ov119_020eb394.c:
+src/auto/Event_UploadPalettes.c:
     complete
     .text       start:0x020eb394 end:0x020eb4d0
 
-src/auto/func_ov119_020f0b08.c:
+src/auto/Event_UpdateScriptObjects.c:
     complete
     .text       start:0x020f0b08 end:0x020f0d08
 
-src/auto/func_ov119_020ee71c.c:
+src/auto/Event_Cmd18_SinVar.c:
     complete
     .text       start:0x020ee71c end:0x020ee774
 
-src/auto/func_ov119_020f119c.c:
+src/auto/Event_ResetPaletteEffect.c:
     complete
     .text       start:0x020f119c end:0x020f11ec
 
-src/auto/func_ov119_020e9e9c.c:
+src/auto/Event_FreePortrait.c:
     complete
     .text       start:0x020e9e9c end:0x020e9f10
 
-src/auto/func_ov119_020edf94.c:
+src/auto/Event_Cmd00_EndThread.c:
     complete
     .text       start:0x020edf94 end:0x020edff8
 
-src/auto/func_ov119_020ee47c.c:
+src/auto/Event_Cmd0F_DivVar.c:
     complete
     .text       start:0x020ee47c end:0x020ee4dc
 
-src/auto/func_ov119_020ee6bc.c:
+src/auto/Event_Cmd17_CosVar.c:
     complete
     .text       start:0x020ee6bc end:0x020ee71c
 
-src/auto/func_ov119_020ee834.c:
+src/auto/Event_Cmd1F_WaitFrames.c:
     complete
     .text       start:0x020ee834 end:0x020ee8d0
 
-src/auto/func_ov119_020efc0c.c:
+src/auto/Event_Cmd2E_SetMusicVolume.c:
     complete
     .text       start:0x020efc0c end:0x020efc80
 
-src/auto/func_ov119_020f0590.c:
+src/auto/Event_StreamCredits.c:
     complete
     .text       start:0x020f0590 end:0x020f0620
 
-src/auto/func_ov119_020f09c4.c:
+src/auto/Event_RunCommands.c:
     complete
     .text       start:0x020f09c4 end:0x020f0a40
 
-src/auto/func_ov119_020ecdf8.c:
+src/auto/Event_WaitPageInput.c:
     complete
     .text       start:0x020ecdf8 end:0x020ecee8
 
-src/auto/func_ov119_020ee01c.c:
+src/auto/Event_Cmd02_IfElseJump.c:
     complete
     .text       start:0x020ee01c end:0x020ee12c
 
-src/auto/func_ov119_020e9aac.c:
+src/auto/Event_InitState.c:
     complete
     .text       start:0x020e9aac end:0x020e9c4c
 
-src/auto/func_ov119_020eeacc.c:
+src/auto/Event_Cmd22_FadeToBlack.c:
     complete
     .text       start:0x020eeacc end:0x020eec60
 
-src/auto/func_ov119_020eec60.c:
+src/auto/Event_Cmd23_ShowMessage.c:
     complete
     .text       start:0x020eec60 end:0x020eed6c
 
-src/auto/func_ov119_020efb2c.c:
+src/auto/Event_Cmd2D_Music.c:
     complete
     .text       start:0x020efb2c end:0x020efc0c
 
-src/auto/func_ov119_020f108c.c:
+src/auto/Event_UpdatePaletteEffect.c:
     complete
     .text       start:0x020f108c end:0x020f119c
 
-src/auto/func_ov119_020eed6c.c:
+src/auto/Event_Cmd26_ShowNextMessage.c:
     complete
     .text       start:0x020eed6c end:0x020eee2c
 
-src/auto/func_ov119_020eaccc.c:
+src/auto/Event_LoadPortrait.c:
     complete
     .text       start:0x020eaccc end:0x020eb05c
 
-src/auto/func_ov119_020eb05c.c:
+src/auto/Event_LoadScriptFile.c:
     complete
     .text       start:0x020eb05c end:0x020eb150
 
-src/auto/func_ov119_020ee93c.c:
+src/auto/Event_Cmd21_FadeFromBlack.c:
     complete
     .text       start:0x020ee93c end:0x020eeacc
 
-src/auto/func_ov119_020f0620.c:
+src/auto/Event_Cmd4B_PrepareCredits.c:
     complete
     .text       start:0x020f0620 end:0x020f06b8
 
-src/auto/func_ov119_020f0d08.c:
+src/auto/Event_LerpColor.c:
     complete
     .text       start:0x020f0d08 end:0x020f0e64
 
-src/auto/func_ov119_020ec90c.c:
+src/auto/Event_OpenMessageBox.c:
     complete
     .text       start:0x020ec90c end:0x020ecb04
 
-src/auto/func_ov119_020ef0fc.c:
+src/auto/Event_Cmd29_PaletteEffect.c:
     complete
     .text       start:0x020ef0fc end:0x020ef744
 
-src/auto/func_ov119_020ebb9c.c:
+src/auto/Event_AddOamEntry.c:
     complete
     .text       start:0x020ebb9c end:0x020ebc34
 
-src/auto/func_ov119_020eb8cc.c:
+src/auto/Event_DrawStagedPortraits.c:
     complete
     .text       start:0x020eb8cc end:0x020eb9c8
 
-src/auto/func_ov119_020efcb0.c:
+src/auto/Event_Cmd31_TouchAreaPrompt.c:
     complete
     .text       start:0x020efcb0 end:0x020efe48
 
-src/auto/func_ov119_020eeecc.c:
+src/auto/Event_Cmd27_SetBgPosition.c:
     complete
     .text       start:0x020eeecc end:0x020eef68
 
-src/auto/func_ov119_020ec2dc.c:
+src/auto/Event_BuildTextObjChars.c:
     complete
     .text       start:0x020ec2dc end:0x020ec614
 
-src/auto/func_ov119_020ec840.c:
+src/auto/Event_MeasureStringOffset.c:
     complete
     .text       start:0x020ec840 end:0x020ec90c
 
-src/auto/func_ov119_020eccf0.c:
+src/auto/Event_ScrollTextUp.c:
     complete
     .text       start:0x020eccf0 end:0x020ecdf8
 
-src/auto/func_ov119_020ecee8.c:
+src/auto/Event_UpdateMessageBox.c:
     complete
     .text       start:0x020ecee8 end:0x020ecff0
 
-src/auto/func_ov119_020ef9f4.c:
+src/auto/Event_Cmd2C_ScrollBackground.c:
     complete
     .text       start:0x020ef9f4 end:0x020efb2c
 
-src/auto/func_ov119_020f089c.c:
+src/auto/Event_Cmd50_FadeOutPortrait.c:
     complete
     .text       start:0x020f089c end:0x020f0980
 
-src/auto/func_ov119_020ef744.c:
+src/auto/Event_Cmd2A_ShakePortraits.c:
     complete
     .text       start:0x020ef744 end:0x020ef904
 
-src/auto/func_ov119_020ef904.c:
+src/auto/Event_Cmd2B_ShakeBackground.c:
     complete
     .text       start:0x020ef904 end:0x020ef9f4
 
-src/auto/func_ov119_020ec614.c:
+src/auto/Event_RenderStringObj.c:
     complete
     .text       start:0x020ec614 end:0x020ec840
 
-src/auto/func_ov119_020ea370.c:
+src/auto/Event_LoadBackgroundImage.c:
     complete
     .text       start:0x020ea370 end:0x020ea734
 
-src/auto/func_ov119_020f06b8.c:
+src/auto/Event_Cmd4C_StartCredits.c:
     complete
     .text       start:0x020f06b8 end:0x020f0718
 
-src/auto/func_ov119_020e9f10.c:
+src/auto/Event_StreamScrollingBg.c:
     complete
     .text       start:0x020e9f10 end:0x020ea0fc
 
-src/auto/func_ov119_020ea0fc.c:
+src/auto/Event_SetBackground.c:
     complete
     .text       start:0x020ea0fc end:0x020ea370
 
-src/auto/func_ov119_020ecb04.c:
+src/auto/Event_InitMessageBox.c:
     complete
     .text       start:0x020ecb04 end:0x020ecc50
 
-src/auto/func_ov119_020f1660.c:
+src/auto/Event_SetupDisplay.c:
     complete
     .text       start:0x020f1660 end:0x020f19cc
 
-src/auto/func_ov119_020ed9b8.c:
+src/auto/Event_ParseScript.c:
     complete
     .text       start:0x020ed9b8 end:0x020edda4
 
-src/auto/func_ov119_020ebc34.c:
+src/auto/Event_DrawAnimSprite.c:
     complete
     .text       start:0x020ebc34 end:0x020ebe30
 
-src/auto/func_ov119_020ea90c.c:
+src/auto/Event_LoadCommonGraphics.c:
     complete
     .text       start:0x020ea90c end:0x020eaccc
 
-src/auto/func_ov119_020eb5e8.c:
+src/auto/Event_DrawSpeakerSprites.c:
     complete
     .text       start:0x020eb5e8 end:0x020eb8cc
 
-src/auto/func_ov119_020ebe30.c:
+src/auto/Event_DrawPortrait.c:
     complete
     .text       start:0x020ebe30 end:0x020ec1dc
 
-src/auto/func_ov119_020ed0bc.c:
+src/auto/Event_StepMessageText.c:
     complete
     .text       start:0x020ed0bc end:0x020ed9b8

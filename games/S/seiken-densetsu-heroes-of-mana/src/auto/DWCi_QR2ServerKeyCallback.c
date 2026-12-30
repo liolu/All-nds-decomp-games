@@ -1,0 +1,70 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+typedef struct {
+    u8 on;
+    u8 direct;
+    u8 pad[10];
+} FlagEnt;
+
+typedef struct {
+    s32 *val;
+    u8 pad[8];
+} ValEnt;
+
+typedef struct {
+    u8 pad[0x14];
+    u8 f14;
+    u8 f15;
+    u8 f16;
+    u8 pad17[0x20 - 0x17];
+    s32 f20;
+    u8 pad24[0x200 - 0x24];
+    s32 f200;
+} St;
+
+extern St *DWCi_GetMatchWork(void);
+extern void qr2_buffer_add_int(s32, s32);
+extern void qr2_buffer_addA(s32, s32 *);
+extern FlagEnt data_ov123_020dcde8[];
+extern ValEnt data_ov123_020dcdf0[];
+
+void DWCi_QR2ServerKeyCallback(s32 id, s32 out) {
+    s32 i;
+
+    switch (id) {
+        case 8:
+            qr2_buffer_add_int(out, DWCi_GetMatchWork()->f14);
+            return;
+        case 10:
+            qr2_buffer_add_int(out, DWCi_GetMatchWork()->f16);
+            return;
+        case 0x32:
+            qr2_buffer_add_int(out, DWCi_GetMatchWork()->f200);
+            return;
+        case 0x33:
+            qr2_buffer_add_int(out, DWCi_GetMatchWork()->f15);
+            return;
+        case 0x34:
+            qr2_buffer_add_int(out, DWCi_GetMatchWork()->f20);
+            return;
+        case 0x35:
+            qr2_buffer_add_int(out, 3);
+            return;
+        case 0x36:
+            qr2_buffer_add_int(out, 1);
+            return;
+    }
+    i = id - 0x64;
+    if (i < 0 || i >= 0x9A) {
+        return;
+    }
+    if (data_ov123_020dcde8[i].on == 0) {
+        return;
+    }
+    if (data_ov123_020dcde8[i].direct != 0) {
+        qr2_buffer_addA(out, data_ov123_020dcdf0[i].val);
+        return;
+    }
+    qr2_buffer_add_int(out, *data_ov123_020dcdf0[i].val);
+}

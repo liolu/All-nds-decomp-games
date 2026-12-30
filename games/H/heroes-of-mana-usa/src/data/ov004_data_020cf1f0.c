@@ -1,52 +1,52 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020c4ee8[];
-extern u8 func_ov004_020c4eec[];
-extern u8 func_ov004_020c4ef4[];
-extern u8 func_ov004_020c4efc[];
-extern u8 func_ov004_020c4f00[];
-extern u8 func_ov004_020c4f18[];
-extern u8 func_ov004_020c4f1c[];
-extern u8 func_ov004_020c7b20[];
-extern u8 func_ov004_020c7b2c[];
-extern u8 func_ov004_020c7b78[];
-extern u8 func_ov004_020c7bb0[];
-extern u8 func_ov004_020c7bc4[];
-extern u8 func_ov004_020c7f5c[];
-extern u8 func_ov004_020c7f7c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 NullColorPlayer_Update[];
+extern u8 NullColorPlayer_GetFrame[];
+extern u8 NullColorPlayer_GetFrameCount[];
+extern u8 NullColorPlayer_Reset[];
+extern u8 NullColorPlayer_GetColor[];
+extern u8 NullColorPlayer_Destruct[];
+extern u8 NullColorPlayer_DeleteDtor[];
+extern u8 UnitAnimData_TouchStatic[];
+extern u8 UnitAnimData_CreateEvent[];
+extern u8 UnitAnimData_Load[];
+extern u8 UnitAnimData_Destruct[];
+extern u8 UnitAnimData_DeleteDtor[];
+extern u8 UnitColorEventClass_CreateInstance[];
+extern u8 UnitColorEventClass_GetName[];
 
-u32 data_ov004_020cf1f0[9]  = {(u32) &func_ov004_020c7bb0,
-                               (u32) &func_ov004_020c7bc4,
-                               (u32) &func_ov004_020c7b20,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c7b78,
-                               (u32) &func_ov004_020c7b2c,
+u32 data_ov004_020cf1f0[9]  = {(u32) &UnitAnimData_Destruct,
+                               (u32) &UnitAnimData_DeleteDtor,
+                               (u32) &UnitAnimData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &UnitAnimData_Load,
+                               (u32) &UnitAnimData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf214[20] = {(u32) &func_ov004_020c7f7c,
-                               (u32) &func_ov004_020c7f5c,
+u32 data_ov004_020cf214[20] = {(u32) &UnitColorEventClass_GetName,
+                               (u32) &UnitColorEventClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020c4f18,
-                               (u32) &func_ov004_020c4f1c,
-                               (u32) &func_ov004_020c4f00,
-                               (u32) &func_ov004_020c4efc,
-                               (u32) &func_ov004_020c4ef4,
-                               (u32) &func_ov004_020c4eec,
-                               (u32) &func_ov004_020c4ee8,
+                               (u32) &NullColorPlayer_Destruct,
+                               (u32) &NullColorPlayer_DeleteDtor,
+                               (u32) &NullColorPlayer_GetColor,
+                               (u32) &NullColorPlayer_Reset,
+                               (u32) &NullColorPlayer_GetFrameCount,
+                               (u32) &NullColorPlayer_GetFrame,
+                               (u32) &NullColorPlayer_Update,
                                0x00000000,
                                0x00000000};

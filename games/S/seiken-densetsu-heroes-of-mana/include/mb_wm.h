@@ -145,19 +145,19 @@ int WM_SetLifeTime(void *, int, int, int, int);
 int WM_SetParentParameter(void (*)(MbEvent *), void *);
 int WM_SetBeaconIndication(void (*)(MbEvent *), int);
 int WMi_StartParentEx(void (*)(MbEvent *), u32);
-int func_0201ba58(void *, void *, u16, void *, u16, u16, int, int, int, int, int); /* func_0201ba58 */
+int WM_StartMPEx(void *, void *, u16, void *, u16, u16, int, int, int, int, int); /* WM_StartMPEx */
 int WM_End(void *);
 int WM_SetPortCallback(int, void *, void *);
 int WM_StartScan(void *, void *);
 int WM_StartConnectEx(void *, void *, void *, u16, u16);
 void MBi_CheckWmErrcode(int, int);
 void MBi_CommEnd(void);
-void func_02010910(void); /* func_02010910 */
+void OS_Terminate(void); /* OS_Terminate */
 void OS_SpinWait(u32);
 void DC_InvalidateRange(void *, u32);
 void MI_DmaCopy16(u32, const void *, void *, u32);
 void MIi_CpuCopy16(const void *, void *, u32);
-int func_02021b08(MbScanParam *scan); /* func_02021b08 */
+int changeScanChannel(MbScanParam *scan); /* changeScanChannel */
 int MBi_IsSendEnabled(void);
 void MBi_OnInitializeDone(void);
 void MBi_ParentCallback(MbEvent *event);

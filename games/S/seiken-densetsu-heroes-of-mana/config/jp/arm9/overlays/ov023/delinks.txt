@@ -3,47 +3,47 @@
     .ctor       start:0x020cd1f8 end:0x020cd1f8 kind:rodata align:4
     .bss        start:0x020cd200 end:0x020cd200 kind:bss align:32
 
-src/auto/func_ov023_020cb754.c:
+src/auto/Scenario18_UnlockMemoEntries.c:
     complete
     .text       start:0x020cb754 end:0x020cb784
 
-src/auto/func_ov023_020cb5c8.c:
+src/auto/Scenario18_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020cb5c8 end:0x020cb618
 
-src/auto/func_ov023_020cb618.c:
+src/auto/Scenario18_TransformUnitF21.c:
     complete
     .text       start:0x020cb618 end:0x020cb670
 
-src/auto/func_ov023_020cb784.c:
+src/auto/Scenario18_GameOverUnit0Lost.c:
     complete
     .text       start:0x020cb784 end:0x020cb7f0
 
-src/auto/func_ov023_020cb7f0.c:
+src/auto/Scenario18_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cb7f0 end:0x020cb85c
 
-src/auto/func_ov023_020cb85c.c:
+src/auto/Scenario18_GameOverUnit6Lost.c:
     complete
     .text       start:0x020cb85c end:0x020cb8d0
 
-src/auto/func_ov023_020cb260.c:
+src/auto/Scenario18_SetupLevelSettings.c:
     complete
     .text       start:0x020cb260 end:0x020cb5c8
 
-src/auto/func_ov023_020cb670.c:
+src/auto/Scenario18_GetReinforceInterval.c:
     complete
     .text       start:0x020cb670 end:0x020cb6bc
 
-src/auto/func_ov023_020cb6bc.c:
+src/auto/Scenario18_GetLevelParam98.c:
     complete
     .text       start:0x020cb6bc end:0x020cb708
 
-src/auto/func_ov023_020cb708.c:
+src/auto/Scenario18_GetLevelParam9C.c:
     complete
     .text       start:0x020cb708 end:0x020cb754
 
-src/auto/func_ov023_020cb8d0.c:
+src/auto/Scenario18_Main.c:
     complete
     .text       start:0x020cb8d0 end:0x020cd16c
     .rodata     start:0x020cd16c end:0x020cd1f8

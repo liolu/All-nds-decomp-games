@@ -3,39 +3,39 @@
     .ctor       start:0x020d2938 end:0x020d2938 kind:rodata align:4
     .bss        start:0x020d2940 end:0x020d2940 kind:bss align:32
 
-src/auto/func_ov030_020d0140.c:
+src/auto/Scenario25_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d0170
 
-src/auto/func_ov030_020d069c.c:
+src/auto/Scenario25_TransformUnitF0E.c:
     complete
     .text       start:0x020d069c end:0x020d06e0
 
-src/auto/func_ov030_020d06e0.c:
+src/auto/Scenario25_BossBeginCharge.c:
     complete
     .text       start:0x020d06e0 end:0x020d0764
 
-src/auto/func_ov030_020d0764.c:
+src/auto/Scenario25_BossReleaseSkill.c:
     complete
     .text       start:0x020d0764 end:0x020d07ec
 
-src/auto/func_ov030_020d04d8.c:
+src/auto/Scenario25_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d04d8 end:0x020d05b0
 
-src/auto/func_ov030_020d0170.c:
+src/auto/Scenario25_SetupLevelSettings.c:
     complete
     .text       start:0x020d0170 end:0x020d04d8
 
-src/auto/func_ov030_020d05b0.c:
+src/auto/Scenario25_GetLevelParam94.c:
     complete
     .text       start:0x020d05b0 end:0x020d05fc
 
-src/auto/func_ov030_020d05fc.c:
+src/auto/Scenario25_GetLevelParam98.c:
     complete
     .text       start:0x020d05fc end:0x020d0650
 
-src/auto/func_ov030_020d0650.c:
+src/auto/Scenario25_GetLevelParam9C.c:
     complete
     .text       start:0x020d0650 end:0x020d069c
 
@@ -47,6 +47,6 @@ src/data/ov030_rodata_020d291c.c:
     complete
     .rodata     start:0x020d291c end:0x020d2938
 
-src/auto/func_ov030_020d07ec.c:
+src/auto/Scenario25_Main.c:
     complete
     .text       start:0x020d07ec end:0x020d2900

@@ -1,5 +1,0 @@
-#include "m2c.h"
-
-s32 func_ov123_020cbafc(s32 arg0, s32 arg1) {
-    return (arg1 * 0x1B8) + (arg0 + 4);
-}

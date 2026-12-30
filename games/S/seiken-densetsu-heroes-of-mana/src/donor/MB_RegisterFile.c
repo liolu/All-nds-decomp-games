@@ -30,35 +30,35 @@ typedef struct node_020a333c {
 } node_020a333c_t;
 extern unsigned char *mbc;
 extern unsigned char data_0203d8c4;
-extern int func_02010560(void);
-extern void func_02010574(int unused0);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int unused0);
 extern int MBi_IsStarted(void);
-extern void func_0201e9dc(void *, void *);
+extern void MBi_MakeDownloadFileInfo(void *, void *);
 extern void MI_CpuCopy8(const void *, void *, int);
 extern int MBi_MakeBlockInfoTable(void *, void *);
 extern void MBi_MakeGameInfo(char *p, Input *in, void *extra);
 extern void MB_AddGameInfo(node_020a333c_t *node);
 extern int MBi_IsTaskAvailable(void);
 extern int MBi_InitTaskInfo();
-extern void func_02021edc(char *a0, char *a1);
+extern void MBi_InitTaskThread(char *a0, char *a1);
 int MB_RegisterFile(Input *in, unsigned char *file) {
     unsigned char *p;
     unsigned char index = 0xff;
     int saved;
     unsigned char i;
     int off;
-    saved = func_02010560();
+    saved = OS_DisableInterrupts();
     if (!MBi_IsStarted()) {
-        func_02010574(saved);
+        OS_RestoreInterrupts(saved);
         return 0;
     }
     if (mbc[0x1524] + 1 > 16) {
-        func_02010574(saved);
+        OS_RestoreInterrupts(saved);
         return 0;
     }
     for (i = 0; i < 16; i++) {
         if (((View *) (mbc + i * 0x5d4))->handle == in) {
-            func_02010574(saved);
+            OS_RestoreInterrupts(saved);
             return 0;
         }
         if (((View *) (mbc + i * 0x5d4))->active == 0) {
@@ -67,16 +67,16 @@ int MB_RegisterFile(Input *in, unsigned char *file) {
         }
     }
     if (i == 16) {
-        func_02010574(saved);
+        OS_RestoreInterrupts(saved);
         return 0;
     }
     off                              = index * 0x5d4;
     *(Input **) (mbc + off + 0x1d40) = in;
     p                                = mbc + 0x1788 + off;
-    func_0201e9dc(p, file);
+    MBi_MakeDownloadFileInfo(p, file);
     MI_CpuCopy8((unsigned char *) in + 0x1c, p + 0xc4, 0x20);
     if (!MBi_MakeBlockInfoTable(mbc + 0x1d2c + off, p)) {
-        func_02010574(saved);
+        OS_RestoreInterrupts(saved);
         return 0;
     }
     MBi_MakeGameInfo((char *) mbc + 0x186c + off, in, mbc + 0x1300);
@@ -89,10 +89,10 @@ int MB_RegisterFile(Input *in, unsigned char *file) {
     *(unsigned char **) (mbc + off + 0x1d58) = file + 0x258;
     if (*(int *) (*(unsigned char **) (mbc + off + 0x1d54) + 0x6c) != 0 && !MBi_IsTaskAvailable()) {
         MBi_InitTaskInfo((int) (mbc + 0x7ce0));
-        func_02021edc((char *) mbc + 0x74e0, (char *) 0x800);
+        MBi_InitTaskThread((char *) mbc + 0x74e0, (char *) 0x800);
     }
     ((View *) (mbc + off))->active = 1;
     mbc[0x1524]++;
-    func_02010574(saved);
+    OS_RestoreInterrupts(saved);
     return 1;
 }

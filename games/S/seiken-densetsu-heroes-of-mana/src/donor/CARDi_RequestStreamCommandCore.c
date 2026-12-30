@@ -53,8 +53,8 @@ typedef struct OSThread {
 } OSThread;
 extern void OS_WakeupThread(OSThreadQueue *queue);
 extern void OS_WakeupThreadDirect(void *param1);
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern void DC_InvalidateRange(void *addr, u32 count);
 extern void DC_FlushRange(const void *addr, u32 count);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -115,13 +115,13 @@ static inline void CARDi_EndTask(UnkCardCommon *p) {
     const UnkCardCallback callback = p->unk_038;
     void *const arg                = p->unk_03c;
     {
-        u32 prevIRQState = func_02010560();
+        u32 prevIRQState = OS_DisableInterrupts();
         p->unk_114 &= ~0x4C;
         OS_WakeupThread(&p->unk_10c);
         if (p->unk_114 & 0x10) {
             OS_WakeupThreadDirect(&p->unk_044);
         }
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
     if (callback != 0) {
         callback(arg);
@@ -129,7 +129,7 @@ static inline void CARDi_EndTask(UnkCardCommon *p) {
 }
 extern void CARDi_RequestStreamCommandCore(UnkCardCommon *common);
 extern u32 CARD_GetBackupSectorSize(void);
-extern BOOL func_02019870(UnkCardCommon *common, u32 req, s32 retry);
+extern BOOL CARDi_Request(UnkCardCommon *common, u32 req, s32 retry);
 void CARDi_RequestStreamCommandCore(UnkCardCommon *p) {
     const u32 req   = p->unk_02c;
     const u32 mode  = p->unk_034;
@@ -172,11 +172,11 @@ void CARDi_RequestStreamCommandCore(UnkCardCommon *p) {
                     break;
             }
 
-            if (!func_02019870(p, req, retry)) {
+            if (!CARDi_Request(p, req, retry)) {
                 break;
             }
             if (mode == 2) {
-                if (!func_02019870(p, 9, 1)) {
+                if (!CARDi_Request(p, 9, 1)) {
                     break;
                 }
             } else if (mode == 0) {

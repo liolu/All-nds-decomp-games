@@ -15,10 +15,10 @@ typedef struct {
     T *t;
 } G;
 extern G data_ov000_0204d464;
-void func_020160d8(void *p, void *q);
+void TP_GetCalibratedPoint(void *p, void *q);
 void MIi_CpuCopy16(void *a, void *b, s32 n);
 void GetPanelTouch(void) {
-    func_020160d8(data_ov000_0204d464.t->buf, data_ov000_0204d464.t);
+    TP_GetCalibratedPoint(data_ov000_0204d464.t->buf, data_ov000_0204d464.t);
     if (data_ov000_0204d464.t->f26 == 0) {
         MIi_CpuCopy16(data_ov000_0204d464.t->buf, data_ov000_0204d464.t->f28, 8);
         data_ov000_0204d464.t->trig = data_ov000_0204d464.t->prev ^ data_ov000_0204d464.t->f24;

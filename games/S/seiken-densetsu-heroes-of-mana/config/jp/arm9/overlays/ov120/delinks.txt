@@ -4,151 +4,151 @@
     .data       start:0x020ee1e0 end:0x020ef160 kind:data align:32
     .bss        start:0x020ef160 end:0x020f00c0 kind:bss align:32
 
-src/auto/func_ov120_020e6140.c:
+src/auto/FreeBattle_AdvanceRandom.c:
     complete
     .text       start:0x020e6140 end:0x020e6158
 
-src/auto/func_ov120_020e6158.c:
+src/auto/FreeBattle_WaitFrames.c:
     complete
     .text       start:0x020e6158 end:0x020e6170
 
-src/auto/func_ov120_020e7750.c:
+src/auto/FreeBattle_SetTextStyleType4.c:
     complete
     .text       start:0x020e7750 end:0x020e7768
 
-src/auto/func_ov120_020e9bcc.c:
+src/auto/FreeBattle_DrawEmptyMainScreen.c:
     complete
     .text       start:0x020e9bcc end:0x020e9be4
 
-src/auto/func_ov120_020e7768.c:
+src/auto/FreeBattle_SetTextSourceType8.c:
     complete
     .text       start:0x020e7768 end:0x020e7788
 
-src/auto/func_ov120_020ec744.c:
+src/auto/FreeBattle_GetMapGradeReward.c:
     complete
     .text       start:0x020ec744 end:0x020ec768
 
-src/auto/func_ov120_020ea110.c:
+src/auto/FreeBattle_HighlightRow.c:
     complete
     .text       start:0x020ea110 end:0x020ea138
 
-src/auto/func_ov120_020e7268.c:
+src/auto/FreeBattle_UploadMainOam.c:
     complete
     .text       start:0x020e7268 end:0x020e7294
 
-src/auto/func_ov120_020e7294.c:
+src/auto/FreeBattle_UploadSubOam.c:
     complete
     .text       start:0x020e7294 end:0x020e72c4
 
-src/auto/func_ov120_020e610c.c:
+src/auto/FreeBattle_SleepIfLidClosed.c:
     complete
     .text       start:0x020e610c end:0x020e6140
 
-src/auto/func_ov120_020e56bc.c:
+src/auto/FreeBattle_IsMapUnlocked.c:
     complete
     .text       start:0x020e56bc end:0x020e56f4
 
-src/auto/func_ov120_020e9190.c:
+src/auto/FreeBattle_GetRecord.c:
     complete
     .text       start:0x020e9190 end:0x020e91cc
 
-src/auto/func_ov120_020e91cc.c:
+src/auto/FreeBattle_GetRankEntry.c:
     complete
     .text       start:0x020e91cc end:0x020e9208
 
-src/auto/func_ov120_020eb220.c:
+src/auto/FreeBattle_ClearRedrawFlags.c:
     complete
     .text       start:0x020eb220 end:0x020eb25c
 
-src/auto/func_ov120_020ec6c4.c:
+src/auto/FreeBattle_GetGradeFromScore.c:
     complete
     .text       start:0x020ec6c4 end:0x020ec704
 
-src/auto/func_ov120_020ea064.c:
+src/auto/FreeBattle_DrawEmptySubScreen.c:
     complete
     .text       start:0x020ea064 end:0x020ea0a8
 
-src/auto/func_ov120_020e6618.c:
+src/auto/FreeBattle_SaveGame.c:
     complete
     .text       start:0x020e6618 end:0x020e6674
 
-src/auto/func_ov120_020e6214.c:
+src/auto/FreeBattle_FadeOut.c:
     complete
     .text       start:0x020e6214 end:0x020e627c
 
-src/auto/func_ov120_020e5aa8.c:
+src/auto/FreeBattle_FreePreviewAnim.c:
     complete
     .text       start:0x020e5aa8 end:0x020e5b24
 
-src/auto/func_ov120_020e6170.c:
+src/auto/FreeBattle_FadeIn.c:
     complete
     .text       start:0x020e6170 end:0x020e6214
 
-src/auto/func_ov120_020e4e1c.c:
+src/auto/FreeBattle_ResetVideo.c:
     complete
     .text       start:0x020e4e1c end:0x020e4ee8
 
-src/auto/func_ov120_020eb11c.c:
+src/auto/FreeBattle_DrawSubScreenByMode.c:
     complete
     .text       start:0x020eb11c end:0x020eb220
 
-src/auto/func_ov120_020ec134.c:
+src/auto/FreeBattle_ShowQuitConfirm.c:
     complete
     .text       start:0x020ec134 end:0x020ec300
 
-src/auto/func_ov120_020e627c.c:
+src/auto/FreeBattle_EmptyFrameHook.c:
     complete
     .text       start:0x020e627c end:0x020e6280
 
-src/auto/func_ov120_020e945c.c:
+src/auto/FreeBattle_DrawRankValue.c:
     complete
     .text       start:0x020e945c end:0x020e94a0
 
-src/auto/func_ov120_020ebf08.c:
+src/auto/FreeBattle_SyncScreenRegs.c:
     complete
     .text       start:0x020ebf08 end:0x020ebfa0
 
-src/auto/func_ov120_020e650c.c:
+src/auto/FreeBattle_SaveFrameCallback.c:
     complete
     .text       start:0x020e650c end:0x020e65ac
 
-src/auto/func_ov120_020e6280.c:
+src/auto/FreeBattle_UpdateFrame.c:
     complete
     .text       start:0x020e6280 end:0x020e632c
 
-src/auto/func_ov120_020e7788.c:
+src/auto/FreeBattle_DrawBgMessage.c:
     complete
     .text       start:0x020e7788 end:0x020e77ec
 
-src/auto/func_ov120_020e77ec.c:
+src/auto/FreeBattle_DrawSpriteMessage.c:
     complete
     .text       start:0x020e77ec end:0x020e7850
 
-src/auto/func_ov120_020e7850.c:
+src/auto/FreeBattle_DrawBgTextGroup8.c:
     complete
     .text       start:0x020e7850 end:0x020e78b4
 
-src/auto/func_ov120_020e78b4.c:
+src/auto/FreeBattle_DrawBgTextGroup4.c:
     complete
     .text       start:0x020e78b4 end:0x020e7914
 
-src/auto/func_ov120_020e7914.c:
+src/auto/FreeBattle_DrawBgTextGroup5.c:
     complete
     .text       start:0x020e7914 end:0x020e7978
 
-src/auto/func_ov120_020e7978.c:
+src/auto/FreeBattle_DrawSpriteTextGroup8.c:
     complete
     .text       start:0x020e7978 end:0x020e79dc
 
-src/auto/func_ov120_020e79dc.c:
+src/auto/FreeBattle_DrawSpriteTextGroup22.c:
     complete
     .text       start:0x020e79dc end:0x020e7a40
 
-src/auto/func_ov120_020e7a40.c:
+src/auto/FreeBattle_DrawSpriteTextGroup23.c:
     complete
     .text       start:0x020e7a40 end:0x020e7aa4
 
-src/auto/func_ov120_020e7aa4.c:
+src/auto/FreeBattle_DrawBgTextGroup18.c:
     complete
     .text       start:0x020e7aa4 end:0x020e7b04
 
@@ -220,55 +220,55 @@ src/data/ov120_data_020ee540.c:
     complete
     .data       start:0x020ee540 end:0x020ef160
 
-src/auto/func_ov120_020e5268.c:
+src/auto/FreeBattle_ResetScrollbar.c:
     complete
     .text       start:0x020e5268 end:0x020e52b0
 
-src/auto/func_ov120_020e5a14.c:
+src/auto/FreeBattle_FreeBuffers.c:
     complete
     .text       start:0x020e5a14 end:0x020e5aa8
 
-src/auto/func_ov120_020e72c4.c:
+src/auto/FreeBattle_ClearOamBuffer.c:
     complete
     .text       start:0x020e72c4 end:0x020e7304
 
-src/auto/func_ov120_020e4d00.c:
+src/auto/FreeBattle_SetBgPriorities.c:
     complete
     .text       start:0x020e4d00 end:0x020e4e1c
 
-src/auto/func_ov120_020e7304.c:
+src/auto/FreeBattle_DrawSprite.c:
     complete
     .text       start:0x020e7304 end:0x020e7320
 
-src/auto/func_ov120_020eb25c.c:
+src/auto/FreeBattle_ClearSubTextSprites.c:
     complete
     .text       start:0x020eb25c end:0x020eb2ac
 
-src/auto/func_ov120_020eb2ac.c:
+src/auto/FreeBattle_ClearMainTextSprites.c:
     complete
     .text       start:0x020eb2ac end:0x020eb2fc
 
-src/auto/func_ov120_020ec5dc.c:
+src/auto/FreeBattle_LookupGradeByPercent.c:
     complete
     .text       start:0x020ec5dc end:0x020ec6c4
 
-src/auto/func_ov120_020ec704.c:
+src/auto/FreeBattle_FindMapRankParams.c:
     complete
     .text       start:0x020ec704 end:0x020ec744
 
-src/auto/func_ov120_020ec768.c:
+src/auto/FreeBattle_IsRankCriterionReversed.c:
     complete
     .text       start:0x020ec768 end:0x020ec7f0
 
-src/auto/func_ov120_020e7514.c:
+src/auto/FreeBattle_PushOamEntry.c:
     complete
     .text       start:0x020e7514 end:0x020e75ac
 
-src/auto/func_ov120_020ea0a8.c:
+src/auto/FreeBattle_ResetRowPalettes.c:
     complete
     .text       start:0x020ea0a8 end:0x020ea110
 
-src/auto/func_ov120_020ec7f0.c:
+src/auto/FreeBattle_GradeRecordStat.c:
     complete
     .text       start:0x020ec7f0 end:0x020ec9f4
 
@@ -280,191 +280,191 @@ src/data/ov120_data_020ee53c.c:
     complete
     .data       start:0x020ee53c end:0x020ee540
 
-src/auto/func_ov120_020e5488.c:
+src/auto/FreeBattle_ComputeCurrentRank.c:
     complete
     .text       start:0x020e5488 end:0x020e5610
 
-src/auto/func_ov120_020e6674.c:
+src/auto/FreeBattle_IsRecordUsed.c:
     complete
     .text       start:0x020e6674 end:0x020e66b0
 
-src/auto/func_ov120_020e8584.c:
+src/auto/FreeBattle_DrawBgNumberSuffixed.c:
     complete
     .text       start:0x020e8584 end:0x020e85c4
 
-src/auto/func_ov120_020e4c44.c:
+src/auto/FreeBattle_Run.c:
     complete
     .text       start:0x020e4c44 end:0x020e4d00
 
-src/auto/func_ov120_020e63d0.c:
+src/auto/FreeBattle_WaitTapToClose.c:
     complete
     .text       start:0x020e63d0 end:0x020e6480
 
-src/auto/func_ov120_020e85c4.c:
+src/auto/FreeBattle_DrawSpriteNumber.c:
     complete
     .text       start:0x020e85c4 end:0x020e8700
 
-src/auto/func_ov120_020e9268.c:
+src/auto/FreeBattle_DrawRecordNames.c:
     complete
     .text       start:0x020e9268 end:0x020e9398
 
-src/auto/func_ov120_020e8de0.c:
+src/auto/FreeBattle_ScrollByArrow.c:
     complete
     .text       start:0x020e8de0 end:0x020e9018
 
-src/auto/func_ov120_020ec394.c:
+src/auto/FreeBattle_ShowHelpPopup.c:
     complete
     .text       start:0x020ec394 end:0x020ec5dc
 
-src/auto/func_ov120_020e81d0.c:
+src/auto/FreeBattle_DrawSpriteText.c:
     complete
     .text       start:0x020e81d0 end:0x020e83f0
 
-src/auto/func_ov120_020e632c.c:
+src/auto/FreeBattle_WaitTouchRelease.c:
     complete
     .text       start:0x020e632c end:0x020e63d0
 
-src/auto/func_ov120_020eb088.c:
+src/auto/FreeBattle_DrawMainScreenByMode.c:
     complete
     .text       start:0x020eb088 end:0x020eb11c
 
-src/auto/func_ov120_020e6480.c:
+src/auto/FreeBattle_RefreshChangedSelection.c:
     complete
     .text       start:0x020e6480 end:0x020e650c
 
-src/auto/func_ov120_020e9208.c:
+src/auto/FreeBattle_FindRecordByMapId.c:
     complete
     .text       start:0x020e9208 end:0x020e9268
 
-src/auto/func_ov120_020ea138.c:
+src/auto/FreeBattle_SetRowPalette.c:
     complete
     .text       start:0x020ea138 end:0x020ea1a4
 
-src/auto/func_ov120_020ebfa0.c:
+src/auto/FreeBattle_WaitYesNo.c:
     complete
     .text       start:0x020ebfa0 end:0x020ec134
 
-src/auto/func_ov120_020e4b20.c:
+src/auto/FreeBattle_RunWithPreset.c:
     complete
     .text       start:0x020e4b20 end:0x020e4c44
 
-src/auto/func_ov120_020e9018.c:
+src/auto/FreeBattle_DrawScrollbar.c:
     complete
     .text       start:0x020e9018 end:0x020e9190
 
-src/auto/func_ov120_020e8700.c:
+src/auto/FreeBattle_IsButtonHighlighted.c:
     complete
     .text       start:0x020e8700 end:0x020e8974
 
-src/auto/func_ov120_020e9930.c:
+src/auto/FreeBattle_DrawRecordDetails.c:
     complete
     .text       start:0x020e9930 end:0x020e9bcc
 
-src/auto/func_ov120_020e7b04.c:
+src/auto/FreeBattle_ClearTextArea.c:
     complete
     .text       start:0x020e7b04 end:0x020e7bec
 
-src/auto/func_ov120_020e7f24.c:
+src/auto/FreeBattle_DrawBgText.c:
     complete
     .text       start:0x020e7f24 end:0x020e81d0
 
-src/auto/func_ov120_020e5e5c.c:
+src/auto/FreeBattle_LoadPreviewAnim.c:
     complete
     .text       start:0x020e5e5c end:0x020e6068
 
-src/auto/func_ov120_020e9398.c:
+src/auto/FreeBattle_DrawPlayTime.c:
     complete
     .text       start:0x020e9398 end:0x020e945c
 
-src/auto/func_ov120_020e58f8.c:
+src/auto/FreeBattle_AllocBuffers.c:
     complete
     .text       start:0x020e58f8 end:0x020e5a14
 
-src/auto/func_ov120_020e6068.c:
+src/auto/FreeBattle_HitTestButtons.c:
     complete
     .text       start:0x020e6068 end:0x020e610c
 
-src/auto/func_ov120_020e5610.c:
+src/auto/FreeBattle_BuildRecordList.c:
     complete
     .text       start:0x020e5610 end:0x020e56bc
 
-src/auto/func_ov120_020e65ac.c:
+src/auto/FreeBattle_ShowSaveError.c:
     complete
     .text       start:0x020e65ac end:0x020e6618
 
-src/auto/func_ov120_020e56f4.c:
+src/auto/FreeBattle_InitMenuState.c:
     complete
     .text       start:0x020e56f4 end:0x020e58f8
 
-src/auto/func_ov120_020e9be4.c:
+src/auto/FreeBattle_DrawMapSelectSprites.c:
     complete
     .text       start:0x020e9be4 end:0x020ea064
 
-src/auto/func_ov120_020ea1a4.c:
+src/auto/FreeBattle_DrawMapListScreen.c:
     complete
     .text       start:0x020ea1a4 end:0x020ea530
 
-src/auto/func_ov120_020ea910.c:
+src/auto/FreeBattle_DrawRecordDetailScreen.c:
     complete
     .text       start:0x020ea910 end:0x020eadf8
 
-src/auto/func_ov120_020eadf8.c:
+src/auto/FreeBattle_DrawModeChoiceScreen.c:
     complete
     .text       start:0x020eadf8 end:0x020eaf1c
 
-src/auto/func_ov120_020eaf1c.c:
+src/auto/FreeBattle_DrawConfirmScreen.c:
     complete
     .text       start:0x020eaf1c end:0x020eb088
 
-src/auto/func_ov120_020e7bec.c:
+src/auto/FreeBattle_BuildTextTiles.c:
     complete
     .text       start:0x020e7bec end:0x020e7f24
 
-src/auto/func_ov120_020ec300.c:
+src/auto/FreeBattle_GetClassHelpMessage.c:
     complete
     .text       start:0x020ec300 end:0x020ec394
 
-src/auto/func_ov120_020e66b0.c:
+src/auto/FreeBattle_RunMenuLoop.c:
     complete
     .text       start:0x020e66b0 end:0x020e7268
 
-src/auto/func_ov120_020ea530.c:
+src/auto/FreeBattle_DrawRecordListScreen.c:
     complete
     .text       start:0x020ea530 end:0x020ea910
 
-src/auto/func_ov120_020e83f0.c:
+src/auto/FreeBattle_DrawBgNumber.c:
     complete
     .text       start:0x020e83f0 end:0x020e8584
 
-src/auto/func_ov120_020e4ee8.c:
+src/auto/FreeBattle_InitVideo.c:
     complete
     .text       start:0x020e4ee8 end:0x020e5268
 
-src/auto/func_ov120_020e8974.c:
+src/auto/FreeBattle_DragScrollbar.c:
     complete
     .text       start:0x020e8974 end:0x020e8de0
 
-src/auto/func_ov120_020eb2fc.c:
+src/auto/FreeBattle_EnterScreenMode.c:
     complete
     .text       start:0x020eb2fc end:0x020ebf08
 
-src/auto/func_ov120_020e94a0.c:
+src/auto/FreeBattle_DrawResultVsBest.c:
     complete
     .text       start:0x020e94a0 end:0x020e9930
 
-src/auto/func_ov120_020e5b24.c:
+src/auto/FreeBattle_LoadGraphics.c:
     complete
     .text       start:0x020e5b24 end:0x020e5e5c
 
-src/auto/func_ov120_020e52b0.c:
+src/auto/FreeBattle_ComputeListRank.c:
     complete
     .text       start:0x020e52b0 end:0x020e5488
 
-src/auto/func_ov120_020e7320.c:
+src/auto/FreeBattle_DrawSpriteAtTime.c:
     complete
     .text       start:0x020e7320 end:0x020e7514
 
-src/auto/func_ov120_020e75ac.c:
+src/auto/FreeBattle_BuildPreviewSprites.c:
     complete
     .text       start:0x020e75ac end:0x020e7750
 

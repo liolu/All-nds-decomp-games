@@ -36,24 +36,24 @@ extern u32 data_02038524[];
 extern u8 VBlankIntr[];
 
 void OS_Init(void);
-void func_0200949c(void);
+void Sys_BootEmptyHook(void);
 void OS_InitTick(void);
 void GX_Init(void);
 void TP_Init(void);
 void GX_DispOff(void);
-void func_02000fbc(void);
+void Sys_InitMainHeap(void);
 void OS_SetIrqFunction(s32, void *);
 u32 OS_EnableIrqMask(u32);
 void FS_Init(s32);
 s32 FS_TryLoadTable(s32, s32);
-s32 func_0200f948(s32, s32, s32);
+s32 OS_AllocFromHeap(s32, s32, s32);
 s32 GX_VBlankIntr(s32);
-void func_0200f580(s32, u32);
-void func_02003664(void);
-void func_02002d98(void);
-void func_0200105c(void);
-void func_02003040(Cfg *);
-void func_02000f44(s32);
+void Sys_CheckHeapStub(s32, u32);
+void Sound_InitSystem(void);
+void File_OpenSkanaArchive(void);
+void Sys_InitGameDatabase(void);
+void Gfx_ShowLogoScreens(Cfg *);
+void Sys_LoadOverlayByIndex(s32);
 void Ds_initBeforeOverLay(void);
 void OverLayControl(s32, Ov *);
 void MakeScreenAfterOverLay(Ov *);
@@ -77,28 +77,28 @@ void main(void) {
     u8 flag;
 
     OS_Init();
-    func_0200949c();
+    Sys_BootEmptyHook();
     OS_InitTick();
     GX_Init();
     TP_Init();
     GX_DispOff();
     *(u32 *) 0x4001000 &= ~0x10000;
-    func_02000fbc();
+    Sys_InitMainHeap();
     OS_SetIrqFunction(1, VBlankIntr);
     OS_EnableIrqMask(1);
     OS_EnableIrqMask(0x40000);
     OS_EnableIrq();
     FS_Init(3);
     t = FS_TryLoadTable(0, 0);
-    FS_TryLoadTable(func_0200f948(0, -1, t), t);
+    FS_TryLoadTable(OS_AllocFromHeap(0, -1, t), t);
     GX_VBlankIntr(1);
     data_ov000_0204d468 = 0;
-    func_0200f580(0, data_02038524[0]);
-    func_02003664();
-    func_0200f580(0, data_02038524[0]);
-    func_02002d98();
-    func_0200f580(0, data_02038524[0]);
-    func_0200105c();
+    Sys_CheckHeapStub(0, data_02038524[0]);
+    Sound_InitSystem();
+    Sys_CheckHeapStub(0, data_02038524[0]);
+    File_OpenSkanaArchive();
+    Sys_CheckHeapStub(0, data_02038524[0]);
+    Sys_InitGameDatabase();
     cfg.w1.a = 3;
     cfg.w1.b = 1;
     cfg.w1.c = 2;
@@ -109,7 +109,7 @@ void main(void) {
     cfg.w0.d = 2;
     cfg.w2.e = 1;
     cfg.w2.f = 0x5a;
-    func_02003040(&cfg);
+    Gfx_ShowLogoScreens(&cfg);
     cfg.w1.a = 1;
     cfg.w1.b = 1;
     cfg.w1.c = 2;
@@ -120,8 +120,8 @@ void main(void) {
     cfg.w0.d = 1;
     cfg.w2.e = 0;
     cfg.w2.f = 0x46;
-    func_02003040(&cfg);
-    func_02000f44(2);
+    Gfx_ShowLogoScreens(&cfg);
+    Sys_LoadOverlayByIndex(2);
     Ds_initBeforeOverLay();
     ov1.a = 3;
     ov1.b = 1;
@@ -132,7 +132,7 @@ void main(void) {
     flag  = 0;
     OverLayControl(0x1b, &ov1);
     while (1) {
-        func_0200f580(0, data_02038524[0]);
+        Sys_CheckHeapStub(0, data_02038524[0]);
         if (flag == 0) {
             ov0.a = 3;
             ov0.b = 1;
@@ -148,6 +148,6 @@ void main(void) {
         }
         AnaMain(flag);
         AnaGameUnLoad();
-        func_0200f580(flag = 0, data_02038524[0]);
+        Sys_CheckHeapStub(flag = 0, data_02038524[0]);
     }
 }

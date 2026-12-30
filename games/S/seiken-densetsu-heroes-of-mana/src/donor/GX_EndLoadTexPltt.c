@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3  */
-/* func_02003948 from atama-de-do-kotencotenco/src/donor/func_02003948.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* Sound_LoadSoundSet from atama-de-do-kotencotenco/src/donor/Sound_LoadSoundSet.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
 typedef long s32;
 typedef s32 M2C_UNK;
 extern void GX_SetBankForTexPltt(M2C_UNK);

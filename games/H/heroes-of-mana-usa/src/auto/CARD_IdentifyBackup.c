@@ -1,7 +1,7 @@
 /* Reconstructed from USA ARM9 at 0x020d55ac (312 bytes).
  *
  * CARD_IdentifyBackup(): drives the backup identification of the cartridge
- * through CARDi_IdentifyBackupCore() and the two func_02017f90() commands,
+ * through CARDi_IdentifyBackupCore() and the two CARDi_Request() commands,
  * waking the card thread again afterwards and finally invoking the callback
  * that the card module installed in cardi_common.
  */
@@ -40,15 +40,15 @@ extern UnkCardCommon cardi_common;
 extern UnkThreadQueue OSi_ThreadInfo;
 
 extern void OSi_ReferSymbol(void *);
-extern void func_0200fddc(void);
+extern void OS_Terminate(void);
 extern s32 CARD_CheckEnabled(void);
-extern s32 func_0200fa98(void);
-extern void func_0200faac(s32);
+extern s32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(s32);
 extern void OS_SleepThread(void *);
 extern void OS_WakeupThread(void *);
 extern void OS_WakeupThreadDirect(void *);
 extern s32 CARDi_IdentifyBackupCore(s32);
-extern s32 func_02017f90(void *, s32, s32);
+extern s32 CARDi_Request(void *, s32, s32);
 
 s32 CARD_IdentifyBackup(s32 arg0) {
     UnkCardCommon *const p = &cardi_common;
@@ -60,33 +60,33 @@ s32 CARD_IdentifyBackup(s32 arg0) {
     /* "[SD][INTENTDONE:BACKUP]" */
     OSi_ReferSymbol((void *) 0x2000B80);
     if (arg0 == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
     CARD_CheckEnabled();
-    irq1 = func_0200fa98();
+    irq1 = OS_DisableInterrupts();
     while (p->unk_114 & 4) {
         OS_SleepThread(&p->unk_10c);
     }
     p->unk_114 |= 4;
     p->unk_038 = 0;
     p->unk_03c = 0;
-    func_0200faac(irq1);
+    OS_RestoreInterrupts(irq1);
     CARDi_IdentifyBackupCore(arg0);
     cardi_common.unk_104 = OSi_ThreadInfo.tail;
-    func_02017f90(p, 2, 1);
+    CARDi_Request(p, 2, 1);
     M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0xC)  = 0;
     M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0x10) = &p->unk_120;
     M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0x14) = 1;
-    func_02017f90(p, 6, 1);
+    CARDi_Request(p, 6, 1);
     cb    = p->unk_038;
     cbarg = p->unk_03c;
-    irq2  = func_0200fa98();
+    irq2  = OS_DisableInterrupts();
     p->unk_114 &= ~0x4C;
     OS_WakeupThread(&p->unk_10c);
     if (p->unk_114 & 0x10) {
         OS_WakeupThreadDirect(&p->unk_044);
     }
-    func_0200faac(irq2);
+    OS_RestoreInterrupts(irq2);
     if (cb != 0) {
         cb(cbarg);
     }

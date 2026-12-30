@@ -37,7 +37,7 @@ extern "C" {
 extern Ov000Intr data_ov000_0204d464;
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 void VBlankIntrForMovie(u32);
-void func_ov004_020c72c0(u32);
+void AikyoEffect_TickVBlank(u32);
 #ifdef __cplusplus
 }
 #endif

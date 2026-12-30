@@ -35,7 +35,7 @@ typedef struct {
 
 extern Gs *data_ov000_02051548;
 extern u8 *data_ov000_0205154c;
-void *func_0200ed38(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void *ReadAnaFile(s32, void *, s32 *);
 void OS_FreeToHeap(s32, s32, void *);
@@ -50,7 +50,7 @@ Tb *LoadNclNceNcg2Table(void **src, void *val, s32 id, u32 mask) {
     u16 j;
     s32 i;
     s32 off;
-    t = func_0200ed38(0, -1, 0x10);
+    t = OS_AllocFromHeap(0, -1, 0x10);
     MIi_CpuClear16(0, t, 0x10);
     t->wc  = (void *) data_ov000_02051548->w4d8;
     t->w0  = ReadAnaFile(id, src, &sz);

@@ -8,8 +8,8 @@ typedef unsigned long long int u64;
 typedef signed long s32;
 typedef volatile u16 vu16;
 typedef int BOOL;
-extern void func_02010910();
-extern void func_02010910(void);
+extern void OS_Terminate();
+extern void OS_Terminate(void);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -340,7 +340,7 @@ void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
 
         case 0x0001:
         default:
-            func_02010910();
+            OS_Terminate();
             return;
     }
 }

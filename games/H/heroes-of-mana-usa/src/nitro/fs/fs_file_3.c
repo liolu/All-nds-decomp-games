@@ -2,9 +2,9 @@
 
 M2C_UNK OS_SleepThread(void *);
 
-s32 func_0200fa98();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_0200faac(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 s32 FSi_ExecuteSyncCommand(void *);
 
@@ -15,7 +15,7 @@ s32 FS_WaitAsync(void *arg0) {
     s32 var_r5;
 
     var_r5  = 0;
-    temp_r4 = func_0200fa98();
+    temp_r4 = OS_DisableInterrupts();
     if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
         var_r0 = 1;
     } else {
@@ -43,7 +43,7 @@ s32 FS_WaitAsync(void *arg0) {
             } while (var_r0_2 != 0);
         }
     }
-    func_0200faac(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
     if (var_r5 != 0) {
         return FSi_ExecuteSyncCommand(arg0);
     }

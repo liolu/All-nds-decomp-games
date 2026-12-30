@@ -11,10 +11,10 @@ typedef struct G {
     E *head;
 } G;
 extern G *data_ov000_0204d468;
-extern E *func_0200f948(u32, s32, s32);
+extern E *OS_AllocFromHeap(u32, s32, s32);
 extern void MIi_CpuClear16(s16, E *, s32);
 void SetExtBGPaletteData(s32 a, s32 b, u32 c, u32 d) {
-    E *e = func_0200f948(0, -1, 16);
+    E *e = OS_AllocFromHeap(0, -1, 16);
     MIi_CpuClear16(0, e, 16);
     e->f                      = (e->f & 0x7FFFFFFF) | (d << 31);
     e->a                      = a;

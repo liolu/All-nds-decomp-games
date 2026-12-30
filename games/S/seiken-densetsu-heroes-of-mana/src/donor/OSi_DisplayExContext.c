@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5  */
 /* func_02007488 from atama-de-do-kotencotenco/src/donor/func_02007488.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
-extern void func_0200fb94();
-extern void func_0200fba4();
+extern void OS_EnableProtectionUnit();
+extern void OS_DisableProtectionUnit();
 extern void r2();
 extern char OSi_UserExceptionHandler[];
 extern char data_0203a6d4[];
@@ -21,14 +21,14 @@ asm void OSi_DisplayExContext(void) {
     ldr r1, =0x9f
     msr cpsr_fsxc, r1
     mov sp, r0
-    bl func_0200fb94
+    bl OS_EnableProtectionUnit
     ldr r1, =data_0203a6d4
     ldr r0, =OSi_UserExceptionHandler
     ldr r1, [r1, #0x0]
     ldr r2, [r0, #0x0]
     ldr r0, =OSi_ExContext
     blx r2
-    bl func_0200fba4
+    bl OS_DisableProtectionUnit
     add sp, sp, #0x4
     ldmfd sp!, {lr}
     bx lr

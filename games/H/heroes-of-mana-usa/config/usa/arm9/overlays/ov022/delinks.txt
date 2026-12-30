@@ -3,47 +3,47 @@
     .ctor       start:0x020d205c end:0x020d205c kind:rodata align:4
     .bss        start:0x020d2060 end:0x020d2060 kind:bss align:32
 
-src/auto/func_ov022_020d0694.c:
+src/auto/Scenario17_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d0694 end:0x020d06e4
 
-src/auto/func_ov022_020d0858.c:
+src/auto/Scenario17_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0858 end:0x020d08b8
 
-src/auto/func_ov022_020d0978.c:
+src/auto/Scenario17_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d0978 end:0x020d09e4
 
-src/auto/func_ov022_020d09e4.c:
+src/auto/Scenario17_GameOverUnit14Lost.c:
     complete
     .text       start:0x020d09e4 end:0x020d0a58
 
-src/auto/func_ov022_020d07c8.c:
+src/auto/Scenario17_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d07c8 end:0x020d0858
 
-src/auto/func_ov022_020d0b4c.c:
+src/auto/Scenario17_TalkUnit6Alert.c:
     complete
     .text       start:0x020d0b4c end:0x020d0bf4
 
-src/auto/func_ov022_020d08b8.c:
+src/auto/Scenario17_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d08b8 end:0x020d0978
 
-src/auto/func_ov022_020d0140.c:
+src/auto/Scenario17_SetupLevelSettings.c:
     complete
     .text       start:0x020d0140 end:0x020d0694
 
-src/auto/func_ov022_020d06e4.c:
+src/auto/Scenario17_GetLevelParam94.c:
     complete
     .text       start:0x020d06e4 end:0x020d0730
 
-src/auto/func_ov022_020d0730.c:
+src/auto/Scenario17_GetLevelParam98.c:
     complete
     .text       start:0x020d0730 end:0x020d077c
 
-src/auto/func_ov022_020d077c.c:
+src/auto/Scenario17_GetLevelParam9C.c:
     complete
     .text       start:0x020d077c end:0x020d07c8
 
@@ -51,14 +51,14 @@ src/data/ov022_rodata_020d2034.c:
     complete
     .rodata     start:0x020d2034 end:0x020d205c
 
-src/auto/func_ov022_020d0ab4.c:
+src/auto/Scenario17_RemoveUnitGroup.c:
     complete
     .text       start:0x020d0ab4 end:0x020d0b4c
 
-src/auto/func_ov022_020d0a58.c:
+src/auto/Scenario17_SpawnEventGroup.c:
     complete
     .text       start:0x020d0a58 end:0x020d0ab4
 
-src/auto/func_ov022_020d0bf4.c:
+src/auto/Scenario17_Main.c:
     complete
     .text       start:0x020d0bf4 end:0x020d2034

@@ -1,66 +1,66 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b654c[];
-extern u8 func_ov004_020bb664[];
-extern u8 func_ov004_020bb700[];
-extern u8 func_ov004_020bb778[];
-extern u8 func_ov004_020bb90c[];
-extern u8 func_ov004_020bb958[];
-extern u8 func_ov004_020bb9f8[];
-extern u8 func_ov004_020bba14[];
-extern u8 func_ov004_020bba1c[];
-extern u8 func_ov004_020bba54[];
-extern u8 func_ov004_020bba78[];
-extern u8 func_ov004_020bba94[];
-extern u8 func_ov004_020bbab0[];
-extern u8 func_ov004_020bbacc[];
-extern u8 func_ov004_020bbae8[];
-extern u8 func_ov004_020bbb04[];
-extern u8 func_ov004_020bbb20[];
-extern u8 func_ov004_020bbb28[];
-extern u8 func_ov004_020bbb30[];
-extern u8 func_ov004_020bbb38[];
-extern u8 func_ov004_020bbb40[];
-extern u8 func_ov004_020bbb94[];
-extern u8 func_ov004_020bbbe0[];
-extern u8 func_ov004_020bbbfc[];
-extern u8 func_ov004_020bbc14[];
-extern u8 func_ov004_020bbc2c[];
-extern u8 func_ov004_020bbc44[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 ObjMeshFrame_Destruct[];
+extern u8 ObjMeshFrame_Load[];
+extern u8 ObjMeshFrame_DeleteDtor[];
+extern u8 SpriteModel_Destruct[];
+extern u8 SpriteModel_DeleteDtor[];
+extern u8 SpriteModel_SetAnimIndex[];
+extern u8 SpriteModel_GetAnimIndex[];
+extern u8 SpriteModel_SetColor[];
+extern u8 SpriteModel_GetColor[];
+extern u8 SpriteModel_SetPosition[];
+extern u8 SpriteModel_GetPosition[];
+extern u8 SpriteModel_SetRotation[];
+extern u8 SpriteModel_GetRotation[];
+extern u8 SpriteModel_SetScale[];
+extern u8 SpriteModel_GetScale[];
+extern u8 SpriteModel_SetTranslucent[];
+extern u8 SpriteModel_IsTranslucent[];
+extern u8 SpriteModel_SetBillboard[];
+extern u8 SpriteModel_IsBillboard[];
+extern u8 SpriteModel_SetOrientationMtx[];
+extern u8 SpriteModel_GetOrientationMtx[];
+extern u8 SpriteModel_ResetAnim[];
+extern u8 SpriteModel_GetAnimFrame[];
+extern u8 SpriteModel_GetAnimFrameCount[];
+extern u8 SpriteModel_UpdateAnim[];
+extern u8 SpriteModel_Draw[];
 
-u32 data_ov004_020c9b28[8]  = {(u32) &func_ov004_020bb664,
-                               (u32) &func_ov004_020bb778,
-                               (u32) &func_ov004_020b654c,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020bb700,
+u32 data_ov004_020c9b28[8]  = {(u32) &ObjMeshFrame_Destruct,
+                               (u32) &ObjMeshFrame_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &ObjMeshFrame_Load,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020c9b48[25] = {(u32) &func_ov004_020bb90c,
-                               (u32) &func_ov004_020bb958,
-                               (u32) &func_ov004_020bb9f8,
-                               (u32) &func_ov004_020bba14,
-                               (u32) &func_ov004_020bba1c,
-                               (u32) &func_ov004_020bba54,
-                               (u32) &func_ov004_020bba78,
-                               (u32) &func_ov004_020bba94,
-                               (u32) &func_ov004_020bbab0,
-                               (u32) &func_ov004_020bbacc,
-                               (u32) &func_ov004_020bbae8,
-                               (u32) &func_ov004_020bbb04,
-                               (u32) &func_ov004_020bbb20,
-                               (u32) &func_ov004_020bbb28,
-                               (u32) &func_ov004_020bbb30,
-                               (u32) &func_ov004_020bbb38,
-                               (u32) &func_ov004_020bbb40,
-                               (u32) &func_ov004_020bbb94,
-                               (u32) &func_ov004_020bbbe0,
-                               (u32) &func_ov004_020bbbfc,
-                               (u32) &func_ov004_020bbc14,
-                               (u32) &func_ov004_020bbc2c,
-                               (u32) &func_ov004_020bbc44,
+u32 data_ov004_020c9b48[25] = {(u32) &SpriteModel_Destruct,
+                               (u32) &SpriteModel_DeleteDtor,
+                               (u32) &SpriteModel_SetAnimIndex,
+                               (u32) &SpriteModel_GetAnimIndex,
+                               (u32) &SpriteModel_SetColor,
+                               (u32) &SpriteModel_GetColor,
+                               (u32) &SpriteModel_SetPosition,
+                               (u32) &SpriteModel_GetPosition,
+                               (u32) &SpriteModel_SetRotation,
+                               (u32) &SpriteModel_GetRotation,
+                               (u32) &SpriteModel_SetScale,
+                               (u32) &SpriteModel_GetScale,
+                               (u32) &SpriteModel_SetTranslucent,
+                               (u32) &SpriteModel_IsTranslucent,
+                               (u32) &SpriteModel_SetBillboard,
+                               (u32) &SpriteModel_IsBillboard,
+                               (u32) &SpriteModel_SetOrientationMtx,
+                               (u32) &SpriteModel_GetOrientationMtx,
+                               (u32) &SpriteModel_ResetAnim,
+                               (u32) &SpriteModel_GetAnimFrame,
+                               (u32) &SpriteModel_GetAnimFrameCount,
+                               (u32) &SpriteModel_UpdateAnim,
+                               (u32) &SpriteModel_Draw,
                                0x00000000,
                                0x00000000};

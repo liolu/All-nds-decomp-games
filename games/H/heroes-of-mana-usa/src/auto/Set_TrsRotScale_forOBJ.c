@@ -40,8 +40,8 @@ typedef struct {
 extern s16 data_02030644[];
 extern G *data_ov000_02051548;
 
-void func_020085a4(Mtx33 *, s32, s32);
-void func_020085c0(Mtx33 *, s32, s32);
+void MTX_RotX33_(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
 void MTX_ScaleApply33(Mtx33 *, Mtx33 *, s32, s32, s32);
 void G3_RotX(s32, s32);
@@ -79,10 +79,10 @@ void Set_TrsRotScale_forOBJ(Obj *o) {
     a.y = 0x1770;
     a.z = 0;
     q   = ((-data_ov000_02051548->f1e4) << 16) / 1200;
-    func_020085a4(&m, SinIdx(q), CosIdx(q));
+    MTX_RotX33_(&m, SinIdx(q), CosIdx(q));
     MTX_MultVec33(&a, &m, &b);
     q = ((-data_ov000_02051548->f1e0) << 16) / 1200;
-    func_020085c0(&m, SinIdx(q), CosIdx(q));
+    MTX_RotY33_(&m, SinIdx(q), CosIdx(q));
     MTX_MultVec33(&b, &m, &a);
     ang = o->h90;
     x   = o->f40 + a.x;
@@ -117,16 +117,16 @@ void Set_TrsRotScale_forOBJ(Obj *o) {
         f.z = -(o->s8e - (o->u8a >> 1)) << 9;
         cs  = CosIdx(ang);
         sn  = SinIdx(ang);
-        func_020085c0(&m2, sn, cs);
+        MTX_RotY33_(&m2, sn, cs);
         MTX_ScaleApply33(&m2, &m2, sc, sc, sc);
         MTX_MultVec33(&f, &m2, &c);
         c.x += (o->s8c - (o->u88 >> 1)) << 9;
         c.z += (o->s8e - (o->u8a >> 1)) << 9;
         q = ((-data_ov000_02051548->f1e4) << 16) / 1200;
-        func_020085a4(&m2, SinIdx(q), CosIdx(q));
+        MTX_RotX33_(&m2, SinIdx(q), CosIdx(q));
         MTX_MultVec33(&c, &m2, &f);
         q = ((-data_ov000_02051548->f1e0) << 16) / 1200;
-        func_020085c0(&m2, SinIdx(q), CosIdx(q));
+        MTX_RotY33_(&m2, SinIdx(q), CosIdx(q));
         MTX_MultVec33(&f, &m2, &c);
         x += c.x;
         y += c.y;

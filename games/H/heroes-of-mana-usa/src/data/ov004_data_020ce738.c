@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020c3b10[];
-extern u8 func_ov004_020c3c78[];
-extern u8 func_ov004_020c3c7c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 ObjMotionParam_Load[];
+extern u8 ObjMotionParam_Destruct[];
+extern u8 ObjMotionParam_DeleteDtor[];
 
-u32 data_ov004_020ce738[8] = {(u32) &func_ov004_020c3c78,
-                              (u32) &func_ov004_020c3c7c,
-                              (u32) &func_ov004_020ba6c0,
-                              (u32) &func_ov004_020ba6a8,
-                              (u32) &func_ov004_020ba6a0,
-                              (u32) &func_ov004_020c3b10,
+u32 data_ov004_020ce738[8] = {(u32) &ObjMotionParam_Destruct,
+                              (u32) &ObjMotionParam_DeleteDtor,
+                              (u32) &SharedPtrCtrl_GetZero,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &ObjMotionParam_Load,
                               0x00000000,
                               0x00000000};

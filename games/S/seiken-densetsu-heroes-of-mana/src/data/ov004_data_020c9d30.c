@@ -1,19 +1,19 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b654c[];
-extern u8 func_ov004_020be71c[];
-extern u8 func_ov004_020be720[];
-extern u8 func_ov004_020be750[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SceneEventData_Destruct[];
+extern u8 SceneEventData_DeleteDtor[];
+extern u8 SceneEventData_LoadTrigger[];
 
-u32 data_ov004_020c9d30[9] = {(u32) &func_ov004_020be71c,
-                              (u32) &func_ov004_020be720,
-                              (u32) &func_ov004_020b654c,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020be750,
+u32 data_ov004_020c9d30[9] = {(u32) &SceneEventData_Destruct,
+                              (u32) &SceneEventData_DeleteDtor,
+                              (u32) &SharedPtrCtrl_GetZero,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &SceneEventData_LoadTrigger,
                               0x00000000,
                               0x00000000,
                               0x00000000};

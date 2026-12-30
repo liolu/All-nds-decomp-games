@@ -3,35 +3,35 @@
     .ctor       start:0x020cdcac end:0x020cdcac kind:rodata align:4
     .bss        start:0x020cdcc0 end:0x020cdcc0 kind:bss align:32
 
-src/auto/func_ov015_020cb780.c:
+src/auto/Scenario10_RemoveChar7ItemF4.c:
     complete
     .text       start:0x020cb780 end:0x020cb7a0
 
-src/auto/func_ov015_020cb260.c:
+src/auto/Scenario10_UnlockMemoEntries.c:
     complete
     .text       start:0x020cb260 end:0x020cb29c
 
-src/auto/func_ov015_020cb654.c:
+src/auto/Scenario10_SetSecondGroupAiMode.c:
     complete
     .text       start:0x020cb654 end:0x020cb69c
 
-src/auto/func_ov015_020cb604.c:
+src/auto/Scenario10_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020cb604 end:0x020cb654
 
-src/auto/func_ov015_020cb29c.c:
+src/auto/Scenario10_SetupLevelSettings.c:
     complete
     .text       start:0x020cb29c end:0x020cb604
 
-src/auto/func_ov015_020cb69c.c:
+src/auto/Scenario10_GetLevelParam94.c:
     complete
     .text       start:0x020cb69c end:0x020cb6e8
 
-src/auto/func_ov015_020cb6e8.c:
+src/auto/Scenario10_GetLevelParam98.c:
     complete
     .text       start:0x020cb6e8 end:0x020cb734
 
-src/auto/func_ov015_020cb734.c:
+src/auto/Scenario10_GetLevelParam9C.c:
     complete
     .text       start:0x020cb734 end:0x020cb780
 
@@ -43,6 +43,6 @@ src/data/ov015_rodata_020cdc90.c:
     complete
     .rodata     start:0x020cdc90 end:0x020cdcac
 
-src/auto/func_ov015_020cb7a0.c:
+src/auto/Scenario10_Main.c:
     complete
     .text       start:0x020cb7a0 end:0x020cdc74

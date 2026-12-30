@@ -60,7 +60,7 @@ typedef struct {
 } G;
 
 extern G *data_02038538;
-void func_0200273c(void *, s32);
+void Units_RecalcEquipStats(void *, s32);
 void ReadySetUpWaza(void *);
 s32 SetNowDownId_a(s8, s8, s32);
 s32 SetNowDownId_i2(s8, s8, void *);
@@ -83,7 +83,7 @@ void SetUnitBaseNo(S *o, s32 idx) {
                 o->e->x14[i] = ((T *) (data_02038538->tbl + idx * 32 + 8))->x8[i];
             }
         }
-        func_0200273c(o->e, 0);
+        Units_RecalcEquipStats(o->e, 0);
         ReadySetUpWaza(o);
     }
     o->f   = o->t->b7;

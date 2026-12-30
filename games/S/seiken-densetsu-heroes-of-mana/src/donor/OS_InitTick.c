@@ -12,7 +12,7 @@ extern M2C_UNK OSi_SetTimerReserved();
 extern u16 OSi_UseTick;
 extern s32 data_0203a764;
 extern M2C_UNK OSi_TickCounter;
-extern M2C_UNK func_0200fea8;
+extern M2C_UNK OSi_CountUpTick;
 void OS_InitTick(void) {
     if (OSi_UseTick != 0) {
         return;
@@ -24,7 +24,7 @@ void OS_InitTick(void) {
     *(s16 *) 0x04000102                          = 0;
     *(s16 *) 0x04000100                          = 0;
     *(s16 *) 0x04000102                          = 0xC1;
-    OS_SetIrqFunction(8, &func_0200fea8);
+    OS_SetIrqFunction(8, &OSi_CountUpTick);
     OS_EnableIrqMask(8);
     data_0203a764 = 0;
 }

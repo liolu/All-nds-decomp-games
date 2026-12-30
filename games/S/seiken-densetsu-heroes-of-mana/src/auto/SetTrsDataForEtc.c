@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK MIi_CpuCopy16(s32, void *, s32);            /* extern */
-void **func_0200f948(M2C_UNK, M2C_UNK, s32);        /* extern */
+void **OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);        /* extern */
 extern void *data_ov000_0204d468;
 extern M2C_UNK data_ov003_020a4520;
 
@@ -15,8 +15,8 @@ void SetTrsDataForEtc(void *arg0, void *arg1, s32 arg5) {
 
     temp_r6    = arg0;
     temp_r5    = arg1;
-    temp_r4    = func_0200f948(0, -1, 0xC);
-    temp_r4[0] = (void *) func_0200f948(0, -1, temp_r5);
+    temp_r4    = OS_AllocFromHeap(0, -1, 0xC);
+    temp_r4[0] = (void *) OS_AllocFromHeap(0, -1, temp_r5);
     MIi_CpuCopy16(temp_r6, temp_r4[0], temp_r5);
     temp_r4[1] = (void *) temp_r5;
     temp_r4[2] = NULL;

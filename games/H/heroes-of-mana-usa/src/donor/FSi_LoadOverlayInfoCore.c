@@ -160,12 +160,12 @@ typedef struct UnkOverlayInfo {
     u32 filePos;
     u32 fileLen;
 } UnkOverlayInfo;
-extern void func_02013190(FS_File *file);
+extern void FS_InitFile(FS_File *file);
 extern BOOL FS_OpenFileDirect(FS_File *file, FS_Record *record, u32 start, u32 end, u32 idx);
 extern BOOL FS_OpenFileFast(FS_File *file, FS_FileIdentifier iden);
-extern BOOL func_020134b8(FS_File *file);
-extern s32 func_0201360c(FS_File *file, void *dest, s32 size);
-FS_FileIdentifier func_020139e0(UnkOverlayInfo *info);
+extern BOOL FS_CloseFile(FS_File *file);
+extern s32 FS_ReadFile(FS_File *file, void *dest, s32 size);
+FS_FileIdentifier FS_GetOverlayFileID(UnkOverlayInfo *info);
 BOOL FSi_LoadOverlayInfoCore(UnkOverlayInfo *info, u32 target, u32 id, FS_Record *record, u32 offset9, u32 size9, u32 offset7,
                              u32 size7) {
     CartridgeRegion pr[1];
@@ -185,22 +185,22 @@ BOOL FSi_LoadOverlayInfoCore(UnkOverlayInfo *info, u32 target, u32 id, FS_Record
         return 0;
     }
 
-    func_02013190(file);
+    FS_InitFile(file);
     if (!FS_OpenFileDirect(file, record, pr->offset + pos, pr->offset + pr->size, (u32) -1)) {
         return 0;
     }
-    if (func_0201360c(file, info, 0x20) != 0x20) {
-        func_020134b8(file);
+    if (FS_ReadFile(file, info, 0x20) != 0x20) {
+        FS_CloseFile(file);
         return 0;
     }
-    func_020134b8(file);
+    FS_CloseFile(file);
     info->target = target;
 
-    if (!FS_OpenFileFast(file, func_020139e0(info))) {
+    if (!FS_OpenFileFast(file, FS_GetOverlayFileID(info))) {
         return 0;
     }
     info->filePos = file->startPosition;
     info->fileLen = file->endPosition - file->startPosition;
-    func_020134b8(file);
+    FS_CloseFile(file);
     return 1;
 }

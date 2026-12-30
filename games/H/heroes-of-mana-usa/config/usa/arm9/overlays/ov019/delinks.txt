@@ -3,23 +3,23 @@
     .ctor       start:0x020d2850 end:0x020d2850 kind:rodata align:4
     .bss        start:0x020d2860 end:0x020d2860 kind:bss align:32
 
-src/auto/func_ov019_020d04d8.c:
+src/auto/Scenario14_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d04d8 end:0x020d0528
 
-src/auto/func_ov019_020d0140.c:
+src/auto/Scenario14_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d01a0
 
-src/auto/func_ov019_020d0528.c:
+src/auto/Scenario14_GetLevelParam94.c:
     complete
     .text       start:0x020d0528 end:0x020d0574
 
-src/auto/func_ov019_020d0574.c:
+src/auto/Scenario14_GetLevelParam98.c:
     complete
     .text       start:0x020d0574 end:0x020d05c0
 
-src/auto/func_ov019_020d05c0.c:
+src/auto/Scenario14_GetLevelParam9C.c:
     complete
     .text       start:0x020d05c0 end:0x020d060c
 
@@ -31,10 +31,10 @@ src/data/ov019_rodata_020d2834.c:
     complete
     .rodata     start:0x020d2834 end:0x020d2850
 
-src/auto/func_ov019_020d01a0.c:
+src/auto/Scenario14_SetupLevelSettings.c:
     complete
     .text       start:0x020d01a0 end:0x020d04d8
 
-src/auto/func_ov019_020d060c.c:
+src/auto/Scenario14_Main.c:
     complete
     .text       start:0x020d060c end:0x020d2818

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_02010910();                            /* extern */
+M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK ScanParentLifeDec();                      /* extern */
 s32 WH_StartScan(M2C_UNK *, s32 *, M2C_UNK); /* extern */
 s32 WH_GetSystemState();                          /* extern */
@@ -13,7 +13,7 @@ void ScanParentBeacon(void) {
 
     sp0 = 0xFFFFFF;
     if ((WH_GetSystemState() == 1) && (WH_StartScan(&ScanParentCallback, &sp0, 0) == 0)) {
-        func_02010910();
+        OS_Terminate();
     }
     ScanParentLifeDec();
 }

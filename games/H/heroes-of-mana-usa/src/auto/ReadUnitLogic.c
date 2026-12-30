@@ -13,8 +13,8 @@ typedef struct G {
 } G;
 
 extern G *data_ov000_02051548;
-extern void func_02000f78(s32);
-extern void func_02000f44(s32);
+extern void Sys_UnloadOverlayByIndex(s32);
+extern void Sys_LoadOverlayByIndex(s32);
 
 void ReadUnitLogic(u32 v) {
     if (data_ov000_02051548->f.a) {
@@ -23,16 +23,16 @@ void ReadUnitLogic(u32 v) {
             return;
         }
         if (cur != 0) {
-            func_02000f78(5);
+            Sys_UnloadOverlayByIndex(5);
         } else {
-            func_02000f78(4);
+            Sys_UnloadOverlayByIndex(4);
         }
         data_ov000_02051548->f.a = 0;
     }
     if (v != 0) {
-        func_02000f44(5);
+        Sys_LoadOverlayByIndex(5);
     } else {
-        func_02000f44(4);
+        Sys_LoadOverlayByIndex(4);
     }
     data_ov000_02051548->f.b = v;
     data_ov000_02051548->f.a = 1;

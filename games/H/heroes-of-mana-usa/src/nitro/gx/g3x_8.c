@@ -6,8 +6,8 @@ typedef volatile u32 vu32;
 extern s32 G3X_GetMtxStackLevelPV(s32 *level);
 extern s32 G3X_GetMtxStackLevelPJ(s32 *level);
 
-/* func_02004e24 from projets/blue-dragon-awakened-shadow/src/donor/func_02004e24.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* FatDisposeCallback from projets/blue-dragon-awakened-shadow/src/donor/FatDisposeCallback.c (same code in another game of
+ * this workspace), reused by tools/donor_match.py */
 s32 G3X_GetMtxStackLevelPV(s32 *level) {
     if ((*(vu32 *) 0x04000600) & 0x4000) {
         return -1;

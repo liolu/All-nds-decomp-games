@@ -4,7 +4,7 @@
 
 #include "m2c.h"
 
-/* from func_ov123_02069eac */
+/* from NNS_G2dCharCanvasInitForOBJ1D */
 typedef struct {
     u32 x : 8;
     u32 y : 8;
@@ -17,7 +17,7 @@ typedef struct {
 
 extern const Ov123Entry data_ov123_020d4eac[4][4];
 
-/* from func_ov123_0209df2c */
+/* from DWCi_ProcessOptMinComp */
 typedef struct {
     u8 on;
     u8 b1;
@@ -53,7 +53,7 @@ typedef struct {
 
 extern Ov123Timer *data_ov123_020e18c0;
 
-/* from func_ov123_0206f04c */
+/* from send_tcp */
 typedef struct {
     u8 unk_00[4];
     void *cur;
@@ -119,7 +119,7 @@ extern Ov123TcpStatic data_ov123_020df220;
 
 extern Ov123TcpThreadInfo OSi_ThreadInfo;
 
-/* from func_ov123_0207f444 */
+/* from gpiSendLogin */
 typedef struct {
     u8 unk_000[0x100];
     s32 infoCaching;
@@ -192,12 +192,12 @@ extern s8 data_ov123_020da5a8[];
 
 extern s8 data_ov123_020e0d98[];
 
-/* from func_ov123_02087208 */
+/* from gti2GetChallenge */
 extern char data_ov123_020db410[];
 
 extern char data_ov123_020db418[];
 
-/* from func_ov123_0208c36c */
+/* from qr2_parse_queryA */
 typedef struct {
     s32 unk_00;
     u8 unk_04[0x80];
@@ -221,7 +221,7 @@ typedef struct {
 
 extern Ov123Qr2 *data_ov123_020db5d4;
 
-/* from func_ov123_020bee9c */
+/* from WifiSetupConnectionList_WaitEraseDialog */
 typedef struct {
     u16 x;
     u16 y;
@@ -235,14 +235,14 @@ extern u8 data_ov123_020d80f8[];
 
 extern Ov123Pos16 data_ov123_020d8124[];
 
-/* from func_ov123_02069a04 */
+/* from NNS_G2dArrangeOBJ1D */
 typedef struct {
     u32 attr01;
     u16 attr2;
     u16 attr3;
 } Ov123Oam;
 
-/* from func_ov123_020acf60 */
+/* from WifiSetupLink_Open */
 extern s32 (*data_ov123_020e3014)(s32);
 extern s32 data_ov123_020e3050;
 extern s32 data_ov123_020e3064;

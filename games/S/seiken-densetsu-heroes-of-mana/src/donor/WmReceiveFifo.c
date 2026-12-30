@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 typedef s32 BOOL;
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 extern void DC_InvalidateRange(void *ptr, u32 size);
 extern void DC_StoreRange(void *ptr, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
@@ -116,13 +116,13 @@ typedef struct UnkWmStartConnectCallback {
     u16 parentSize;
     u16 childSize;
 } UnkWmStartConnectCallback;
-extern u32 func_0201a45c(void);
+extern u32 WM_Finish(void);
 extern void WmReceiveFifo(u32 tag, u32 data, BOOL err);
-extern void func_02019d70(void);
+extern void WmClearFifoRecvFlag(void);
 extern u16 data_0203cda8;
 extern UnkWmArm9Buf *wmInitialized;
 extern UnkWmPortRecvCallback data_0203cdf8;
-u32 func_0201a45c(void);
+u32 WM_Finish(void);
 void WmReceiveFifo(u32 tag, u32 data, BOOL err) {
     UnkWmArm9Buf *p   = wmInitialized;
     UnkWmCallback *cb = (UnkWmCallback *) data;
@@ -142,7 +142,7 @@ void WmReceiveFifo(u32 tag, u32 data, BOOL err) {
     if (cb->apiid >= 0x2c) {
         if (cb->apiid == 0x80) {
             if (cb->errcode == 0x13) {
-                func_02010910();
+                OS_Terminate();
             }
             if (p->indCallback) {
                 p->indCallback(cb);
@@ -172,7 +172,7 @@ void WmReceiveFifo(u32 tag, u32 data, BOOL err) {
 
         if (cb->apiid == 2 && cb->errcode == 0) {
             UnkWmCallbackFunc callback = p->callbackTable[cb->apiid];
-            func_0201a45c();
+            WM_Finish();
             if (callback) {
                 callback(cb);
             }
@@ -261,10 +261,10 @@ void WmReceiveFifo(u32 tag, u32 data, BOOL err) {
     }
 
     DC_InvalidateRange(p->unk_010, 0x100);
-    func_02019d70();
+    WmClearFifoRecvFlag();
     if ((void *) cb != p->unk_010) {
         cb->apiid |= 0x8000;
         DC_StoreRange(cb, 0x100);
     }
 }
-void func_02019d70(void);
+void WmClearFifoRecvFlag(void);

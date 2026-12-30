@@ -1,6 +1,6 @@
-func_ov073_020d0140 kind:function(arm,size=0x1a4) addr:0x020d0140
-func_ov073_020d02e4 kind:function(arm,size=0xe8) addr:0x020d02e4
-func_ov073_020d03cc kind:function(arm,size=0x460) addr:0x020d03cc
+Scenario68_SetupBattle kind:function(arm,size=0x1a4) addr:0x020d0140
+Scenario68_ResetHeroEquipment kind:function(arm,size=0xe8) addr:0x020d02e4
+Scenario68_Main kind:function(arm,size=0x460) addr:0x020d03cc
 data_ov073_020d082c kind:data(any) addr:0x020d082c
 data_ov073_020d0838 kind:data(any) addr:0x020d0838 ambiguous
 data_ov073_020d0848 kind:data(any) addr:0x020d0848

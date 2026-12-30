@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
 
-extern s32 func_0202e0dc(double);
-extern double func_0202c6fc(double, double);
+extern s32 __fpclassifyd(double);
+extern double copysign(double, double);
 
 double ldexp(double x, int n) {
     static const double two54  = 1.80143985094819840000e+16;
@@ -10,7 +10,7 @@ double ldexp(double x, int n) {
     static const double huge   = 1.0e+300;
     static const double tiny   = 1.0e-300;
     int k, hx, lx;
-    if (func_0202e0dc(x) <= 2 || x == 0.0) {
+    if (__fpclassifyd(x) <= 2 || x == 0.0) {
         return x;
     }
     hx = *(1 + (int *) &x);
@@ -32,7 +32,7 @@ double ldexp(double x, int n) {
     }
     k = k + n;
     if (k > 0x7fe) {
-        return huge * func_0202c6fc(huge, x);
+        return huge * copysign(huge, x);
     }
     if (k > 0) {
         *(1 + (int *) &x) = (hx & 0x800fffff) | (k << 20);
@@ -40,9 +40,9 @@ double ldexp(double x, int n) {
     }
     if (k <= -54) {
         if (n > 50000) {
-            return huge * func_0202c6fc(huge, x);
+            return huge * copysign(huge, x);
         } else {
-            return tiny * func_0202c6fc(tiny, x);
+            return tiny * copysign(tiny, x);
         }
     }
     k += 54;

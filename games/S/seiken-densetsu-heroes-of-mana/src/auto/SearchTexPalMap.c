@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_02010910(void);
+void OS_Terminate(void);
 extern u8 *data_ov000_0204d46c;
 s32 SearchTexPalMap(s32 n) {
     s32 b;
@@ -42,7 +42,7 @@ s32 SearchTexPalMap(s32 n) {
             word = word >> 1;
         }
         if (pos >= 0x200) {
-            func_02010910();
+            OS_Terminate();
             return 0;
         }
     }

@@ -28,14 +28,14 @@ void AddIconPutSt(Icon *, s32);
 void AddObjForCom(void *, u16, u16, s32, s32, u16);
 s32 GetRnd(void);
 void MIi_CpuClear16(s32, void *, s32);
-Icon *func_0200ed38(s32, s32, s32);
+Icon *OS_AllocFromHeap(s32, s32, s32);
 
 Icon *SetStatusIcon(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
     Icon *o;
     s32 m;
     s32 r;
 
-    o = func_0200ed38(0, -1, 0x80);
+    o = OS_AllocFromHeap(0, -1, 0x80);
     MIi_CpuClear16(0, o, 0x80);
     o->f0  = c;
     o->f4  = d;

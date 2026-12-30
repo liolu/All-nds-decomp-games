@@ -5,8 +5,8 @@ typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void MIi_CpuClear16(u16 data, void *destp, u32 size);
 static inline void MI_CpuFill16(void *dest, u16 data, u32 size) {
     ((void) 0);
@@ -90,7 +90,7 @@ extern void WmDataSharingSetDataCallback(void *callback);
 void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, BOOL delayed) {
     OSIntrMode enabled;
 
-    enabled = func_02010560();
+    enabled = OS_DisableInterrupts();
 
     if (dsInfo->ds[dsInfo->writeIndex].aidBitmap == 0) {
         u16 newWI, oldWI, resetWI;
@@ -119,7 +119,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, BOOL delayed) {
             dsInfo->ds[oldWI].aidBitmap &= ~0x0001;
         }
 
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         res = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, (u16 *) &dsInfo->ds[oldWI], dsInfo->dataSetLength,
                                    (u16) (dsInfo->aidBitmap & connectedAIDs), dsInfo->port, WM_PRIORITY_HIGH);
         if (res == WM_ERRCODE_NO_CHILD) {
@@ -134,6 +134,6 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, BOOL delayed) {
             }
         }
     } else {
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
     }
 }

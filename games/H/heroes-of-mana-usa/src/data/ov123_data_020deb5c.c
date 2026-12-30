@@ -1,108 +1,108 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov123_020cf80c[];
-extern u8 func_ov123_020cf814[];
-extern u8 func_ov123_020cf81c[];
-extern u8 func_ov123_020cf820[];
-extern u8 func_ov123_020cf828[];
-extern u8 func_ov123_020cf83c[];
-extern u8 func_ov123_020cf840[];
-extern u8 func_ov123_020cf854[];
-extern u8 func_ov123_020cf868[];
-extern u8 func_ov123_020cfdf0[];
-extern u8 func_ov123_020cfdf4[];
-extern u8 func_ov123_020cfe08[];
-extern u8 func_ov123_020cfe74[];
-extern u8 func_ov123_020cfeb8[];
-extern u8 func_ov123_020cfedc[];
-extern u8 func_ov123_020cff84[];
-extern u8 func_ov123_020cffe8[];
-extern u8 func_ov123_020d0054[];
-extern u8 func_ov123_020d00dc[];
-extern u8 func_ov123_020d011c[];
-extern u8 func_ov123_020d012c[];
-extern u8 func_ov123_020d0170[];
-extern u8 func_ov123_020d0184[];
-extern u8 func_ov123_020d0190[];
-extern u8 func_ov123_020d01a0[];
-extern u8 func_ov123_020d01c0[];
-extern u8 func_ov123_020d0224[];
-extern u8 func_ov123_020d0230[];
-extern u8 func_ov123_020d024c[];
-extern u8 func_ov123_020d0264[];
-extern u8 func_ov123_020d0298[];
-extern u8 func_ov123_020d02a4[];
-extern u8 func_ov123_020d02c0[];
-extern u8 func_ov123_020d02d8[];
-extern u8 func_ov123_020d0374[];
-extern u8 func_ov123_020d0380[];
-extern u8 func_ov123_020d03b4[];
-extern u8 func_ov123_020d03cc[];
-extern u8 func_ov123_020d042c[];
-extern u8 func_ov123_020d0534[];
+extern u8 WifiSetupStream_EmptyHookA[];
+extern u8 WifiSetupStream_ReturnZeroA[];
+extern u8 WifiSetupStream_EmptyHookC[];
+extern u8 WifiSetupStream_ReturnZeroB[];
+extern u8 WifiSetupStream_DeletingDtorA[];
+extern u8 WifiSetupStream_EmptyHookD[];
+extern u8 WifiSetupStream_DeletingDtorB[];
+extern u8 WifiSetupStream_DeletingDtorC[];
+extern u8 WifiSetupStream_EmptyHookE[];
+extern u8 WifiSetupTextPage_Dtor[];
+extern u8 WifiSetupTextPage_DeletingDtor[];
+extern u8 WifiSetupTextPage_Deserialize[];
+extern u8 WifiSetupTextPage_CountLines[];
+extern u8 WifiSetupTextPage_GetLine[];
+extern u8 WifiSetupTextPage_Empty[];
+extern u8 WifiSetupCatalog_Dtor[];
+extern u8 WifiSetupCatalog_DeletingDtor[];
+extern u8 WifiSetupCatalog_Deserialize[];
+extern u8 WifiSetupCatalog_CountOffersA[];
+extern u8 WifiSetupCatalog_GetOfferA[];
+extern u8 WifiSetupCatalog_CountOffersB[];
+extern u8 WifiSetupCatalog_GetOfferB[];
+extern u8 WifiSetupCatalog_GetFilteredCount[];
+extern u8 WifiSetupCatalog_GetFilteredIndex[];
+extern u8 WifiSetupCatalog_GetFilteredOffer[];
+extern u8 WifiSetupCatalog_ContainsFiltered[];
+extern u8 WifiSetupCatalog_GetTextPage[];
+extern u8 WifiSetupCatalog_Load[];
+extern u8 WifiSetupCatalog_CallSlot13[];
+extern u8 WifiSetupCatalog_CheckAvailable[];
+extern u8 WifiSetupCatalog_IsAvailable[];
+extern u8 WifiSetupCatalog_Save[];
+extern u8 WifiSetupCatalog_CallSlot13B[];
+extern u8 WifiSetupCatalog_ResizeBuffer[];
+extern u8 WifiSetupCatalog_GetSize[];
+extern u8 WifiSetupCatalog_SaveBlock[];
+extern u8 WifiSetupCatalog_CallSlot13C[];
+extern u8 WifiSetupCatalog_ParseBuffer[];
+extern u8 WifiSetupCatalog_RebuildFiltered[];
+extern u8 WifiSetupCatalog_Empty[];
 
-u32 data_ov123_020deb5c[30] = {(u32) &func_ov123_020cfdf0,
-                               (u32) &func_ov123_020cfdf4,
-                               (u32) &func_ov123_020cf820,
-                               (u32) &func_ov123_020cf81c,
-                               (u32) &func_ov123_020cf814,
-                               (u32) &func_ov123_020cfe08,
-                               (u32) &func_ov123_020cfe74,
-                               (u32) &func_ov123_020cfeb8,
-                               (u32) &func_ov123_020cfedc,
+u32 data_ov123_020deb5c[30] = {(u32) &WifiSetupTextPage_Dtor,
+                               (u32) &WifiSetupTextPage_DeletingDtor,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
+                               (u32) &WifiSetupTextPage_Deserialize,
+                               (u32) &WifiSetupTextPage_CountLines,
+                               (u32) &WifiSetupTextPage_GetLine,
+                               (u32) &WifiSetupTextPage_Empty,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov123_020cf80c,
-                               (u32) &func_ov123_020cf840,
+                               (u32) &WifiSetupStream_EmptyHookA,
+                               (u32) &WifiSetupStream_DeletingDtorB,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov123_020cf868,
-                               (u32) &func_ov123_020cf854,
-                               (u32) &func_ov123_020cf820,
-                               (u32) &func_ov123_020cf81c,
-                               (u32) &func_ov123_020cf814,
+                               (u32) &WifiSetupStream_EmptyHookE,
+                               (u32) &WifiSetupStream_DeletingDtorC,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov123_020cf83c,
-                               (u32) &func_ov123_020cf828,
-                               (u32) &func_ov123_020cf820,
-                               (u32) &func_ov123_020cf81c,
-                               (u32) &func_ov123_020cf814,
+                               (u32) &WifiSetupStream_EmptyHookD,
+                               (u32) &WifiSetupStream_DeletingDtorA,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
                                0x00000000,
                                0x00000000,
                                0x00000000};
-u32 data_ov123_020debd4[34] = {(u32) &func_ov123_020cff84,
-                               (u32) &func_ov123_020cffe8,
-                               (u32) &func_ov123_020cf820,
-                               (u32) &func_ov123_020cf81c,
-                               (u32) &func_ov123_020cf814,
-                               (u32) &func_ov123_020d0054,
-                               (u32) &func_ov123_020d00dc,
-                               (u32) &func_ov123_020d011c,
-                               (u32) &func_ov123_020d012c,
-                               (u32) &func_ov123_020d0170,
-                               (u32) &func_ov123_020d0184,
-                               (u32) &func_ov123_020d0190,
-                               (u32) &func_ov123_020d01a0,
-                               (u32) &func_ov123_020d01c0,
-                               (u32) &func_ov123_020d0224,
-                               (u32) &func_ov123_020d0230,
-                               (u32) &func_ov123_020d024c,
-                               (u32) &func_ov123_020d0264,
-                               (u32) &func_ov123_020d0298,
-                               (u32) &func_ov123_020d02a4,
-                               (u32) &func_ov123_020d02c0,
-                               (u32) &func_ov123_020d02d8,
-                               (u32) &func_ov123_020d0374,
-                               (u32) &func_ov123_020d0380,
-                               (u32) &func_ov123_020d03b4,
-                               (u32) &func_ov123_020d03cc,
-                               (u32) &func_ov123_020d042c,
-                               (u32) &func_ov123_020d0534,
+u32 data_ov123_020debd4[34] = {(u32) &WifiSetupCatalog_Dtor,
+                               (u32) &WifiSetupCatalog_DeletingDtor,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
+                               (u32) &WifiSetupCatalog_Deserialize,
+                               (u32) &WifiSetupCatalog_CountOffersA,
+                               (u32) &WifiSetupCatalog_GetOfferA,
+                               (u32) &WifiSetupCatalog_CountOffersB,
+                               (u32) &WifiSetupCatalog_GetOfferB,
+                               (u32) &WifiSetupCatalog_GetFilteredCount,
+                               (u32) &WifiSetupCatalog_GetFilteredIndex,
+                               (u32) &WifiSetupCatalog_GetFilteredOffer,
+                               (u32) &WifiSetupCatalog_ContainsFiltered,
+                               (u32) &WifiSetupCatalog_GetTextPage,
+                               (u32) &WifiSetupCatalog_Load,
+                               (u32) &WifiSetupCatalog_CallSlot13,
+                               (u32) &WifiSetupCatalog_CheckAvailable,
+                               (u32) &WifiSetupCatalog_IsAvailable,
+                               (u32) &WifiSetupCatalog_Save,
+                               (u32) &WifiSetupCatalog_CallSlot13B,
+                               (u32) &WifiSetupCatalog_ResizeBuffer,
+                               (u32) &WifiSetupCatalog_GetSize,
+                               (u32) &WifiSetupCatalog_SaveBlock,
+                               (u32) &WifiSetupCatalog_CallSlot13C,
+                               (u32) &WifiSetupCatalog_ParseBuffer,
+                               (u32) &WifiSetupCatalog_RebuildFiltered,
+                               (u32) &WifiSetupCatalog_Empty,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov123_020cf80c,
-                               (u32) &func_ov123_020cf840,
+                               (u32) &WifiSetupStream_EmptyHookA,
+                               (u32) &WifiSetupStream_DeletingDtorB,
                                0x00000000,
                                0x00000000};

@@ -2,12 +2,12 @@
 #include "m2c.h"
 
 extern u8 data_ov123_020dd574[];
-extern u8 func_ov123_020ad0e4[];
-extern u8 func_ov123_020ad114[];
+extern u8 WifiSetupLink_Free[];
+extern u8 WifiSetupLink_Alloc[];
 
 u32 data_ov123_020dd5c0[22] = {0x01000000,
-                               (u32) &func_ov123_020ad114,
-                               (u32) &func_ov123_020ad0e4,
+                               (u32) &WifiSetupLink_Alloc,
+                               (u32) &WifiSetupLink_Free,
                                0x00000000,
                                0xB000A8C0,
                                0x00FFFFFF,

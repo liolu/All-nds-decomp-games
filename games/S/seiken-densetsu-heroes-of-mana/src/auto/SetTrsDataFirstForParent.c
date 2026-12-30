@@ -7,11 +7,11 @@ typedef struct {
     int sz;
 } H;
 extern G *data_02038538;
-extern void *func_0200f948(int, int, int);
+extern void *OS_AllocFromHeap(int, int, int);
 extern void MIi_CpuCopy16(int, void *, int);
 void *SetTrsDataFirstForParent(H *h) {
     void *r;
-    r = func_0200f948(0, -1, h->sz = 0x11e0);
+    r = OS_AllocFromHeap(0, -1, h->sz = 0x11e0);
     MIi_CpuCopy16(data_02038538->q, r, 0x11e0);
     return r;
 }

@@ -2,14 +2,14 @@
 #include "m2c.h"
 
 M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);       /* extern */
-void *func_0200f948(M2C_UNK, M2C_UNK, s32);         /* extern */
+void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);         /* extern */
 extern M2C_UNK data_ov000_0204c684;
 extern M2C_UNK data_ov000_0204d464;
 
 void new_LowLevelWork(void) {
     void *temp_r0;
 
-    temp_r0                                     = func_0200f948(0, -1, 0xAFC);
+    temp_r0                                     = OS_AllocFromHeap(0, -1, 0xAFC);
     M2C_FIELD(&data_ov000_0204d464, void **, 8) = temp_r0;
     MIi_CpuClear16(0, temp_r0, 0xAFC);
     M2C_FIELD(M2C_FIELD(&data_ov000_0204d464, void **, 8), s32 *, 0x164) = 0x07000000;

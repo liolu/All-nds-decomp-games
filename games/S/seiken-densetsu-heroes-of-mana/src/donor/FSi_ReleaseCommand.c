@@ -12,8 +12,8 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -291,10 +291,10 @@ extern void FSi_ReleaseCommand(FSFile *file, FSResult signal);
 #pragma thumb off
 #pragma thumb off
 void FSi_ReleaseCommand(FSFile *p_file, FSResult ret) {
-    OSIntrMode bak_psr = func_02010560();
+    OSIntrMode bak_psr = OS_DisableInterrupts();
     FSi_CutFromList(p_file);
     p_file->stat &= ~(0x00000002 | 0x00000001 | 0x00000004 | 0x00000008 | 0x00000040);
     p_file->error = ret;
     OS_WakeupThread(p_file->queue);
-    (void) func_02010574(bak_psr);
+    (void) OS_RestoreInterrupts(bak_psr);
 }

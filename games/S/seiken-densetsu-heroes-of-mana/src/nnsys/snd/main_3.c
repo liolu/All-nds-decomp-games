@@ -2,9 +2,9 @@
 
 M2C_UNK StrmCallback(void *, M2C_UNK);
 
-s32 func_02010560();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_02010574(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 s32 SND_StartTimer(s32, M2C_UNK, s32, M2C_UNK);
 
@@ -18,9 +18,9 @@ s32 EndSleep(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
         do {
-            temp_r6 = func_02010560();
+            temp_r6 = OS_DisableInterrupts();
             StrmCallback(arg0, 1);
-            func_02010574(temp_r6);
+            OS_RestoreInterrupts(temp_r6);
         } while (M2C_FIELD(arg0, s32 *, 0x38) != 0);
     }
     return SND_StartTimer(M2C_FIELD(arg0, s32 *, 0x44), 0, 1 << M2C_FIELD(arg0, s32 *, 0x40), 0);

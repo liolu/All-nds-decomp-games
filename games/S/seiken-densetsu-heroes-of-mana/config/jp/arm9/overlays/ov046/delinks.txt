@@ -2,6 +2,6 @@
     .ctor       start:0x020cb684 end:0x020cb684 kind:rodata align:4
     .bss        start:0x020cb6a0 end:0x020cb6a0 kind:bss align:32
 
-src/auto/func_ov046_020cb260.c:
+src/auto/Scenario41_Main.c:
     complete
     .text       start:0x020cb260 end:0x020cb684

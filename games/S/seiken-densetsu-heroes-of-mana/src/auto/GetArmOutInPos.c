@@ -22,8 +22,8 @@ typedef struct Cam {
 
 extern Cam *data_ov000_0204d468;
 extern s16 data_02032b88;
-void func_020084e8(void *, s32, s32);
-void func_02008504(void *, s32, s32);
+void MTX_RotX33_(void *, s32, s32);
+void MTX_RotY33_(void *, s32, s32);
 void MTX_MultVec33(void *, void *, void *);
 
 void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
@@ -67,7 +67,7 @@ void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
             out[1] = (o->y + o->w) / 16;
             i      = (u16) ((data_ov000_0204d468->rotB << 16) / 1200) >> 4;
             i *= 2;
-            func_020084e8(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
+            MTX_RotX33_(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
             v[0] = 0;
             if (mode == 4) {
                 v[1] = ((o->b - (o->a >> 2)) << 9) / 16;
@@ -78,7 +78,7 @@ void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
             MTX_MultVec33(v, m, r);
             i = (u16) (((-data_ov000_0204d468->rotA) << 16) / 1200) >> 4;
             i *= 2;
-            func_02008504(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
+            MTX_RotY33_(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
             MTX_MultVec33(r, m, v);
             out[0] += v[0];
             out[1] += v[1];

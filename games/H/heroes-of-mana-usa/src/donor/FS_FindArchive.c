@@ -150,8 +150,8 @@ typedef struct FS_File {
         FS_FileArgs_OpenFromID openFromId;
     } methodArgs;
 } FS_File;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern u32 FSi_GetPackedName(const char *name, s32 nameLen);
 extern FS_Record *FS_FindArchive(const char *name, s32 nameLen);
 extern FS_Record *arc_list;
@@ -159,14 +159,14 @@ u32 FSi_GetPackedName(const char *name, s32 nameLen);
 FS_Record *FS_FindArchive(const char *name, s32 name_len) {
     u32 pack = FSi_GetPackedName(name, name_len);
     FS_Record *record;
-    u32 prevIRQState = func_0200fa98();
+    u32 prevIRQState = OS_DisableInterrupts();
     record           = arc_list;
 
     while (record != 0 && record->name != pack) {
         record = record->next;
     }
 
-    func_0200faac(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
 
     return record;
 }

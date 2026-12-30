@@ -4,175 +4,175 @@
     .data       start:0x020f0760 end:0x020f0980 kind:data align:32
     .bss        start:0x020f0980 end:0x020f2600 kind:bss align:32
 
-src/auto/func_ov121_020e560c.c:
+src/auto/Wireless_FreeSpriteData.c:
     complete
     .text       start:0x020e560c end:0x020e561c
 
-src/auto/func_ov121_020e9600.c:
+src/auto/Wireless_MinValue.c:
     complete
     .text       start:0x020e9600 end:0x020e9610
 
-src/auto/func_ov121_020e766c.c:
+src/auto/Wireless_WaitFrames.c:
     complete
     .text       start:0x020e766c end:0x020e7684
 
-src/auto/func_ov121_020e9f68.c:
+src/auto/Wireless_DrawEmptyMainScreen.c:
     complete
     .text       start:0x020e9f68 end:0x020e9f80
 
-src/auto/func_ov121_020e9f80.c:
+src/auto/Wireless_DrawSubScreenLinkOnly.c:
     complete
     .text       start:0x020e9f80 end:0x020e9f9c
 
-src/auto/func_ov121_020e65e4.c:
+src/auto/Wireless_SetTextSourceType8.c:
     complete
     .text       start:0x020e65e4 end:0x020e6604
 
-src/auto/func_ov121_020e75f4.c:
+src/auto/Wireless_AdvanceRandom.c:
     complete
     .text       start:0x020e75f4 end:0x020e7614
 
-src/auto/func_ov121_020e9610.c:
+src/auto/Wireless_DrawLinkLevelIcon.c:
     complete
     .text       start:0x020e9610 end:0x020e9634
 
-src/auto/func_ov121_020e4b60.c:
+src/auto/Wireless_Shutdown.c:
     complete
     .text       start:0x020e4b60 end:0x020e4b88
 
-src/auto/func_ov121_020e5e6c.c:
+src/auto/Wireless_UploadMainOam.c:
     complete
     .text       start:0x020e5e6c end:0x020e5e98
 
-src/auto/func_ov121_020e75c8.c:
+src/auto/Wireless_InitRandom.c:
     complete
     .text       start:0x020e75c8 end:0x020e75f4
 
-src/auto/func_ov121_020ebf44.c:
+src/auto/Wireless_DrawBlankModeMainScreen.c:
     complete
     .text       start:0x020ebf44 end:0x020ebf70
 
-src/auto/func_ov121_020e5e98.c:
+src/auto/Wireless_UploadSubOam.c:
     complete
     .text       start:0x020e5e98 end:0x020e5ec8
 
-src/auto/func_ov121_020e9634.c:
+src/auto/Wireless_DrawPeerRows.c:
     complete
     .text       start:0x020e9634 end:0x020e9668
 
-src/auto/func_ov121_020e571c.c:
+src/auto/Wireless_LoadObjExtPalette.c:
     complete
     .text       start:0x020e571c end:0x020e5754
 
-src/auto/func_ov121_020e7c44.c:
+src/auto/Wireless_RunLobbyLoop.c:
     complete
     .text       start:0x020e7c44 end:0x020e7c7c
 
-src/auto/func_ov121_020ea790.c:
+src/auto/Wireless_GetOwnRecordNibble.c:
     complete
     .text       start:0x020ea790 end:0x020ea7c8
 
-src/auto/func_ov121_020e4b20.c:
+src/auto/Wireless_Init.c:
     complete
     .text       start:0x020e4b20 end:0x020e4b60
 
-src/auto/func_ov121_020ef060.c:
+src/auto/Wireless_GetFirstUsableSpirit.c:
     complete
     .text       start:0x020ef060 end:0x020ef0a0
 
-src/auto/func_ov121_020e7790.c:
+src/auto/Wireless_CheckSoftResetKeys.c:
     complete
     .text       start:0x020e7790 end:0x020e77d8
 
-src/auto/func_ov121_020ee468.c:
+src/auto/Wireless_CloseScreen.c:
     complete
     .text       start:0x020ee468 end:0x020ee4b0
 
-src/auto/func_ov121_020e7614.c:
+src/auto/Wireless_GetRandom.c:
     complete
     .text       start:0x020e7614 end:0x020e766c
 
-src/auto/func_ov121_020e7920.c:
+src/auto/Wireless_RefreshPeerListIfDirty.c:
     complete
     .text       start:0x020e7920 end:0x020e7978
 
-src/auto/func_ov121_020ec554.c:
+src/auto/Wireless_ClearRedrawFlags.c:
     complete
     .text       start:0x020ec554 end:0x020ec5ac
 
-src/auto/func_ov121_020e7b6c.c:
+src/auto/Wireless_SaveGame.c:
     complete
     .text       start:0x020e7b6c end:0x020e7bc8
 
-src/auto/func_ov121_020e7560.c:
+src/auto/Wireless_SleepIfLidClosed.c:
     complete
     .text       start:0x020e7560 end:0x020e75c8
 
-src/auto/func_ov121_020e7728.c:
+src/auto/Wireless_FadeOut.c:
     complete
     .text       start:0x020e7728 end:0x020e7790
 
-src/auto/func_ov121_020e561c.c:
+src/auto/Wireless_FreePreviewAnim.c:
     complete
     .text       start:0x020e561c end:0x020e5698
 
-src/auto/func_ov121_020e7bc8.c:
+src/auto/Wireless_SaveCurrentSlot.c:
     complete
     .text       start:0x020e7bc8 end:0x020e7c44
 
-src/auto/func_ov121_020e5188.c:
+src/auto/Wireless_BuildOwnMapList.c:
     complete
     .text       start:0x020e5188 end:0x020e520c
 
-src/auto/func_ov121_020e5698.c:
+src/auto/Wireless_FreeCommonSpriteData.c:
     complete
     .text       start:0x020e5698 end:0x020e571c
 
-src/auto/func_ov121_020e7684.c:
+src/auto/Wireless_FadeIn.c:
     complete
     .text       start:0x020e7684 end:0x020e7728
 
-src/auto/func_ov121_020e7978.c:
+src/auto/Wireless_RefreshSettingsIfDirty.c:
     complete
     .text       start:0x020e7978 end:0x020e7a24
 
-src/auto/func_ov121_020e4ca4.c:
+src/auto/Wireless_ResetVideo.c:
     complete
     .text       start:0x020e4ca4 end:0x020e4d70
 
-src/auto/func_ov121_020ee048.c:
+src/auto/Wireless_ShowQuitConfirm.c:
     complete
     .text       start:0x020ee048 end:0x020ee220
 
-src/auto/func_ov121_020edae0.c:
+src/auto/Wireless_SyncScreenRegs.c:
     complete
     .text       start:0x020edae0 end:0x020edb78
 
-src/auto/func_ov121_020e77d8.c:
+src/auto/Wireless_UpdateFrame.c:
     complete
     .text       start:0x020e77d8 end:0x020e7884
 
-src/auto/func_ov121_020e7a24.c:
+src/auto/Wireless_SaveFrameCallback.c:
     complete
     .text       start:0x020e7a24 end:0x020e7af0
 
-src/auto/func_ov121_020e6604.c:
+src/auto/Wireless_DrawBgMessage.c:
     complete
     .text       start:0x020e6604 end:0x020e6668
 
-src/auto/func_ov121_020e6668.c:
+src/auto/Wireless_DrawSpriteMessage.c:
     complete
     .text       start:0x020e6668 end:0x020e66cc
 
-src/auto/func_ov121_020e66cc.c:
+src/auto/Wireless_DrawSpriteTextGroup23.c:
     complete
     .text       start:0x020e66cc end:0x020e6730
 
-src/auto/func_ov121_020eefcc.c:
+src/auto/Wireless_FindFreePeerSlot.c:
     complete
     .text       start:0x020eefcc end:0x020ef010
 
-src/auto/func_ov121_020e520c.c:
+src/auto/Wireless_ClearPeerList.c:
     complete
     .text       start:0x020e520c end:0x020e524c
 
@@ -348,55 +348,55 @@ src/data/ov121_rodata_020ef2b8.c:
     complete
     .rodata     start:0x020ef2b8 end:0x020ef5c8
 
-src/auto/func_ov121_020ef010.c:
+src/auto/Wireless_FindPeerByIndex.c:
     complete
     .text       start:0x020ef010 end:0x020ef060
 
-src/auto/func_ov121_020ef228.c:
+src/auto/Wireless_GetNameLength.c:
     complete
     .text       start:0x020ef228 end:0x020ef250
 
-src/auto/func_ov121_020eda78.c:
+src/auto/Wireless_CopyBg1MapRect.c:
     complete
     .text       start:0x020eda78 end:0x020edae0
 
-src/auto/func_ov121_020edb78.c:
+src/auto/Wireless_CopyBg2MapRect.c:
     complete
     .text       start:0x020edb78 end:0x020edbe0
 
-src/auto/func_ov121_020e5140.c:
+src/auto/Wireless_ResetScrollbar.c:
     complete
     .text       start:0x020e5140 end:0x020e5188
 
-src/auto/func_ov121_020e55b4.c:
+src/auto/Wireless_FreeBuffers.c:
     complete
     .text       start:0x020e55b4 end:0x020e560c
 
-src/auto/func_ov121_020e5ec8.c:
+src/auto/Wireless_ClearOamBuffer.c:
     complete
     .text       start:0x020e5ec8 end:0x020e5f08
 
-src/auto/func_ov121_020e4b88.c:
+src/auto/Wireless_SetBgPriorities.c:
     complete
     .text       start:0x020e4b88 end:0x020e4ca4
 
-src/auto/func_ov121_020e524c.c:
+src/auto/Wireless_SnapshotPeerList.c:
     complete
     .text       start:0x020e524c end:0x020e52f4
 
-src/auto/func_ov121_020e54e0.c:
+src/auto/Wireless_AllocBuffers.c:
     complete
     .text       start:0x020e54e0 end:0x020e55b4
 
-src/auto/func_ov121_020e5f08.c:
+src/auto/Wireless_DrawSprite.c:
     complete
     .text       start:0x020e5f08 end:0x020e5f24
 
-src/auto/func_ov121_020ec5ac.c:
+src/auto/Wireless_ClearMainTextSprites.c:
     complete
     .text       start:0x020ec5ac end:0x020ec5fc
 
-src/auto/func_ov121_020e630c.c:
+src/auto/Wireless_PushOamEntry.c:
     complete
     .text       start:0x020e630c end:0x020e63a4
 
@@ -404,71 +404,71 @@ src/data/ov121_data_020f07c4.c:
     complete
     .data       start:0x020f07c4 end:0x020f07e4
 
-src/auto/func_ov121_020e9cc4.c:
+src/auto/Wireless_ScrollByArrow.c:
     complete
     .text       start:0x020e9cc4 end:0x020e9df0
 
-src/auto/func_ov121_020e5754.c:
+src/auto/Wireless_ExpandNibblesToHalfwords.c:
     complete
     .text       start:0x020e5754 end:0x020e5780
 
-src/auto/func_ov121_020e7c7c.c:
+src/auto/Wireless_CheckLinkLost.c:
     complete
     .text       start:0x020e7c7c end:0x020e7db8
 
-src/auto/func_ov121_020ec420.c:
+src/auto/Wireless_DrawSubScreenByMode.c:
     complete
     .text       start:0x020ec420 end:0x020ec554
 
-src/auto/func_ov121_020e7054.c:
+src/auto/Wireless_DrawSpriteNumber.c:
     complete
     .text       start:0x020e7054 end:0x020e7190
 
-src/auto/func_ov121_020e5dd8.c:
+src/auto/Wireless_HitTestButtons.c:
     complete
     .text       start:0x020e5dd8 end:0x020e5e6c
 
-src/auto/func_ov121_020e7884.c:
+src/auto/Wireless_WaitTouchRelease.c:
     complete
     .text       start:0x020e7884 end:0x020e7920
 
-src/auto/func_ov121_020ef250.c:
+src/auto/Wireless_OnChildJoined.c:
     complete
     .text       start:0x020ef250 end:0x020ef2b8
 
-src/auto/func_ov121_020eea10.c:
+src/auto/Wireless_ClosePopupDialog.c:
     complete
     .text       start:0x020eea10 end:0x020eeb78
 
-src/auto/func_ov121_020ef0a0.c:
+src/auto/Wireless_OnParentFound.c:
     complete
     .text       start:0x020ef0a0 end:0x020ef228
 
-src/auto/func_ov121_020e9668.c:
+src/auto/Wireless_DrawPeerRow.c:
     complete
     .text       start:0x020e9668 end:0x020e9830
 
-src/auto/func_ov121_020e9df0.c:
+src/auto/Wireless_DrawScrollbar.c:
     complete
     .text       start:0x020e9df0 end:0x020e9f68
 
-src/auto/func_ov121_020ec29c.c:
+src/auto/Wireless_DrawMainScreenByMode.c:
     complete
     .text       start:0x020ec29c end:0x020ec420
 
-src/auto/func_ov121_020e52f4.c:
+src/auto/Wireless_InitState.c:
     complete
     .text       start:0x020e52f4 end:0x020e54e0
 
-src/auto/func_ov121_020e6730.c:
+src/auto/Wireless_ClearTextArea.c:
     complete
     .text       start:0x020e6730 end:0x020e6818
 
-src/auto/func_ov121_020e6b50.c:
+src/auto/Wireless_DrawBgText.c:
     complete
     .text       start:0x020e6b50 end:0x020e6e08
 
-src/auto/func_ov121_020e91a8.c:
+src/auto/Wireless_IsButtonHighlighted.c:
     complete
     .text       start:0x020e91a8 end:0x020e955c
 
@@ -476,139 +476,139 @@ src/data/ov121_data_020f07e4.c:
     complete
     .data       start:0x020f07e4 end:0x020f0814
 
-src/auto/func_ov121_020e4d70.c:
+src/auto/Wireless_InitVideo.c:
     complete
     .text       start:0x020e4d70 end:0x020e5140
 
-src/auto/func_ov121_020e7af0.c:
+src/auto/Wireless_ShowSaveError.c:
     complete
     .text       start:0x020e7af0 end:0x020e7b6c
 
-src/auto/func_ov121_020e95c8.c:
+src/auto/Wireless_ClearPeerNameSprites.c:
     complete
     .text       start:0x020e95c8 end:0x020e9600
 
-src/auto/func_ov121_020edbe0.c:
+src/auto/Wireless_WaitDialogChoice.c:
     complete
     .text       start:0x020edbe0 end:0x020ee048
 
-src/auto/func_ov121_020ee4b0.c:
+src/auto/Wireless_OpenPopupDialog.c:
     complete
     .text       start:0x020ee4b0 end:0x020eea10
 
-src/auto/func_ov121_020eb4b8.c:
+src/auto/Wireless_DrawSetupPage1.c:
     complete
     .text       start:0x020eb4b8 end:0x020eb76c
 
-src/auto/func_ov121_020ec188.c:
+src/auto/Wireless_DrawThreeChoiceScreen.c:
     complete
     .text       start:0x020ec188 end:0x020ec29c
 
-src/auto/func_ov121_020ea96c.c:
+src/auto/Wireless_DrawWaitingScreen.c:
     complete
     .text       start:0x020ea96c end:0x020eaacc
 
-src/auto/func_ov121_020eaacc.c:
+src/auto/Wireless_DrawSettingsSummary.c:
     complete
     .text       start:0x020eaacc end:0x020eacf0
 
-src/auto/func_ov121_020eacf0.c:
+src/auto/Wireless_DrawSetupPage4.c:
     complete
     .text       start:0x020eacf0 end:0x020eaf88
 
-src/auto/func_ov121_020eaf88.c:
+src/auto/Wireless_DrawSetupPage3.c:
     complete
     .text       start:0x020eaf88 end:0x020eb220
 
-src/auto/func_ov121_020eb220.c:
+src/auto/Wireless_DrawSetupPage2.c:
     complete
     .text       start:0x020eb220 end:0x020eb4b8
 
-src/auto/func_ov121_020ebf70.c:
+src/auto/Wireless_DrawNoticeScreen.c:
     complete
     .text       start:0x020ebf70 end:0x020ec058
 
-src/auto/func_ov121_020ec058.c:
+src/auto/Wireless_DrawFourChoiceScreen.c:
     complete
     .text       start:0x020ec058 end:0x020ec188
 
-src/auto/func_ov121_020e63a4.c:
+src/auto/Wireless_PushSpriteBand.c:
     complete
     .text       start:0x020e63a4 end:0x020e6440
 
-src/auto/func_ov121_020e6818.c:
+src/auto/Wireless_BuildTextTiles.c:
     complete
     .text       start:0x020e6818 end:0x020e6b50
 
-src/auto/func_ov121_020e955c.c:
+src/auto/Wireless_CaptureScreenToSprites.c:
     complete
     .text       start:0x020e955c end:0x020e95c8
 
-src/auto/func_ov121_020e9830.c:
+src/auto/Wireless_DragScrollbar.c:
     complete
     .text       start:0x020e9830 end:0x020e9cc4
 
-src/auto/func_ov121_020e5bcc.c:
+src/auto/Wireless_LoadPreviewAnim.c:
     complete
     .text       start:0x020e5bcc end:0x020e5dd8
 
-src/auto/func_ov121_020e9f9c.c:
+src/auto/Wireless_DrawPeerListScreen.c:
     complete
     .text       start:0x020e9f9c end:0x020ea6cc
 
-src/auto/func_ov121_020e7320.c:
+src/auto/Wireless_DrawPlayerName.c:
     complete
     .text       start:0x020e7320 end:0x020e7560
 
-src/auto/func_ov121_020e6e08.c:
+src/auto/Wireless_DrawSpriteText.c:
     complete
     .text       start:0x020e6e08 end:0x020e7054
 
-src/auto/func_ov121_020eeb78.c:
+src/auto/Wireless_UpdatePopupDialog.c:
     complete
     .text       start:0x020eeb78 end:0x020eefcc
 
-src/auto/func_ov121_020eb76c.c:
+src/auto/Wireless_DrawVersusInfoSubScreen.c:
     complete
     .text       start:0x020eb76c end:0x020ebf44
 
-src/auto/func_ov121_020e7190.c:
+src/auto/Wireless_WriteNumberToObjTiles.c:
     complete
     .text       start:0x020e7190 end:0x020e7320
 
-src/auto/func_ov121_020e7db8.c:
+src/auto/Wireless_UpdateLobbyInput.c:
     complete
     .text       start:0x020e7db8 end:0x020e91a8
 
-src/auto/func_ov121_020ec5fc.c:
+src/auto/Wireless_EnterScreenMode.c:
     complete
     .text       start:0x020ec5fc end:0x020eda78
 
-src/auto/func_ov121_020e6440.c:
+src/auto/Wireless_BuildPreviewSprites.c:
     complete
     .text       start:0x020e6440 end:0x020e65e4
 
-src/auto/func_ov121_020e5f24.c:
+src/auto/Wireless_DrawSpriteAtTime.c:
     complete
     .text       start:0x020e5f24 end:0x020e6118
 
-src/auto/func_ov121_020e5780.c:
+src/auto/Wireless_LoadGraphics.c:
     complete
     .text       start:0x020e5780 end:0x020e5bcc
 
-src/auto/func_ov121_020e6118.c:
+src/auto/Wireless_DrawLoadedSpriteAnim.c:
     complete
     .text       start:0x020e6118 end:0x020e630c
 
-src/auto/func_ov121_020ea6cc.c:
+src/auto/Wireless_InitFloatingSprite.c:
     complete
     .text       start:0x020ea6cc end:0x020ea790
 
-src/auto/func_ov121_020ee220.c:
+src/auto/Wireless_OpenScreen.c:
     complete
     .text       start:0x020ee220 end:0x020ee468
 
-src/auto/h.c:
+src/auto/Wireless_DrawFloatingSprite.c:
     complete
     .text       start:0x020ea7c8 end:0x020ea96c
 

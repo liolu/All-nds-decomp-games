@@ -59,13 +59,13 @@ void G3i_LookAt_(Vec *pos, Vec *up, Vec *target, s32 a, Mtx43 *out);
 void mtx_Scale(Mtx43 *m, s32 x, s32 y, s32 z);
 void mtx_Concat(Mtx43 *a, Mtx43 *b, Mtx43 *out);
 void MTX_TransApply43(Mtx43 *m, Mtx43 *out, s32 x, s32 y, s32 z);
-void *func_0200f948(s32 a, s32 b, s32 size);
+void *OS_AllocFromHeap(s32 a, s32 b, s32 size);
 s32 CheckPolyInBox(Model *m, Mtx43 *box);
 void MIi_CpuCopy16(void *src, void *dst, s32 size);
 void ChangeChain(void *buf, s32 size, s32 chain);
 s32 rectCutModel(void *buf, void *tmp, s32 size, s32 *out);
 void OS_FreeToHeap(s32 a, s32 b, void *p);
-void func_02010910(void);
+void OS_Terminate(void);
 
 extern G3State *data_ov000_0204d468;
 extern Vec data_ov003_020a11fc;
@@ -88,7 +88,7 @@ void MakePolygon(s32 unused, s32 count, s32 mode) {
     mtx_Scale(&scale, 0x28000, 0x28000, 0x28000);
     mtx_Concat(&look, &scale, &mtx);
     MTX_TransApply43(&mtx, &box, 0, 0, 0);
-    tmp = func_0200f948(0, -1, data_ov000_0204d468->f4a0);
+    tmp = OS_AllocFromHeap(0, -1, data_ov000_0204d468->f4a0);
     for (i = 0; i < count; i++) {
         if (mode != 0 && mode == 1 && CheckPolyInBox(&data_ov003_020aa924->models[i], &box) == 0) {
             data_ov003_020aa920->polys[i].f2c = 0;
@@ -99,7 +99,7 @@ void MakePolygon(s32 unused, s32 count, s32 mode) {
         data_ov000_0204d468->f3b8 = 0;
         data_ov000_0204d468->f430 = 0;
         if (data_ov003_020aa920->kind == 0 && data_ov003_020aa920->type == 5) {
-            buf = func_0200f948(0, -1, data_ov003_020aa924->models[i].size);
+            buf = OS_AllocFromHeap(0, -1, data_ov003_020aa924->models[i].size);
             MIi_CpuCopy16(data_ov003_020aa924->models[i].data, buf, data_ov003_020aa924->models[i].size);
             data_ov000_0204d468->f430 = data_ov003_020aa920->polys[i].size;
             ChangeChain(buf, data_ov003_020aa924->models[i].size, data_ov003_020aa920->chain);
@@ -117,11 +117,11 @@ void MakePolygon(s32 unused, s32 count, s32 mode) {
             continue;
         }
         if (r == -1) {
-            func_02010910();
+            OS_Terminate();
         }
         if (r != 0 && data_ov000_0204d468->f430 != 0) {
             data_ov003_020aa920->polys[i].f2c = r;
-            data_ov003_020aa920->polys[i].buf = func_0200f948(0, -1, data_ov000_0204d468->f430);
+            data_ov003_020aa920->polys[i].buf = OS_AllocFromHeap(0, -1, data_ov000_0204d468->f430);
             MIi_CpuCopy16(tmp, data_ov003_020aa920->polys[i].buf, data_ov000_0204d468->f430);
         } else {
             data_ov003_020aa920->polys[i].f2c = 0;

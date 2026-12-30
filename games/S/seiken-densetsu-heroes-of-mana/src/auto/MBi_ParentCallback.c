@@ -14,8 +14,8 @@ static inline void EndCommon(void *arg) {
 
 static inline void StartMP(int option) {
     MbParentControl *c = *(MbParentControl *volatile *) &p_mbi_param;
-    MBi_CheckWmErrcode(14, func_0201ba58(MBi_ParentCallback, c->receive, c->receiveSize, (u8 *) c + 64, c->sendSize,
-                                         (u16) option, 0, 0, 0, 1, 1));
+    MBi_CheckWmErrcode(14, WM_StartMPEx(MBi_ParentCallback, c->receive, c->receiveSize, (u8 *) c + 64, c->sendSize,
+                                        (u16) option, 0, 0, 0, 1, 1));
 }
 
 void MBi_ParentCallback(MbEvent *event) {
@@ -174,7 +174,7 @@ void MBi_ParentCallback(MbEvent *event) {
                     p_mbi_param->callback(33, event);
                     return;
                 case 22:
-                    func_02010910();
+                    OS_Terminate();
                     return;
                 case 23:
                     break;

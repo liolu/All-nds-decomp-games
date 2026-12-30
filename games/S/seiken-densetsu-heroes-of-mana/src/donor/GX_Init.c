@@ -5,8 +5,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef volatile u16 vu16;
-extern void func_02010910(void);
-extern u32 func_0200cef8(void);
+extern void OS_Terminate(void);
+extern u32 OS_GetLockID(void);
 extern u32 GXi_DmaId;
 extern u16 GXi_VRamLockId;
 extern void GX_InitGXState(void);
@@ -21,9 +21,9 @@ void GX_Init(void) {
     GX_InitGXState();
 
     while (GXi_VRamLockId == 0) {
-        s32 lockId = func_0200cef8();
+        s32 lockId = OS_GetLockID();
         if (lockId == -3) {
-            func_02010910();
+            OS_Terminate();
         }
         GXi_VRamLockId = lockId;
     }

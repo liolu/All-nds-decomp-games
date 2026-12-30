@@ -27,14 +27,14 @@ typedef struct Gm {
 s32 InShipRoutine();
 void MIi_CpuClear16(s32, void *, s32);
 void ReflectSystemConfig(void);
-void func_02000f44(s32);
-void func_02000f78(s32);
+void Sys_LoadOverlayByIndex(s32);
+void Sys_UnloadOverlayByIndex(s32);
 extern Gm *data_ov000_0204d468;
 
 void CallMenuRoutine(void) {
     s32 r;
     u32 t;
-    func_02000f44(0xA);
+    Sys_LoadOverlayByIndex(0xA);
     if (data_ov000_0204d468->f38 == -1 || data_ov000_0204d468->f24.flag != 0) {
         MIi_CpuClear16(0, data_ov000_0204d468->fF0, 0xC);
     }
@@ -45,11 +45,11 @@ void CallMenuRoutine(void) {
     data_ov000_0204d468->f4 |= 0x40000;
     r = InShipRoutine(0, data_ov000_0204d468->fF0);
     data_ov000_0204d468->f4 &= ~0x40000;
-    func_02000f78(0xA);
+    Sys_UnloadOverlayByIndex(0xA);
     if (r == 1) {
-        func_02000f44(9);
+        Sys_LoadOverlayByIndex(9);
         InShipRoutine(0);
-        func_02000f78(9);
+        Sys_UnloadOverlayByIndex(9);
     }
     ReflectSystemConfig();
 }

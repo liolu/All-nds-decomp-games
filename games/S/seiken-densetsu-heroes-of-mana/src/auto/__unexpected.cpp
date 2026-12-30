@@ -10,20 +10,20 @@ extern "C" void __unexpected(CatchInfo *catchinfo) {
 #pragma exception_magic
 
     try {
-        func_02031ee8();
+        MSL_CallUnexpectedHandler();
     } catch (...) {
-        char *p    = func_0203053c(unexp + 1, &spec.nspecs);
-        p          = func_0203053c(p, &spec.pcoffset);
-        p          = func_020304b0(p, &spec.cinfo_ref);
+        char *p    = _Z22__DecodeUnsignedNumberPcPm(unexp + 1, &spec.nspecs);
+        p          = _Z22__DecodeUnsignedNumberPcPm(p, &spec.pcoffset);
+        p          = _Z20__DecodeSignedNumberPcPl(p, &spec.cinfo_ref);
         spec.specs = p;
-        if (func_020314dc((const char *) ((CatchInfo *) &__exception_magic)->typeinfo, &spec)) {
+        if (_Z17IsInSpecificationPcP16ex_specification((const char *) ((CatchInfo *) &__exception_magic)->typeinfo, &spec)) {
             throw;
         }
-        if (func_020314dc(data_02038210, &spec)) {
+        if (_Z17IsInSpecificationPcP16ex_specification(data_02038210, &spec)) {
             BadException e;
             e.vtable = data_02038204;
-            func_0203224c(data_02038228, &e, (void *) func_02031608);
+            __throw(data_02038228, &e, (void *) MSL_UnexpectedStub);
         }
     }
-    func_02031ed0();
+    _ZSt9terminatev();
 }

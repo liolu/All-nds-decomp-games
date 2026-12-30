@@ -18,7 +18,7 @@ typedef struct {
 } Mod;
 
 extern Mod *SearchModelTypeSt(s32, s32);
-extern Mod *func_0200f948(u32, s32, s32);
+extern Mod *OS_AllocFromHeap(u32, s32, s32);
 extern void *ReadAnaFile(s32, s32 *, s32 *, s32);
 extern void SetAdrsOfModel(void *);
 extern void SetVRamFor3D(void *);
@@ -34,7 +34,7 @@ void *AddModelTypeSt(s32 a, s32 b, s32 c) {
         m->hdr.cnt += 1;
         return m->p14;
     }
-    n           = func_0200f948(0, -1, 0x1c);
+    n           = OS_AllocFromHeap(0, -1, 0x1c);
     n->hdr.type = a;
     n->hdr.a    = b;
     n->hdr.cnt  = 1;

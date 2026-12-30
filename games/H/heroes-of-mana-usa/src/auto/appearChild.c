@@ -34,8 +34,8 @@ typedef struct {
 } Cfg;
 void MIi_CpuCopy16(void *, void *, s32);
 void SetEntryflagBeacon(s32);
-s32 func_ov121_020f4128(u8);
-void func_ov121_020f4318(Beacon *);
+s32 Wireless_GetFirstUsableSpirit(u8);
+void Wireless_OnChildJoined(Beacon *);
 extern s32 data_ov000_02051540;
 extern Cfg data_ov003_020b532c;
 extern u8 data_ov003_020b535c;
@@ -47,7 +47,7 @@ void appearChild(void) {
     if (data_ov000_02051540 != 0) {
         MIi_CpuCopy16(&data_ov003_020b535c, s.data, 0x14);
         s.b    = data_ov003_020b532c.b2f;
-        s.f6   = func_ov121_020f4128(data_ov003_020b532c.b29);
+        s.f6   = Wireless_GetFirstUsableSpirit(data_ov003_020b532c.b29);
         s.f0   = 1;
         s.lo50 = data_ov003_020b532c.b2b + data_ov003_020b532c.b2c + data_ov003_020b532c.b2d;
         s.hi50 = data_ov003_020b532c.b2b;
@@ -58,6 +58,6 @@ void appearChild(void) {
         s.f5   = data_ov003_020b532c.b2;
         s.f2   = data_ov003_020b532c.b0;
         s.hi54 = 0;
-        func_ov121_020f4318(&s);
+        Wireless_OnChildJoined(&s);
     }
 }

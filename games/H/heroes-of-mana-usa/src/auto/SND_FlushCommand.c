@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -O4,s */
 #include "m2c.h"
 
-s32 func_0200fa98(void);
-void func_0200faac(s32);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 void SND_RecvCommandReply(s32);
 void DC_FlushRange(void *, u32);
-s32 func_020118cc(s32, s32, s32);
+s32 PXI_SendWordByFifo(s32, s32, s32);
 void OS_SpinWait(s32);
 void RequestCommandProc(void);
 
@@ -30,14 +30,14 @@ s32 SND_FlushCommand(s32 arg0) {
     u32 i;
     u32 val;
 
-    saved = func_0200fa98();
+    saved = OS_DisableInterrupts();
     if (sFreeList.f8 == 0) {
-        func_0200faac(saved);
+        OS_RestoreInterrupts(saved);
         return 1;
     }
     if (sFreeList.f1C >= 8) {
         if (!(arg0 & 1)) {
-            func_0200faac(saved);
+            OS_RestoreInterrupts(saved);
             return 0;
         }
         do {
@@ -45,15 +45,15 @@ s32 SND_FlushCommand(s32 arg0) {
         } while (sFreeList.f1C >= 8);
     }
     DC_FlushRange(sCommandArray, 0x1800);
-    if (func_020118cc(7, sFreeList.f8, 0) < 0) {
+    if (PXI_SendWordByFifo(7, sFreeList.f8, 0) < 0) {
         if (!(arg0 & 1)) {
-            func_0200faac(saved);
+            OS_RestoreInterrupts(saved);
             return 0;
         }
-        while (func_020118cc(7, sFreeList.f8, 0) < 0) {
-            func_0200faac(saved);
+        while (PXI_SendWordByFifo(7, sFreeList.f8, 0) < 0) {
+            OS_RestoreInterrupts(saved);
             OS_SpinWait(0x64);
-            saved = func_0200fa98();
+            saved = OS_DisableInterrupts();
         }
     }
     if (arg0 & 2) {
@@ -68,6 +68,6 @@ s32 SND_FlushCommand(s32 arg0) {
     sFreeList.fC = 0;
     sFreeList.f1C++;
     sFreeList.f20++;
-    func_0200faac(saved);
+    OS_RestoreInterrupts(saved);
     return 1;
 }

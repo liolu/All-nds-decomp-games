@@ -180,9 +180,9 @@ void changePutObjByRect(void);
 void chgUpDownIconBrightBengine(void);
 void deleteObjCharDataInVBlank(void);
 void deleteTexByBefore(void);
-void func_0200229c(void);
-void func_ov004_020cb4d4(s32);
-void func_ov004_020cb544(s32);
+void Units_TickSlotCooldowns(void);
+void AikyoEffect_FlushVram(s32);
+void AikyoEffect_DrawAndUpdateAll(s32);
 void iconCommandEffect(void);
 void panelOpenRoutine(void);
 void putAllMap_Object(void);
@@ -213,7 +213,7 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
         PM_SetLCDPower(1);
     }
     SetClearShipSortieTiming();
-    func_0200229c();
+    Units_TickSlotCooldowns();
     if (on != 0) {
         if (data_ov000_02051548->f24_9 != 0) {
             data_ov000_02051548->f24_9 = data_ov000_02051548->f24_9 - 1;
@@ -314,7 +314,7 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     }
     SetHataXYfor3D();
     FlyArmAllPut();
-    func_ov004_020cb544(1);
+    AikyoEffect_DrawAndUpdateAll(1);
     *(volatile u32 *) 0x04000540 = 3;
     ShakeControl();
     NoAnimeObjIncCount();
@@ -385,7 +385,7 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     }
     TransTex2Vram();
     TexPaletteTrans();
-    func_ov004_020cb4d4(1);
+    AikyoEffect_FlushVram(1);
     ExtObjPaletteTrans();
     ObjPaletteTrans();
     data_ov000_02051548->senkyou = GetSenkyou(data_ov000_02051548->h258);

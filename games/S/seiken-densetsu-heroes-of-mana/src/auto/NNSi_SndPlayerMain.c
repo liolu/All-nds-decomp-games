@@ -28,13 +28,13 @@ extern u8 sPrioList[];
 extern s16 data_02036cfc[];
 
 u32 SND_GetPlayerStatus(void);
-SndPlayer *func_0200789c(void *, SndPlayer *);
+SndPlayer *NNS_FndGetNextListObject(void *, SndPlayer *);
 s32 SND_IsFinishedCommandTag(u32);
 void ShutdownPlayer(SndPlayer *);
-void func_020077f0(void *);
+void NNSi_SndFaderUpdate(void *);
 s32 NNSi_SndFaderGet(void *);
 void SND_SetPlayerVolume(s32, s32);
-s32 func_020077d8(void *);
+s32 NNSi_SndFaderIsFinished(void *);
 void ForceStopSeq(SndPlayer *);
 void SND_StartPreparedSeq(s32);
 
@@ -48,8 +48,8 @@ void NNSi_SndPlayerMain(void) {
     s32 c;
 
     status = SND_GetPlayerStatus();
-    for (p = func_0200789c(sPrioList, NULL); p != NULL; p = next) {
-        next = func_0200789c(sPrioList, p);
+    for (p = NNS_FndGetNextListObject(sPrioList, NULL); p != NULL; p = next) {
+        next = NNS_FndGetNextListObject(sPrioList, p);
         if (!p->finished) {
             if (SND_IsFinishedCommandTag(p->tag)) {
                 p->finished = 1;
@@ -59,7 +59,7 @@ void NNSi_SndPlayerMain(void) {
             ShutdownPlayer(p);
             continue;
         }
-        func_020077f0(p->fader);
+        NNSi_SndFaderUpdate(p->fader);
         a   = data_02036cfc[p->vol41];
         b   = data_02036cfc[p->vol40];
         c   = data_02036cfc[p->seq->volume];
@@ -74,7 +74,7 @@ void NNSi_SndPlayerMain(void) {
             SND_SetPlayerVolume(p->playerNo, vol);
             p->volume = vol;
         }
-        if (p->status == 2 && func_020077d8(p->fader)) {
+        if (p->status == 2 && NNSi_SndFaderIsFinished(p->fader)) {
             ForceStopSeq(p);
         }
         if (p->prepared) {

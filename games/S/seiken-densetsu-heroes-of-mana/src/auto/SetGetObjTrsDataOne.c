@@ -11,7 +11,7 @@ typedef struct G {
     u8 pad[0x2C];
     Tr *arr;
 } G;
-void *func_0200f948(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 extern u8 ObjOneParaSet1[];
 extern u8 ObjOneParaSet2[];
 extern G data_ov003_020b1388;
@@ -27,7 +27,7 @@ void SetGetObjTrsDataOne(s32 i) {
     }
     data_ov003_020b1388.arr[i].f0 &= ~8;
     if (data_ov003_020b1388.arr[i].f4 == 0) {
-        data_ov003_020b1388.arr[i].f4 = (s32) func_0200f948(0, -1, 0x804);
+        data_ov003_020b1388.arr[i].f4 = (s32) OS_AllocFromHeap(0, -1, 0x804);
     }
     data_ov003_020b1388.arr[i].f8 = 0x804;
     data_ov003_020b1388.arr[i].f0 &= 0xFFF0000F;

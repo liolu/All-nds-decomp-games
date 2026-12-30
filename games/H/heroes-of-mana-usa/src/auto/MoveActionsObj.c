@@ -229,7 +229,7 @@ void Ring_SoundEffect(s32);
 void StockAikyoEffect(s32, s32, s32, s32, s32);
 void TrsDeathToChild(Obj *, s32);
 void releaseUnitIconWorkOne(Obj *);
-void func_02002304(s32, s32);
+void Units_RemoveUnit(s32, s32);
 void checkUnitKazuInShip(s32);
 void ReleaseObjWorkOne(Obj *);
 void changeMoveAction(Obj *);
@@ -577,7 +577,7 @@ void MoveActionsObj(Obj *obj) {
                     if (data_ov000_02051548->b29 && !data_ov000_02051548->b28) {
                         u->f25 = 15;
                     }
-                    func_02002304(obj->kuni, obj->unitno);
+                    Units_RemoveUnit(obj->kuni, obj->unitno);
                 }
                 checkUnitKazuInShip(obj->kuni);
             }

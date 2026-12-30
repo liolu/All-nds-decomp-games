@@ -308,7 +308,7 @@ typedef struct RTCAlarmParam {
     u32 enable;
 } RTCAlarmParam;
 extern BOOL RTCi_WriteRawStatus2Async(void);
-extern RTCWeek func_02018358(RTCDate *date);
+extern RTCWeek RTC_GetDayOfWeek(RTCDate *date);
 typedef enum RTCLock {
     RTC_LOCK_OFF = 0,
     RTC_LOCK_ON,
@@ -394,7 +394,7 @@ void RtcCommonCallback(PXIFifoTag tag, u32 data, BOOL err) {
                 pDst->year  = RtcBCD2HEX(pSrc->year);
                 pDst->month = RtcBCD2HEX(pSrc->month);
                 pDst->day   = RtcBCD2HEX(pSrc->day);
-                pDst->week  = func_02018358(pDst);
+                pDst->week  = RTC_GetDayOfWeek(pDst);
             } break;
             case RTC_SEQ_GET_TIME: {
                 RTCTime *pDst    = (RTCTime *) (RTCi_Bss.buffer[0]);
@@ -411,7 +411,7 @@ void RtcCommonCallback(PXIFifoTag tag, u32 data, BOOL err) {
                 pDst->year  = RtcBCD2HEX(*(u32 *) pSrc & 0x000000ff);
                 pDst->month = RtcBCD2HEX(pSrc->month);
                 pDst->day   = RtcBCD2HEX(pSrc->day);
-                pDst->week  = func_02018358(pDst);
+                pDst->week  = RTC_GetDayOfWeek(pDst);
             }
                 {
                     RTCTime *pDst = (RTCTime *) (RTCi_Bss.buffer[1]);

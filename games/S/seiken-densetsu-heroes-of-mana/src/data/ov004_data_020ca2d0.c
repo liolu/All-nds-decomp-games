@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020c2ffc[];
-extern u8 func_ov004_020c3008[];
-extern u8 func_ov004_020c3054[];
-extern u8 func_ov004_020c3080[];
-extern u8 func_ov004_020c3094[];
-extern u8 func_ov004_020c30b0[];
-extern u8 func_ov004_020c3168[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 PivotMotionEventData_TouchStatic[];
+extern u8 PivotMotionEventData_CreateEvent[];
+extern u8 PivotMotionEventData_Load[];
+extern u8 PivotMotionEventData_Destruct[];
+extern u8 PivotMotionEventData_DeleteDtor[];
+extern u8 PivotMotionEventDataClass_CreateInstance[];
+extern u8 PivotMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ca2d0[4] = {(u32) &func_ov004_020c3168, (u32) &func_ov004_020c30b0, 0x00000000, 0x00000000};
-u32 data_ov004_020ca2e0[9] = {(u32) &func_ov004_020c3080,
-                              (u32) &func_ov004_020c3094,
-                              (u32) &func_ov004_020c2ffc,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c3054,
-                              (u32) &func_ov004_020c3008,
+u32 data_ov004_020ca2d0[4] = {(u32) &PivotMotionEventDataClass_GetName, (u32) &PivotMotionEventDataClass_CreateInstance,
+                              0x00000000, 0x00000000};
+u32 data_ov004_020ca2e0[9] = {(u32) &PivotMotionEventData_Destruct,
+                              (u32) &PivotMotionEventData_DeleteDtor,
+                              (u32) &PivotMotionEventData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &PivotMotionEventData_Load,
+                              (u32) &PivotMotionEventData_CreateEvent,
                               0x00000000,
                               0x00000000};

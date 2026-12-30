@@ -76,7 +76,7 @@ extern W4c *data_ov000_0204d46c;
 extern s16 data_02032b88[];
 extern Scroll data_ov003_020b11c0;
 
-void func_02008504(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
 s32 GetHighPlace(s32, s32);
 
@@ -112,14 +112,14 @@ s32 MapScrolByPress(void) {
         in.x = data_ov000_0204d46c->waf4 * 0x199 / 10;
         in.z = 0;
         in.y = 0;
-        func_02008504(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
+        MTX_RotY33_(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
         MTX_MultVec33(&in, &mtx, &a);
         ret = 1;
     } else if (data_ov000_0204d46c->h148 & 0x10) {
         in.x = data_ov000_0204d46c->waf4 * -0x199 / 10;
         in.z = 0;
         in.y = 0;
-        func_02008504(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
+        MTX_RotY33_(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
         MTX_MultVec33(&in, &mtx, &a);
         ret = 1;
     }
@@ -127,14 +127,14 @@ s32 MapScrolByPress(void) {
         in.x = 0;
         in.z = data_ov000_0204d46c->waf4 * 0x199 / 10;
         in.y = 0;
-        func_02008504(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
+        MTX_RotY33_(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
         MTX_MultVec33(&in, &mtx, &b);
         ret = 1;
     } else if (data_ov000_0204d46c->h148 & 0x80) {
         in.x = 0;
         in.z = data_ov000_0204d46c->waf4 * -0x199 / 10;
         in.y = 0;
-        func_02008504(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
+        MTX_RotY33_(&mtx, data_02032b88[(ang >> 4) * 2], data_02032b88[(ang >> 4) * 2 + 1]);
         MTX_MultVec33(&in, &mtx, &b);
         ret = 1;
     }

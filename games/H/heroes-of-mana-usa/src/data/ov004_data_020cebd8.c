@@ -1,46 +1,43 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020c3a8c[];
-extern u8 func_ov004_020c3a9c[];
-extern u8 func_ov004_020c3aa4[];
-extern u8 func_ov004_020c3aac[];
-extern u8 func_ov004_020c3ad0[];
-extern u8 func_ov004_020c3af0[];
-extern u8 func_ov004_020c5fd0[];
-extern u8 func_ov004_020c5fdc[];
-extern u8 func_ov004_020c6084[];
-extern u8 func_ov004_020c6158[];
-extern u8 func_ov004_020c616c[];
-extern u8 func_ov004_020c64ec[];
-extern u8 func_ov004_020c6520[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 NullMotionPlayer_Update[];
+extern u8 NullMotionPlayer_GetFrame[];
+extern u8 NullMotionPlayer_GetFrameCount[];
+extern u8 NullMotionPlayer_GetScale[];
+extern u8 NullMotionPlayer_GetRotation[];
+extern u8 NullMotionPlayer_GetPosition[];
+extern u8 NceMotionEventData_TouchStatic[];
+extern u8 NceMotionEventData_CreateEvent[];
+extern u8 NceMotionEventData_Load[];
+extern u8 NceMotionEventData_Destruct[];
+extern u8 NceMotionEventData_DeleteDtor[];
+extern u8 CameraMotionEventClass_CreateInstance[];
+extern u8 CameraMotionEventClass_GetName[];
 
-u32 data_ov004_020cebd8[9]  = {(u32) &func_ov004_020c6158,
-                               (u32) &func_ov004_020c616c,
-                               (u32) &func_ov004_020c5fd0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c6084,
-                               (u32) &func_ov004_020c5fdc,
+u32 data_ov004_020cebd8[9]  = {(u32) &NceMotionEventData_Destruct,
+                               (u32) &NceMotionEventData_DeleteDtor,
+                               (u32) &NceMotionEventData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &NceMotionEventData_Load,
+                               (u32) &NceMotionEventData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cebfc[27] = {(u32) &func_ov004_020c6520,
-                               (u32) &func_ov004_020c64ec,
+u32 data_ov004_020cebfc[27] = {(u32) &CameraMotionEventClass_GetName,
+                               (u32) &CameraMotionEventClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000,
@@ -48,11 +45,14 @@ u32 data_ov004_020cebfc[27] = {(u32) &func_ov004_020c6520,
                                0x00000000,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020c3af0,
-                               (u32) &func_ov004_020c3ad0,
-                               (u32) &func_ov004_020c3aac,
-                               (u32) &func_ov004_020c3aa4,
-                               (u32) &func_ov004_020c3a9c,
-                               (u32) &func_ov004_020c3a8c,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               (u32) &NullMotionPlayer_GetPosition,
+                               (u32) &NullMotionPlayer_GetRotation,
+                               (u32) &NullMotionPlayer_GetScale,
+                               (u32) &NullMotionPlayer_GetFrameCount,
+                               (u32) &NullMotionPlayer_GetFrame,
+                               (u32) &NullMotionPlayer_Update,
                                0x00000000,
                                0x00000000};

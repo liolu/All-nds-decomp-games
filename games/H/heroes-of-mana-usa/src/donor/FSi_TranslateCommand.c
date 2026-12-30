@@ -97,7 +97,6 @@ extern void OS_SetDMAInterruptCallback(u32 dmaNumber, void (*callback)(void *), 
 extern void OS_SetTimerInterruptCallback(u32 timerNumber, void (*callback)(void *), void *arg);
 extern OS_IRQMask OS_SetIRQMask(OS_IRQMask mask);
 extern OS_IRQMask OS_EnableInterrupts(OS_IRQMask mask);
-extern OS_IRQMask OS_DisableInterrupts(OS_IRQMask mask);
 extern OS_IRQMask OS_ResetIRQRequestFlags(OS_IRQMask mask);
 static inline BOOL OS_DisableIME(void) {
     u16 prev               = (*(vu16 *) 0x04000208);
@@ -303,7 +302,6 @@ extern OSTime OS_GetTick(void);
 extern u32 OS_GetConsoleType(void);
 extern u32 OS_GetLockID(void);
 extern u32 OS_DisableInterrupts_Irq(void);
-extern void OS_RestoreInterrupts(u32);
 extern BOOL OS_func_0206d5ac(u16, u32);
 extern void OS_func_0206d66c(u16, u32);
 extern u32 OS_func_0206d3cc(void);
@@ -735,8 +733,8 @@ extern BOOL FS_LoadOverlayFile(FSOverlay *overlay);
 extern BOOL FS_Overlay_0202d984(FSOverlay *param1, s32 param2, s32 param3);
 extern BOOL FS_CleanupOverlayResources(FSOverlay *overlay);
 extern u32 OS_EnableIRQ(void);
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern u32 OS_EnableFIQ(void);
 extern u32 OS_DisableFIQ(void);
 extern u32 OS_RestoreFIQ(u32 fiq_flag);
@@ -863,18 +861,6 @@ extern BOOL func_0206089c(FS_File *file);
 extern BOOL func_020608e0(FS_File *file, u32 command);
 extern FS_Record *func_02060ab0(const char *name, s32 nameLen);
 extern void FSi_InitRom(u32 dmaNo);
-extern void func_02060e04(FS_File *file);
-extern BOOL func_02060e2c(FS_File *file, const char *path, FS_FileIdentifier *iden, FS_FilePosition *dirPosition);
-extern s32 func_02060f70(FS_File *file, void *dest, s32 size, BOOL async);
-extern BOOL func_02060fec(FS_FileIdentifier *iden, const char *path);
-extern BOOL func_0206102c(FS_File *file, FS_Record *record, u32 startPos, u32 endPos, u32 fileIdx);
-extern BOOL func_02061074(FS_File *file, FS_FileIdentifier iden);
-extern BOOL func_020610e4(FS_File *file, const char *path);
-extern BOOL func_0206112c(FS_File *file);
-extern BOOL func_02061168(FS_File *file);
-extern void func_02061228(FS_File *file);
-extern s32 func_02061270(FS_File *file, void *dest, s32 size);
-extern BOOL func_02061280(FS_File *file, s32 offset, s32 mode);
 extern FS_FilePosition data_0210cdd4;
 extern FS_Record *data_0210cdd0;
 extern FS_FilePosition data_0210cdd4;
@@ -913,12 +899,12 @@ FS_CommandResult FSi_TranslateCommand(FS_File *file, u32 command) {
 
     if (ret == FS_RESULT_ASYNC) {
         if (FS_IsFileSynchronous(file)) {
-            u32 prevIRQState = func_0200fa98();
+            u32 prevIRQState = OS_DisableInterrupts();
             while (FSi_IsRecordSync(record)) {
                 OS_SleepThread(&record->unk_0C);
             }
             ret = file->result;
-            func_0200faac(prevIRQState);
+            OS_RestoreInterrupts(prevIRQState);
         }
     } else if (!FS_IsFileSynchronous(file)) {
         record->flags &= ~FS_RECORD_FLAG_ASYNC;
@@ -929,23 +915,8 @@ FS_CommandResult FSi_TranslateCommand(FS_File *file, u32 command) {
     }
     return ret;
 }
-int func_0205fba8(const char *a, const char *b, u32 len);
-FS_CommandResult func_0205fbf8(UnkFsTableCursor *cursor, void *dest, u32 size);
-FS_CommandResult func_0205fcb8(UnkFsFile *file, u32 dirId);
-FS_CommandResult func_0205fcec(UnkFsFile *file);
-FS_CommandResult func_0205fd18(UnkFsFile *file);
-FS_CommandResult func_0205fd44(UnkFsFile *file);
-FS_CommandResult func_0205fddc(UnkFsFile *file);
-FS_CommandResult func_0205ff08(UnkFsFile *file);
-FS_CommandResult func_020600ec(UnkFsFile *file);
-FS_CommandResult func_02060498(UnkFsFile *file);
-FS_CommandResult func_02060518(UnkFsFile *file);
-FS_CommandResult func_02060540(UnkFsFile *file);
 extern const UnkFsCommandFunc fsi_default_command[9];
 u32 func_02060548(const char *name, s32 nameLen);
-FS_CommandResult func_020605a0(FS_Record *record, void *dest, u32 pos, u32 size);
-FS_CommandResult func_020605bc(FS_Record *record, const void *src, u32 pos, u32 size);
-FS_CommandResult func_020605dc(FS_Record *record, void *dest, u32 pos, u32 size);
 FS_File *func_020605f4(FS_Record *record);
 void func_02060808(FS_File *file);
 BOOL func_0206089c(FS_File *file);

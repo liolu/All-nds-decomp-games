@@ -51,7 +51,7 @@ typedef struct {
     void *p4d4;
 } GA2;
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 void *ReadAnaFile(s32, Info *, s32 *);
 void OS_FreeToHeap(u32, s32, void *);
@@ -74,7 +74,7 @@ Icon *SetUpUnitSymbol(s32 a0, s32 a1, s32 a2, u32 a3, s32 idx, s32 flag, s32 arg
     u16 *hp;
     s32 fl;
 
-    r = func_0200ed38(0, -1, 0x10);
+    r = OS_AllocFromHeap(0, -1, 0x10);
     MIi_CpuClear16(0, r, 0x10);
     r->f0  = 0;
     r->wc  = data_ov000_02051548->p4d4;

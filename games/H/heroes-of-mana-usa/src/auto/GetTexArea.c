@@ -15,7 +15,7 @@ typedef struct {
 } Mgr;
 
 extern Mgr *data_ov000_02051548;
-Blk *func_0200ed38(s32, s32, s32);
+Blk *OS_AllocFromHeap(s32, s32, s32);
 
 u8 *GetTexArea(u32 want) {
     u8 *ret = (u8 *) -1;
@@ -26,7 +26,7 @@ u8 *GetTexArea(u32 want) {
                 b->used = 1;
                 ret     = b->addr;
             } else {
-                Blk *n  = func_0200ed38(0, -1, 12);
+                Blk *n  = OS_AllocFromHeap(0, -1, 12);
                 n->used = 0;
                 n->addr = b->addr + want;
                 n->size = b->size - want;

@@ -3,327 +3,327 @@
     .data       start:0x020dbee0 end:0x020dc600 kind:data align:32
     .bss        start:0x020dc600 end:0x020dc600 kind:bss align:32
 
-src/auto/func_ov107_020d3840.c:
+src/auto/UnitLogic_OnHit_ResumeOrder.c:
     complete
     .text       start:0x020d3840 end:0x020d384c
 
-src/auto/func_ov107_020dbd9c.c:
+src/auto/UnitLogic_OnHit87_CastSkill134.c:
     complete
     .text       start:0x020dbd9c end:0x020dbdb4
 
-src/auto/func_ov107_020d300c.c:
+src/auto/UnitLogic_OnHit_AttackIfInRange.c:
     complete
     .text       start:0x020d300c end:0x020d3044
 
-src/auto/func_ov107_020d4d80.c:
+src/auto/UnitLogic_OnHit_AttackInRange20.c:
     complete
     .text       start:0x020d4d80 end:0x020d4dbc
 
-src/auto/func_ov107_020dbce8.c:
+src/auto/UnitLogic_OnHit86_AttackInRange.c:
     complete
     .text       start:0x020dbce8 end:0x020dbd24
 
-src/auto/func_ov107_020d8348.c:
+src/auto/UnitLogic_Skill55_HealAllyInRange.c:
     complete
     .text       start:0x020d8348 end:0x020d8388
 
-src/auto/func_ov107_020d3348.c:
+src/auto/UnitLogic_OnHit_GathererKeepOrder.c:
     complete
     .text       start:0x020d3348 end:0x020d338c
 
-src/auto/func_ov107_020db914.c:
+src/auto/UnitLogic_Think84_AttackInRange.c:
     complete
     .text       start:0x020db914 end:0x020db960
 
-src/auto/func_ov107_020dbc9c.c:
+src/auto/UnitLogic_Think86_AttackInRange.c:
     complete
     .text       start:0x020dbc9c end:0x020dbce8
 
-src/auto/func_ov107_020d3044.c:
+src/auto/UnitLogic_OnNear_AttackTargetInRange.c:
     complete
     .text       start:0x020d3044 end:0x020d3098
 
-src/auto/func_ov107_020d338c.c:
+src/auto/UnitLogic_OnNear_GathererAttackTarget.c:
     complete
     .text       start:0x020d338c end:0x020d33e0
 
-src/auto/func_ov107_020da10c.c:
+src/auto/UnitLogic_OnNear72_Type7OrChar12.c:
     complete
     .text       start:0x020da10c end:0x020da170
 
-src/auto/func_ov107_020d5258.c:
+src/auto/UnitLogic_Think23_GuardPoint.c:
     complete
     .text       start:0x020d5258 end:0x020d52c4
 
-src/auto/func_ov107_020d91b8.c:
+src/auto/UnitLogic_OnNear63_ChaseChar0.c:
     complete
     .text       start:0x020d91b8 end:0x020d9224
 
-src/auto/func_ov107_020dbbd0.c:
+src/auto/UnitLogic_OnNear85_ChaseChar11.c:
     complete
     .text       start:0x020dbbd0 end:0x020dbc3c
 
-src/auto/func_ov107_020d5a04.c:
+src/auto/UnitLogic_OnHit_ApproachIfOver80.c:
     complete
     .text       start:0x020d5a04 end:0x020d5a78
 
-src/auto/func_ov107_020da25c.c:
+src/auto/UnitLogic_OnNear_Char0Within5.c:
     complete
     .text       start:0x020da25c end:0x020da2e0
 
-src/auto/func_ov107_020d4f2c.c:
+src/auto/UnitLogic_OnHit_ChaseIfHealthy.c:
     complete
     .text       start:0x020d4f2c end:0x020d4fb4
 
-src/auto/func_ov107_020d5108.c:
+src/auto/UnitLogic_OnHit_ChaseIfHealthyB.c:
     complete
     .text       start:0x020d5108 end:0x020d5190
 
-src/auto/func_ov107_020d5a78.c:
+src/auto/UnitLogic_OnNear28_Char14WhenHurt.c:
     complete
     .text       start:0x020d5a78 end:0x020d5b08
 
-src/auto/func_ov107_020da85c.c:
+src/auto/UnitLogic_OnNear_ChaseChar0IfOver40.c:
     complete
     .text       start:0x020da85c end:0x020da8ec
 
-src/auto/func_ov107_020daad8.c:
+src/auto/UnitLogic_Skill77_HealPriority.c:
     complete
     .text       start:0x020daad8 end:0x020dab68
 
-src/auto/func_ov107_020d49cc.c:
+src/auto/UnitLogic_OnNear_ChaseWithin5.c:
     complete
     .text       start:0x020d49cc end:0x020d4a70
 
-src/auto/func_ov107_020d3788.c:
+src/auto/UnitLogic_OnBlocked_Reroute.c:
     complete
     .text       start:0x020d3788 end:0x020d3834
 
-src/auto/func_ov107_020d3854.c:
+src/auto/UnitLogic_OnBlocked_Reroute04.c:
     complete
     .text       start:0x020d3854 end:0x020d3900
 
-src/auto/func_ov107_020d3d44.c:
+src/auto/UnitLogic_Skill11_UseOnChar3.c:
     complete
     .text       start:0x020d3d44 end:0x020d3e04
 
-src/auto/func_ov107_020d5190.c:
+src/auto/UnitLogic_OnNear_ChaseIfOver80.c:
     complete
     .text       start:0x020d5190 end:0x020d5258
 
-src/auto/func_ov107_020d592c.c:
+src/auto/UnitLogic_Think28_HelpWhenHurt.c:
     complete
     .text       start:0x020d592c end:0x020d5a04
 
-src/auto/func_ov107_020d21f4.c:
+src/auto/UnitLogic_OnBlocked_AttackOrReroute.c:
     complete
     .text       start:0x020d21f4 end:0x020d22d0
 
-src/auto/func_ov107_020d8a4c.c:
+src/auto/UnitLogic_OnBlocked59_NotChar24.c:
     complete
     .text       start:0x020d8a4c end:0x020d8b38
 
-src/auto/func_ov107_020da170.c:
+src/auto/UnitLogic_Think73_GuardUntilHurt.c:
     complete
     .text       start:0x020da170 end:0x020da25c
 
-src/auto/func_ov107_020d5ef0.c:
+src/auto/UnitLogic_Think32_HuntChar7.c:
     complete
     .text       start:0x020d5ef0 end:0x020d5ffc
 
-src/auto/func_ov107_020d2b50.c:
+src/auto/UnitLogic_OnBlocked_OrderedUnit.c:
     complete
     .text       start:0x020d2b50 end:0x020d2c88
 
-src/auto/func_ov107_020d2a04.c:
+src/auto/UnitLogic_OnNear_OrderedUnit.c:
     complete
     .text       start:0x020d2a04 end:0x020d2b50
 
-src/auto/func_ov107_020d4fb4.c:
+src/auto/UnitLogic_Think22_GuardPointRetreat40.c:
     complete
     .text       start:0x020d4fb4 end:0x020d5108
 
-src/auto/func_ov107_020d7798.c:
+src/auto/UnitLogic_Think47_BossRetreatHunt7.c:
     complete
     .text       start:0x020d7798 end:0x020d79a8
 
-src/auto/func_ov107_020d383c.c:
+src/auto/UnitLogic_Think04_Idle.c:
     complete
     .text       start:0x020d383c end:0x020d3840
 
-src/auto/func_ov107_020d312c.c:
+src/auto/UnitLogic_Skill_NormalAttack.c:
     complete
     .text       start:0x020d312c end:0x020d3134
 
-src/auto/func_ov107_020d3474.c:
+src/auto/UnitLogic_Skill_GathererNormal.c:
     complete
     .text       start:0x020d3474 end:0x020d347c
 
-src/auto/func_ov107_020d3780.c:
+src/auto/UnitLogic_OnNear_Ignore.c:
     complete
     .text       start:0x020d3780 end:0x020d3788
 
-src/auto/func_ov107_020d3834.c:
+src/auto/UnitLogic_Skill_None.c:
     complete
     .text       start:0x020d3834 end:0x020d383c
 
-src/auto/func_ov107_020d384c.c:
+src/auto/UnitLogic_OnNear_NoReaction.c:
     complete
     .text       start:0x020d384c end:0x020d3854
 
-src/auto/func_ov107_020d3900.c:
+src/auto/UnitLogic_Skill_None04.c:
     complete
     .text       start:0x020d3900 end:0x020d3908
 
-src/auto/func_ov107_020d3098.c:
+src/auto/UnitLogic_OnBlocked_TargetOrWait.c:
     complete
     .text       start:0x020d3098 end:0x020d312c
 
-src/auto/func_ov107_020d33e0.c:
+src/auto/UnitLogic_OnBlocked_GathererTarget.c:
     complete
     .text       start:0x020d33e0 end:0x020d3474
 
-src/auto/func_ov107_020d52c4.c:
+src/auto/UnitLogic_Think24_DefendChar30.c:
     complete
     .text       start:0x020d52c4 end:0x020d539c
 
-src/auto/func_ov107_020d539c.c:
+src/auto/UnitLogic_Think25_DefendChar30.c:
     complete
     .text       start:0x020d539c end:0x020d5474
 
-src/auto/func_ov107_020db0b0.c:
+src/auto/UnitLogic_Think80_ProtectChars44And22.c:
     complete
     .text       start:0x020db0b0 end:0x020db188
 
-src/auto/func_ov107_020d56b0.c:
+src/auto/UnitLogic_OnNear27_Objectives.c:
     complete
     .text       start:0x020d56b0 end:0x020d5874
 
-src/auto/func_ov107_020d6d20.c:
+src/auto/UnitLogic_Think41_RetreatGuard7Then5.c:
     complete
     .text       start:0x020d6d20 end:0x020d6f78
 
-src/auto/func_ov107_020d89ac.c:
+src/auto/UnitLogic_OnNear59_NotChar24.c:
     complete
     .text       start:0x020d89ac end:0x020d8a4c
 
-src/auto/func_ov107_020d3ca0.c:
+src/auto/UnitLogic_OnNear_Approach11.c:
     complete
     .text       start:0x020d3ca0 end:0x020d3d44
 
-src/auto/func_ov107_020d41f4.c:
+src/auto/UnitLogic_OnNear_Type7Only.c:
     complete
     .text       start:0x020d41f4 end:0x020d4298
 
-src/auto/func_ov107_020d4918.c:
+src/auto/UnitLogic_OnHit_RetaliateWithin5.c:
     complete
     .text       start:0x020d4918 end:0x020d49cc
 
-src/auto/func_ov107_020d9ef8.c:
+src/auto/UnitLogic_Think71_HuntWhenHurt.c:
     complete
     .text       start:0x020d9ef8 end:0x020d9fcc
 
-src/auto/func_ov107_020d88c8.c:
+src/auto/UnitLogic_Think59_HuntByUnitType.c:
     complete
     .text       start:0x020d88c8 end:0x020d89ac
 
-src/auto/func_ov107_020d6940.c:
+src/auto/UnitLogic_Skill38_Chance10.c:
     complete
     .text       start:0x020d6940 end:0x020d6a38
 
-src/auto/func_ov107_020d6f78.c:
+src/auto/UnitLogic_Skill41_Chance20.c:
     complete
     .text       start:0x020d6f78 end:0x020d7070
 
-src/auto/func_ov107_020d79a8.c:
+src/auto/UnitLogic_Skill47_Chance30.c:
     complete
     .text       start:0x020d79a8 end:0x020d7aa0
 
-src/auto/func_ov107_020d8594.c:
+src/auto/UnitLogic_Skill56_Chance50.c:
     complete
     .text       start:0x020d8594 end:0x020d868c
 
-src/auto/func_ov107_020d902c.c:
+src/auto/UnitLogic_Skill62_Chance50.c:
     complete
     .text       start:0x020d902c end:0x020d9124
 
-src/auto/func_ov107_020d8154.c:
+src/auto/UnitLogic_Skill54_Chance40.c:
     complete
     .text       start:0x020d8154 end:0x020d8250
 
-src/auto/func_ov107_020d9690.c:
+src/auto/UnitLogic_Skill65_Chance60.c:
     complete
     .text       start:0x020d9690 end:0x020d978c
 
-src/auto/func_ov107_020d4634.c:
+src/auto/UnitLogic_Think17_RoamOrReturn.c:
     complete
     .text       start:0x020d4634 end:0x020d473c
 
-src/auto/func_ov107_020d28dc.c:
+src/auto/UnitLogic_OnHit_OrderedUnit.c:
     complete
     .text       start:0x020d28dc end:0x020d2a04
 
-src/auto/func_ov107_020d2030.c:
+src/auto/UnitLogic_OnHit_Retaliate.c:
     complete
     .text       start:0x020d2030 end:0x020d20b8
 
-src/auto/func_ov107_020d5628.c:
+src/auto/UnitLogic_OnHit_ApproachChance.c:
     complete
     .text       start:0x020d5628 end:0x020d56b0
 
-src/auto/func_ov107_020d6cc8.c:
+src/auto/UnitLogic_Skill40_Chance30Or60.c:
     complete
     .text       start:0x020d6cc8 end:0x020d6d20
 
-src/auto/func_ov107_020d7450.c:
+src/auto/UnitLogic_Skill43_Chance10Or20.c:
     complete
     .text       start:0x020d7450 end:0x020d74a8
 
-src/auto/func_ov107_020d7cf8.c:
+src/auto/UnitLogic_Skill50_Chance20Or40.c:
     complete
     .text       start:0x020d7cf8 end:0x020d7d50
 
-src/auto/func_ov107_020d7e5c.c:
+src/auto/UnitLogic_Skill52_Chance20Or40.c:
     complete
     .text       start:0x020d7e5c end:0x020d7eb4
 
-src/auto/func_ov107_020d8f5c.c:
+src/auto/UnitLogic_Skill61_Chance30Or60.c:
     complete
     .text       start:0x020d8f5c end:0x020d8fb4
 
-src/auto/func_ov107_020d9224.c:
+src/auto/UnitLogic_Skill_Chance50Or80.c:
     complete
     .text       start:0x020d9224 end:0x020d927c
 
-src/auto/func_ov107_020d9bf8.c:
+src/auto/UnitLogic_Skill68_Chance40Or80.c:
     complete
     .text       start:0x020d9bf8 end:0x020d9c50
 
-src/auto/func_ov107_020d9d5c.c:
+src/auto/UnitLogic_Skill69_Chance80Or90.c:
     complete
     .text       start:0x020d9d5c end:0x020d9db4
 
-src/auto/func_ov107_020d9fcc.c:
+src/auto/UnitLogic_Skill_Chance50Or80_71.c:
     complete
     .text       start:0x020d9fcc end:0x020da024
 
-src/auto/func_ov107_020daa58.c:
+src/auto/UnitLogic_OnHit_CounterSkill131.c:
     complete
     .text       start:0x020daa58 end:0x020daad8
 
-src/auto/func_ov107_020daca8.c:
+src/auto/UnitLogic_Skill78_Chance80Or90.c:
     complete
     .text       start:0x020daca8 end:0x020dad00
 
-src/auto/func_ov107_020db268.c:
+src/auto/UnitLogic_Skill81_Chance30Or60.c:
     complete
     .text       start:0x020db268 end:0x020db2c0
 
-src/auto/func_ov107_020dbc3c.c:
+src/auto/UnitLogic_Skill_HalfChanceBelow5Hp.c:
     complete
     .text       start:0x020dbc3c end:0x020dbc9c
 
-src/auto/func_ov107_020dbd24.c:
+src/auto/UnitLogic_Think87_SlowAttack.c:
     complete
     .text       start:0x020dbd24 end:0x020dbd9c
 
@@ -339,43 +339,43 @@ src/data/ov107_data_020dbee8.c:
     complete
     .data       start:0x020dbee8 end:0x020dbef0
 
-src/auto/func_ov107_020d4dbc.c:
+src/auto/UnitLogic_Think21_GuardPointRetreat40.c:
     complete
     .text       start:0x020d4dbc end:0x020d4f2c
 
-src/auto/func_ov107_020d6a38.c:
+src/auto/UnitLogic_Think39_GuardPointRetreat50.c:
     complete
     .text       start:0x020d6a38 end:0x020d6b94
 
-src/auto/func_ov107_020d7070.c:
+src/auto/UnitLogic_Think42_GuardPointRetreat50.c:
     complete
     .text       start:0x020d7070 end:0x020d71cc
 
-src/auto/func_ov107_020d6150.c:
+src/auto/UnitLogic_OnNear33_Char25.c:
     complete
     .text       start:0x020d6150 end:0x020d6248
 
-src/auto/func_ov107_020d22d0.c:
+src/auto/UnitLogic_Skill_EnemyDefault.c:
     complete
     .text       start:0x020d22d0 end:0x020d24ec
 
-src/auto/func_ov107_020d6318.c:
+src/auto/UnitLogic_OnHit_ShipMoveAnchor.c:
     complete
     .text       start:0x020d6318 end:0x020d63f0
 
-src/auto/func_ov107_020d9c50.c:
+src/auto/UnitLogic_Think69_HuntChar1OrType7.c:
     complete
     .text       start:0x020d9c50 end:0x020d9d5c
 
-src/auto/func_ov107_020da3e8.c:
+src/auto/UnitLogic_OnHit74_ShipReanchor.c:
     complete
     .text       start:0x020da3e8 end:0x020da454
 
-src/auto/func_ov107_020dbe78.c:
+src/auto/UnitLogic_Think89_AttackNonType7.c:
     complete
     .text       start:0x020dbe78 end:0x020dbed4
 
-src/auto/func_ov107_020daf70.c:
+src/auto/UnitLogic_Skill79_ByHpThresholds.c:
     complete
     .text       start:0x020daf70 end:0x020db0b0
 
@@ -383,283 +383,283 @@ src/data/ov107_data_020dbf00.c:
     complete
     .data       start:0x020dbf00 end:0x020dc600
 
-src/auto/func_ov107_020d1d00.c:
+src/auto/UnitLogic_Think06_WaitAdvantageThenAttack.c:
     complete
     .text       start:0x020d1d00 end:0x020d2030
 
-src/auto/func_ov107_020d6c7c.c:
+src/auto/UnitLogic_OnNear_AlwaysChase.c:
     complete
     .text       start:0x020d6c7c end:0x020d6cc8
 
-src/auto/func_ov107_020d5874.c:
+src/auto/UnitLogic_Think26_ProtectChar32.c:
     complete
     .text       start:0x020d5874 end:0x020d592c
 
-src/auto/func_ov107_020d5b08.c:
+src/auto/UnitLogic_Think29_AttackWhenChar33Weak.c:
     complete
     .text       start:0x020d5b08 end:0x020d5bcc
 
-src/auto/func_ov107_020dbdb4.c:
+src/auto/UnitLogic_Think88_ProtectCharF00.c:
     complete
     .text       start:0x020dbdb4 end:0x020dbe78
 
-src/auto/func_ov107_020d20b8.c:
+src/auto/UnitLogic_OnNear_EngageFavoredType.c:
     complete
     .text       start:0x020d20b8 end:0x020d21f4
 
-src/auto/func_ov107_020d3e04.c:
+src/auto/UnitLogic_Think12_HealerOrFighter.c:
     complete
     .text       start:0x020d3e04 end:0x020d3f4c
 
-src/auto/func_ov107_020d40c0.c:
+src/auto/UnitLogic_Think15_RaidType7.c:
     complete
     .text       start:0x020d40c0 end:0x020d41f4
 
-src/auto/func_ov107_020d7644.c:
+src/auto/UnitLogic_Think46_StrikeWhenPostsDown.c:
     complete
     .text       start:0x020d7644 end:0x020d7798
 
-src/auto/func_ov107_020d8784.c:
+src/auto/UnitLogic_Think58_ShipAnchor.c:
     complete
     .text       start:0x020d8784 end:0x020d88c8
 
-src/auto/func_ov107_020d9db4.c:
+src/auto/UnitLogic_Think70_ShipAnchor.c:
     complete
     .text       start:0x020d9db4 end:0x020d9ef8
 
-src/auto/func_ov107_020d8388.c:
+src/auto/UnitLogic_Think56_RetreatGuard7.c:
     complete
     .text       start:0x020d8388 end:0x020d8594
 
-src/auto/func_ov107_020d8b38.c:
+src/auto/UnitLogic_Think60_BossHuntChain.c:
     complete
     .text       start:0x020d8b38 end:0x020d8d80
 
-src/auto/func_ov107_020d9420.c:
+src/auto/UnitLogic_Think65_BossRetreatHunt.c:
     complete
     .text       start:0x020d9420 end:0x020d9690
 
-src/auto/func_ov107_020db2c0.c:
+src/auto/UnitLogic_Think82_NemesisByBaseNo.c:
     complete
     .text       start:0x020db2c0 end:0x020db500
 
-src/auto/func_ov107_020d6b94.c:
+src/auto/UnitLogic_OnHit_ChaseNearPost.c:
     complete
     .text       start:0x020d6b94 end:0x020d6bf0
 
-src/auto/func_ov107_020d47c0.c:
+src/auto/UnitLogic_Think18_ShipAnchor.c:
     complete
     .text       start:0x020d47c0 end:0x020d4894
 
-src/auto/func_ov107_020d4894.c:
+src/auto/UnitLogic_Think19_AttackChar6.c:
     complete
     .text       start:0x020d4894 end:0x020d4918
 
-src/auto/func_ov107_020d5e80.c:
+src/auto/UnitLogic_OnNear_ChaseIfOver30.c:
     complete
     .text       start:0x020d5e80 end:0x020d5ef0
 
-src/auto/func_ov107_020d65bc.c:
+src/auto/UnitLogic_Think36_HuntChar2Then5.c:
     complete
     .text       start:0x020d65bc end:0x020d6660
 
-src/auto/func_ov107_020d6660.c:
+src/auto/UnitLogic_OnNear_Char5Only.c:
     complete
     .text       start:0x020d6660 end:0x020d66c0
 
-src/auto/func_ov107_020d66c0.c:
+src/auto/UnitLogic_Think37_EscortChar33.c:
     complete
     .text       start:0x020d66c0 end:0x020d678c
 
-src/auto/func_ov107_020d6bf0.c:
+src/auto/UnitLogic_Think40_HuntChar1.c:
     complete
     .text       start:0x020d6bf0 end:0x020d6c7c
 
-src/auto/func_ov107_020d74a8.c:
+src/auto/UnitLogic_Think44_ShadowChar14.c:
     complete
     .text       start:0x020d74a8 end:0x020d752c
 
-src/auto/func_ov107_020d7aa0.c:
+src/auto/UnitLogic_Think48_HealerPriority.c:
     complete
     .text       start:0x020d7aa0 end:0x020d7b1c
 
-src/auto/func_ov107_020d7c78.c:
+src/auto/UnitLogic_Think50_HuntChar10.c:
     complete
     .text       start:0x020d7c78 end:0x020d7cf8
 
-src/auto/func_ov107_020d7d50.c:
+src/auto/UnitLogic_Think51_HuntChar10.c:
     complete
     .text       start:0x020d7d50 end:0x020d7dd4
 
-src/auto/func_ov107_020d7dd4.c:
+src/auto/UnitLogic_Think52_Char1WhenHurt.c:
     complete
     .text       start:0x020d7dd4 end:0x020d7e5c
 
-src/auto/func_ov107_020d8e80.c:
+src/auto/UnitLogic_Think61_HuntChar2Or13.c:
     complete
     .text       start:0x020d8e80 end:0x020d8f5c
 
-src/auto/func_ov107_020d8fb4.c:
+src/auto/UnitLogic_Think62_NearOrChar6.c:
     complete
     .text       start:0x020d8fb4 end:0x020d902c
 
-src/auto/func_ov107_020d9124.c:
+src/auto/UnitLogic_Think63_Char0WhenHurt.c:
     complete
     .text       start:0x020d9124 end:0x020d91b8
 
-src/auto/func_ov107_020d927c.c:
+src/auto/UnitLogic_Think64_Char11WhenHurt.c:
     complete
     .text       start:0x020d927c end:0x020d9310
 
-src/auto/func_ov107_020d9b20.c:
+src/auto/UnitLogic_Think68_AttackChar10OrType7.c:
     complete
     .text       start:0x020d9b20 end:0x020d9bf8
 
-src/auto/func_ov107_020dac48.c:
+src/auto/UnitLogic_OnNear_Char1Only.c:
     complete
     .text       start:0x020dac48 end:0x020daca8
 
-src/auto/func_ov107_020db6c4.c:
+src/auto/UnitLogic_OnHit83_BossSkillCounter.c:
     complete
     .text       start:0x020db6c4 end:0x020db790
 
-src/auto/func_ov107_020d3f4c.c:
+src/auto/UnitLogic_Think13_HuntInSite.c:
     complete
     .text       start:0x020d3f4c end:0x020d4060
 
-src/auto/func_ov107_020d4520.c:
+src/auto/UnitLogic_OnNear_EngageCounterType.c:
     complete
     .text       start:0x020d4520 end:0x020d4634
 
-src/auto/func_ov107_020d5474.c:
+src/auto/UnitLogic_Think27_WaitObjectivesDown.c:
     complete
     .text       start:0x020d5474 end:0x020d5628
 
-src/auto/func_ov107_020d5bcc.c:
+src/auto/UnitLogic_Think30_HealThenChar14.c:
     complete
     .text       start:0x020d5bcc end:0x020d5cc0
 
-src/auto/func_ov107_020d5cc0.c:
+src/auto/UnitLogic_Think31_RetreatAt30.c:
     complete
     .text       start:0x020d5cc0 end:0x020d5e80
 
-src/auto/func_ov107_020d63f0.c:
+src/auto/UnitLogic_Think35_GuardChar14.c:
     complete
     .text       start:0x020d63f0 end:0x020d65bc
 
-src/auto/func_ov107_020d678c.c:
+src/auto/UnitLogic_Think38_RetreatGuard7.c:
     complete
     .text       start:0x020d678c end:0x020d6940
 
-src/auto/func_ov107_020d752c.c:
+src/auto/UnitLogic_Think45_ShipAnchor.c:
     complete
     .text       start:0x020d752c end:0x020d7644
 
-src/auto/func_ov107_020d7b98.c:
+src/auto/UnitLogic_Think49_ShipAnchor.c:
     complete
     .text       start:0x020d7b98 end:0x020d7c78
 
-src/auto/func_ov107_020d7f90.c:
+src/auto/UnitLogic_Think54_RetreatGuard.c:
     complete
     .text       start:0x020d7f90 end:0x020d8154
 
-src/auto/func_ov107_020d8250.c:
+src/auto/UnitLogic_Think55_HealerGuard.c:
     complete
     .text       start:0x020d8250 end:0x020d8348
 
-src/auto/func_ov107_020d868c.c:
+src/auto/UnitLogic_Think57_HealThenChar26.c:
     complete
     .text       start:0x020d868c end:0x020d8784
 
-src/auto/func_ov107_020d8d80.c:
+src/auto/UnitLogic_Skill60_Chance80.c:
     complete
     .text       start:0x020d8d80 end:0x020d8e80
 
-src/auto/func_ov107_020d9310.c:
+src/auto/UnitLogic_Skill64_Chance40.c:
     complete
     .text       start:0x020d9310 end:0x020d9420
 
-src/auto/func_ov107_020d978c.c:
+src/auto/UnitLogic_Think66_HuntByBaseNo.c:
     complete
     .text       start:0x020d978c end:0x020d996c
 
-src/auto/func_ov107_020d996c.c:
+src/auto/UnitLogic_Think67_ShipAnchorConditional.c:
     complete
     .text       start:0x020d996c end:0x020d9b20
 
-src/auto/func_ov107_020da8ec.c:
+src/auto/UnitLogic_Think77_ProtectChars44And22.c:
     complete
     .text       start:0x020da8ec end:0x020daa58
 
-src/auto/func_ov107_020dab68.c:
+src/auto/UnitLogic_Think78_EscalateByHp.c:
     complete
     .text       start:0x020dab68 end:0x020dac48
 
-src/auto/func_ov107_020dad00.c:
+src/auto/UnitLogic_Think79_RetreatGuard.c:
     complete
     .text       start:0x020dad00 end:0x020dae88
 
-src/auto/func_ov107_020dae88.c:
+src/auto/UnitLogic_OnHit79_BossSkillCounter.c:
     complete
     .text       start:0x020dae88 end:0x020daf70
 
-src/auto/func_ov107_020db188.c:
+src/auto/UnitLogic_Think81_EscalateByHp.c:
     complete
     .text       start:0x020db188 end:0x020db268
 
-src/auto/func_ov107_020db500.c:
+src/auto/UnitLogic_Think83_RetreatHuntChar0.c:
     complete
     .text       start:0x020db500 end:0x020db6c4
 
-src/auto/func_ov107_020db960.c:
+src/auto/UnitLogic_Think85_PhasedBoss.c:
     complete
     .text       start:0x020db960 end:0x020dbabc
 
-src/auto/func_ov107_020dbabc.c:
+src/auto/UnitLogic_OnHit85_PhaseSkill.c:
     complete
     .text       start:0x020dbabc end:0x020dbbd0
 
-src/auto/func_ov107_020d35f8.c:
+src/auto/UnitLogic_OnHit_EnemyShipFlee.c:
     complete
     .text       start:0x020d35f8 end:0x020d3780
 
-src/auto/func_ov107_020d3908.c:
+src/auto/UnitLogic_Ship_ProduceHousesAndUnits.c:
     complete
     .text       start:0x020d3908 end:0x020d3ac4
 
-src/auto/func_ov107_020d3ac4.c:
+src/auto/UnitLogic_Think11_BossDefendAndCast.c:
     complete
     .text       start:0x020d3ac4 end:0x020d3ca0
 
-src/auto/func_ov107_020d2c88.c:
+src/auto/UnitLogic_Skill_AutoSP.c:
     complete
     .text       start:0x020d2c88 end:0x020d2e28
 
-src/auto/func_ov107_020da2e0.c:
+src/auto/UnitLogic_Think74_ShipAnchor.c:
     complete
     .text       start:0x020da2e0 end:0x020da3e8
 
-src/auto/func_ov107_020da5d8.c:
+src/auto/UnitLogic_Think76_RetreatHuntChar0.c:
     complete
     .text       start:0x020da5d8 end:0x020da75c
 
-src/auto/func_ov107_020da75c.c:
+src/auto/UnitLogic_OnHit76_BossSkillCounter.c:
     complete
     .text       start:0x020da75c end:0x020da85c
 
-src/auto/func_ov107_020d4060.c:
+src/auto/UnitLogic_Think14_WanderInRect.c:
     complete
     .text       start:0x020d4060 end:0x020d40c0
 
-src/auto/func_ov107_020d4298.c:
+src/auto/UnitLogic_Think16_HuntCounterType.c:
     complete
     .text       start:0x020d4298 end:0x020d4520
 
-src/auto/func_ov107_020d4a70.c:
+src/auto/UnitLogic_Think20_DefendWeakestPost.c:
     complete
     .text       start:0x020d4a70 end:0x020d4d80
 
-src/auto/func_ov107_020d2e28.c:
+src/auto/UnitLogic_Think07_EnemyGatherer.c:
     complete
     .text       start:0x020d2e28 end:0x020d300c
 
@@ -679,54 +679,54 @@ src/data/ov107_data_020dbefc.c:
     complete
     .data       start:0x020dbefc end:0x020dbf00
 
-src/auto/func_ov107_020d71cc.c:
+src/auto/UnitLogic_Think43_StrikeWhenPostsDown.c:
     complete
     .text       start:0x020d71cc end:0x020d7320
 
-src/auto/func_ov107_020d6248.c:
+src/auto/UnitLogic_Think34_ShipAnchorOrExit.c:
     complete
     .text       start:0x020d6248 end:0x020d6318
 
-src/auto/func_ov107_020d7eb4.c:
+src/auto/UnitLogic_Think53_ShipAnchor.c:
     complete
     .text       start:0x020d7eb4 end:0x020d7f90
 
-src/auto/func_ov107_020da024.c:
+src/auto/UnitLogic_Think72_HuntType7OrChar12.c:
     complete
     .text       start:0x020da024 end:0x020da10c
 
-src/auto/func_ov107_020d7320.c:
+src/auto/UnitLogic_OnNear43_PostsDown.c:
     complete
     .text       start:0x020d7320 end:0x020d7450
 
-src/auto/func_ov107_020d7b1c.c:
+src/auto/UnitLogic_Skill48_HealIfAllyHurt.c:
     complete
     .text       start:0x020d7b1c end:0x020d7b98
 
-src/auto/func_ov107_020d24ec.c:
+src/auto/UnitLogic_Think01_FollowOrderAuto.c:
     complete
     .text       start:0x020d24ec end:0x020d28dc
 
-src/auto/func_ov107_020d347c.c:
+src/auto/UnitLogic_Think09_EnemyShipAnchor.c:
     complete
     .text       start:0x020d347c end:0x020d35f8
 
-src/auto/func_ov107_020da454.c:
+src/auto/UnitLogic_Think75_ShipAnchorOrExit.c:
     complete
     .text       start:0x020da454 end:0x020da5d8
 
-src/auto/func_ov107_020d5ffc.c:
+src/auto/UnitLogic_Think33_StrikeWhenPostsDown.c:
     complete
     .text       start:0x020d5ffc end:0x020d6150
 
-src/auto/func_ov107_020d3134.c:
+src/auto/UnitLogic_Think02_PlayerGatherer.c:
     complete
     .text       start:0x020d3134 end:0x020d3348
 
-src/auto/func_ov107_020db790.c:
+src/auto/UnitLogic_Skill83_ByHpThresholds.c:
     complete
     .text       start:0x020db790 end:0x020db914
 
-src/auto/func_ov107_020d473c.c:
+src/auto/UnitLogic_OnHit17_Relocate.c:
     complete
     .text       start:0x020d473c end:0x020d47c0

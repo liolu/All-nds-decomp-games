@@ -1,5 +1,5 @@
-func_ov066_020d0140 kind:function(arm,size=0x194) addr:0x020d0140
-func_ov066_020d02d4 kind:function(arm,size=0x4e0) addr:0x020d02d4
+Scenario61_SetupBattle kind:function(arm,size=0x194) addr:0x020d0140
+Scenario61_Main kind:function(arm,size=0x4e0) addr:0x020d02d4
 data_ov066_020d07b4 kind:data(any) addr:0x020d07b4
 data_ov066_020d07d0 kind:data(any) addr:0x020d07d0
 data_ov066_020d07e8 kind:data(any) addr:0x020d07e8 ambiguous

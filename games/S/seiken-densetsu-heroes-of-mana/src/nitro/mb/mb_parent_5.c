@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-u16 *func_0201ab0c(M2C_UNK, u16);
+u16 *WM_ReadMPData(M2C_UNK, u16);
 
-M2C_UNK func_0201d82c(u16 *, u16);
+M2C_UNK MBi_CommParentRecvDataPerChild(u16 *, u16);
 
 extern s32 any_recv_bitmap;
 extern s32 mbc;
@@ -25,9 +25,9 @@ void MBi_CommParentRecvData(M2C_UNK arg0) {
     any_recv_bitmap = 0;
     var_r6          = 1;
     do {
-        temp_r0 = func_0201ab0c(arg0, var_r6);
+        temp_r0 = WM_ReadMPData(arg0, var_r6);
         if ((temp_r0 != NULL) && (temp_r1 = *temp_r0, (temp_r1 != 0xFFFF)) && (temp_r1 != 0)) {
-            func_0201d82c(temp_r0, var_r6);
+            MBi_CommParentRecvDataPerChild(temp_r0, var_r6);
         }
         var_r6 += 1;
     } while ((u32) var_r6 <= 0xFU);

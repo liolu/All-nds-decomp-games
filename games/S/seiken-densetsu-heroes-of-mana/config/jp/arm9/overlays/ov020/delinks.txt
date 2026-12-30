@@ -3,43 +3,43 @@
     .ctor       start:0x020cce64 end:0x020cce64 kind:rodata align:4
     .bss        start:0x020cce80 end:0x020cce80 kind:bss align:32
 
-src/auto/func_ov020_020cb8fc.c:
+src/auto/Scenario15_UnlockMemoEntries.c:
     complete
     .text       start:0x020cb8fc end:0x020cb920
 
-src/auto/func_ov020_020cb920.c:
+src/auto/Scenario15_GameOverUnit0Lost.c:
     complete
     .text       start:0x020cb920 end:0x020cb98c
 
-src/auto/func_ov020_020cb98c.c:
+src/auto/Scenario15_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cb98c end:0x020cb9f8
 
-src/auto/func_ov020_020cbad0.c:
+src/auto/Scenario15_GameOverWithUnit0Speech.c:
     complete
     .text       start:0x020cbad0 end:0x020cbb40
 
-src/auto/func_ov020_020cb9f8.c:
+src/auto/Scenario15_GameOverUnit26Lost.c:
     complete
     .text       start:0x020cb9f8 end:0x020cba6c
 
-src/auto/func_ov020_020cb874.c:
+src/auto/Scenario15_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020cb874 end:0x020cb8fc
 
-src/auto/func_ov020_020cb260.c:
+src/auto/Scenario15_SetupLevelSettings.c:
     complete
     .text       start:0x020cb260 end:0x020cb790
 
-src/auto/func_ov020_020cb790.c:
+src/auto/Scenario15_GetLevelParam94.c:
     complete
     .text       start:0x020cb790 end:0x020cb7dc
 
-src/auto/func_ov020_020cb7dc.c:
+src/auto/Scenario15_GetResourceGoal.c:
     complete
     .text       start:0x020cb7dc end:0x020cb828
 
-src/auto/func_ov020_020cb828.c:
+src/auto/Scenario15_GetLevelParam9C.c:
     complete
     .text       start:0x020cb828 end:0x020cb874
 
@@ -47,10 +47,10 @@ src/data/ov020_rodata_020cce3c.c:
     complete
     .rodata     start:0x020cce3c end:0x020cce64
 
-src/auto/func_ov020_020cba6c.c:
+src/auto/Scenario15_ShowWarningFromUnit7Or12.c:
     complete
     .text       start:0x020cba6c end:0x020cbad0
 
-src/auto/func_ov020_020cbb40.c:
+src/auto/Scenario15_Main.c:
     complete
     .text       start:0x020cbb40 end:0x020cce3c

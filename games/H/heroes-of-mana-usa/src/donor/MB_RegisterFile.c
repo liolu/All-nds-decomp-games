@@ -10,8 +10,8 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_0200fa98(void);
-extern OSIntrMode func_0200faac(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 typedef struct Info {
     u32 a, b, pad;
@@ -77,7 +77,7 @@ typedef struct {
 } Entry;
 extern inline Slot *GetSlot(u32 n);
 extern int MB_RegisterFile(register void *file, W36016Data *data);
-extern void func_0201cbbc(Info *out, char *header);
+extern void MBi_MakeDownloadFileInfo(Info *out, char *header);
 extern int MBi_MakeBlockInfoTable(BlockTable *out, Download *info);
 extern void MBi_MakeGameInfo(void *info, Entry *e, const void *extra);
 extern void MB_AddGameInfo(void *p);
@@ -86,7 +86,7 @@ static inline Slot *GetSlot(u32 n) {
 }
 extern int MBi_IsStarted(void);
 extern int MBi_IsTaskAvailable(void);
-extern void func_0201f794(void *, u32);
+extern void MBi_InitTaskThread(void *, u32);
 int MB_RegisterFile(register void *file, W36016Data *data) {
     u8 free = 255;
     OSIntrMode flags;
@@ -94,19 +94,19 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
     u32 offset;
     W36016Cache *cache;
     void *info;
-    flags = func_0200fa98();
+    flags = OS_DisableInterrupts();
     if (!MBi_IsStarted()) {
-        func_0200faac(flags);
+        OS_RestoreInterrupts(flags);
         return 0;
     }
     if ((*((u8 *) (mbc) + (0x1524))) + 1 > 16) {
-        func_0200faac(flags);
+        OS_RestoreInterrupts(flags);
         return 0;
     }
     for (i = 0; i < 16; i++) {
         u8 *cursor = (u8 *) (Context *) mbc + i * 0x5d4;
         if (*(void **) (cursor + 0x1d40) == file) {
-            func_0200faac(flags);
+            OS_RestoreInterrupts(flags);
             return 0;
         }
         if (!cursor[0x1d52]) {
@@ -115,16 +115,16 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
         }
     }
     if (i == 16) {
-        func_0200faac(flags);
+        OS_RestoreInterrupts(flags);
         return 0;
     }
     offset              = free * 0x5d4;
     GetSlot(free)->file = file;
     info                = GetSlot(free)->download;
-    func_0201cbbc(info, (char *) data);
+    MBi_MakeDownloadFileInfo(info, (char *) data);
     MI_CpuCopy8((u8 *) file + 0x1c, (u8 *) info + 0xc4, 32);
     if (!MBi_MakeBlockInfoTable((BlockTable *) (mbc + 0x1d2c + offset), info)) {
-        func_0200faac(flags);
+        OS_RestoreInterrupts(flags);
         return 0;
     }
     MBi_MakeGameInfo((GameInfo *) (mbc + 0x186c + offset), file, mbc + 0x1300);
@@ -147,14 +147,14 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
     }
     if (GetSlot(free)->cache->available && !MBi_IsTaskAvailable()) {
         MBi_InitTaskInfo(mbc + 0x7ce0);
-        func_0201f794(mbc + 0x74e0, 0x800);
+        MBi_InitTaskThread(mbc + 0x74e0, 0x800);
     }
     GetSlot(free)->used = 1;
     (*((u8 *) (mbc) + (0x1524)))++;
-    func_0200faac(flags);
+    OS_RestoreInterrupts(flags);
     return 1;
 }
-extern void func_0201cbbc(Info *out, char *header);
+extern void MBi_MakeDownloadFileInfo(Info *out, char *header);
 extern int MBi_MakeBlockInfoTable(BlockTable *out, Download *info);
 extern void MBi_MakeGameInfo(void *info, Entry *e, const void *extra);
 extern void MB_AddGameInfo(void *p);

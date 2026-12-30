@@ -15,7 +15,7 @@ extern void DGT_Hash2SetSource(DGTHash2Context *ctx, unsigned char *, unsigned l
 extern void DGT_Hash2GetDigest(DGTHash2Context *ctx, unsigned char digest[20]);
 extern void DGT_Hash2CalcHmac(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len);
 extern void *data_02037b00;
-extern void func_02015ba0(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len);
+extern void DGTi_CalcHmac(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len);
 // clang-format off
 asm
 
@@ -57,7 +57,7 @@ asm
 	mov r1, r7
 	mov r2, r6
 	str r4, [sp, #4]
-	bl func_02015ba0
+	bl DGTi_CalcHmac
 	add sp, sp, #0xa0
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -68,4 +68,4 @@ asm
 extern void DGT_Hash2GetDigest(DGTHash2Context *ctx, unsigned char digest[20]);
 extern void DGT_Hash2SetSource(DGTHash2Context *ctx, unsigned char *, unsigned long);
 extern void DGT_Hash2Reset(DGTHash2Context *ctx);
-extern void func_02015ba0(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len);
+extern void DGTi_CalcHmac(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len);

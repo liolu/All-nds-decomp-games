@@ -3,7 +3,7 @@
  * by tools/donor_match.py */
 typedef long s32;
 typedef s32 M2C_UNK;
-extern M2C_UNK func_02010910();
+extern M2C_UNK OS_Terminate();
 extern M2C_UNK CTRDG_TerminateForPulledOut();
 extern s32 data_0203d9c8;
 extern s32 (*data_0203d9cc)();
@@ -24,5 +24,5 @@ void CTRDGi_PulledOutCallback(s32 arg0, s32 arg1) {
         data_0203d9c8 = 1;
         return;
     }
-    func_02010910();
+    OS_Terminate();
 }

@@ -6,8 +6,8 @@ typedef signed long s32;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 extern void GX_InitGXState(void);
-extern s32 func_0200cc18(void);
-extern void func_0200fddc(void);
+extern s32 OS_GetLockID(void);
+extern void OS_Terminate(void);
 extern void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
 extern vu16 sDispMode[];
@@ -25,9 +25,9 @@ void GX_Init(void) {
     GX_InitGXState();
 
     while (sDispMode[1] == 0) {
-        lockId = func_0200cc18();
+        lockId = OS_GetLockID();
         if (lockId == (-3)) {
-            func_0200fddc();
+            OS_Terminate();
         }
         sDispMode[1] = (u16) lockId;
     }

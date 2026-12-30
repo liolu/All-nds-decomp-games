@@ -3,27 +3,27 @@
     .ctor       start:0x020d20b0 end:0x020d20b0 kind:rodata align:4
     .bss        start:0x020d20c0 end:0x020d20c0 kind:bss align:32
 
-src/auto/func_ov031_020d0140.c:
+src/auto/Scenario26_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d01ac
 
-src/auto/func_ov031_020d05ec.c:
+src/auto/Scenario26_BossBeginCharge.c:
     complete
     .text       start:0x020d05ec end:0x020d0670
 
-src/auto/func_ov031_020d0670.c:
+src/auto/Scenario26_BossReleaseSkill.c:
     complete
     .text       start:0x020d0670 end:0x020d06f8
 
-src/auto/func_ov031_020d0508.c:
+src/auto/Scenario26_GetLevelParam94.c:
     complete
     .text       start:0x020d0508 end:0x020d0554
 
-src/auto/func_ov031_020d0554.c:
+src/auto/Scenario26_GetTimerSeconds.c:
     complete
     .text       start:0x020d0554 end:0x020d05a0
 
-src/auto/func_ov031_020d05a0.c:
+src/auto/Scenario26_GetLevelParam9C.c:
     complete
     .text       start:0x020d05a0 end:0x020d05ec
 
@@ -35,14 +35,14 @@ src/data/ov031_rodata_020d2094.c:
     complete
     .rodata     start:0x020d2094 end:0x020d20b0
 
-src/auto/func_ov031_020d01ac.c:
+src/auto/Scenario26_SetupLevelSettings.c:
     complete
     .text       start:0x020d01ac end:0x020d0508
 
-src/auto/func_ov031_020d06f8.c:
+src/auto/Scenario26_RespawnFromSpawners.c:
     complete
     .text       start:0x020d06f8 end:0x020d0d64
 
-src/auto/func_ov031_020d0d64.c:
+src/auto/Scenario26_Main.c:
     complete
     .text       start:0x020d0d64 end:0x020d2070

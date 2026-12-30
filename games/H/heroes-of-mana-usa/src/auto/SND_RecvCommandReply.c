@@ -15,8 +15,8 @@ typedef struct {
 } FL;
 extern FL sFreeList[];
 extern N *sWaitingCommandListQueue[];
-u32 func_0200fa98(void);
-void func_0200faac(u32);
+u32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(u32);
 s32 SNDi_GetFinishedCommandTag(void);
 void OS_SpinWait(s32);
 N *SND_RecvCommandReply(u32 flag) {
@@ -24,18 +24,18 @@ N *SND_RecvCommandReply(u32 flag) {
     s32 i;
     N *n;
     N *last;
-    irq = func_0200fa98();
+    irq = OS_DisableInterrupts();
     if (flag & 1) {
         if (sFreeList->tag == SNDi_GetFinishedCommandTag()) {
             do {
-                func_0200faac(irq);
+                OS_RestoreInterrupts(irq);
                 OS_SpinWait(100);
-                irq = func_0200fa98();
+                irq = OS_DisableInterrupts();
             } while (sFreeList->tag == SNDi_GetFinishedCommandTag());
         }
     } else {
         if (sFreeList->tag == SNDi_GetFinishedCommandTag()) {
-            func_0200faac(irq);
+            OS_RestoreInterrupts(irq);
             return 0;
         }
     }
@@ -57,6 +57,6 @@ N *SND_RecvCommandReply(u32 flag) {
     sFreeList->tail = last;
     sFreeList->cnt--;
     sFreeList->tag++;
-    func_0200faac(irq);
+    OS_RestoreInterrupts(irq);
     return n;
 }

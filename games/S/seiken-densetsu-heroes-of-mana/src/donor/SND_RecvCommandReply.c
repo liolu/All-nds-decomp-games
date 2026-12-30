@@ -3,8 +3,8 @@
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern void OS_SpinWait(u32 count);
 typedef struct UnkSndCommand {
     struct UnkSndCommand *next;
@@ -20,18 +20,18 @@ extern s32 data_0203a7e0;
 extern s32 data_0203a7e8;
 extern UnkSndCommand *data_0203a7f0[9];
 UnkSndCommand *SND_RecvCommandReply(u32 flags) {
-    u32 enabled = func_02010560();
+    u32 enabled = OS_DisableInterrupts();
     UnkSndCommand *head;
     UnkSndCommand *tail;
 
     if (flags & 1) {
         while (data_0203a7d0 == SNDi_GetFinishedCommandTag()) {
-            func_02010574(enabled);
+            OS_RestoreInterrupts(enabled);
             OS_SpinWait(100);
-            enabled = func_02010560();
+            enabled = OS_DisableInterrupts();
         }
     } else if (data_0203a7d0 == SNDi_GetFinishedCommandTag()) {
-        func_02010574(enabled);
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
 
@@ -55,6 +55,6 @@ UnkSndCommand *SND_RecvCommandReply(u32 flags) {
     data_0203a7e8--;
     data_0203a7d0++;
 
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
     return head;
 }

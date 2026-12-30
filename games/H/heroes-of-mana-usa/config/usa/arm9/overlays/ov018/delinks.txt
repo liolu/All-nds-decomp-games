@@ -3,27 +3,27 @@
     .ctor       start:0x020d2884 end:0x020d2884 kind:rodata align:4
     .bss        start:0x020d28a0 end:0x020d28a0 kind:bss align:32
 
-src/auto/func_ov018_020d0510.c:
+src/auto/Scenario13_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d0510 end:0x020d0560
 
-src/auto/func_ov018_020d0140.c:
+src/auto/Scenario13_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d01a8
 
-src/auto/func_ov018_020d01a8.c:
+src/auto/Scenario13_SetupLevelSettings.c:
     complete
     .text       start:0x020d01a8 end:0x020d0510
 
-src/auto/func_ov018_020d0ab8.c:
+src/auto/Scenario13_GetLevelParam94.c:
     complete
     .text       start:0x020d0ab8 end:0x020d0b04
 
-src/auto/func_ov018_020d0b04.c:
+src/auto/Scenario13_GetLevelParam98.c:
     complete
     .text       start:0x020d0b04 end:0x020d0b50
 
-src/auto/func_ov018_020d0b50.c:
+src/auto/Scenario13_GetLevelParam9C.c:
     complete
     .text       start:0x020d0b50 end:0x020d0b9c
 
@@ -35,10 +35,10 @@ src/data/ov018_rodata_020d2868.c:
     complete
     .rodata     start:0x020d2868 end:0x020d2884
 
-src/auto/func_ov018_020d0560.c:
+src/auto/Scenario13_RespawnFromSpawners.c:
     complete
     .text       start:0x020d0560 end:0x020d0ab8
 
-src/auto/func_ov018_020d0b9c.c:
+src/auto/Scenario13_Main.c:
     complete
     .text       start:0x020d0b9c end:0x020d2848

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 extern void ReleaseStock_VSMotoData(void);
-extern void *func_0200f948(u32, s32, s32);
+extern void *OS_AllocFromHeap(u32, s32, s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
 typedef struct {
     u32 used : 1;
@@ -27,7 +27,7 @@ void SetStock_VSMotoData(void) {
     Ent *e;
     s32 i;
     ReleaseStock_VSMotoData();
-    data_ov000_0204d468->a = func_0200f948(0, -1, 0x2D0);
+    data_ov000_0204d468->a = OS_AllocFromHeap(0, -1, 0x2D0);
     MIi_CpuCopy16(data_02038538->raw, data_ov000_0204d468->a, 0x2D0);
     i = 0;
     e = data_02038538->tab;
@@ -44,7 +44,7 @@ void SetStock_VSMotoData(void) {
     }
     data_ov000_0204d468->cnt = i;
     if (data_ov000_0204d468->cnt != 0) {
-        data_ov000_0204d468->b = func_0200f948(0, -1, data_ov000_0204d468->cnt * 0x34);
+        data_ov000_0204d468->b = OS_AllocFromHeap(0, -1, data_ov000_0204d468->cnt * 0x34);
         MIi_CpuCopy16(data_02038538->tab, data_ov000_0204d468->b, data_ov000_0204d468->cnt * 0x34);
     }
 }

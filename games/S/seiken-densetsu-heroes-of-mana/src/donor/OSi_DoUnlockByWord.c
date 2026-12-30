@@ -5,8 +5,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern s32 func_02010560();
-extern M2C_UNK func_02010574();
+extern s32 OS_DisableInterrupts();
+extern M2C_UNK OS_RestoreInterrupts();
 extern s32 OS_DisableInterrupts_IrqAndFiq();
 extern M2C_UNK OS_RestoreInterrupts_IrqAndFiq();
 s32 OSi_DoUnlockByWord(s32 arg0, void *arg1, M2C_UNK (*arg2)(), s32 arg3) {
@@ -18,7 +18,7 @@ s32 OSi_DoUnlockByWord(s32 arg0, void *arg1, M2C_UNK (*arg2)(), s32 arg3) {
     if (arg3 != 0) {
         var_r4 = OS_DisableInterrupts_IrqAndFiq();
     } else {
-        var_r4 = func_02010560();
+        var_r4 = OS_DisableInterrupts();
     }
     (*(u16 *) ((s8 *) (arg1) + (4))) = 0U;
     if (arg2 != ((void *) 0)) {
@@ -28,7 +28,7 @@ s32 OSi_DoUnlockByWord(s32 arg0, void *arg1, M2C_UNK (*arg2)(), s32 arg3) {
     if (arg3 != 0) {
         OS_RestoreInterrupts_IrqAndFiq(var_r4);
     } else {
-        func_02010574(var_r4);
+        OS_RestoreInterrupts(var_r4);
     }
     return 0;
 }

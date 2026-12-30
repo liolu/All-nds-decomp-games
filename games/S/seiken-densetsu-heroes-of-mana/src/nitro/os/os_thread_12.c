@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 #include "m2c.h"
 
-M2C_UNK func_0200e714();
+M2C_UNK OSi_RescheduleThread();
 
-s32 func_02010560();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_02010574(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 struct Thread02001ff0 {
     char _0[0x64];
     int field_64;
@@ -20,10 +20,10 @@ extern struct Globals02001ff0 OSi_ThreadInfo;
 void OS_WakeupThreadDirect(void *arg0) {
     s32 temp_r4;
 
-    temp_r4                      = func_02010560();
+    temp_r4                      = OS_DisableInterrupts();
     M2C_FIELD(arg0, s32 *, 0x64) = 1;
-    func_0200e714();
-    func_02010574(temp_r4);
+    OSi_RescheduleThread();
+    OS_RestoreInterrupts(temp_r4);
 }
 
 /* OSi_SelectThread from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/os/calls/OSi_SelectThread.c (license:

@@ -11,11 +11,11 @@ typedef struct Work {
     Task list;
 } Work;
 int MBi_IsTaskAvailable(void);
-void func_0200fddc(void);
+void OS_Terminate(void);
 unsigned int OS_GetThreadPriority(void *);
 void OS_WakeupThreadDirect(void *);
-int func_0200fa98(void);
-void func_0200faac(int);
+int OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(int);
 extern Work *mbi_task_work;
 void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
     Work *w = mbi_task_work;
@@ -23,10 +23,10 @@ void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
     Task *p;
     Task *n;
     if (MBi_IsTaskAvailable() == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
     if (task->busy) {
-        func_0200fddc();
+        OS_Terminate();
     }
     if (prio > 31) {
         unsigned int cur = OS_GetThreadPriority(w);
@@ -48,7 +48,7 @@ void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
             prio = 31;
         }
     }
-    irq        = func_0200fa98();
+    irq        = OS_DisableInterrupts();
     task->busy = 1;
     task->prio = prio;
     task->a    = arg1;
@@ -81,5 +81,5 @@ void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
             p->next    = task;
         }
     }
-    func_0200faac(irq);
+    OS_RestoreInterrupts(irq);
 }

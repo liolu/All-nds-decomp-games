@@ -3,11 +3,11 @@
     .ctor       start:0x020cc814 end:0x020cc814 kind:rodata align:4
     .bss        start:0x020cc820 end:0x020cc820 kind:bss align:32
 
-src/auto/func_ov091_020cb318.c:
+src/auto/Scenario86_UnequipHero8.c:
     complete
     .text       start:0x020cb318 end:0x020cb35c
 
-src/auto/func_ov091_020cb260.c:
+src/auto/Scenario86_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb318
 
@@ -35,14 +35,14 @@ src/data/ov091_rodata_020cc7f8.c:
     complete
     .rodata     start:0x020cc7f8 end:0x020cc814
 
-src/auto/func_ov091_020cb5d4.c:
+src/auto/Scenario86_RemoveDeadCampSpawns.c:
     complete
     .text       start:0x020cb5d4 end:0x020cb6b8
 
-src/auto/func_ov091_020cb6b8.c:
+src/auto/Scenario86_Main.c:
     complete
     .text       start:0x020cb6b8 end:0x020cc77c
 
-src/auto/func_ov091_020cb35c.c:
+src/auto/Scenario86_SpawnCampReinforcements.c:
     complete
     .text       start:0x020cb35c end:0x020cb5d4

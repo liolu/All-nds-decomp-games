@@ -22,7 +22,7 @@ typedef struct G {
 extern A0 *data_ov109_020ea320;
 extern G *data_0203673c;
 extern void chgPalData(void *, void *, u16, u16);
-extern void *func_0200ed38(u32, s32, s32);
+extern void *OS_AllocFromHeap(u32, s32, s32);
 void *ChgColorShisetu(s32 idx) {
     u8 *base = data_0203673c->base + data_ov109_020ea320->sel * 0x2d0;
     En *e;
@@ -30,7 +30,7 @@ void *ChgColorShisetu(s32 idx) {
     if (idx >= 8) {
         idx = 8;
     }
-    buf = func_0200ed38(0, -1, 0x20);
+    buf = OS_AllocFromHeap(0, -1, 0x20);
     e   = (En *) (base + idx * 8);
     chgPalData(*(void **) ((u8 *) data_ov109_020ea320 + e->k * 0x14 + 0x50), buf, e->h0, e->h1);
     return buf;

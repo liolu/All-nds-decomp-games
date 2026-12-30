@@ -2,10 +2,10 @@
     .ctor       start:0x020cb988 end:0x020cb988 kind:rodata align:4
     .bss        start:0x020cb9a0 end:0x020cb9a0 kind:bss align:32
 
-src/auto/func_ov005_020cb260.c:
+src/auto/Scenario0_OnGodBeastCalled.c:
     complete
     .text       start:0x020cb260 end:0x020cb278
 
-src/auto/func_ov005_020cb278.c:
+src/auto/Scenario0_Main.c:
     complete
     .text       start:0x020cb278 end:0x020cb988

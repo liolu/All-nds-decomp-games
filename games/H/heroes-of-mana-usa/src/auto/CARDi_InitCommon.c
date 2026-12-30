@@ -113,7 +113,7 @@ extern UnkCardCommon cardi_common;
 extern void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 extern void PXI_SetFifoRecvCallback(u32 tag, void (*callback)(u32 tag, u32 data, BOOL err));
 extern void CARDi_InitCommon(void);
-extern void func_020170bc(BOOL enable);
+extern void CARD_Enable(BOOL enable);
 extern void CARDi_OnFifoRecv(u32 tag, u32 data, BOOL err);
 extern void CARDi_TaskThread(void *arg);
 extern u8 cardi_rom_base[];
@@ -146,6 +146,6 @@ void CARDi_InitCommon(void) {
     if (CARDi_IsBootTypeMultiboot()) {
         return;
     }
-    func_020170bc(1);
+    CARD_Enable(1);
 }
-void func_020170bc(BOOL enable);
+void CARD_Enable(BOOL enable);

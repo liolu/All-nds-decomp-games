@@ -54,7 +54,7 @@ extern u8 data_0203d910[];
 extern u16 data_0203d908[];
 extern void MIi_CpuClear16(int, int, int);
 extern void MIi_CpuCopy16(int, int, int);
-extern u16 func_0201f2bc(void *, int);
+extern u16 MBi_calc_cksum(void *, int);
 extern int WM_SetGameInfo(int, void *, unsigned int, int, unsigned short, unsigned char);
 extern void MBi_InitSendVolatBeacon(void);
 void MBi_SendVolatBeacon(int a, unsigned short b, unsigned char c) {
@@ -102,7 +102,7 @@ void MBi_SendVolatBeacon(int a, unsigned short b, unsigned char c) {
         data_0203d910[count * 0x16] &= ~0xf0;
     }
     data_0203d900.checksum = 0;
-    data_0203d900.checksum = func_0201f2bc(data_0203d908, 0x68);
+    data_0203d900.checksum = MBi_calc_cksum(data_0203d908, 0x68);
     if (data_0203d8d0.source->sent == data_0203d8d0.source->bits) {
         data_0203d8d0.state = 1;
     }

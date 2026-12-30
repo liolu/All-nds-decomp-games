@@ -5,3699 +5,3699 @@
     .data       start:0x020c9420 end:0x020ca980 kind:data align:32
     .bss        start:0x020ca980 end:0x020cb260 kind:bss align:32
 
-src/auto/func_ov004_020b5380.c:
+src/auto/Fx32_DivTo.c:
     complete
     .text       start:0x020b5380 end:0x020b539c
 
-src/auto/func_ov004_020b5d18.c:
+src/auto/TextureMemory_GetStaticClassSlot.c:
     complete
     .text       start:0x020b5d18 end:0x020b5d24
 
-src/auto/func_ov004_020b5dc8.c:
+src/auto/TextureMemory_TouchStatic.c:
     complete
     .text       start:0x020b5dc8 end:0x020b5dd4
 
-src/auto/func_ov004_020b6570.c:
+src/auto/TextureMemoryClass_GetName.c:
     complete
     .text       start:0x020b6570 end:0x020b657c
 
-src/auto/func_ov004_020b70b0.c:
+src/auto/Texture4bpp_GetPixelPtr.c:
     complete
     .text       start:0x020b70b0 end:0x020b70bc
 
-src/auto/func_ov004_020b7248.c:
+src/auto/Texture8bpp_GetPixelPtr.c:
     complete
     .text       start:0x020b7248 end:0x020b7254
 
-src/auto/func_ov004_020b728c.c:
+src/auto/TextureImagePool_GetStaticClassSlot.c:
     complete
     .text       start:0x020b728c end:0x020b7298
 
-src/auto/func_ov004_020b733c.c:
+src/auto/TextureImagePool_TouchStatic.c:
     complete
     .text       start:0x020b733c end:0x020b7348
 
-src/auto/func_ov004_020b76f4.c:
+src/auto/TextureImagePoolClass_GetName.c:
     complete
     .text       start:0x020b76f4 end:0x020b7700
 
-src/auto/func_ov004_020b7b8c.c:
+src/auto/TexturePltPool_GetStaticClassSlot.c:
     complete
     .text       start:0x020b7b8c end:0x020b7b98
 
-src/auto/func_ov004_020b7c3c.c:
+src/auto/TexturePltPool_TouchStatic.c:
     complete
     .text       start:0x020b7c3c end:0x020b7c48
 
-src/auto/func_ov004_020b7ff4.c:
+src/auto/TexturePltPoolClass_GetName.c:
     complete
     .text       start:0x020b7ff4 end:0x020b8000
 
-src/auto/func_ov004_020b8000.c:
+src/auto/GEngine_GetStaticClassSlot.c:
     complete
     .text       start:0x020b8000 end:0x020b800c
 
-src/auto/func_ov004_020b80b0.c:
+src/auto/GEngine_TouchStatic.c:
     complete
     .text       start:0x020b80b0 end:0x020b80bc
 
-src/auto/func_ov004_020b875c.c:
+src/auto/GEngineClass_GetName.c:
     complete
     .text       start:0x020b875c end:0x020b8768
 
-src/auto/func_ov004_020b87d0.c:
+src/auto/KeyingFCurvePlayer_GetValue.c:
     complete
     .text       start:0x020b87d0 end:0x020b87dc
 
-src/auto/func_ov004_020b89a8.c:
+src/auto/KeyingFCurveData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b89a8 end:0x020b89b4
 
-src/auto/func_ov004_020b89b4.c:
+src/auto/KeyingFCurveData_TouchStatic.c:
     complete
     .text       start:0x020b89b4 end:0x020b89c0
 
-src/auto/func_ov004_020b8c4c.c:
+src/auto/KeyingFCurveDataClass_GetName.c:
     complete
     .text       start:0x020b8c4c end:0x020b8c58
 
-src/auto/func_ov004_020b8c60.c:
+src/auto/KeyingFCurveKey_GetValue.c:
     complete
     .text       start:0x020b8c60 end:0x020b8c6c
 
-src/auto/func_ov004_020b8cf0.c:
+src/auto/SinFCurvePlayer_GetValue.c:
     complete
     .text       start:0x020b8cf0 end:0x020b8cfc
 
-src/auto/func_ov004_020b8d8c.c:
+src/auto/SinFCurvePlayer_EvaluateStub.c:
     complete
     .text       start:0x020b8d8c end:0x020b8d98
 
-src/auto/func_ov004_020b8db0.c:
+src/auto/SinFCurveData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b8db0 end:0x020b8dbc
 
-src/auto/func_ov004_020b8dbc.c:
+src/auto/SinFCurveData_TouchStatic.c:
     complete
     .text       start:0x020b8dbc end:0x020b8dc8
 
-src/auto/func_ov004_020b8e8c.c:
+src/auto/SinFCurveDataClass_GetName.c:
     complete
     .text       start:0x020b8e8c end:0x020b8e98
 
-src/auto/func_ov004_020b8ecc.c:
+src/auto/EnvelopeFCurvePlayer_GetValue.c:
     complete
     .text       start:0x020b8ecc end:0x020b8ed8
 
-src/auto/func_ov004_020b90ec.c:
+src/auto/EnvelopeFCurveData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b90ec end:0x020b90f8
 
-src/auto/func_ov004_020b90f8.c:
+src/auto/EnvelopeFCurveData_TouchStatic.c:
     complete
     .text       start:0x020b90f8 end:0x020b9104
 
-src/auto/func_ov004_020b9254.c:
+src/auto/EnvelopeFCurveDataClass_GetName.c:
     complete
     .text       start:0x020b9254 end:0x020b9260
 
-src/auto/func_ov004_020b9308.c:
+src/auto/LightWaveFCurveData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b9308 end:0x020b9314
 
-src/auto/func_ov004_020b9314.c:
+src/auto/LightWaveFCurveData_TouchStatic.c:
     complete
     .text       start:0x020b9314 end:0x020b9320
 
-src/auto/func_ov004_020b940c.c:
+src/auto/LightWaveFCurveDataClass_GetName.c:
     complete
     .text       start:0x020b940c end:0x020b9418
 
-src/auto/func_ov004_020b96d8.c:
+src/auto/KeyingColorCurveData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b96d8 end:0x020b96e4
 
-src/auto/func_ov004_020b96e4.c:
+src/auto/KeyingColorCurveData_TouchStatic.c:
     complete
     .text       start:0x020b96e4 end:0x020b96f0
 
-src/auto/func_ov004_020b99a0.c:
+src/auto/KeyingColorCurveDataClass_GetName.c:
     complete
     .text       start:0x020b99a0 end:0x020b99ac
 
-src/auto/func_ov004_020b9f4c.c:
+src/auto/KeyingMotionData_GetStaticClassSlot.c:
     complete
     .text       start:0x020b9f4c end:0x020b9f58
 
-src/auto/func_ov004_020b9f58.c:
+src/auto/KeyingMotionData_TouchStatic.c:
     complete
     .text       start:0x020b9f58 end:0x020b9f64
 
-src/auto/func_ov004_020ba264.c:
+src/auto/KeyingMotionDataClass_GetName.c:
     complete
     .text       start:0x020ba264 end:0x020ba270
 
-src/auto/func_ov004_020ba3a0.c:
+src/auto/LightWaveMotionData_GetStaticClassSlot.c:
     complete
     .text       start:0x020ba3a0 end:0x020ba3ac
 
-src/auto/func_ov004_020ba3ac.c:
+src/auto/LightWaveMotionData_TouchStatic.c:
     complete
     .text       start:0x020ba3ac end:0x020ba3b8
 
-src/auto/func_ov004_020ba44c.c:
+src/auto/LightWaveMotionDataClass_GetName.c:
     complete
     .text       start:0x020ba44c end:0x020ba458
 
-src/auto/func_ov004_020bab84.c:
+src/auto/GifTextureData_GetStaticClassSlot.c:
     complete
     .text       start:0x020bab84 end:0x020bab90
 
-src/auto/func_ov004_020bab90.c:
+src/auto/GifTextureData_TouchStatic.c:
     complete
     .text       start:0x020bab90 end:0x020bab9c
 
-src/auto/func_ov004_020babf8.c:
+src/auto/GifTextureDataClass_GetName.c:
     complete
     .text       start:0x020babf8 end:0x020bac04
 
-src/auto/func_ov004_020bac04.c:
+src/auto/NceTextureData_GetStaticClassSlot.c:
     complete
     .text       start:0x020bac04 end:0x020bac10
 
-src/auto/func_ov004_020bac10.c:
+src/auto/NceTextureData_TouchStatic.c:
     complete
     .text       start:0x020bac10 end:0x020bac1c
 
-src/auto/func_ov004_020bac78.c:
+src/auto/NceTextureDataClass_GetName.c:
     complete
     .text       start:0x020bac78 end:0x020bac84
 
-src/auto/func_ov004_020bb438.c:
+src/auto/WavefrontObjData_GetStaticClassSlot.c:
     complete
     .text       start:0x020bb438 end:0x020bb444
 
-src/auto/func_ov004_020bb444.c:
+src/auto/WavefrontObjData_TouchStatic.c:
     complete
     .text       start:0x020bb444 end:0x020bb450
 
-src/auto/func_ov004_020bb6f4.c:
+src/auto/WavefrontObjDataClass_GetName.c:
     complete
     .text       start:0x020bb6f4 end:0x020bb700
 
-src/auto/func_ov004_020bbd18.c:
+src/auto/NceAnimData_GetStaticClassSlot.c:
     complete
     .text       start:0x020bbd18 end:0x020bbd24
 
-src/auto/func_ov004_020bbd24.c:
+src/auto/NceAnimData_TouchStatic.c:
     complete
     .text       start:0x020bbd24 end:0x020bbd30
 
-src/auto/func_ov004_020bbe3c.c:
+src/auto/NceAnimDataClass_GetName.c:
     complete
     .text       start:0x020bbe3c end:0x020bbe48
 
-src/auto/func_ov004_020bc358.c:
+src/auto/SceneCamera_GetYaw.c:
     complete
     .text       start:0x020bc358 end:0x020bc364
 
-src/auto/func_ov004_020bc398.c:
+src/auto/SceneCamera_GetPitch.c:
     complete
     .text       start:0x020bc398 end:0x020bc3a4
 
-src/auto/func_ov004_020bc3d8.c:
+src/auto/SceneCamera_GetDistance.c:
     complete
     .text       start:0x020bc3d8 end:0x020bc3e4
 
-src/auto/func_ov004_020bcb78.c:
+src/auto/BattleUnit_LoadPaletteThunk.c:
     complete
     .text       start:0x020bcb78 end:0x020bcb84
 
-src/auto/func_ov004_020bcda4.c:
+src/auto/BattleUnit_ReleasePaletteThunk.c:
     complete
     .text       start:0x020bcda4 end:0x020bcdb0
 
-src/auto/func_ov004_020bd280.c:
+src/auto/BattleUnit_GetRotation.c:
     complete
     .text       start:0x020bd280 end:0x020bd28c
 
-src/auto/func_ov004_020bd59c.c:
+src/auto/BattleUnitPool_GetStaticClassSlot.c:
     complete
     .text       start:0x020bd59c end:0x020bd5a8
 
-src/auto/func_ov004_020bd64c.c:
+src/auto/BattleUnitPool_TouchStatic.c:
     complete
     .text       start:0x020bd64c end:0x020bd658
 
-src/auto/func_ov004_020bd8d8.c:
+src/auto/BattleUnitPoolClass_GetName.c:
     complete
     .text       start:0x020bd8d8 end:0x020bd8e4
 
-src/auto/func_ov004_020be550.c:
+src/auto/BattleEffectData_GetStaticClassSlot.c:
     complete
     .text       start:0x020be550 end:0x020be55c
 
-src/auto/func_ov004_020be55c.c:
+src/auto/BattleEffectData_TouchStatic.c:
     complete
     .text       start:0x020be55c end:0x020be568
 
-src/auto/func_ov004_020be6a0.c:
+src/auto/BattleEffectDataClass_GetName.c:
     complete
     .text       start:0x020be6a0 end:0x020be6ac
 
-src/auto/func_ov004_020bf5e4.c:
+src/auto/ObjMotion_GetDuration.c:
     complete
     .text       start:0x020bf5e4 end:0x020bf5f0
 
-src/auto/func_ov004_020c02c4.c:
+src/auto/ObjMotionEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c02c4 end:0x020c02d0
 
-src/auto/func_ov004_020c02d0.c:
+src/auto/ObjMotionEvent_TouchStatic.c:
     complete
     .text       start:0x020c02d0 end:0x020c02dc
 
-src/auto/func_ov004_020c0bb0.c:
+src/auto/NullModel_GetOrientationMtx.c:
     complete
     .text       start:0x020c0bb0 end:0x020c0bbc
 
-src/auto/func_ov004_020c0d5c.c:
+src/auto/ObjMotionEventClass_GetName.c:
     complete
     .text       start:0x020c0d5c end:0x020c0d68
 
-src/auto/func_ov004_020c0d68.c:
+src/auto/ObjMotionEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c0d68 end:0x020c0d74
 
-src/auto/func_ov004_020c0d74.c:
+src/auto/ObjMotionEventData_TouchStatic.c:
     complete
     .text       start:0x020c0d74 end:0x020c0d80
 
-src/auto/func_ov004_020c0fe0.c:
+src/auto/ObjMotionEventDataClass_GetName.c:
     complete
     .text       start:0x020c0fe0 end:0x020c0fec
 
-src/auto/func_ov004_020c0fec.c:
+src/auto/NceMotionEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c0fec end:0x020c0ff8
 
-src/auto/func_ov004_020c0ff8.c:
+src/auto/NceMotionEvent_TouchStatic.c:
     complete
     .text       start:0x020c0ff8 end:0x020c1004
 
-src/auto/func_ov004_020c1c34.c:
+src/auto/NullSpriteModel_GetOrientationMtx.c:
     complete
     .text       start:0x020c1c34 end:0x020c1c40
 
-src/auto/func_ov004_020c1d68.c:
+src/auto/NceMotionEventClass_GetName.c:
     complete
     .text       start:0x020c1d68 end:0x020c1d74
 
-src/auto/func_ov004_020c1d74.c:
+src/auto/NceMotionEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c1d74 end:0x020c1d80
 
-src/auto/func_ov004_020c1d80.c:
+src/auto/NceMotionEventData_TouchStatic.c:
     complete
     .text       start:0x020c1d80 end:0x020c1d8c
 
-src/auto/func_ov004_020c2044.c:
+src/auto/NceMotionEventDataClass_GetName.c:
     complete
     .text       start:0x020c2044 end:0x020c2050
 
-src/auto/func_ov004_020c2050.c:
+src/auto/CameraMotionEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2050 end:0x020c205c
 
-src/auto/func_ov004_020c205c.c:
+src/auto/CameraMotionEvent_TouchStatic.c:
     complete
     .text       start:0x020c205c end:0x020c2068
 
-src/auto/func_ov004_020c22d0.c:
+src/auto/CameraMotionEventClass_GetName.c:
     complete
     .text       start:0x020c22d0 end:0x020c22dc
 
-src/auto/func_ov004_020c22dc.c:
+src/auto/CameraMotionEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c22dc end:0x020c22e8
 
-src/auto/func_ov004_020c22e8.c:
+src/auto/CameraMotionEventData_TouchStatic.c:
     complete
     .text       start:0x020c22e8 end:0x020c22f4
 
-src/auto/func_ov004_020c23b4.c:
+src/auto/CameraMotionEventDataClass_GetName.c:
     complete
     .text       start:0x020c23b4 end:0x020c23c0
 
-src/auto/func_ov004_020c23c0.c:
+src/auto/CameraFCurveEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c23c0 end:0x020c23cc
 
-src/auto/func_ov004_020c23cc.c:
+src/auto/CameraFCurveEvent_TouchStatic.c:
     complete
     .text       start:0x020c23cc end:0x020c23d8
 
-src/auto/func_ov004_020c2800.c:
+src/auto/CameraFCurveEventClass_GetName.c:
     complete
     .text       start:0x020c2800 end:0x020c280c
 
-src/auto/func_ov004_020c280c.c:
+src/auto/CameraFCurveEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c280c end:0x020c2818
 
-src/auto/func_ov004_020c2818.c:
+src/auto/CameraFCurveEventData_TouchStatic.c:
     complete
     .text       start:0x020c2818 end:0x020c2824
 
-src/auto/func_ov004_020c2954.c:
+src/auto/CameraFCurveEventDataClass_GetName.c:
     complete
     .text       start:0x020c2954 end:0x020c2960
 
-src/auto/func_ov004_020c2960.c:
+src/auto/CameraSettingEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2960 end:0x020c296c
 
-src/auto/func_ov004_020c296c.c:
+src/auto/CameraSettingEvent_TouchStatic.c:
     complete
     .text       start:0x020c296c end:0x020c2978
 
-src/auto/func_ov004_020c2a48.c:
+src/auto/CameraSettingEventClass_GetName.c:
     complete
     .text       start:0x020c2a48 end:0x020c2a54
 
-src/auto/func_ov004_020c2a54.c:
+src/auto/CameraSettingEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2a54 end:0x020c2a60
 
-src/auto/func_ov004_020c2a60.c:
+src/auto/CameraSettingEventData_TouchStatic.c:
     complete
     .text       start:0x020c2a60 end:0x020c2a6c
 
-src/auto/func_ov004_020c2b6c.c:
+src/auto/CameraSettingEventDataClass_GetName.c:
     complete
     .text       start:0x020c2b6c end:0x020c2b78
 
-src/auto/func_ov004_020c2b78.c:
+src/auto/CameraResetEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2b78 end:0x020c2b84
 
-src/auto/func_ov004_020c2b84.c:
+src/auto/CameraResetEvent_TouchStatic.c:
     complete
     .text       start:0x020c2b84 end:0x020c2b90
 
-src/auto/func_ov004_020c2c9c.c:
+src/auto/CameraResetEventClass_GetName.c:
     complete
     .text       start:0x020c2c9c end:0x020c2ca8
 
-src/auto/func_ov004_020c2ca8.c:
+src/auto/CameraResetEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2ca8 end:0x020c2cb4
 
-src/auto/func_ov004_020c2cb4.c:
+src/auto/CameraResetEventData_TouchStatic.c:
     complete
     .text       start:0x020c2cb4 end:0x020c2cc0
 
-src/auto/func_ov004_020c2cfc.c:
+src/auto/CameraResetEventData_Load.c:
     complete
     .text       start:0x020c2cfc end:0x020c2d08
 
-src/auto/func_ov004_020c2d64.c:
+src/auto/CameraResetEventDataClass_GetName.c:
     complete
     .text       start:0x020c2d64 end:0x020c2d70
 
-src/auto/func_ov004_020c2d70.c:
+src/auto/PivotMotionEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2d70 end:0x020c2d7c
 
-src/auto/func_ov004_020c2d7c.c:
+src/auto/PivotMotionEvent_TouchStatic.c:
     complete
     .text       start:0x020c2d7c end:0x020c2d88
 
-src/auto/func_ov004_020c2fe4.c:
+src/auto/PivotMotionEventClass_GetName.c:
     complete
     .text       start:0x020c2fe4 end:0x020c2ff0
 
-src/auto/func_ov004_020c2ff0.c:
+src/auto/PivotMotionEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c2ff0 end:0x020c2ffc
 
-src/auto/func_ov004_020c2ffc.c:
+src/auto/PivotMotionEventData_TouchStatic.c:
     complete
     .text       start:0x020c2ffc end:0x020c3008
 
-src/auto/func_ov004_020c3168.c:
+src/auto/PivotMotionEventDataClass_GetName.c:
     complete
     .text       start:0x020c3168 end:0x020c3174
 
-src/auto/func_ov004_020c3174.c:
+src/auto/CameraColorEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c3174 end:0x020c3180
 
-src/auto/func_ov004_020c3180.c:
+src/auto/CameraColorEvent_TouchStatic.c:
     complete
     .text       start:0x020c3180 end:0x020c318c
 
-src/auto/func_ov004_020c33b0.c:
+src/auto/CameraColorEventClass_GetName.c:
     complete
     .text       start:0x020c33b0 end:0x020c33bc
 
-src/auto/func_ov004_020c33bc.c:
+src/auto/CameraColorEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c33bc end:0x020c33c8
 
-src/auto/func_ov004_020c33c8.c:
+src/auto/CameraColorEventData_TouchStatic.c:
     complete
     .text       start:0x020c33c8 end:0x020c33d4
 
-src/auto/func_ov004_020c34b4.c:
+src/auto/CameraColorEventDataClass_GetName.c:
     complete
     .text       start:0x020c34b4 end:0x020c34c0
 
-src/auto/func_ov004_020c357c.c:
+src/auto/UnitShadowChangeEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c357c end:0x020c3588
 
-src/auto/func_ov004_020c3588.c:
+src/auto/UnitShadowChangeEvent_TouchStatic.c:
     complete
     .text       start:0x020c3588 end:0x020c3594
 
-src/auto/func_ov004_020c368c.c:
+src/auto/UnitShadowChangeClass_GetName.c:
     complete
     .text       start:0x020c368c end:0x020c3698
 
-src/auto/func_ov004_020c3698.c:
+src/auto/UnitShadowData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c3698 end:0x020c36a4
 
-src/auto/func_ov004_020c36a4.c:
+src/auto/UnitShadowData_TouchStatic.c:
     complete
     .text       start:0x020c36a4 end:0x020c36b0
 
-src/auto/func_ov004_020c379c.c:
+src/auto/UnitShadowDataClass_GetName.c:
     complete
     .text       start:0x020c379c end:0x020c37a8
 
-src/auto/func_ov004_020c37a8.c:
+src/auto/UnitAnimChangeEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c37a8 end:0x020c37b4
 
-src/auto/func_ov004_020c37b4.c:
+src/auto/UnitAnimChangeEvent_TouchStatic.c:
     complete
     .text       start:0x020c37b4 end:0x020c37c0
 
-src/auto/func_ov004_020c38b8.c:
+src/auto/UnitAnimChangeClass_GetName.c:
     complete
     .text       start:0x020c38b8 end:0x020c38c4
 
-src/auto/func_ov004_020c38c4.c:
+src/auto/UnitAnimData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c38c4 end:0x020c38d0
 
-src/auto/func_ov004_020c38d0.c:
+src/auto/UnitAnimData_TouchStatic.c:
     complete
     .text       start:0x020c38d0 end:0x020c38dc
 
-src/auto/func_ov004_020c39c8.c:
+src/auto/UnitAnimDataClass_GetName.c:
     complete
     .text       start:0x020c39c8 end:0x020c39d4
 
-src/auto/func_ov004_020c39d4.c:
+src/auto/UnitColorEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c39d4 end:0x020c39e0
 
-src/auto/func_ov004_020c39e0.c:
+src/auto/UnitColorEvent_TouchStatic.c:
     complete
     .text       start:0x020c39e0 end:0x020c39ec
 
-src/auto/func_ov004_020c3d2c.c:
+src/auto/UnitColorEventClass_GetName.c:
     complete
     .text       start:0x020c3d2c end:0x020c3d38
 
-src/auto/func_ov004_020c3d38.c:
+src/auto/UnitColorData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c3d38 end:0x020c3d44
 
-src/auto/func_ov004_020c3d44.c:
+src/auto/UnitColorData_TouchStatic.c:
     complete
     .text       start:0x020c3d44 end:0x020c3d50
 
-src/auto/func_ov004_020c3e50.c:
+src/auto/UnitColorDataClass_GetName.c:
     complete
     .text       start:0x020c3e50 end:0x020c3e5c
 
-src/auto/func_ov004_020c3e5c.c:
+src/auto/UnitMotionEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c3e5c end:0x020c3e68
 
-src/auto/func_ov004_020c3e68.c:
+src/auto/UnitMotionEvent_TouchStatic.c:
     complete
     .text       start:0x020c3e68 end:0x020c3e74
 
-src/auto/func_ov004_020c4144.c:
+src/auto/UnitMotionEventClass_GetName.c:
     complete
     .text       start:0x020c4144 end:0x020c4150
 
-src/auto/func_ov004_020c4150.c:
+src/auto/UnitMotionData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c4150 end:0x020c415c
 
-src/auto/func_ov004_020c415c.c:
+src/auto/UnitMotionData_TouchStatic.c:
     complete
     .text       start:0x020c415c end:0x020c4168
 
-src/auto/func_ov004_020c42e8.c:
+src/auto/UnitMotionDataClass_GetName.c:
     complete
     .text       start:0x020c42e8 end:0x020c42f4
 
-src/auto/func_ov004_020c42f4.c:
+src/auto/WaitEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c42f4 end:0x020c4300
 
-src/auto/func_ov004_020c4300.c:
+src/auto/WaitEvent_TouchStatic.c:
     complete
     .text       start:0x020c4300 end:0x020c430c
 
-src/auto/func_ov004_020c43cc.c:
+src/auto/WaitEventClass_GetName.c:
     complete
     .text       start:0x020c43cc end:0x020c43d8
 
-src/auto/func_ov004_020c43d8.c:
+src/auto/WaitEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c43d8 end:0x020c43e4
 
-src/auto/func_ov004_020c43e4.c:
+src/auto/WaitEventData_TouchStatic.c:
     complete
     .text       start:0x020c43e4 end:0x020c43f0
 
-src/auto/func_ov004_020c44bc.c:
+src/auto/WaitEventDataClass_GetName.c:
     complete
     .text       start:0x020c44bc end:0x020c44c8
 
-src/auto/func_ov004_020c44c8.c:
+src/auto/SoundEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c44c8 end:0x020c44d4
 
-src/auto/func_ov004_020c44d4.c:
+src/auto/SoundEvent_TouchStatic.c:
     complete
     .text       start:0x020c44d4 end:0x020c44e0
 
-src/auto/func_ov004_020c45f0.c:
+src/auto/SoundEventClass_GetName.c:
     complete
     .text       start:0x020c45f0 end:0x020c45fc
 
-src/auto/func_ov004_020c45fc.c:
+src/auto/SoundEventData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c45fc end:0x020c4608
 
-src/auto/func_ov004_020c4608.c:
+src/auto/SoundEventData_TouchStatic.c:
     complete
     .text       start:0x020c4608 end:0x020c4614
 
-src/auto/func_ov004_020c4708.c:
+src/auto/SoundEventDataClass_GetName.c:
     complete
     .text       start:0x020c4708 end:0x020c4714
 
-src/auto/func_ov004_020c4714.c:
+src/auto/EventBootEvent_GetStaticClassSlot.c:
     complete
     .text       start:0x020c4714 end:0x020c4720
 
-src/auto/func_ov004_020c4720.c:
+src/auto/EventBootEvent_TouchStatic.c:
     complete
     .text       start:0x020c4720 end:0x020c472c
 
-src/auto/func_ov004_020c48b4.c:
+src/auto/EventBootEventClass_GetName.c:
     complete
     .text       start:0x020c48b4 end:0x020c48c0
 
-src/auto/func_ov004_020c48c0.c:
+src/auto/EventBootData_GetStaticClassSlot.c:
     complete
     .text       start:0x020c48c0 end:0x020c48cc
 
-src/auto/func_ov004_020c48cc.c:
+src/auto/EventBootData_TouchStatic.c:
     complete
     .text       start:0x020c48cc end:0x020c48d8
 
-src/auto/func_ov004_020c4a04.c:
+src/auto/EventBootDataClass_GetName.c:
     complete
     .text       start:0x020c4a04 end:0x020c4a10
 
-src/auto/func_ov004_020c4a68.c:
+src/auto/BlockFile_Reset.c:
     complete
     .text       start:0x020c4a68 end:0x020c4a74
 
-src/auto/func_ov004_020c5654.c:
+src/auto/SpritePartList_SetData.c:
     complete
     .text       start:0x020c5654 end:0x020c5660
 
-src/auto/func_ov004_020c5fc4.c:
+src/auto/SpriteSeqList_SetData.c:
     complete
     .text       start:0x020c5fc4 end:0x020c5fd0
 
-src/auto/func_ov004_020c63ec.c:
+src/auto/SpriteAnim_GetFrame.c:
     complete
     .text       start:0x020c63ec end:0x020c63f8
 
-src/auto/func_ov004_020c640c.c:
+src/auto/SpriteAnim_GetSpeed.c:
     complete
     .text       start:0x020c640c end:0x020c6418
 
-src/auto/func_ov004_020b5be4.c:
+src/auto/DataStream_Skip.c:
     complete
     .text       start:0x020b5be4 end:0x020b5bf4
 
-src/auto/func_ov004_020b5d6c.c:
+src/auto/TextureMemory_GetInstancePtr.c:
     complete
     .text       start:0x020b5d6c end:0x020b5d7c
 
-src/auto/func_ov004_020b7224.c:
+src/auto/Texture8bpp_GetPixel.c:
     complete
     .text       start:0x020b7224 end:0x020b7234
 
-src/auto/func_ov004_020b72e0.c:
+src/auto/TextureImagePool_GetInstance.c:
     complete
     .text       start:0x020b72e0 end:0x020b72f0
 
-src/auto/func_ov004_020b7be0.c:
+src/auto/TexturePltPool_GetInstance.c:
     complete
     .text       start:0x020b7be0 end:0x020b7bf0
 
-src/auto/func_ov004_020b8054.c:
+src/auto/GEngine_GetInstancePtr.c:
     complete
     .text       start:0x020b8054 end:0x020b8064
 
-src/auto/func_ov004_020ba520.c:
+src/auto/TexAnimPlayer_GetFrameCount.c:
     complete
     .text       start:0x020ba520 end:0x020ba530
 
-src/auto/func_ov004_020bafb8.c:
+src/auto/ObjModel_GetAnimFrameCount.c:
     complete
     .text       start:0x020bafb8 end:0x020bafc8
 
-src/auto/func_ov004_020bc3e4.c:
+src/auto/SceneCamera_GetSavedDistance.c:
     complete
     .text       start:0x020bc3e4 end:0x020bc3f4
 
-src/auto/func_ov004_020bd58c.c:
+src/auto/BattleUnit_MarkColorDirty.c:
     complete
     .text       start:0x020bd58c end:0x020bd59c
 
-src/auto/func_ov004_020bd5f0.c:
+src/auto/BattleUnitPool_GetInstance.c:
     complete
     .text       start:0x020bd5f0 end:0x020bd600
 
-src/auto/func_ov004_020be70c.c:
+src/auto/SceneEventData_Construct.c:
     complete
     .text       start:0x020be70c end:0x020be71c
 
-src/auto/func_ov004_020bf83c.c:
+src/auto/NullMotionPlayer_Update.c:
     complete
     .text       start:0x020bf83c end:0x020bf84c
 
-src/auto/func_ov004_020c4398.c:
+src/auto/WaitEvent_Update.c:
     complete
     .text       start:0x020c4398 end:0x020c43a8
 
-src/auto/func_ov004_020c4e50.c:
+src/auto/CclPalette_Reset.c:
     complete
     .text       start:0x020c4e50 end:0x020c4e60
 
-src/auto/func_ov004_020b4fec.c:
+src/auto/Fx32_Sqrt.c:
     complete
     .text       start:0x020b4fec end:0x020b5000
 
-src/auto/func_ov004_020b5bd0.c:
+src/auto/DataStream_ReadBytes.c:
     complete
     .text       start:0x020b5bd0 end:0x020b5be4
 
-src/auto/func_ov004_020b6c48.c:
+src/auto/TextureImage_IsRepeatS.c:
     complete
     .text       start:0x020b6c48 end:0x020b6c5c
 
-src/auto/func_ov004_020b6c5c.c:
+src/auto/TextureImage_IsRepeatT.c:
     complete
     .text       start:0x020b6c5c end:0x020b6c70
 
-src/auto/func_ov004_020b6c70.c:
+src/auto/TextureImage_IsFlipS.c:
     complete
     .text       start:0x020b6c70 end:0x020b6c84
 
-src/auto/func_ov004_020b6c84.c:
+src/auto/TextureImage_IsFlipT.c:
     complete
     .text       start:0x020b6c84 end:0x020b6c98
 
-src/auto/func_ov004_020b6c98.c:
+src/auto/TextureImage_IsColor0Transparent.c:
     complete
     .text       start:0x020b6c98 end:0x020b6cac
 
-src/auto/func_ov004_020b6f90.c:
+src/auto/Texture4bpp_Destruct.c:
     complete
     .text       start:0x020b6f90 end:0x020b6fa4
 
-src/auto/func_ov004_020b709c.c:
+src/auto/Texture4bpp_GetLinePtr.c:
     complete
     .text       start:0x020b709c end:0x020b70b0
 
-src/auto/func_ov004_020b7144.c:
+src/auto/Texture8bpp_Destruct.c:
     complete
     .text       start:0x020b7144 end:0x020b7158
 
-src/auto/func_ov004_020b7234.c:
+src/auto/Texture8bpp_GetLinePtr.c:
     complete
     .text       start:0x020b7234 end:0x020b7248
 
-src/auto/func_ov004_020b7960.c:
+src/auto/Palette16_Destruct.c:
     complete
     .text       start:0x020b7960 end:0x020b7974
 
-src/auto/func_ov004_020b7a8c.c:
+src/auto/Palette256_Destruct.c:
     complete
     .text       start:0x020b7a8c end:0x020b7aa0
 
-src/auto/func_ov004_020b8230.c:
+src/auto/GEngine_PushMatrix.c:
     complete
     .text       start:0x020b8230 end:0x020b8244
 
-src/auto/func_ov004_020b8244.c:
+src/auto/GEngine_PopMatrix.c:
     complete
     .text       start:0x020b8244 end:0x020b8258
 
-src/auto/func_ov004_020b8258.c:
+src/auto/GEngine_LoadIdentity.c:
     complete
     .text       start:0x020b8258 end:0x020b826c
 
-src/auto/func_ov004_020b8994.c:
+src/auto/KeyingFCurvePlayer_DeleteDtor.c:
     complete
     .text       start:0x020b8994 end:0x020b89a8
 
-src/auto/func_ov004_020b89e4.c:
+src/auto/KeyingFCurveData_GetFirstKey.c:
     complete
     .text       start:0x020b89e4 end:0x020b89f8
 
-src/auto/func_ov004_020b8ca8.c:
+src/auto/KeyingFCurveKey_DeleteDtor.c:
     complete
     .text       start:0x020b8ca8 end:0x020b8cbc
 
-src/auto/func_ov004_020b8d9c.c:
+src/auto/SinFCurvePlayer_DeleteDtor.c:
     complete
     .text       start:0x020b8d9c end:0x020b8db0
 
-src/auto/func_ov004_020b8e48.c:
+src/auto/SinFCurveData_DeleteDtor.c:
     complete
     .text       start:0x020b8e48 end:0x020b8e5c
 
-src/auto/func_ov004_020b90d8.c:
+src/auto/EnvelopeFCurvePlayer_DeleteDtor.c:
     complete
     .text       start:0x020b90d8 end:0x020b90ec
 
-src/auto/func_ov004_020b9204.c:
+src/auto/EnvelopeFCurveData_DeleteDtor.c:
     complete
     .text       start:0x020b9204 end:0x020b9218
 
-src/auto/func_ov004_020b928c.c:
+src/auto/LightWaveFCurvePlayer_DeleteDtor.c:
     complete
     .text       start:0x020b928c end:0x020b92a0
 
-src/auto/func_ov004_020b9460.c:
+src/auto/KeyingColorCurvePlayer_DeleteDtor.c:
     complete
     .text       start:0x020b9460 end:0x020b9474
 
-src/auto/func_ov004_020b9714.c:
+src/auto/KeyingColorCurveData_GetFirstKey.c:
     complete
     .text       start:0x020b9714 end:0x020b9728
 
-src/auto/func_ov004_020b9a2c.c:
+src/auto/KeyingColorKey_DeleteDtor.c:
     complete
     .text       start:0x020b9a2c end:0x020b9a40
 
-src/auto/func_ov004_020b9abc.c:
+src/auto/KeyingMotionPlayer_DeleteDtor.c:
     complete
     .text       start:0x020b9abc end:0x020b9ad0
 
-src/auto/func_ov004_020b9f88.c:
+src/auto/KeyingMotionData_GetFirstKey.c:
     complete
     .text       start:0x020b9f88 end:0x020b9f9c
 
-src/auto/func_ov004_020ba38c.c:
+src/auto/KeyingMotionKey_DeleteDtor.c:
     complete
     .text       start:0x020ba38c end:0x020ba3a0
 
-src/auto/func_ov004_020ba8b8.c:
+src/auto/TexAnimData_GetFirstFrame.c:
     complete
     .text       start:0x020ba8b8 end:0x020ba8cc
 
-src/auto/func_ov004_020baabc.c:
+src/auto/TexAnimFrame_DeleteDtor.c:
     complete
     .text       start:0x020baabc end:0x020baad0
 
-src/auto/func_ov004_020babb8.c:
+src/auto/GifTextureData_Destruct.c:
     complete
     .text       start:0x020babb8 end:0x020babcc
 
-src/auto/func_ov004_020bac1c.c:
+src/auto/NceTextureData_Destruct.c:
     complete
     .text       start:0x020bac1c end:0x020bac30
 
-src/auto/func_ov004_020bada0.c:
+src/auto/ObjModel_DeleteDtor.c:
     complete
     .text       start:0x020bada0 end:0x020badb4
 
-src/auto/func_ov004_020bb474.c:
+src/auto/WavefrontObjData_GetFirstFrame.c:
     complete
     .text       start:0x020bb474 end:0x020bb488
 
-src/auto/func_ov004_020bb778.c:
+src/auto/ObjMeshFrame_DeleteDtor.c:
     complete
     .text       start:0x020bb778 end:0x020bb78c
 
-src/auto/func_ov004_020bbdcc.c:
+src/auto/NceAnimData_DeleteDtor.c:
     complete
     .text       start:0x020bbdcc end:0x020bbde0
 
-src/auto/func_ov004_020c6a30.c:
+src/auto/EffectImage_DeleteDtor.c:
     complete
     .text       start:0x020c6a30 end:0x020c6a58
 
-src/auto/func_ov004_020bce24.c:
+src/auto/BattleUnit_SetSide.c:
     complete
     .text       start:0x020bce24 end:0x020bce38
 
-src/auto/func_ov004_020bce40.c:
+src/auto/BattleUnit_SetAnim.c:
     complete
     .text       start:0x020bce40 end:0x020bce54
 
-src/auto/func_ov004_020be6d4.c:
+src/auto/SceneEvent_DeleteDtor.c:
     complete
     .text       start:0x020be6d4 end:0x020be6e8
 
-src/auto/func_ov004_020be720.c:
+src/auto/SceneEventData_DeleteDtor.c:
     complete
     .text       start:0x020be720 end:0x020be734
 
-src/auto/func_ov004_020bef38.c:
+src/auto/PointSource_DeleteDtor.c:
     complete
     .text       start:0x020bef38 end:0x020bef4c
 
-src/auto/func_ov004_020bfa2c.c:
+src/auto/ObjMotionParam_DeleteDtor.c:
     complete
     .text       start:0x020bfa2c end:0x020bfa40
 
-src/auto/func_ov004_020bfd50.c:
+src/auto/GlowEffectParam_DeleteDtor.c:
     complete
     .text       start:0x020bfd50 end:0x020bfd64
 
-src/auto/func_ov004_020c02b0.c:
+src/auto/TrailEffectParam_DeleteDtor.c:
     complete
     .text       start:0x020c02b0 end:0x020c02c4
 
-src/auto/func_ov004_020c0ccc.c:
+src/auto/NullColorPlayer_DeleteDtor.c:
     complete
     .text       start:0x020c0ccc end:0x020c0ce0
 
-src/auto/func_ov004_020c0ce4.c:
+src/auto/NullTexAnimPlayer_DeleteDtor.c:
     complete
     .text       start:0x020c0ce4 end:0x020c0cf8
 
-src/auto/func_ov004_020c0cfc.c:
+src/auto/NullModel_DeleteDtor.c:
     complete
     .text       start:0x020c0cfc end:0x020c0d10
 
-src/auto/func_ov004_020c0e98.c:
+src/auto/AxisSource_DeleteDtor.c:
     complete
     .text       start:0x020c0e98 end:0x020c0eac
 
-src/auto/func_ov004_020c0eac.c:
+src/auto/ObjMotionEventData_Destruct.c:
     complete
     .text       start:0x020c0eac end:0x020c0ec0
 
-src/auto/func_ov004_020c14fc.c:
+src/auto/SpriteModelProxy_DeleteDtor.c:
     complete
     .text       start:0x020c14fc end:0x020c1510
 
-src/auto/func_ov004_020c1ce8.c:
+src/auto/NullSpriteModel_Destruct.c:
     complete
     .text       start:0x020c1ce8 end:0x020c1cfc
 
-src/auto/func_ov004_020c1f08.c:
+src/auto/NceMotionEventData_Destruct.c:
     complete
     .text       start:0x020c1f08 end:0x020c1f1c
 
-src/auto/func_ov004_020c2358.c:
+src/auto/CameraMotionEventData_Destruct.c:
     complete
     .text       start:0x020c2358 end:0x020c236c
 
-src/auto/func_ov004_020c28f8.c:
+src/auto/CameraFCurveEventData_Destruct.c:
     complete
     .text       start:0x020c28f8 end:0x020c290c
 
-src/auto/func_ov004_020c29e8.c:
+src/auto/CameraSettingEvent_Destruct.c:
     complete
     .text       start:0x020c29e8 end:0x020c29fc
 
-src/auto/func_ov004_020c2b00.c:
+src/auto/CameraSettingEventData_Destruct.c:
     complete
     .text       start:0x020c2b00 end:0x020c2b14
 
-src/auto/func_ov004_020c2c3c.c:
+src/auto/CameraResetEvent_Destruct.c:
     complete
     .text       start:0x020c2c3c end:0x020c2c50
 
-src/auto/func_ov004_020c2d08.c:
+src/auto/CameraResetEventData_Destruct.c:
     complete
     .text       start:0x020c2d08 end:0x020c2d1c
 
-src/auto/func_ov004_020c3080.c:
+src/auto/PivotMotionEventData_Destruct.c:
     complete
     .text       start:0x020c3080 end:0x020c3094
 
-src/auto/func_ov004_020c3458.c:
+src/auto/CameraColorEventData_Destruct.c:
     complete
     .text       start:0x020c3458 end:0x020c346c
 
-src/auto/func_ov004_020c3568.c:
+src/auto/UnitSelector_DeleteDtor.c:
     complete
     .text       start:0x020c3568 end:0x020c357c
 
-src/auto/func_ov004_020c362c.c:
+src/auto/UnitShadowChange_Destruct.c:
     complete
     .text       start:0x020c362c end:0x020c3640
 
-src/auto/func_ov004_020c3734.c:
+src/auto/UnitShadowData_Destruct.c:
     complete
     .text       start:0x020c3734 end:0x020c3748
 
-src/auto/func_ov004_020c3858.c:
+src/auto/UnitAnimChangeEvent_Destruct.c:
     complete
     .text       start:0x020c3858 end:0x020c386c
 
-src/auto/func_ov004_020c3960.c:
+src/auto/UnitAnimData_Destruct.c:
     complete
     .text       start:0x020c3960 end:0x020c3974
 
-src/auto/func_ov004_020c3de8.c:
+src/auto/UnitColorData_Destruct.c:
     complete
     .text       start:0x020c3de8 end:0x020c3dfc
 
-src/auto/func_ov004_020c41f4.c:
+src/auto/UnitMotionData_Destruct.c:
     complete
     .text       start:0x020c41f4 end:0x020c4208
 
-src/auto/func_ov004_020c4344.c:
+src/auto/WaitEvent_Destruct.c:
     complete
     .text       start:0x020c4344 end:0x020c4358
 
-src/auto/func_ov004_020c4460.c:
+src/auto/WaitEventData_Destruct.c:
     complete
     .text       start:0x020c4460 end:0x020c4474
 
-src/auto/func_ov004_020c452c.c:
+src/auto/SoundEvent_Destruct.c:
     complete
     .text       start:0x020c452c end:0x020c4540
 
-src/auto/func_ov004_020c46ac.c:
+src/auto/SoundEventData_Destruct.c:
     complete
     .text       start:0x020c46ac end:0x020c46c0
 
-src/auto/func_ov004_020c47ac.c:
+src/auto/EventBootEvent_Destruct.c:
     complete
     .text       start:0x020c47ac end:0x020c47c0
 
-src/auto/func_ov004_020c4994.c:
+src/auto/EventBootData_Destruct.c:
     complete
     .text       start:0x020c4994 end:0x020c49a8
 
-src/auto/func_ov004_020c4a34.c:
+src/auto/BlockFile_DeleteDtor.c:
     complete
     .text       start:0x020c4a34 end:0x020c4a48
 
-src/auto/func_ov004_020c4ac0.c:
+src/auto/BlockFile_GetHeaderHalf4.c:
     complete
     .text       start:0x020c4ac0 end:0x020c4ad4
 
-src/auto/func_ov004_020c4ad4.c:
+src/auto/BlockFile_GetHeaderWord8.c:
     complete
     .text       start:0x020c4ad4 end:0x020c4ae8
 
-src/auto/func_ov004_020c4ae8.c:
+src/auto/BlockFile_GetSectionCount.c:
     complete
     .text       start:0x020c4ae8 end:0x020c4afc
 
-src/auto/func_ov004_020c4d98.c:
+src/auto/CclPalette_DeleteDtor.c:
     complete
     .text       start:0x020c4d98 end:0x020c4dac
 
-src/auto/func_ov004_020c4fd0.c:
+src/auto/ObjData_DeleteDtor.c:
     complete
     .text       start:0x020c4fd0 end:0x020c4fe4
 
-src/auto/func_ov004_020c5640.c:
+src/auto/SpritePartList_DeleteDtor.c:
     complete
     .text       start:0x020c5640 end:0x020c5654
 
-src/auto/func_ov004_020c5660.c:
+src/auto/SpritePartList_GetCount.c:
     complete
     .text       start:0x020c5660 end:0x020c5674
 
-src/auto/func_ov004_020c5fb0.c:
+src/auto/SpriteSeqList_DeleteDtor.c:
     complete
     .text       start:0x020c5fb0 end:0x020c5fc4
 
-src/auto/func_ov004_020c5fd0.c:
+src/auto/SpriteSeqList_GetCount.c:
     complete
     .text       start:0x020c5fd0 end:0x020c5fe4
 
-src/auto/func_ov004_020c5fe4.c:
+src/auto/SpriteSeqList_GetDuration.c:
     complete
     .text       start:0x020c5fe4 end:0x020c5ff8
 
-src/auto/func_ov004_020c63d0.c:
+src/auto/SpriteAnim_IsLooping.c:
     complete
     .text       start:0x020c63d0 end:0x020c63e4
 
-src/auto/func_ov004_020c6418.c:
+src/auto/SpriteAnim_GetFlagBit1.c:
     complete
     .text       start:0x020c6418 end:0x020c642c
 
-src/auto/func_ov004_020b7368.c:
+src/auto/TextureImagePool_Destruct.c:
     complete
     .text       start:0x020b7368 end:0x020b7380
 
-src/auto/func_ov004_020b7c68.c:
+src/auto/TexturePltPool_Destruct.c:
     complete
     .text       start:0x020b7c68 end:0x020b7c80
 
-src/auto/func_ov004_020b8ba8.c:
+src/auto/KeyingFCurveKey_Construct.c:
     complete
     .text       start:0x020b8ba8 end:0x020b8bc0
 
-src/auto/func_ov004_020b8ed8.c:
+src/auto/EnvelopeFCurvePlayer_Reset.c:
     complete
     .text       start:0x020b8ed8 end:0x020b8ef0
 
-src/auto/func_ov004_020bc364.c:
+src/auto/SceneCamera_GetSavedYaw.c:
     complete
     .text       start:0x020bc364 end:0x020bc37c
 
-src/auto/func_ov004_020bc3a4.c:
+src/auto/SceneCamera_GetSavedPitch.c:
     complete
     .text       start:0x020bc3a4 end:0x020bc3bc
 
-src/auto/func_ov004_020bd678.c:
+src/auto/BattleUnitPool_Destruct.c:
     complete
     .text       start:0x020bd678 end:0x020bd690
 
-src/auto/func_ov004_020be588.c:
+src/auto/BattleEffectData_Destruct.c:
     complete
     .text       start:0x020be588 end:0x020be5a0
 
-src/auto/func_ov004_020c47dc.c:
+src/auto/EventBootEvent_IsFinished.c:
     complete
     .text       start:0x020c47dc end:0x020c47f4
 
-src/auto/func_ov004_020c4ecc.c:
+src/auto/CclPaletteView_Destruct.c:
     complete
     .text       start:0x020c4ecc end:0x020c4ee4
 
-src/auto/func_ov004_020c4f04.c:
+src/auto/CclPaletteView_DestructBase.c:
     complete
     .text       start:0x020c4f04 end:0x020c4f1c
 
-src/auto/func_ov004_020c5188.c:
+src/auto/ObjData_ParseSps.c:
     complete
     .text       start:0x020c5188 end:0x020c51a0
 
-src/auto/func_ov004_020c51c0.c:
+src/auto/ObjData_ParseAps.c:
     complete
     .text       start:0x020c51c0 end:0x020c51d8
 
-src/auto/func_ov004_020c5624.c:
+src/auto/SpritePartList_Construct.c:
     complete
     .text       start:0x020c5624 end:0x020c563c
 
-src/auto/func_ov004_020c5f94.c:
+src/auto/SpriteSeqList_Construct.c:
     complete
     .text       start:0x020c5f94 end:0x020c5fac
 
-src/auto/func_ov004_020c6858.c:
+src/auto/ArchiveRes_Construct.c:
     complete
     .text       start:0x020c6858 end:0x020c6870
 
-src/auto/func_ov004_020c753c.c:
+src/auto/AikyoEffect_DestructManager.c:
     complete
     .text       start:0x020c753c end:0x020c7554
 
-src/auto/func_ov004_020b58a4.c:
+src/auto/DataStream_Init.c:
     complete
     .text       start:0x020b58a4 end:0x020b58c0
 
-src/auto/func_ov004_020b6554.c:
+src/auto/TextureMemoryClass_CreateInstance.c:
     complete
     .text       start:0x020b6554 end:0x020b6570
 
-src/auto/func_ov004_020b6fa4.c:
+src/auto/Texture4bpp_DeleteDtor.c:
     complete
     .text       start:0x020b6fa4 end:0x020b6fc0
 
-src/auto/func_ov004_020b7158.c:
+src/auto/Texture8bpp_DeleteDtor.c:
     complete
     .text       start:0x020b7158 end:0x020b7174
 
-src/auto/func_ov004_020b76d8.c:
+src/auto/TextureImagePoolClass_CreateInstance.c:
     complete
     .text       start:0x020b76d8 end:0x020b76f4
 
-src/auto/func_ov004_020b7974.c:
+src/auto/Palette16_DeleteDtor.c:
     complete
     .text       start:0x020b7974 end:0x020b7990
 
-src/auto/func_ov004_020b7aa0.c:
+src/auto/Palette256_DeleteDtor.c:
     complete
     .text       start:0x020b7aa0 end:0x020b7abc
 
-src/auto/func_ov004_020b7fd8.c:
+src/auto/TexturePltPoolClass_CreateInstance.c:
     complete
     .text       start:0x020b7fd8 end:0x020b7ff4
 
-src/auto/func_ov004_020b8708.c:
+src/auto/GEngine_UnbindTexture.c:
     complete
     .text       start:0x020b8708 end:0x020b8724
 
-src/auto/func_ov004_020b8724.c:
+src/auto/GEngine_EndPrimitive.c:
     complete
     .text       start:0x020b8724 end:0x020b8740
 
-src/auto/func_ov004_020b8740.c:
+src/auto/GEngineClass_CreateInstance.c:
     complete
     .text       start:0x020b8740 end:0x020b875c
 
-src/auto/func_ov004_020b9ad0.c:
+src/auto/KeyingMotionPlayer_GetPosition.c:
     complete
     .text       start:0x020b9ad0 end:0x020b9aec
 
-src/auto/func_ov004_020b9aec.c:
+src/auto/KeyingMotionPlayer_GetRotation.c:
     complete
     .text       start:0x020b9aec end:0x020b9b08
 
-src/auto/func_ov004_020b9b08.c:
+src/auto/KeyingMotionPlayer_GetScale.c:
     complete
     .text       start:0x020b9b08 end:0x020b9b24
 
-src/auto/func_ov004_020ba278.c:
+src/auto/KeyingMotionKey_GetPosition.c:
     complete
     .text       start:0x020ba278 end:0x020ba294
 
-src/auto/func_ov004_020ba294.c:
+src/auto/KeyingMotionKey_GetRotation.c:
     complete
     .text       start:0x020ba294 end:0x020ba2b0
 
-src/auto/func_ov004_020ba2b0.c:
+src/auto/KeyingMotionKey_GetScale.c:
     complete
     .text       start:0x020ba2b0 end:0x020ba2cc
 
-src/auto/func_ov004_020bab9c.c:
+src/auto/GifTextureData_DeleteDtor.c:
     complete
     .text       start:0x020bab9c end:0x020babb8
 
-src/auto/func_ov004_020bac30.c:
+src/auto/NceTextureData_DeleteDtor.c:
     complete
     .text       start:0x020bac30 end:0x020bac4c
 
-src/auto/func_ov004_020bae0c.c:
+src/auto/ObjModel_SetPosition.c:
     complete
     .text       start:0x020bae0c end:0x020bae28
 
-src/auto/func_ov004_020bae28.c:
+src/auto/ObjModel_GetPosition.c:
     complete
     .text       start:0x020bae28 end:0x020bae44
 
-src/auto/func_ov004_020bae44.c:
+src/auto/ObjModel_SetRotation.c:
     complete
     .text       start:0x020bae44 end:0x020bae60
 
-src/auto/func_ov004_020bae60.c:
+src/auto/ObjModel_GetRotation.c:
     complete
     .text       start:0x020bae60 end:0x020bae7c
 
-src/auto/func_ov004_020bae7c.c:
+src/auto/ObjModel_SetScale.c:
     complete
     .text       start:0x020bae7c end:0x020bae98
 
-src/auto/func_ov004_020bae98.c:
+src/auto/ObjModel_GetScale.c:
     complete
     .text       start:0x020bae98 end:0x020baeb4
 
-src/auto/func_ov004_020bba78.c:
+src/auto/SpriteModel_SetPosition.c:
     complete
     .text       start:0x020bba78 end:0x020bba94
 
-src/auto/func_ov004_020bba94.c:
+src/auto/SpriteModel_GetPosition.c:
     complete
     .text       start:0x020bba94 end:0x020bbab0
 
-src/auto/func_ov004_020bbab0.c:
+src/auto/SpriteModel_SetRotation.c:
     complete
     .text       start:0x020bbab0 end:0x020bbacc
 
-src/auto/func_ov004_020bbacc.c:
+src/auto/SpriteModel_GetRotation.c:
     complete
     .text       start:0x020bbacc end:0x020bbae8
 
-src/auto/func_ov004_020bbae8.c:
+src/auto/SpriteModel_SetScale.c:
     complete
     .text       start:0x020bbae8 end:0x020bbb04
 
-src/auto/func_ov004_020bbb04.c:
+src/auto/SpriteModel_GetScale.c:
     complete
     .text       start:0x020bbb04 end:0x020bbb20
 
-src/auto/func_ov004_020bbbe0.c:
+src/auto/SpriteModel_ResetAnim.c:
     complete
     .text       start:0x020bbbe0 end:0x020bbbfc
 
-src/auto/func_ov004_020bc200.c:
+src/auto/SceneCamera_GetEye.c:
     complete
     .text       start:0x020bc200 end:0x020bc21c
 
-src/auto/func_ov004_020bc21c.c:
+src/auto/SceneCamera_GetRight.c:
     complete
     .text       start:0x020bc21c end:0x020bc238
 
-src/auto/func_ov004_020bc238.c:
+src/auto/SceneCamera_GetUp.c:
     complete
     .text       start:0x020bc238 end:0x020bc254
 
-src/auto/func_ov004_020bc254.c:
+src/auto/SceneCamera_GetForward.c:
     complete
     .text       start:0x020bc254 end:0x020bc270
 
-src/auto/func_ov004_020bc270.c:
+src/auto/SceneCamera_GetInitialEye.c:
     complete
     .text       start:0x020bc270 end:0x020bc28c
 
-src/auto/func_ov004_020bc2b0.c:
+src/auto/SceneCamera_GetTarget.c:
     complete
     .text       start:0x020bc2b0 end:0x020bc2cc
 
-src/auto/func_ov004_020bc2cc.c:
+src/auto/SceneCamera_GetYawRight.c:
     complete
     .text       start:0x020bc2cc end:0x020bc2e8
 
-src/auto/func_ov004_020bc2e8.c:
+src/auto/SceneCamera_GetYawUp.c:
     complete
     .text       start:0x020bc2e8 end:0x020bc304
 
-src/auto/func_ov004_020bc304.c:
+src/auto/SceneCamera_GetYawForward.c:
     complete
     .text       start:0x020bc304 end:0x020bc320
 
-src/auto/func_ov004_020bc320.c:
+src/auto/SceneCamera_GetInitialTarget.c:
     complete
     .text       start:0x020bc320 end:0x020bc33c
 
-src/auto/func_ov004_020bcee8.c:
+src/auto/BattleUnit_GetPosition.c:
     complete
     .text       start:0x020bcee8 end:0x020bcf04
 
-src/auto/func_ov004_020bcfdc.c:
+src/auto/BattleUnit_GetOrigin.c:
     complete
     .text       start:0x020bcfdc end:0x020bcff8
 
-src/auto/func_ov004_020bcff8.c:
+src/auto/BattleUnit_SetDirection.c:
     complete
     .text       start:0x020bcff8 end:0x020bd014
 
-src/auto/func_ov004_020bd1c8.c:
+src/auto/BattleUnit_GetAxisRight.c:
     complete
     .text       start:0x020bd1c8 end:0x020bd1e4
 
-src/auto/func_ov004_020bd1e4.c:
+src/auto/BattleUnit_GetAxisUp.c:
     complete
     .text       start:0x020bd1e4 end:0x020bd200
 
-src/auto/func_ov004_020bd200.c:
+src/auto/BattleUnit_GetAxisForward.c:
     complete
     .text       start:0x020bd200 end:0x020bd21c
 
-src/auto/func_ov004_020bd244.c:
+src/auto/BattleUnit_GetRenderOffset.c:
     complete
     .text       start:0x020bd244 end:0x020bd260
 
-src/auto/func_ov004_020bd8bc.c:
+src/auto/BattleUnitPoolClass_CreateInstance.c:
     complete
     .text       start:0x020bd8bc end:0x020bd8d8
 
-src/auto/func_ov004_020bdd64.c:
+src/auto/BattleScene_GetOrigin.c:
     complete
     .text       start:0x020bdd64 end:0x020bdd80
 
-src/auto/func_ov004_020be684.c:
+src/auto/BattleEffectDataClass_CreateInstance.c:
     complete
     .text       start:0x020be684 end:0x020be6a0
 
-src/auto/func_ov004_020bf590.c:
+src/auto/ObjMotion_GetPosition.c:
     complete
     .text       start:0x020bf590 end:0x020bf5ac
 
-src/auto/func_ov004_020bf5ac.c:
+src/auto/ObjMotion_GetRotation.c:
     complete
     .text       start:0x020bf5ac end:0x020bf5c8
 
-src/auto/func_ov004_020bf5c8.c:
+src/auto/ObjMotion_GetScale.c:
     complete
     .text       start:0x020bf5c8 end:0x020bf5e4
 
-src/auto/func_ov004_020c0ec0.c:
+src/auto/ObjMotionEventData_DeleteDtor.c:
     complete
     .text       start:0x020c0ec0 end:0x020c0edc
 
-src/auto/func_ov004_020c1cfc.c:
+src/auto/NullSpriteModel_DeleteDtor.c:
     complete
     .text       start:0x020c1cfc end:0x020c1d18
 
-src/auto/func_ov004_020c1f1c.c:
+src/auto/NceMotionEventData_DeleteDtor.c:
     complete
     .text       start:0x020c1f1c end:0x020c1f38
 
-src/auto/func_ov004_020c236c.c:
+src/auto/CameraMotionEventData_DeleteDtor.c:
     complete
     .text       start:0x020c236c end:0x020c2388
 
-src/auto/func_ov004_020c25b4.c:
+src/auto/CameraFCurveEvent_IsFinished.c:
     complete
     .text       start:0x020c25b4 end:0x020c25d0
 
-src/auto/func_ov004_020c290c.c:
+src/auto/CameraFCurveEventData_DeleteDtor.c:
     complete
     .text       start:0x020c290c end:0x020c2928
 
-src/auto/func_ov004_020c29fc.c:
+src/auto/CameraSettingEvent_DeleteDtor.c:
     complete
     .text       start:0x020c29fc end:0x020c2a18
 
-src/auto/func_ov004_020c2b14.c:
+src/auto/CameraSettingEventData_DeleteDtor.c:
     complete
     .text       start:0x020c2b14 end:0x020c2b30
 
-src/auto/func_ov004_020c2c50.c:
+src/auto/CameraResetEvent_DeleteDtor.c:
     complete
     .text       start:0x020c2c50 end:0x020c2c6c
 
-src/auto/func_ov004_020c2d1c.c:
+src/auto/CameraResetEventData_DeleteDtor.c:
     complete
     .text       start:0x020c2d1c end:0x020c2d38
 
-src/auto/func_ov004_020c3094.c:
+src/auto/PivotMotionEventData_DeleteDtor.c:
     complete
     .text       start:0x020c3094 end:0x020c30b0
 
-src/auto/func_ov004_020c346c.c:
+src/auto/CameraColorEventData_DeleteDtor.c:
     complete
     .text       start:0x020c346c end:0x020c3488
 
-src/auto/func_ov004_020c3640.c:
+src/auto/UnitShadowChange_DeleteDtor.c:
     complete
     .text       start:0x020c3640 end:0x020c365c
 
-src/auto/func_ov004_020c3748.c:
+src/auto/UnitShadowData_DeleteDtor.c:
     complete
     .text       start:0x020c3748 end:0x020c3764
 
-src/auto/func_ov004_020c386c.c:
+src/auto/UnitAnimChangeEvent_DeleteDtor.c:
     complete
     .text       start:0x020c386c end:0x020c3888
 
-src/auto/func_ov004_020c3974.c:
+src/auto/UnitAnimData_DeleteDtor.c:
     complete
     .text       start:0x020c3974 end:0x020c3990
 
-src/auto/func_ov004_020c3dfc.c:
+src/auto/UnitColorData_DeleteDtor.c:
     complete
     .text       start:0x020c3dfc end:0x020c3e18
 
-src/auto/func_ov004_020c4208.c:
+src/auto/UnitMotionData_DeleteDtor.c:
     complete
     .text       start:0x020c4208 end:0x020c4224
 
-src/auto/func_ov004_020c4358.c:
+src/auto/WaitEvent_DeleteDtor.c:
     complete
     .text       start:0x020c4358 end:0x020c4374
 
-src/auto/func_ov004_020c4474.c:
+src/auto/WaitEventData_DeleteDtor.c:
     complete
     .text       start:0x020c4474 end:0x020c4490
 
-src/auto/func_ov004_020c4540.c:
+src/auto/SoundEvent_DeleteDtor.c:
     complete
     .text       start:0x020c4540 end:0x020c455c
 
-src/auto/func_ov004_020c46c0.c:
+src/auto/SoundEventData_DeleteDtor.c:
     complete
     .text       start:0x020c46c0 end:0x020c46dc
 
-src/auto/func_ov004_020c47c0.c:
+src/auto/EventBootEvent_DeleteDtor.c:
     complete
     .text       start:0x020c47c0 end:0x020c47dc
 
-src/auto/func_ov004_020c49a8.c:
+src/auto/EventBootData_DeleteDtor.c:
     complete
     .text       start:0x020c49a8 end:0x020c49c4
 
-src/auto/func_ov004_020c6350.c:
+src/auto/SpriteAnim_SetPosition.c:
     complete
     .text       start:0x020c6350 end:0x020c636c
 
-src/auto/func_ov004_020c636c.c:
+src/auto/SpriteAnim_SetRotation.c:
     complete
     .text       start:0x020c636c end:0x020c6388
 
-src/auto/func_ov004_020c6388.c:
+src/auto/SpriteAnim_SetScale.c:
     complete
     .text       start:0x020c6388 end:0x020c63a4
 
-src/auto/func_ov004_020c642c.c:
+src/auto/SpriteAnim_GetPosition.c:
     complete
     .text       start:0x020c642c end:0x020c6448
 
-src/auto/func_ov004_020c6448.c:
+src/auto/SpriteAnim_GetRotation.c:
     complete
     .text       start:0x020c6448 end:0x020c6464
 
-src/auto/func_ov004_020c6464.c:
+src/auto/SpriteAnim_GetScale.c:
     complete
     .text       start:0x020c6464 end:0x020c6480
 
-src/auto/func_ov004_020c69ac.c:
+src/auto/ArchiveRes_FreeBuffer.c:
     complete
     .text       start:0x020c69ac end:0x020c69c8
 
-src/auto/func_ov004_020c77d8.c:
+src/auto/SinFCurveData_ConstructLocal.c:
     complete
     .text       start:0x020c77d8 end:0x020c77f4
 
-src/auto/func_ov004_020b5b04.c:
+src/auto/DataStream_LoadInto.c:
     complete
     .text       start:0x020b5b04 end:0x020b5b24
 
-src/auto/func_ov004_020b7348.c:
+src/auto/TextureImagePool_Construct.c:
     complete
     .text       start:0x020b7348 end:0x020b7368
 
-src/auto/func_ov004_020b7380.c:
+src/auto/TextureImagePool_DeleteDtor.c:
     complete
     .text       start:0x020b7380 end:0x020b73a0
 
-src/auto/func_ov004_020b7c48.c:
+src/auto/TexturePltPool_Construct.c:
     complete
     .text       start:0x020b7c48 end:0x020b7c68
 
-src/auto/func_ov004_020b7c80.c:
+src/auto/TexturePltPool_DeleteDtor.c:
     complete
     .text       start:0x020b7c80 end:0x020b7ca0
 
-src/auto/func_ov004_020b80f8.c:
+src/auto/GEngine_Destruct.c:
     complete
     .text       start:0x020b80f8 end:0x020b8118
 
-src/auto/func_ov004_020ba490.c:
+src/auto/TexAnimPlayer_Destruct.c:
     complete
     .text       start:0x020ba490 end:0x020ba4b0
 
-src/auto/func_ov004_020ba7f4.c:
+src/auto/TexAnimData_Construct.c:
     complete
     .text       start:0x020ba7f4 end:0x020ba814
 
-src/auto/func_ov004_020bbd30.c:
+src/auto/NceAnimData_GetSecondBlob.c:
     complete
     .text       start:0x020bbd30 end:0x020bbd50
 
-src/auto/func_ov004_020bbd50.c:
+src/auto/NceAnimData_GetFirstBlob.c:
     complete
     .text       start:0x020bbd50 end:0x020bbd70
 
-src/auto/func_ov004_020bcd5c.c:
+src/auto/BattleUnit_Destruct.c:
     complete
     .text       start:0x020bcd5c end:0x020bcd7c
 
-src/auto/func_ov004_020bd658.c:
+src/auto/BattleUnitPool_Construct.c:
     complete
     .text       start:0x020bd658 end:0x020bd678
 
-src/auto/func_ov004_020bd690.c:
+src/auto/BattleUnitPool_DeleteDtor.c:
     complete
     .text       start:0x020bd690 end:0x020bd6b0
 
-src/auto/func_ov004_020be568.c:
+src/auto/BattleEffectData_Construct.c:
     complete
     .text       start:0x020be568 end:0x020be588
 
-src/auto/func_ov004_020be5a0.c:
+src/auto/BattleEffectData_DeleteDtor.c:
     complete
     .text       start:0x020be5a0 end:0x020be5c0
 
-src/auto/func_ov004_020bf880.c:
+src/auto/NullMotionPlayer_GetRotation.c:
     complete
     .text       start:0x020bf880 end:0x020bf8a0
 
-src/auto/func_ov004_020bf8a0.c:
+src/auto/NullMotionPlayer_GetPosition.c:
     complete
     .text       start:0x020bf8a0 end:0x020bf8c0
 
-src/auto/func_ov004_020bfd64.c:
+src/auto/TrailEffect_Init.c:
     complete
     .text       start:0x020bfd64 end:0x020bfd84
 
-src/auto/func_ov004_020bffa0.c:
+src/auto/TrailPoint_Construct.c:
     complete
     .text       start:0x020bffa0 end:0x020bffc0
 
-src/auto/func_ov004_020c0bd8.c:
+src/auto/NullModel_GetScale.c:
     complete
     .text       start:0x020c0bd8 end:0x020c0bf8
 
-src/auto/func_ov004_020c0bfc.c:
+src/auto/NullModel_GetRotation.c:
     complete
     .text       start:0x020c0bfc end:0x020c0c1c
 
-src/auto/func_ov004_020c0c20.c:
+src/auto/NullModel_GetPosition.c:
     complete
     .text       start:0x020c0c20 end:0x020c0c40
 
-src/auto/func_ov004_020c1c78.c:
+src/auto/NullSpriteModel_GetRotation.c:
     complete
     .text       start:0x020c1c78 end:0x020c1c98
 
-src/auto/func_ov004_020c1c9c.c:
+src/auto/NullSpriteModel_GetPosition.c:
     complete
     .text       start:0x020c1c9c end:0x020c1cbc
 
-src/auto/func_ov004_020c2338.c:
+src/auto/CameraMotionEventData_Load.c:
     complete
     .text       start:0x020c2338 end:0x020c2358
 
-src/auto/func_ov004_020c2a28.c:
+src/auto/CameraSettingEventClass_CreateInstance.c:
     complete
     .text       start:0x020c2a28 end:0x020c2a48
 
-src/auto/func_ov004_020c2c7c.c:
+src/auto/CameraResetEventClass_CreateInstance.c:
     complete
     .text       start:0x020c2c7c end:0x020c2c9c
 
-src/auto/func_ov004_020c3390.c:
+src/auto/CameraColorEventClass_CreateInstance.c:
     complete
     .text       start:0x020c3390 end:0x020c33b0
 
-src/auto/func_ov004_020c366c.c:
+src/auto/UnitShadowChangeClass_CreateInstance.c:
     complete
     .text       start:0x020c366c end:0x020c368c
 
-src/auto/func_ov004_020c3898.c:
+src/auto/UnitAnimChangeClass_CreateInstance.c:
     complete
     .text       start:0x020c3898 end:0x020c38b8
 
-src/auto/func_ov004_020c3d0c.c:
+src/auto/UnitColorEventClass_CreateInstance.c:
     complete
     .text       start:0x020c3d0c end:0x020c3d2c
 
-src/auto/func_ov004_020c43ac.c:
+src/auto/WaitEventClass_CreateInstance.c:
     complete
     .text       start:0x020c43ac end:0x020c43cc
 
-src/auto/func_ov004_020c45d0.c:
+src/auto/SoundEventClass_CreateInstance.c:
     complete
     .text       start:0x020c45d0 end:0x020c45f0
 
-src/auto/func_ov004_020c4894.c:
+src/auto/EventBootEventClass_CreateInstance.c:
     complete
     .text       start:0x020c4894 end:0x020c48b4
 
-src/auto/func_ov004_020c4a10.c:
+src/auto/BlockFile_Construct.c:
     complete
     .text       start:0x020c4a10 end:0x020c4a30
 
-src/auto/func_ov004_020c4a48.c:
+src/auto/BlockFile_Open.c:
     complete
     .text       start:0x020c4a48 end:0x020c4a68
 
-src/auto/func_ov004_020c4d74.c:
+src/auto/CclPalette_Construct.c:
     complete
     .text       start:0x020c4d74 end:0x020c4d94
 
-src/auto/func_ov004_020c4ee4.c:
+src/auto/CclPaletteView_DeleteDtor.c:
     complete
     .text       start:0x020c4ee4 end:0x020c4f04
 
-src/auto/func_ov004_020c4fac.c:
+src/auto/ObjData_Construct.c:
     complete
     .text       start:0x020c4fac end:0x020c4fcc
 
-src/auto/func_ov004_020c6a10.c:
+src/auto/EffectImage_Destruct.c:
     complete
     .text       start:0x020c6a10 end:0x020c6a30
 
-src/auto/func_ov004_020c7844.c:
+src/auto/KeyingColorData_ConstructLocal.c:
     complete
     .text       start:0x020c7844 end:0x020c7864
 
-src/auto/func_ov004_020c788c.c:
+src/auto/GifTextureData_ConstructLocal.c:
     complete
     .text       start:0x020c788c end:0x020c78ac
 
-src/auto/func_ov004_020c78ac.c:
+src/auto/NceTextureData_ConstructLocal.c:
     complete
     .text       start:0x020c78ac end:0x020c78cc
 
-src/auto/func_ov004_020c78cc.c:
+src/auto/WavefrontObjData_ConstructLocal.c:
     complete
     .text       start:0x020c78cc end:0x020c78ec
 
-src/auto/func_ov004_020c7b14.c:
+src/auto/FCurveEventData_ConstructLocal.c:
     complete
     .text       start:0x020c7b14 end:0x020c7b34
 
-src/auto/func_ov004_020c7b34.c:
+src/auto/CameraMotionData_ConstructLocal.c:
     complete
     .text       start:0x020c7b34 end:0x020c7b54
 
-src/auto/func_ov004_020c7b84.c:
+src/auto/CameraResetData_ConstructLocal.c:
     complete
     .text       start:0x020c7b84 end:0x020c7ba4
 
-src/auto/func_ov004_020c7c50.c:
+src/auto/CameraColorData_ConstructLocal.c:
     complete
     .text       start:0x020c7c50 end:0x020c7c70
 
-src/auto/func_ov004_020c7dac.c:
+src/auto/SoundEventData_ConstructLocal.c:
     complete
     .text       start:0x020c7dac end:0x020c7dcc
 
-src/auto/func_ov004_020c7dcc.c:
+src/auto/WaitEventData_ConstructLocal.c:
     complete
     .text       start:0x020c7dcc end:0x020c7dec
 
-src/auto/func_ov004_020b89c0.c:
+src/auto/KeyingFCurveData_CreatePlayer.c:
     complete
     .text       start:0x020b89c0 end:0x020b89e4
 
-src/auto/func_ov004_020b8dc8.c:
+src/auto/SinFCurveData_CreatePlayer.c:
     complete
     .text       start:0x020b8dc8 end:0x020b8dec
 
-src/auto/func_ov004_020b9104.c:
+src/auto/EnvelopeFCurveData_CreatePlayer.c:
     complete
     .text       start:0x020b9104 end:0x020b9128
 
-src/auto/func_ov004_020b9320.c:
+src/auto/LightWaveFCurveData_CreatePlayer.c:
     complete
     .text       start:0x020b9320 end:0x020b9344
 
-src/auto/func_ov004_020b9474.c:
+src/auto/KeyingColorCurvePlayer_GetColor.c:
     complete
     .text       start:0x020b9474 end:0x020b9498
 
-src/auto/func_ov004_020b96f0.c:
+src/auto/KeyingColorCurveData_CreatePlayer.c:
     complete
     .text       start:0x020b96f0 end:0x020b9714
 
-src/auto/func_ov004_020b99b4.c:
+src/auto/KeyingColorKey_GetColor.c:
     complete
     .text       start:0x020b99b4 end:0x020b99d8
 
-src/auto/func_ov004_020b9f64.c:
+src/auto/KeyingMotionData_CreatePlayer.c:
     complete
     .text       start:0x020b9f64 end:0x020b9f88
 
-src/auto/func_ov004_020ba894.c:
+src/auto/TexAnimData_CreatePlayer.c:
     complete
     .text       start:0x020ba894 end:0x020ba8b8
 
-src/auto/func_ov004_020badc4.c:
+src/auto/ObjModel_SetColor.c:
     complete
     .text       start:0x020badc4 end:0x020bade8
 
-src/auto/func_ov004_020bade8.c:
+src/auto/ObjModel_GetColor.c:
     complete
     .text       start:0x020bade8 end:0x020bae0c
 
-src/auto/func_ov004_020bb450.c:
+src/auto/WavefrontObjData_CreateModel.c:
     complete
     .text       start:0x020bb450 end:0x020bb474
 
-src/auto/func_ov004_020bba54.c:
+src/auto/SpriteModel_GetColor.c:
     complete
     .text       start:0x020bba54 end:0x020bba78
 
-src/auto/func_ov004_020bc28c.c:
+src/auto/SceneCamera_SetTarget.c:
     complete
     .text       start:0x020bc28c end:0x020bc2b0
 
-src/auto/func_ov004_020bc3f4.c:
+src/auto/SceneCamera_SetFadeColor.c:
     complete
     .text       start:0x020bc3f4 end:0x020bc418
 
-src/auto/func_ov004_020bc418.c:
+src/auto/SceneCamera_Update.c:
     complete
     .text       start:0x020bc418 end:0x020bc43c
 
-src/auto/func_ov004_020bce8c.c:
+src/auto/BattleUnit_GetColor.c:
     complete
     .text       start:0x020bce8c end:0x020bceb0
 
-src/auto/func_ov004_020be394.c:
+src/auto/BattleScene_IsFinished.c:
     complete
     .text       start:0x020be394 end:0x020be3b8
 
-src/auto/func_ov004_020be6ac.c:
+src/auto/SceneEvent_Construct.c:
     complete
     .text       start:0x020be6ac end:0x020be6d0
 
-src/auto/func_ov004_020bf540.c:
+src/auto/ObjMotion_Destruct.c:
     complete
     .text       start:0x020bf540 end:0x020bf564
 
-src/auto/func_ov004_020bf85c.c:
+src/auto/NullMotionPlayer_GetScale.c:
     complete
     .text       start:0x020bf85c end:0x020bf880
 
-src/auto/func_ov004_020c1c50.c:
+src/auto/NullSpriteModel_GetScale.c:
     complete
     .text       start:0x020c1c50 end:0x020c1c74
 
-src/auto/func_ov004_020c4374.c:
+src/auto/WaitEvent_IsFinished.c:
     complete
     .text       start:0x020c4374 end:0x020c4398
 
-src/auto/func_ov004_020c455c.c:
+src/auto/SoundEvent_IsFinished.c:
     complete
     .text       start:0x020c455c end:0x020c4580
 
-src/auto/func_ov004_020c4be4.c:
+src/auto/CmpFile_Construct.c:
     complete
     .text       start:0x020c4be4 end:0x020c4c08
 
-src/auto/func_ov004_020c4c08.c:
+src/auto/CmpFile_Destruct.c:
     complete
     .text       start:0x020c4c08 end:0x020c4c2c
 
-src/auto/func_ov004_020c63a4.c:
+src/auto/SpriteAnim_SetColor.c:
     complete
     .text       start:0x020c63a4 end:0x020c63c8
 
-src/auto/func_ov004_020c6480.c:
+src/auto/SpriteAnim_GetColor.c:
     complete
     .text       start:0x020c6480 end:0x020c64a4
 
-src/auto/func_ov004_020b7938.c:
+src/auto/Palette16_Construct.c:
     complete
     .text       start:0x020b7938 end:0x020b7960
 
-src/auto/func_ov004_020b7a64.c:
+src/auto/Palette256_Construct.c:
     complete
     .text       start:0x020b7a64 end:0x020b7a8c
 
-src/auto/func_ov004_020b8118.c:
+src/auto/GEngine_DeleteDtor.c:
     complete
     .text       start:0x020b8118 end:0x020b8140
 
-src/auto/func_ov004_020b8bc0.c:
+src/auto/KeyingFCurveData_Destruct.c:
     complete
     .text       start:0x020b8bc0 end:0x020b8be8
 
-src/auto/func_ov004_020b9260.c:
+src/auto/LightWaveFCurvePlayer_Construct.c:
     complete
     .text       start:0x020b9260 end:0x020b9288
 
-src/auto/func_ov004_020b9378.c:
+src/auto/LightWaveFCurveData_Destruct.c:
     complete
     .text       start:0x020b9378 end:0x020b93a0
 
-src/auto/func_ov004_020b9914.c:
+src/auto/KeyingColorCurveData_Destruct.c:
     complete
     .text       start:0x020b9914 end:0x020b993c
 
-src/auto/func_ov004_020ba1d8.c:
+src/auto/KeyingMotionData_Destruct.c:
     complete
     .text       start:0x020ba1d8 end:0x020ba200
 
-src/auto/func_ov004_020ba3b8.c:
+src/auto/LightWaveMotionData_Destruct.c:
     complete
     .text       start:0x020ba3b8 end:0x020ba3e0
 
-src/auto/func_ov004_020ba4b0.c:
+src/auto/TexAnimPlayer_DeleteDtor.c:
     complete
     .text       start:0x020ba4b0 end:0x020ba4d8
 
-src/auto/func_ov004_020ba814.c:
+src/auto/TexAnimData_Destruct.c:
     complete
     .text       start:0x020ba814 end:0x020ba83c
 
-src/auto/func_ov004_020ba86c.c:
+src/auto/TexAnimData_DestructBase.c:
     complete
     .text       start:0x020ba86c end:0x020ba894
 
-src/auto/func_ov004_020bb63c.c:
+src/auto/ObjMeshFrame_Construct.c:
     complete
     .text       start:0x020bb63c end:0x020bb664
 
-src/auto/func_ov004_020bb668.c:
+src/auto/WavefrontObjData_Destruct.c:
     complete
     .text       start:0x020bb668 end:0x020bb690
 
-src/auto/func_ov004_020bcd7c.c:
+src/auto/BattleUnit_DeleteDtor.c:
     complete
     .text       start:0x020bcd7c end:0x020bcda4
 
-src/auto/func_ov004_020bcec0.c:
+src/auto/BattleUnit_SetPosition.c:
     complete
     .text       start:0x020bcec0 end:0x020bcee8
 
-src/auto/func_ov004_020bd21c.c:
+src/auto/BattleUnit_SetRenderOffset.c:
     complete
     .text       start:0x020bd21c end:0x020bd244
 
-src/auto/func_ov004_020bef0c.c:
+src/auto/PointSource_Load.c:
     complete
     .text       start:0x020bef0c end:0x020bef34
 
-src/auto/func_ov004_020c0e70.c:
+src/auto/AxisSource_Load.c:
     complete
     .text       start:0x020c0e70 end:0x020c0e98
 
-src/auto/func_ov004_020c353c.c:
+src/auto/UnitSelector_Load.c:
     complete
     .text       start:0x020c353c end:0x020c3564
 
-src/auto/func_ov004_020c4d00.c:
+src/auto/CmpFile_Release.c:
     complete
     .text       start:0x020c4d00 end:0x020c4d28
 
-src/auto/func_ov004_020c5140.c:
+src/auto/ObjData_Reset.c:
     complete
     .text       start:0x020c5140 end:0x020c5168
 
-src/auto/func_ov004_020c77f4.c:
+src/auto/EnvelopeFCurveData_ConstructLocal.c:
     complete
     .text       start:0x020c77f4 end:0x020c781c
 
-src/auto/func_ov004_020c781c.c:
+src/auto/LightWaveFCurveData_ConstructLocal.c:
     complete
     .text       start:0x020c781c end:0x020c7844
 
-src/auto/func_ov004_020c7864.c:
+src/auto/LightWaveMotion_ConstructLocal.c:
     complete
     .text       start:0x020c7864 end:0x020c788c
 
-src/auto/func_ov004_020b69e4.c:
+src/auto/TextureImage_Destruct.c:
     complete
     .text       start:0x020b69e4 end:0x020b6a10
 
-src/auto/func_ov004_020b6a44.c:
+src/auto/TextureImage_DestructBase.c:
     complete
     .text       start:0x020b6a44 end:0x020b6a70
 
-src/auto/func_ov004_020b7838.c:
+src/auto/TexturePalette_Destruct.c:
     complete
     .text       start:0x020b7838 end:0x020b7864
 
-src/auto/func_ov004_020b7898.c:
+src/auto/TexturePalette_DestructBase.c:
     complete
     .text       start:0x020b7898 end:0x020b78c4
 
-src/auto/func_ov004_020b790c.c:
+src/auto/TexturePalette_ApplyPlttBase.c:
     complete
     .text       start:0x020b790c end:0x020b7938
 
-src/auto/func_ov004_020b934c.c:
+src/auto/LightWaveFCurveData_Load.c:
     complete
     .text       start:0x020b934c end:0x020b9378
 
-src/auto/func_ov004_020baa8c.c:
+src/auto/TexAnimFrame_Construct.c:
     complete
     .text       start:0x020baa8c end:0x020baab8
 
-src/auto/func_ov004_020babcc.c:
+src/auto/GifTextureDataClass_CreateInstance.c:
     complete
     .text       start:0x020babcc end:0x020babf8
 
-src/auto/func_ov004_020bac4c.c:
+src/auto/NceTextureDataClass_CreateInstance.c:
     complete
     .text       start:0x020bac4c end:0x020bac78
 
-src/auto/func_ov004_020bf564.c:
+src/auto/ObjMotion_DeleteDtor.c:
     complete
     .text       start:0x020bf564 end:0x020bf590
 
-src/auto/func_ov004_020c2148.c:
+src/auto/CameraMotionEvent_Destruct.c:
     complete
     .text       start:0x020c2148 end:0x020c2174
 
-src/auto/func_ov004_020c2388.c:
+src/auto/CameraMotionEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c2388 end:0x020c23b4
 
-src/auto/func_ov004_020c2928.c:
+src/auto/CameraFCurveEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c2928 end:0x020c2954
 
-src/auto/func_ov004_020c2d38.c:
+src/auto/CameraResetEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c2d38 end:0x020c2d64
 
-src/auto/func_ov004_020c3054.c:
+src/auto/PivotMotionEventData_Load.c:
     complete
     .text       start:0x020c3054 end:0x020c3080
 
-src/auto/func_ov004_020c3488.c:
+src/auto/CameraColorEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c3488 end:0x020c34b4
 
-src/auto/func_ov004_020c4434.c:
+src/auto/WaitEventData_Load.c:
     complete
     .text       start:0x020c4434 end:0x020c4460
 
-src/auto/func_ov004_020c4490.c:
+src/auto/WaitEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c4490 end:0x020c44bc
 
-src/auto/func_ov004_020c46dc.c:
+src/auto/SoundEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c46dc end:0x020c4708
 
-src/auto/func_ov004_020c4c2c.c:
+src/auto/CmpFile_DeleteDtor.c:
     complete
     .text       start:0x020c4c2c end:0x020c4c58
 
-src/auto/func_ov004_020c7c70.c:
+src/auto/UnitShadowData_ConstructLocal.c:
     complete
     .text       start:0x020c7c70 end:0x020c7c9c
 
-src/auto/func_ov004_020c7c9c.c:
+src/auto/UnitAnimData_ConstructLocal.c:
     complete
     .text       start:0x020c7c9c end:0x020c7cc8
 
-src/auto/func_ov004_020c7cc8.c:
+src/auto/UnitColorData_ConstructLocal.c:
     complete
     .text       start:0x020c7cc8 end:0x020c7cf4
 
-src/auto/func_ov004_020b8be8.c:
+src/auto/KeyingFCurveData_DeleteDtor.c:
     complete
     .text       start:0x020b8be8 end:0x020b8c18
 
-src/auto/func_ov004_020b8e5c.c:
+src/auto/SinFCurveDataClass_CreateInstance.c:
     complete
     .text       start:0x020b8e5c end:0x020b8e8c
 
-src/auto/func_ov004_020b93a0.c:
+src/auto/LightWaveFCurveData_DeleteDtor.c:
     complete
     .text       start:0x020b93a0 end:0x020b93d0
 
-src/auto/func_ov004_020b993c.c:
+src/auto/KeyingColorCurveData_DeleteDtor.c:
     complete
     .text       start:0x020b993c end:0x020b996c
 
-src/auto/func_ov004_020ba200.c:
+src/auto/KeyingMotionData_DeleteDtor.c:
     complete
     .text       start:0x020ba200 end:0x020ba230
 
-src/auto/func_ov004_020ba3e0.c:
+src/auto/LightWaveMotionData_DeleteDtor.c:
     complete
     .text       start:0x020ba3e0 end:0x020ba410
 
-src/auto/func_ov004_020ba83c.c:
+src/auto/TexAnimData_DeleteDtor.c:
     complete
     .text       start:0x020ba83c end:0x020ba86c
 
-src/auto/func_ov004_020bb690.c:
+src/auto/WavefrontObjData_DeleteDtor.c:
     complete
     .text       start:0x020bb690 end:0x020bb6c0
 
-src/auto/func_ov004_020bce5c.c:
+src/auto/BattleUnit_SetColor.c:
     complete
     .text       start:0x020bce5c end:0x020bce8c
 
-src/auto/func_ov004_020bd28c.c:
+src/auto/BattleUnit_Update.c:
     complete
     .text       start:0x020bd28c end:0x020bd2bc
 
-src/auto/func_ov004_020c78ec.c:
+src/auto/NceAnimData_ConstructLocal.c:
     complete
     .text       start:0x020c78ec end:0x020c791c
 
-src/auto/func_ov004_020c7b54.c:
+src/auto/CameraSettingData_ConstructLocal.c:
     complete
     .text       start:0x020c7b54 end:0x020c7b84
 
-src/auto/func_ov004_020b6a10.c:
+src/auto/TextureImage_DeleteDtor.c:
     complete
     .text       start:0x020b6a10 end:0x020b6a44
 
-src/auto/func_ov004_020b7864.c:
+src/auto/TexturePalette_DeleteDtor.c:
     complete
     .text       start:0x020b7864 end:0x020b7898
 
-src/auto/func_ov004_020b8c18.c:
+src/auto/KeyingFCurveDataClass_CreateInstance.c:
     complete
     .text       start:0x020b8c18 end:0x020b8c4c
 
-src/auto/func_ov004_020b8cfc.c:
+src/auto/SinFCurvePlayer_Reset.c:
     complete
     .text       start:0x020b8cfc end:0x020b8d30
 
-src/auto/func_ov004_020b8d58.c:
+src/auto/SinFCurvePlayer_Update.c:
     complete
     .text       start:0x020b8d58 end:0x020b8d8c
 
-src/auto/func_ov004_020b996c.c:
+src/auto/KeyingColorCurveDataClass_CreateInstance.c:
     complete
     .text       start:0x020b996c end:0x020b99a0
 
-src/auto/func_ov004_020ba230.c:
+src/auto/KeyingMotionDataClass_CreateInstance.c:
     complete
     .text       start:0x020ba230 end:0x020ba264
 
-src/auto/func_ov004_020bb6c0.c:
+src/auto/WavefrontObjDataClass_CreateInstance.c:
     complete
     .text       start:0x020bb6c0 end:0x020bb6f4
 
-src/auto/func_ov004_020c2174.c:
+src/auto/CameraMotionEvent_DeleteDtor.c:
     complete
     .text       start:0x020c2174 end:0x020c21a8
 
-src/auto/func_ov004_020c229c.c:
+src/auto/CameraMotionEventClass_CreateInstance.c:
     complete
     .text       start:0x020c229c end:0x020c22d0
 
-src/auto/func_ov004_020c27cc.c:
+src/auto/CameraFCurveEventClass_CreateInstance.c:
     complete
     .text       start:0x020c27cc end:0x020c2800
 
-src/auto/func_ov004_020c72c0.c:
+src/auto/AikyoEffect_TickVBlank.c:
     complete
     .text       start:0x020c72c0 end:0x020c72f4
 
-src/auto/func_ov004_020c7dec.c:
+src/auto/EventBootData_ConstructLocal.c:
     complete
     .text       start:0x020c7dec end:0x020c7e20
 
-src/auto/func_ov004_020ba4e8.c:
+src/auto/TexAnimPlayer_Reset.c:
     complete
     .text       start:0x020ba4e8 end:0x020ba520
 
-src/auto/func_ov004_020c3420.c:
+src/auto/CameraColorEventData_Load.c:
     complete
     .text       start:0x020c3420 end:0x020c3458
 
-src/auto/func_ov004_020c36fc.c:
+src/auto/UnitShadowData_Load.c:
     complete
     .text       start:0x020c36fc end:0x020c3734
 
-src/auto/func_ov004_020c3764.c:
+src/auto/UnitShadowDataClass_CreateInstance.c:
     complete
     .text       start:0x020c3764 end:0x020c379c
 
-src/auto/func_ov004_020c3928.c:
+src/auto/UnitAnimData_Load.c:
     complete
     .text       start:0x020c3928 end:0x020c3960
 
-src/auto/func_ov004_020c3990.c:
+src/auto/UnitAnimDataClass_CreateInstance.c:
     complete
     .text       start:0x020c3990 end:0x020c39c8
 
-src/auto/func_ov004_020c3e18.c:
+src/auto/UnitColorDataClass_CreateInstance.c:
     complete
     .text       start:0x020c3e18 end:0x020c3e50
 
-src/auto/func_ov004_020c41bc.c:
+src/auto/UnitMotionData_Load.c:
     complete
     .text       start:0x020c41bc end:0x020c41f4
 
-src/auto/func_ov004_020b80bc.c:
+src/auto/GEngine_Construct.c:
     complete
     .text       start:0x020b80bc end:0x020b80f8
 
-src/auto/func_ov004_020b8c6c.c:
+src/auto/KeyingFCurveKey_Load.c:
     complete
     .text       start:0x020b8c6c end:0x020b8ca8
 
-src/auto/func_ov004_020b9218.c:
+src/auto/EnvelopeFCurveDataClass_CreateInstance.c:
     complete
     .text       start:0x020b9218 end:0x020b9254
 
-src/auto/func_ov004_020b93d0.c:
+src/auto/LightWaveFCurveDataClass_CreateInstance.c:
     complete
     .text       start:0x020b93d0 end:0x020b940c
 
-src/auto/func_ov004_020ba410.c:
+src/auto/LightWaveMotionDataClass_CreateInstance.c:
     complete
     .text       start:0x020ba410 end:0x020ba44c
 
-src/auto/func_ov004_020c0d80.c:
+src/auto/ObjMotionEventData_CreateEvent.c:
     complete
     .text       start:0x020c0d80 end:0x020c0dbc
 
-src/auto/func_ov004_020c1d8c.c:
+src/auto/NceMotionEventData_CreateEvent.c:
     complete
     .text       start:0x020c1d8c end:0x020c1dc8
 
-src/auto/func_ov004_020c22f4.c:
+src/auto/CameraMotionEventData_CreateEvent.c:
     complete
     .text       start:0x020c22f4 end:0x020c2330
 
-src/auto/func_ov004_020c2824.c:
+src/auto/CameraFCurveEventData_CreateEvent.c:
     complete
     .text       start:0x020c2824 end:0x020c2860
 
-src/auto/func_ov004_020c2a6c.c:
+src/auto/CameraSettingEventData_CreateEvent.c:
     complete
     .text       start:0x020c2a6c end:0x020c2aa8
 
-src/auto/func_ov004_020c2b30.c:
+src/auto/CameraSettingEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c2b30 end:0x020c2b6c
 
-src/auto/func_ov004_020c2cc0.c:
+src/auto/CameraResetEventData_CreateEvent.c:
     complete
     .text       start:0x020c2cc0 end:0x020c2cfc
 
-src/auto/func_ov004_020c3008.c:
+src/auto/PivotMotionEventData_CreateEvent.c:
     complete
     .text       start:0x020c3008 end:0x020c3044
 
-src/auto/func_ov004_020c33d4.c:
+src/auto/CameraColorEventData_CreateEvent.c:
     complete
     .text       start:0x020c33d4 end:0x020c3410
 
-src/auto/func_ov004_020c36b0.c:
+src/auto/UnitShadowData_CreateEvent.c:
     complete
     .text       start:0x020c36b0 end:0x020c36ec
 
-src/auto/func_ov004_020c38dc.c:
+src/auto/UnitAnimData_CreateEvent.c:
     complete
     .text       start:0x020c38dc end:0x020c3918
 
-src/auto/func_ov004_020c3d50.c:
+src/auto/UnitColorData_CreateEvent.c:
     complete
     .text       start:0x020c3d50 end:0x020c3d8c
 
-src/auto/func_ov004_020c4168.c:
+src/auto/UnitMotionData_CreateEvent.c:
     complete
     .text       start:0x020c4168 end:0x020c41a4
 
-src/auto/func_ov004_020c43f0.c:
+src/auto/WaitEventData_CreateEvent.c:
     complete
     .text       start:0x020c43f0 end:0x020c442c
 
-src/auto/func_ov004_020c4614.c:
+src/auto/SoundEventData_CreateEvent.c:
     complete
     .text       start:0x020c4614 end:0x020c4650
 
-src/auto/func_ov004_020c48d8.c:
+src/auto/EventBootData_CreateEvent.c:
     complete
     .text       start:0x020c48d8 end:0x020c4914
 
-src/auto/func_ov004_020c7284.c:
+src/auto/AikyoEffect_FlushVram.c:
     complete
     .text       start:0x020c7284 end:0x020c72c0
 
-src/auto/func_ov004_020c49c4.c:
+src/auto/EventBootDataClass_CreateInstance.c:
     complete
     .text       start:0x020c49c4 end:0x020c4a04
 
-src/auto/func_ov004_020baf74.c:
+src/auto/ObjModel_ResetAnim.c:
     complete
     .text       start:0x020baf74 end:0x020bafb8
 
-src/auto/func_ov004_020bbdf8.c:
+src/auto/NceAnimDataClass_CreateInstance.c:
     complete
     .text       start:0x020bbdf8 end:0x020bbe3c
 
-src/auto/func_ov004_020c3da4.c:
+src/auto/UnitColorData_Load.c:
     complete
     .text       start:0x020c3da4 end:0x020c3de8
 
-src/auto/func_ov004_020c4668.c:
+src/auto/SoundEventData_Load.c:
     complete
     .text       start:0x020c4668 end:0x020c46ac
 
-src/auto/func_ov004_020b5d24.c:
+src/auto/TextureMemory_AddRef.c:
     complete
     .text       start:0x020b5d24 end:0x020b5d6c
 
-src/auto/func_ov004_020b5e28.c:
+src/auto/TextureMemory_Destruct.c:
     complete
     .text       start:0x020b5e28 end:0x020b5e70
 
-src/auto/func_ov004_020b7298.c:
+src/auto/TextureImagePool_AddRef.c:
     complete
     .text       start:0x020b7298 end:0x020b72e0
 
-src/auto/func_ov004_020b7b98.c:
+src/auto/TexturePltPool_AddRef.c:
     complete
     .text       start:0x020b7b98 end:0x020b7be0
 
-src/auto/func_ov004_020b800c.c:
+src/auto/GEngine_AddRef.c:
     complete
     .text       start:0x020b800c end:0x020b8054
 
-src/auto/func_ov004_020bd5a8.c:
+src/auto/BattleUnitPool_AddRef.c:
     complete
     .text       start:0x020bd5a8 end:0x020bd5f0
 
-src/auto/func_ov004_020baf28.c:
+src/auto/ObjModel_GetOrientationMtx.c:
     complete
     .text       start:0x020baf28 end:0x020baf74
 
-src/auto/func_ov004_020bbb94.c:
+src/auto/SpriteModel_GetOrientationMtx.c:
     complete
     .text       start:0x020bbb94 end:0x020bbbe0
 
-src/auto/func_ov004_020be750.c:
+src/auto/SceneEventData_LoadTrigger.c:
     complete
     .text       start:0x020be750 end:0x020be79c
 
-src/auto/func_ov004_020c0d10.c:
+src/auto/ObjMotionEventClass_CreateInstance.c:
     complete
     .text       start:0x020c0d10 end:0x020c0d5c
 
-src/auto/func_ov004_020c1d1c.c:
+src/auto/NceMotionEventClass_CreateInstance.c:
     complete
     .text       start:0x020c1d1c end:0x020c1d68
 
-src/auto/func_ov004_020c4a74.c:
+src/auto/BlockFile_CheckMagic.c:
     complete
     .text       start:0x020c4a74 end:0x020c4ac0
 
-src/auto/func_ov004_020c4afc.c:
+src/auto/BlockFile_GetSectionByIndex.c:
     complete
     .text       start:0x020c4afc end:0x020c4b48
 
-src/auto/func_ov004_020b55cc.c:
+src/auto/Mtx33_Identity.c:
     complete
     .text       start:0x020b55cc end:0x020b561c
 
-src/auto/func_ov004_020b5e70.c:
+src/auto/TextureMemory_DeleteDtor.c:
     complete
     .text       start:0x020b5e70 end:0x020b5ec0
 
-src/auto/func_ov004_020c4944.c:
+src/auto/EventBootData_Load.c:
     complete
     .text       start:0x020c4944 end:0x020c4994
 
-src/auto/func_ov004_020b5dd4.c:
+src/auto/TextureMemory_Construct.c:
     complete
     .text       start:0x020b5dd4 end:0x020b5e28
 
-src/auto/func_ov004_020baed4.c:
+src/auto/ObjModel_SetOrientationMtx.c:
     complete
     .text       start:0x020baed4 end:0x020baf28
 
-src/auto/func_ov004_020bbb40.c:
+src/auto/SpriteModel_SetOrientationMtx.c:
     complete
     .text       start:0x020bbb40 end:0x020bbb94
 
-src/auto/func_ov004_020b8dec.c:
+src/auto/SinFCurveData_Load.c:
     complete
     .text       start:0x020b8dec end:0x020b8e44
 
-src/auto/func_ov004_020c2aa8.c:
+src/auto/CameraSettingEventData_Load.c:
     complete
     .text       start:0x020c2aa8 end:0x020c2b00
 
-src/auto/func_ov004_020ba17c.c:
+src/auto/KeyingMotionKey_Construct.c:
     complete
     .text       start:0x020ba17c end:0x020ba1d8
 
-src/auto/func_ov004_020b4c98.c:
+src/auto/ClassRegistry_Register.c:
     complete
     .text       start:0x020b4c98 end:0x020b4cfc
 
-src/auto/func_ov004_020b657c.c:
+src/auto/Texture_RoundUpWidth.c:
     complete
     .text       start:0x020b657c end:0x020b65e0
 
-src/auto/func_ov004_020b65e0.c:
+src/auto/Texture_RoundUpHeight.c:
     complete
     .text       start:0x020b65e0 end:0x020b6644
 
-src/auto/func_ov004_020b7700.c:
+src/auto/TexturePalette_Construct.c:
     complete
     .text       start:0x020b7700 end:0x020b7768
 
-src/auto/func_ov004_020b561c.c:
+src/auto/Mtx33_SetRow.c:
     complete
     .text       start:0x020b561c end:0x020b568c
 
-src/auto/func_ov004_020b568c.c:
+src/auto/Mtx33_SetColumn.c:
     complete
     .text       start:0x020b568c end:0x020b56fc
 
-src/auto/func_ov004_020bc190.c:
+src/auto/SceneCamera_RestoreSceneState.c:
     complete
     .text       start:0x020bc190 end:0x020bc200
 
-src/auto/func_ov004_020ba538.c:
+src/auto/TexAnimPlayer_Update.c:
     complete
     .text       start:0x020ba538 end:0x020ba5ac
 
-src/auto/func_ov004_020b56fc.c:
+src/auto/Mtx33_Transpose.c:
     complete
     .text       start:0x020b56fc end:0x020b5778
 
-src/auto/func_ov004_020bab00.c:
+src/auto/TexAnimFrame_Load.c:
     complete
     .text       start:0x020bab00 end:0x020bab84
 
-src/auto/func_ov004_020c2860.c:
+src/auto/CameraFCurveEventData_Load.c:
     complete
     .text       start:0x020c2860 end:0x020c28f8
 
-src/auto/func_ov004_020c7ba4.c:
+src/auto/PivotMotionData_ConstructLocal.c:
     complete
     .text       start:0x020c7ba4 end:0x020c7c50
 
-src/auto/func_ov004_020c0dbc.c:
+src/auto/ObjMotionEventData_Load.c:
     complete
     .text       start:0x020c0dbc end:0x020c0e6c
 
-src/auto/func_ov004_020c30b0.c:
+src/auto/PivotMotionEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c30b0 end:0x020c3168
 
-src/auto/func_ov004_020c7cf4.c:
+src/auto/UnitMotionData_ConstructLocal.c:
     complete
     .text       start:0x020c7cf4 end:0x020c7dac
 
-src/auto/func_ov004_020c4224.c:
+src/auto/UnitMotionDataClass_CreateInstance.c:
     complete
     .text       start:0x020c4224 end:0x020c42e8
 
-src/auto/func_ov004_020bbc44.c:
+src/auto/SpriteModel_Draw.c:
     complete
     .text       start:0x020bbc44 end:0x020bbd18
 
-src/auto/func_ov004_020c1e34.c:
+src/auto/NceMotionEventData_Load.c:
     complete
     .text       start:0x020c1e34 end:0x020c1f08
 
-src/auto/func_ov004_020b6548.c:
+src/auto/SharedPtrCtrl_DisposeNoop.c:
     complete
     .text       start:0x020b6548 end:0x020b654c
 
-src/auto/func_ov004_020b6fc0.c:
+src/auto/Texture4bpp_EndEdit.c:
     complete
     .text       start:0x020b6fc0 end:0x020b6fc4
 
-src/auto/func_ov004_020b7174.c:
+src/auto/Texture8bpp_EndEdit.c:
     complete
     .text       start:0x020b7174 end:0x020b7178
 
-src/auto/func_ov004_020b8140.c:
+src/auto/GEngine_BeginDrawStub.c:
     complete
     .text       start:0x020b8140 end:0x020b8144
 
-src/auto/func_ov004_020b8144.c:
+src/auto/GEngine_EndDrawStub.c:
     complete
     .text       start:0x020b8144 end:0x020b8148
 
-src/auto/func_ov004_020b8990.c:
+src/auto/KeyingFCurvePlayer_Destruct.c:
     complete
     .text       start:0x020b8990 end:0x020b8994
 
-src/auto/func_ov004_020b8ba4.c:
+src/auto/KeyingFCurveKey_Destruct.c:
     complete
     .text       start:0x020b8ba4 end:0x020b8ba8
 
-src/auto/func_ov004_020b8d98.c:
+src/auto/SinFCurvePlayer_Destruct.c:
     complete
     .text       start:0x020b8d98 end:0x020b8d9c
 
-src/auto/func_ov004_020b8e44.c:
+src/auto/SinFCurveData_Destruct.c:
     complete
     .text       start:0x020b8e44 end:0x020b8e48
 
-src/auto/func_ov004_020b90d4.c:
+src/auto/EnvelopeFCurvePlayer_Destruct.c:
     complete
     .text       start:0x020b90d4 end:0x020b90d8
 
-src/auto/func_ov004_020b9200.c:
+src/auto/EnvelopeFCurveData_Destruct.c:
     complete
     .text       start:0x020b9200 end:0x020b9204
 
-src/auto/func_ov004_020b9288.c:
+src/auto/LightWaveFCurvePlayer_Destruct.c:
     complete
     .text       start:0x020b9288 end:0x020b928c
 
-src/auto/func_ov004_020b945c.c:
+src/auto/KeyingColorCurvePlayer_Destruct.c:
     complete
     .text       start:0x020b945c end:0x020b9460
 
-src/auto/func_ov004_020b98e8.c:
+src/auto/KeyingColorKey_Destruct.c:
     complete
     .text       start:0x020b98e8 end:0x020b98ec
 
-src/auto/func_ov004_020b9ab8.c:
+src/auto/KeyingMotionPlayer_Destruct.c:
     complete
     .text       start:0x020b9ab8 end:0x020b9abc
 
-src/auto/func_ov004_020ba178.c:
+src/auto/KeyingMotionKey_Destruct.c:
     complete
     .text       start:0x020ba178 end:0x020ba17c
 
-src/auto/func_ov004_020baab8.c:
+src/auto/TexAnimFrame_Destruct.c:
     complete
     .text       start:0x020baab8 end:0x020baabc
 
-src/auto/func_ov004_020bad9c.c:
+src/auto/ObjModel_Destruct.c:
     complete
     .text       start:0x020bad9c end:0x020bada0
 
-src/auto/func_ov004_020bb664.c:
+src/auto/ObjMeshFrame_Destruct.c:
     complete
     .text       start:0x020bb664 end:0x020bb668
 
-src/auto/func_ov004_020bb78c.c:
+src/auto/SharedPtr_SerialBlob_Dtor.c:
     complete
     .text       start:0x020bb78c end:0x020bb790
 
-src/auto/func_ov004_020bbde0.c:
+src/auto/NceAnimData_Destruct.c:
     complete
     .text       start:0x020bbde0 end:0x020bbde4
 
-src/auto/func_ov004_020bd588.c:
+src/auto/BattleUnit_Draw.c:
     complete
     .text       start:0x020bd588 end:0x020bd58c
 
-src/auto/func_ov004_020be6d0.c:
+src/auto/SceneEvent_Destruct.c:
     complete
     .text       start:0x020be6d0 end:0x020be6d4
 
-src/auto/func_ov004_020be6e8.c:
+src/auto/SceneEvent_NoopHook.c:
     complete
     .text       start:0x020be6e8 end:0x020be6ec
 
-src/auto/func_ov004_020be71c.c:
+src/auto/SceneEventData_Destruct.c:
     complete
     .text       start:0x020be71c end:0x020be720
 
-src/auto/func_ov004_020be734.c:
+src/auto/SceneEventData_NoopDtor.c:
     complete
     .text       start:0x020be734 end:0x020be738
 
-src/auto/func_ov004_020bef34.c:
+src/auto/PointSource_Destruct.c:
     complete
     .text       start:0x020bef34 end:0x020bef38
 
-src/auto/func_ov004_020bfa28.c:
+src/auto/ObjMotionParam_Destruct.c:
     complete
     .text       start:0x020bfa28 end:0x020bfa2c
 
-src/auto/func_ov004_020bfa48.c:
+src/auto/GlowEffect_Update.c:
     complete
     .text       start:0x020bfa48 end:0x020bfa4c
 
-src/auto/func_ov004_020bfd4c.c:
+src/auto/GlowEffectParam_Destruct.c:
     complete
     .text       start:0x020bfd4c end:0x020bfd50
 
-src/auto/func_ov004_020c02ac.c:
+src/auto/TrailEffectParam_Destruct.c:
     complete
     .text       start:0x020c02ac end:0x020c02b0
 
-src/auto/func_ov004_020c0b98.c:
+src/auto/NullModel_Draw.c:
     complete
     .text       start:0x020c0b98 end:0x020c0b9c
 
-src/auto/func_ov004_020c0b9c.c:
+src/auto/NullModel_Update.c:
     complete
     .text       start:0x020c0b9c end:0x020c0ba0
 
-src/auto/func_ov004_020c0bbc.c:
+src/auto/NullModel_SetOrientationMtx.c:
     complete
     .text       start:0x020c0bbc end:0x020c0bc0
 
-src/auto/func_ov004_020c0bc8.c:
+src/auto/NullModel_SetBillboard.c:
     complete
     .text       start:0x020c0bc8 end:0x020c0bcc
 
-src/auto/func_ov004_020c0bd4.c:
+src/auto/NullModel_SetTranslucent.c:
     complete
     .text       start:0x020c0bd4 end:0x020c0bd8
 
-src/auto/func_ov004_020c0bf8.c:
+src/auto/NullModel_SetScale.c:
     complete
     .text       start:0x020c0bf8 end:0x020c0bfc
 
-src/auto/func_ov004_020c0c1c.c:
+src/auto/NullModel_SetRotation.c:
     complete
     .text       start:0x020c0c1c end:0x020c0c20
 
-src/auto/func_ov004_020c0c40.c:
+src/auto/NullModel_SetPosition.c:
     complete
     .text       start:0x020c0c40 end:0x020c0c44
 
-src/auto/func_ov004_020c0c4c.c:
+src/auto/NullModel_SetTextureAnim.c:
     complete
     .text       start:0x020c0c4c end:0x020c0c50
 
-src/auto/func_ov004_020c0c6c.c:
+src/auto/NullModel_SetColor.c:
     complete
     .text       start:0x020c0c6c end:0x020c0c70
 
-src/auto/func_ov004_020c0c70.c:
+src/auto/NullTexAnimPlayer_Update.c:
     complete
     .text       start:0x020c0c70 end:0x020c0c74
 
-src/auto/func_ov004_020c0c84.c:
+src/auto/NullTexAnimPlayer_Reset.c:
     complete
     .text       start:0x020c0c84 end:0x020c0c88
 
-src/auto/func_ov004_020c0c98.c:
+src/auto/NullColorPlayer_Update.c:
     complete
     .text       start:0x020c0c98 end:0x020c0c9c
 
-src/auto/func_ov004_020c0cac.c:
+src/auto/NullColorPlayer_Reset.c:
     complete
     .text       start:0x020c0cac end:0x020c0cb0
 
-src/auto/func_ov004_020c0cc8.c:
+src/auto/NullColorPlayer_Destruct.c:
     complete
     .text       start:0x020c0cc8 end:0x020c0ccc
 
-src/auto/func_ov004_020c0ce0.c:
+src/auto/NullTexAnimPlayer_Destruct.c:
     complete
     .text       start:0x020c0ce0 end:0x020c0ce4
 
-src/auto/func_ov004_020c0cf8.c:
+src/auto/NullModel_Destruct.c:
     complete
     .text       start:0x020c0cf8 end:0x020c0cfc
 
-src/auto/func_ov004_020c0e6c.c:
+src/auto/AxisSource_Destruct.c:
     complete
     .text       start:0x020c0e6c end:0x020c0e70
 
-src/auto/func_ov004_020c1be8.c:
+src/auto/SpriteModelProxy_SetTextureAnim.c:
     complete
     .text       start:0x020c1be8 end:0x020c1bec
 
-src/auto/func_ov004_020c1c1c.c:
+src/auto/NullSpriteModel_Draw.c:
     complete
     .text       start:0x020c1c1c end:0x020c1c20
 
-src/auto/func_ov004_020c1c20.c:
+src/auto/NullSpriteModel_Update.c:
     complete
     .text       start:0x020c1c20 end:0x020c1c24
 
-src/auto/func_ov004_020c1c40.c:
+src/auto/NullSpriteModel_SetOrientationMtx.c:
     complete
     .text       start:0x020c1c40 end:0x020c1c44
 
-src/auto/func_ov004_020c1c4c.c:
+src/auto/NullSpriteModel_SetBillboard.c:
     complete
     .text       start:0x020c1c4c end:0x020c1c50
 
-src/auto/func_ov004_020c1c74.c:
+src/auto/NullSpriteModel_SetScale.c:
     complete
     .text       start:0x020c1c74 end:0x020c1c78
 
-src/auto/func_ov004_020c1c98.c:
+src/auto/NullSpriteModel_SetRotation.c:
     complete
     .text       start:0x020c1c98 end:0x020c1c9c
 
-src/auto/func_ov004_020c1cbc.c:
+src/auto/NullSpriteModel_SetPosition.c:
     complete
     .text       start:0x020c1cbc end:0x020c1cc0
 
-src/auto/func_ov004_020c1cd8.c:
+src/auto/NullSpriteModel_SetColor.c:
     complete
     .text       start:0x020c1cd8 end:0x020c1cdc
 
-src/auto/func_ov004_020c1ce4.c:
+src/auto/NullSpriteModel_SetTranslucent.c:
     complete
     .text       start:0x020c1ce4 end:0x020c1ce8
 
-src/auto/func_ov004_020c1d18.c:
+src/auto/SpriteModelProxy_Destruct.c:
     complete
     .text       start:0x020c1d18 end:0x020c1d1c
 
-src/auto/func_ov004_020c2298.c:
+src/auto/CameraMotionEvent_Draw.c:
     complete
     .text       start:0x020c2298 end:0x020c229c
 
-src/auto/func_ov004_020c27c8.c:
+src/auto/CameraFCurveEvent_Draw.c:
     complete
     .text       start:0x020c27c8 end:0x020c27cc
 
-src/auto/func_ov004_020c2a20.c:
+src/auto/CameraSettingEvent_Update.c:
     complete
     .text       start:0x020c2a20 end:0x020c2a24
 
-src/auto/func_ov004_020c2a24.c:
+src/auto/CameraSettingEvent_Draw.c:
     complete
     .text       start:0x020c2a24 end:0x020c2a28
 
-src/auto/func_ov004_020c2c74.c:
+src/auto/CameraResetEvent_Update.c:
     complete
     .text       start:0x020c2c74 end:0x020c2c78
 
-src/auto/func_ov004_020c2c78.c:
+src/auto/CameraResetEvent_Draw.c:
     complete
     .text       start:0x020c2c78 end:0x020c2c7c
 
-src/auto/func_ov004_020c2fb0.c:
+src/auto/PivotMotionEvent_Draw.c:
     complete
     .text       start:0x020c2fb0 end:0x020c2fb4
 
-src/auto/func_ov004_020c338c.c:
+src/auto/CameraColorEvent_Draw.c:
     complete
     .text       start:0x020c338c end:0x020c3390
 
-src/auto/func_ov004_020c3564.c:
+src/auto/UnitSelector_Destruct.c:
     complete
     .text       start:0x020c3564 end:0x020c3568
 
-src/auto/func_ov004_020c3664.c:
+src/auto/UnitShadowChangeEvent_Update.c:
     complete
     .text       start:0x020c3664 end:0x020c3668
 
-src/auto/func_ov004_020c3668.c:
+src/auto/UnitShadowChangeEvent_Draw.c:
     complete
     .text       start:0x020c3668 end:0x020c366c
 
-src/auto/func_ov004_020c3890.c:
+src/auto/UnitAnimChangeEvent_Update.c:
     complete
     .text       start:0x020c3890 end:0x020c3894
 
-src/auto/func_ov004_020c3894.c:
+src/auto/UnitAnimChangeEvent_Draw.c:
     complete
     .text       start:0x020c3894 end:0x020c3898
 
-src/auto/func_ov004_020c3d08.c:
+src/auto/UnitColorEvent_Draw.c:
     complete
     .text       start:0x020c3d08 end:0x020c3d0c
 
-src/auto/func_ov004_020c4110.c:
+src/auto/UnitMotionEvent_Draw.c:
     complete
     .text       start:0x020c4110 end:0x020c4114
 
-src/auto/func_ov004_020c43a8.c:
+src/auto/WaitEvent_Draw.c:
     complete
     .text       start:0x020c43a8 end:0x020c43ac
 
-src/auto/func_ov004_020c45cc.c:
+src/auto/SoundEvent_Draw.c:
     complete
     .text       start:0x020c45cc end:0x020c45d0
 
-src/auto/func_ov004_020c4890.c:
+src/auto/EventBootEvent_Draw.c:
     complete
     .text       start:0x020c4890 end:0x020c4894
 
-src/auto/func_ov004_020c4a30.c:
+src/auto/BlockFile_Destruct.c:
     complete
     .text       start:0x020c4a30 end:0x020c4a34
 
-src/auto/func_ov004_020c4d94.c:
+src/auto/CclPalette_Destruct.c:
     complete
     .text       start:0x020c4d94 end:0x020c4d98
 
-src/auto/func_ov004_020c4fcc.c:
+src/auto/ObjData_Destruct.c:
     complete
     .text       start:0x020c4fcc end:0x020c4fd0
 
-src/auto/func_ov004_020c563c.c:
+src/auto/SpritePartList_Destruct.c:
     complete
     .text       start:0x020c563c end:0x020c5640
 
-src/auto/func_ov004_020c5fac.c:
+src/auto/SpriteSeqList_Destruct.c:
     complete
     .text       start:0x020c5fac end:0x020c5fb0
 
-src/auto/func_ov004_020c6ac4.c:
+src/auto/EffectImage_Release.c:
     complete
     .text       start:0x020c6ac4 end:0x020c6ac8
 
-src/auto/func_ov004_020b5ec0.c:
+src/auto/TextureMemory_SetDeferred.c:
     complete
     .text       start:0x020b5ec0 end:0x020b5ec8
 
-src/auto/func_ov004_020b6540.c:
+src/auto/SharedPtrCtrl_GetDeleterNull.c:
     complete
     .text       start:0x020b6540 end:0x020b6548
 
-src/auto/func_ov004_020b654c.c:
+src/auto/SharedPtrCtrl_GetZero.c:
     complete
     .text       start:0x020b654c end:0x020b6554
 
-src/auto/func_ov004_020b6c10.c:
+src/auto/TextureImage_GetFormat.c:
     complete
     .text       start:0x020b6c10 end:0x020b6c18
 
-src/auto/func_ov004_020b6c18.c:
+src/auto/TextureImage_GetWidth.c:
     complete
     .text       start:0x020b6c18 end:0x020b6c20
 
-src/auto/func_ov004_020b6c20.c:
+src/auto/TextureImage_GetHeight.c:
     complete
     .text       start:0x020b6c20 end:0x020b6c28
 
-src/auto/func_ov004_020b6c28.c:
+src/auto/TextureImage_GetTexWidth.c:
     complete
     .text       start:0x020b6c28 end:0x020b6c30
 
-src/auto/func_ov004_020b6c30.c:
+src/auto/TextureImage_GetTexHeight.c:
     complete
     .text       start:0x020b6c30 end:0x020b6c38
 
-src/auto/func_ov004_020b6c38.c:
+src/auto/TextureImage_GetVramAddr.c:
     complete
     .text       start:0x020b6c38 end:0x020b6c40
 
-src/auto/func_ov004_020b6c40.c:
+src/auto/TextureImage_GetByteSize.c:
     complete
     .text       start:0x020b6c40 end:0x020b6c48
 
-src/auto/func_ov004_020b78c4.c:
+src/auto/TexturePalette_GetFormat.c:
     complete
     .text       start:0x020b78c4 end:0x020b78cc
 
-src/auto/func_ov004_020b78cc.c:
+src/auto/TexturePalette_GetColorCount.c:
     complete
     .text       start:0x020b78cc end:0x020b78d4
 
-src/auto/func_ov004_020b78d4.c:
+src/auto/TexturePalette_GetVramAddr.c:
     complete
     .text       start:0x020b78d4 end:0x020b78dc
 
-src/auto/func_ov004_020b78dc.c:
+src/auto/TexturePalette_GetByteSize.c:
     complete
     .text       start:0x020b78dc end:0x020b78e4
 
-src/auto/func_ov004_020b888c.c:
+src/auto/KeyingFCurvePlayer_GetFrame.c:
     complete
     .text       start:0x020b888c end:0x020b8894
 
-src/auto/func_ov004_020b8c58.c:
+src/auto/KeyingFCurveKey_GetDuration.c:
     complete
     .text       start:0x020b8c58 end:0x020b8c60
 
-src/auto/func_ov004_020b8d48.c:
+src/auto/SinFCurveData_GetFrameCount.c:
     complete
     .text       start:0x020b8d48 end:0x020b8d50
 
-src/auto/func_ov004_020b8d50.c:
+src/auto/SinFCurvePlayer_GetFrame.c:
     complete
     .text       start:0x020b8d50 end:0x020b8d58
 
-src/auto/func_ov004_020b8f08.c:
+src/auto/EnvelopeFCurveData_GetFrameCount.c:
     complete
     .text       start:0x020b8f08 end:0x020b8f10
 
-src/auto/func_ov004_020b8f10.c:
+src/auto/EnvelopeFCurvePlayer_GetFrame.c:
     complete
     .text       start:0x020b8f10 end:0x020b8f18
 
-src/auto/func_ov004_020b9344.c:
+src/auto/LightWaveFCurveData_IsRadians.c:
     complete
     .text       start:0x020b9344 end:0x020b934c
 
-src/auto/func_ov004_020b9568.c:
+src/auto/KeyingColorCurvePlayer_GetFrame.c:
     complete
     .text       start:0x020b9568 end:0x020b9570
 
-src/auto/func_ov004_020b99ac.c:
+src/auto/KeyingColorKey_GetDuration.c:
     complete
     .text       start:0x020b99ac end:0x020b99b4
 
-src/auto/func_ov004_020b9c68.c:
+src/auto/KeyingMotionPlayer_GetFrame.c:
     complete
     .text       start:0x020b9c68 end:0x020b9c70
 
-src/auto/func_ov004_020ba270.c:
+src/auto/KeyingMotionKey_GetDuration.c:
     complete
     .text       start:0x020ba270 end:0x020ba278
 
-src/auto/func_ov004_020ba4d8.c:
+src/auto/TexAnimPlayer_GetTexture.c:
     complete
     .text       start:0x020ba4d8 end:0x020ba4e0
 
-src/auto/func_ov004_020ba4e0.c:
+src/auto/TexAnimPlayer_GetPalette.c:
     complete
     .text       start:0x020ba4e0 end:0x020ba4e8
 
-src/auto/func_ov004_020ba530.c:
+src/auto/TexAnimPlayer_GetFrame.c:
     complete
     .text       start:0x020ba530 end:0x020ba538
 
-src/auto/func_ov004_020baad0.c:
+src/auto/TexAnimFrame_GetDuration.c:
     complete
     .text       start:0x020baad0 end:0x020baad8
 
-src/auto/func_ov004_020baad8.c:
+src/auto/TexAnimFrame_GetWidth.c:
     complete
     .text       start:0x020baad8 end:0x020baae0
 
-src/auto/func_ov004_020baae0.c:
+src/auto/TexAnimFrame_GetHeight.c:
     complete
     .text       start:0x020baae0 end:0x020baae8
 
-src/auto/func_ov004_020baae8.c:
+src/auto/TexAnimFrame_GetPixels.c:
     complete
     .text       start:0x020baae8 end:0x020baaf0
 
-src/auto/func_ov004_020baaf0.c:
+src/auto/TexAnimFrame_GetColorCount.c:
     complete
     .text       start:0x020baaf0 end:0x020baaf8
 
-src/auto/func_ov004_020baaf8.c:
+src/auto/TexAnimFrame_GetPaletteData.c:
     complete
     .text       start:0x020baaf8 end:0x020bab00
 
-src/auto/func_ov004_020badb4.c:
+src/auto/ObjModel_SetTextureAnim.c:
     complete
     .text       start:0x020badb4 end:0x020badbc
 
-src/auto/func_ov004_020badbc.c:
+src/auto/ObjModel_GetTextureAnim.c:
     complete
     .text       start:0x020badbc end:0x020badc4
 
-src/auto/func_ov004_020baeb4.c:
+src/auto/ObjModel_SetFlag44.c:
     complete
     .text       start:0x020baeb4 end:0x020baebc
 
-src/auto/func_ov004_020baebc.c:
+src/auto/ObjModel_GetFlag44.c:
     complete
     .text       start:0x020baebc end:0x020baec4
 
-src/auto/func_ov004_020baec4.c:
+src/auto/ObjModel_SetFlag45.c:
     complete
     .text       start:0x020baec4 end:0x020baecc
 
-src/auto/func_ov004_020baecc.c:
+src/auto/ObjModel_GetFlag45.c:
     complete
     .text       start:0x020baecc end:0x020baed4
 
-src/auto/func_ov004_020bafc8.c:
+src/auto/ObjModel_GetAnimFrame.c:
     complete
     .text       start:0x020bafc8 end:0x020bafd0
 
-src/auto/func_ov004_020bba14.c:
+src/auto/SpriteModel_GetAnimIndex.c:
     complete
     .text       start:0x020bba14 end:0x020bba1c
 
-src/auto/func_ov004_020bbb20.c:
+src/auto/SpriteModel_SetTranslucent.c:
     complete
     .text       start:0x020bbb20 end:0x020bbb28
 
-src/auto/func_ov004_020bbb28.c:
+src/auto/SpriteModel_IsTranslucent.c:
     complete
     .text       start:0x020bbb28 end:0x020bbb30
 
-src/auto/func_ov004_020bbb30.c:
+src/auto/SpriteModel_SetBillboard.c:
     complete
     .text       start:0x020bbb30 end:0x020bbb38
 
-src/auto/func_ov004_020bbb38.c:
+src/auto/SpriteModel_IsBillboard.c:
     complete
     .text       start:0x020bbb38 end:0x020bbb40
 
-src/auto/func_ov004_020bce1c.c:
+src/auto/BattleUnit_GetUnitIndex.c:
     complete
     .text       start:0x020bce1c end:0x020bce24
 
-src/auto/func_ov004_020bce38.c:
+src/auto/BattleUnit_GetSide.c:
     complete
     .text       start:0x020bce38 end:0x020bce40
 
-src/auto/func_ov004_020bce54.c:
+src/auto/BattleUnit_GetAnim.c:
     complete
     .text       start:0x020bce54 end:0x020bce5c
 
-src/auto/func_ov004_020bceb0.c:
+src/auto/BattleUnit_SetVisibleFlag.c:
     complete
     .text       start:0x020bceb0 end:0x020bceb8
 
-src/auto/func_ov004_020bceb8.c:
+src/auto/BattleUnit_GetVisibleFlag.c:
     complete
     .text       start:0x020bceb8 end:0x020bcec0
 
-src/auto/func_ov004_020bd1c0.c:
+src/auto/BattleUnit_GetDirection.c:
     complete
     .text       start:0x020bd1c0 end:0x020bd1c8
 
-src/auto/func_ov004_020bdd44.c:
+src/auto/BattleScene_GetField4.c:
     complete
     .text       start:0x020bdd44 end:0x020bdd4c
 
-src/auto/func_ov004_020bdd4c.c:
+src/auto/BattleScene_GetCamera.c:
     complete
     .text       start:0x020bdd4c end:0x020bdd54
 
-src/auto/func_ov004_020bdd54.c:
+src/auto/BattleScene_GetMainUnit.c:
     complete
     .text       start:0x020bdd54 end:0x020bdd5c
 
-src/auto/func_ov004_020bdd5c.c:
+src/auto/BattleScene_GetUnitList.c:
     complete
     .text       start:0x020bdd5c end:0x020bdd64
 
-src/auto/func_ov004_020bdd80.c:
+src/auto/BattleScene_GetActiveEventList.c:
     complete
     .text       start:0x020bdd80 end:0x020bdd88
 
-src/auto/func_ov004_020bdd88.c:
+src/auto/BattleScene_SetVisible.c:
     complete
     .text       start:0x020bdd88 end:0x020bdd90
 
-src/auto/func_ov004_020bdd90.c:
+src/auto/BattleScene_IsVisible.c:
     complete
     .text       start:0x020bdd90 end:0x020bdd98
 
-src/auto/func_ov004_020bdd98.c:
+src/auto/BattleScene_SetLoopEnabled.c:
     complete
     .text       start:0x020bdd98 end:0x020bdda0
 
-src/auto/func_ov004_020bdda0.c:
+src/auto/BattleScene_IsLoopEnabled.c:
     complete
     .text       start:0x020bdda0 end:0x020bdda8
 
-src/auto/func_ov004_020bdda8.c:
+src/auto/BattleScene_SetLoopCount.c:
     complete
     .text       start:0x020bdda8 end:0x020bddb0
 
-src/auto/func_ov004_020be6ec.c:
+src/auto/SceneEvent_GetType.c:
     complete
     .text       start:0x020be6ec end:0x020be6f4
 
-src/auto/func_ov004_020be6f4.c:
+src/auto/SceneEvent_GetId.c:
     complete
     .text       start:0x020be6f4 end:0x020be6fc
 
-src/auto/func_ov004_020be6fc.c:
+src/auto/SceneEvent_GetFlag.c:
     complete
     .text       start:0x020be6fc end:0x020be704
 
-src/auto/func_ov004_020be704.c:
+src/auto/SceneEvent_GetArg.c:
     complete
     .text       start:0x020be704 end:0x020be70c
 
-src/auto/func_ov004_020be738.c:
+src/auto/SceneEventData_GetTriggerType.c:
     complete
     .text       start:0x020be738 end:0x020be740
 
-src/auto/func_ov004_020be740.c:
+src/auto/SceneEventData_GetTriggerEventId.c:
     complete
     .text       start:0x020be740 end:0x020be748
 
-src/auto/func_ov004_020be748.c:
+src/auto/SceneEventData_GetTriggerFrame.c:
     complete
     .text       start:0x020be748 end:0x020be750
 
-src/auto/func_ov004_020be79c.c:
+src/auto/AxisSource_Set.c:
     complete
     .text       start:0x020be79c end:0x020be7a4
 
-src/auto/func_ov004_020bea84.c:
+src/auto/PointSource_Set.c:
     complete
     .text       start:0x020bea84 end:0x020bea8c
 
-src/auto/func_ov004_020beefc.c:
+src/auto/PointSource_GetType.c:
     complete
     .text       start:0x020beefc end:0x020bef04
 
-src/auto/func_ov004_020bef04.c:
+src/auto/PointSource_GetUnitNo.c:
     complete
     .text       start:0x020bef04 end:0x020bef0c
 
-src/auto/func_ov004_020bf5f0.c:
+src/auto/ObjMotion_GetFrame.c:
     complete
     .text       start:0x020bf5f0 end:0x020bf5f8
 
-src/auto/func_ov004_020bf84c.c:
+src/auto/NullMotionPlayer_GetFrame.c:
     complete
     .text       start:0x020bf84c end:0x020bf854
 
-src/auto/func_ov004_020bf854.c:
+src/auto/NullMotionPlayer_GetFrameCount.c:
     complete
     .text       start:0x020bf854 end:0x020bf85c
 
-src/auto/func_ov004_020bfa40.c:
+src/auto/GlowEffect_Init.c:
     complete
     .text       start:0x020bfa40 end:0x020bfa48
 
-src/auto/func_ov004_020c0ba0.c:
+src/auto/NullModel_GetAnimFrame.c:
     complete
     .text       start:0x020c0ba0 end:0x020c0ba8
 
-src/auto/func_ov004_020c0ba8.c:
+src/auto/NullModel_GetAnimFrameCount.c:
     complete
     .text       start:0x020c0ba8 end:0x020c0bb0
 
-src/auto/func_ov004_020c0bc0.c:
+src/auto/NullModel_IsBillboard.c:
     complete
     .text       start:0x020c0bc0 end:0x020c0bc8
 
-src/auto/func_ov004_020c0bcc.c:
+src/auto/NullModel_IsTranslucent.c:
     complete
     .text       start:0x020c0bcc end:0x020c0bd4
 
-src/auto/func_ov004_020c0c44.c:
+src/auto/NullModel_GetTextureAnim.c:
     complete
     .text       start:0x020c0c44 end:0x020c0c4c
 
-src/auto/func_ov004_020c0c74.c:
+src/auto/NullTexAnimPlayer_GetFrame.c:
     complete
     .text       start:0x020c0c74 end:0x020c0c7c
 
-src/auto/func_ov004_020c0c7c.c:
+src/auto/NullTexAnimPlayer_GetFrameCount.c:
     complete
     .text       start:0x020c0c7c end:0x020c0c84
 
-src/auto/func_ov004_020c0c88.c:
+src/auto/NullTexAnimPlayer_GetPalette.c:
     complete
     .text       start:0x020c0c88 end:0x020c0c90
 
-src/auto/func_ov004_020c0c90.c:
+src/auto/NullTexAnimPlayer_GetTexture.c:
     complete
     .text       start:0x020c0c90 end:0x020c0c98
 
-src/auto/func_ov004_020c0c9c.c:
+src/auto/NullColorPlayer_GetFrame.c:
     complete
     .text       start:0x020c0c9c end:0x020c0ca4
 
-src/auto/func_ov004_020c0ca4.c:
+src/auto/NullColorPlayer_GetFrameCount.c:
     complete
     .text       start:0x020c0ca4 end:0x020c0cac
 
-src/auto/func_ov004_020c1be0.c:
+src/auto/SpriteModelProxy_GetTextureAnim.c:
     complete
     .text       start:0x020c1be0 end:0x020c1be8
 
-src/auto/func_ov004_020c1c24.c:
+src/auto/NullSpriteModel_GetAnimFrame.c:
     complete
     .text       start:0x020c1c24 end:0x020c1c2c
 
-src/auto/func_ov004_020c1c2c.c:
+src/auto/NullSpriteModel_GetAnimFrameCount.c:
     complete
     .text       start:0x020c1c2c end:0x020c1c34
 
-src/auto/func_ov004_020c1c44.c:
+src/auto/NullSpriteModel_IsBillboard.c:
     complete
     .text       start:0x020c1c44 end:0x020c1c4c
 
-src/auto/func_ov004_020c1cdc.c:
+src/auto/NullSpriteModel_IsTranslucent.c:
     complete
     .text       start:0x020c1cdc end:0x020c1ce4
 
-src/auto/func_ov004_020c1dc8.c:
+src/auto/NceMotionEventData_GetAxisSource.c:
     complete
     .text       start:0x020c1dc8 end:0x020c1dd0
 
-src/auto/func_ov004_020c1dd0.c:
+src/auto/NceMotionEventData_GetSpriteData.c:
     complete
     .text       start:0x020c1dd0 end:0x020c1dd8
 
-src/auto/func_ov004_020c1dd8.c:
+src/auto/NceMotionEventData_GetAnimPickMode.c:
     complete
     .text       start:0x020c1dd8 end:0x020c1de0
 
-src/auto/func_ov004_020c1df4.c:
+src/auto/NceMotionEventData_GetAnimStep.c:
     complete
     .text       start:0x020c1df4 end:0x020c1dfc
 
-src/auto/func_ov004_020c1dfc.c:
+src/auto/NceMotionEventData_GetColorCurve.c:
     complete
     .text       start:0x020c1dfc end:0x020c1e04
 
-src/auto/func_ov004_020c1e04.c:
+src/auto/NceMotionEventData_GetMotionParam.c:
     complete
     .text       start:0x020c1e04 end:0x020c1e0c
 
-src/auto/func_ov004_020c1e0c.c:
+src/auto/NceMotionEventData_GetFlag90.c:
     complete
     .text       start:0x020c1e0c end:0x020c1e14
 
-src/auto/func_ov004_020c1e14.c:
+src/auto/NceMotionEventData_GetFlag91.c:
     complete
     .text       start:0x020c1e14 end:0x020c1e1c
 
-src/auto/func_ov004_020c1e1c.c:
+src/auto/NceMotionEventData_GetFlag92.c:
     complete
     .text       start:0x020c1e1c end:0x020c1e24
 
-src/auto/func_ov004_020c1e24.c:
+src/auto/NceMotionEventData_GetGlowParam.c:
     complete
     .text       start:0x020c1e24 end:0x020c1e2c
 
-src/auto/func_ov004_020c1e2c.c:
+src/auto/NceMotionEventData_GetTrailParam.c:
     complete
     .text       start:0x020c1e2c end:0x020c1e34
 
-src/auto/func_ov004_020c2330.c:
+src/auto/CameraMotionEventData_GetMotion.c:
     complete
     .text       start:0x020c2330 end:0x020c2338
 
-src/auto/func_ov004_020c2a18.c:
+src/auto/CameraSettingEvent_IsFinished.c:
     complete
     .text       start:0x020c2a18 end:0x020c2a20
 
-src/auto/func_ov004_020c2c6c.c:
+src/auto/CameraResetEvent_IsFinished.c:
     complete
     .text       start:0x020c2c6c end:0x020c2c74
 
-src/auto/func_ov004_020c3044.c:
+src/auto/PivotMotionEventData_GetAxisSource.c:
     complete
     .text       start:0x020c3044 end:0x020c304c
 
-src/auto/func_ov004_020c304c.c:
+src/auto/PivotMotionEventData_GetMotionParam.c:
     complete
     .text       start:0x020c304c end:0x020c3054
 
-src/auto/func_ov004_020c3410.c:
+src/auto/CameraColorEventData_GetColorCurve.c:
     complete
     .text       start:0x020c3410 end:0x020c3418
 
-src/auto/func_ov004_020c3418.c:
+src/auto/CameraColorEventData_GetRepeatCount.c:
     complete
     .text       start:0x020c3418 end:0x020c3420
 
-src/auto/func_ov004_020c34c0.c:
+src/auto/UnitSelector_Set.c:
     complete
     .text       start:0x020c34c0 end:0x020c34c8
 
-src/auto/func_ov004_020c352c.c:
+src/auto/UnitSelector_GetType.c:
     complete
     .text       start:0x020c352c end:0x020c3534
 
-src/auto/func_ov004_020c3534.c:
+src/auto/UnitSelector_GetIndex.c:
     complete
     .text       start:0x020c3534 end:0x020c353c
 
-src/auto/func_ov004_020c365c.c:
+src/auto/UnitShadowChangeEvent_IsFinished.c:
     complete
     .text       start:0x020c365c end:0x020c3664
 
-src/auto/func_ov004_020c36ec.c:
+src/auto/UnitShadowData_GetUnitSelector.c:
     complete
     .text       start:0x020c36ec end:0x020c36f4
 
-src/auto/func_ov004_020c36f4.c:
+src/auto/UnitShadowData_GetShadowEnabled.c:
     complete
     .text       start:0x020c36f4 end:0x020c36fc
 
-src/auto/func_ov004_020c3888.c:
+src/auto/UnitAnimChangeEvent_IsFinished.c:
     complete
     .text       start:0x020c3888 end:0x020c3890
 
-src/auto/func_ov004_020c3918.c:
+src/auto/UnitAnimData_GetUnitSelector.c:
     complete
     .text       start:0x020c3918 end:0x020c3920
 
-src/auto/func_ov004_020c3920.c:
+src/auto/UnitAnimData_GetAnimNo.c:
     complete
     .text       start:0x020c3920 end:0x020c3928
 
-src/auto/func_ov004_020c3d8c.c:
+src/auto/UnitColorData_GetUnitSelector.c:
     complete
     .text       start:0x020c3d8c end:0x020c3d94
 
-src/auto/func_ov004_020c3d94.c:
+src/auto/UnitColorData_GetColorCurve.c:
     complete
     .text       start:0x020c3d94 end:0x020c3d9c
 
-src/auto/func_ov004_020c3d9c.c:
+src/auto/UnitColorData_GetRepeatCount.c:
     complete
     .text       start:0x020c3d9c end:0x020c3da4
 
-src/auto/func_ov004_020c41a4.c:
+src/auto/UnitMotionData_GetUnitSelector.c:
     complete
     .text       start:0x020c41a4 end:0x020c41ac
 
-src/auto/func_ov004_020c41ac.c:
+src/auto/UnitMotionData_GetAxisSource.c:
     complete
     .text       start:0x020c41ac end:0x020c41b4
 
-src/auto/func_ov004_020c41b4.c:
+src/auto/UnitMotionData_GetMotionParam.c:
     complete
     .text       start:0x020c41b4 end:0x020c41bc
 
-src/auto/func_ov004_020c442c.c:
+src/auto/WaitEventData_GetDuration.c:
     complete
     .text       start:0x020c442c end:0x020c4434
 
-src/auto/func_ov004_020c4650.c:
+src/auto/SoundEventData_GetSoundNo.c:
     complete
     .text       start:0x020c4650 end:0x020c4658
 
-src/auto/func_ov004_020c4658.c:
+src/auto/SoundEventData_GetPlayCount.c:
     complete
     .text       start:0x020c4658 end:0x020c4660
 
-src/auto/func_ov004_020c4660.c:
+src/auto/SoundEventData_GetInterval.c:
     complete
     .text       start:0x020c4660 end:0x020c4668
 
-src/auto/func_ov004_020c4914.c:
+src/auto/EventBootData_GetTargetEvent.c:
     complete
     .text       start:0x020c4914 end:0x020c491c
 
-src/auto/func_ov004_020c4d64.c:
+src/auto/CmpFile_GetData.c:
     complete
     .text       start:0x020c4d64 end:0x020c4d6c
 
-src/auto/func_ov004_020c4d6c.c:
+src/auto/CmpFile_GetSize.c:
     complete
     .text       start:0x020c4d6c end:0x020c4d74
 
-src/auto/func_ov004_020c4e80.c:
+src/auto/CclPalette_GetCount.c:
     complete
     .text       start:0x020c4e80 end:0x020c4e88
 
-src/auto/func_ov004_020c4e88.c:
+src/auto/CclPalette_GetColors.c:
     complete
     .text       start:0x020c4e88 end:0x020c4e90
 
-src/auto/func_ov004_020c51f8.c:
+src/auto/ObjData_GetShapeCount.c:
     complete
     .text       start:0x020c51f8 end:0x020c5200
 
-src/auto/func_ov004_020c5214.c:
+src/auto/ObjData_GetAnimCount.c:
     complete
     .text       start:0x020c5214 end:0x020c521c
 
-src/auto/func_ov004_020c5230.c:
+src/auto/ObjData_GetChrCount.c:
     complete
     .text       start:0x020c5230 end:0x020c5238
 
-src/auto/func_ov004_020c5238.c:
+src/auto/ObjData_GetChrData.c:
     complete
     .text       start:0x020c5238 end:0x020c5240
 
-src/auto/func_ov004_020c5610.c:
+src/auto/SpritePaletteSet_GetCount.c:
     complete
     .text       start:0x020c5610 end:0x020c5618
 
-src/auto/func_ov004_020c5a68.c:
+src/auto/SpriteCell_GetTextureCount.c:
     complete
     .text       start:0x020c5a68 end:0x020c5a70
 
-src/auto/func_ov004_020c63c8.c:
+src/auto/SpriteAnim_SetDrawParam.c:
     complete
     .text       start:0x020c63c8 end:0x020c63d0
 
-src/auto/func_ov004_020c63e4.c:
+src/auto/SpriteAnim_GetAnimNo.c:
     complete
     .text       start:0x020c63e4 end:0x020c63ec
 
-src/auto/func_ov004_020c64a4.c:
+src/auto/SpriteAnim_GetDrawParam.c:
     complete
     .text       start:0x020c64a4 end:0x020c64ac
 
-src/auto/func_ov004_020c64ac.c:
+src/auto/SpriteAnim_GetCurrentCell.c:
     complete
     .text       start:0x020c64ac end:0x020c64b4
 
-src/auto/func_ov004_020c69c8.c:
+src/auto/ArchiveRes_GetIndex.c:
     complete
     .text       start:0x020c69c8 end:0x020c69d0
 
-src/auto/func_ov004_020c0cb0.c:
+src/auto/NullColorPlayer_GetColor.c:
     complete
     .text       start:0x020c0cb0 end:0x020c0cc8
 
-src/auto/func_ov004_020c1cc0.c:
+src/auto/NullSpriteModel_GetColor.c:
     complete
     .text       start:0x020c1cc0 end:0x020c1cd8
 
-src/auto/func_ov004_020c0c50.c:
+src/auto/NullModel_GetColor.c:
     complete
     .text       start:0x020c0c50 end:0x020c0c6c
 
-src/auto/func_ov004_020b4da8.c:
+src/auto/Fx32_Div.c:
     complete
     .text       start:0x020b4da8 end:0x020b4dbc
 
-src/auto/func_ov004_020b4dbc.c:
+src/auto/Fx32_Mod.c:
     complete
     .text       start:0x020b4dbc end:0x020b4dd0
 
-src/auto/func_ov004_020b6cac.c:
+src/auto/TextureImage_QueueUpload.c:
     complete
     .text       start:0x020b6cac end:0x020b6cd4
 
-src/auto/func_ov004_020b6ee0.c:
+src/auto/TextureImage_MakeRepeatBits.c:
     complete
     .text       start:0x020b6ee0 end:0x020b6f08
 
-src/auto/func_ov004_020b6f08.c:
+src/auto/TextureImage_MakeFlipBits.c:
     complete
     .text       start:0x020b6f08 end:0x020b6f30
 
-src/auto/func_ov004_020b78e4.c:
+src/auto/TexturePalette_QueueUpload.c:
     complete
     .text       start:0x020b78e4 end:0x020b790c
 
-src/auto/func_ov004_020b98ec.c:
+src/auto/KeyingColorKey_Construct.c:
     complete
     .text       start:0x020b98ec end:0x020b9914
 
-src/auto/func_ov004_020c4e60.c:
+src/auto/CclPalette_ParsePlt.c:
     complete
     .text       start:0x020c4e60 end:0x020c4e80
 
-src/auto/func_ov004_020c5168.c:
+src/auto/ObjData_ParseShp.c:
     complete
     .text       start:0x020c5168 end:0x020c5188
 
-src/auto/func_ov004_020c51a0.c:
+src/auto/ObjData_ParseAnm.c:
     complete
     .text       start:0x020c51a0 end:0x020c51c0
 
-src/auto/func_ov004_020c51d8.c:
+src/auto/ObjData_ParseChr.c:
     complete
     .text       start:0x020c51d8 end:0x020c51f8
 
-src/auto/func_ov004_020c69e8.c:
+src/auto/EffectImage_Construct.c:
     complete
     .text       start:0x020c69e8 end:0x020c6a10
 
-src/auto/func_ov004_020b67c4.c:
+src/auto/Texture_WidthToLog2.c:
     complete
     .text       start:0x020b67c4 end:0x020b6870
 
-src/auto/func_ov004_020b6870.c:
+src/auto/Texture_HeightToLog2.c:
     complete
     .text       start:0x020b6870 end:0x020b691c
 
-src/auto/func_ov004_020b6d88.c:
+src/auto/Texture_WidthToGxSizeS.c:
     complete
     .text       start:0x020b6d88 end:0x020b6e34
 
-src/auto/func_ov004_020b6e34.c:
+src/auto/Texture_HeightToGxSizeT.c:
     complete
     .text       start:0x020b6e34 end:0x020b6ee0
 
-src/auto/func_ov004_020bcc78.c:
+src/auto/VramBank_GetLcdcAddress.c:
     complete
     .text       start:0x020bcc78 end:0x020bcd5c
 
-src/auto/func_ov004_020b7a30.c:
+src/auto/Palette16_EndEdit.c:
     complete
     .text       start:0x020b7a30 end:0x020b7a44
 
-src/auto/func_ov004_020b7b58.c:
+src/auto/Palette256_EndEdit.c:
     complete
     .text       start:0x020b7b58 end:0x020b7b6c
 
-src/auto/func_ov004_020ba760.c:
+src/auto/TexAnimPlayer_ReleaseTexture.c:
     complete
     .text       start:0x020ba760 end:0x020ba7f4
 
-src/auto/func_ov004_020bb90c.c:
+src/auto/SpriteModel_Destruct.c:
     complete
     .text       start:0x020bb90c end:0x020bb958
 
-src/auto/func_ov004_020bb958.c:
+src/auto/SpriteModel_DeleteDtor.c:
     complete
     .text       start:0x020bb958 end:0x020bb9ac
 
-src/auto/func_ov004_020bb9ac.c:
+src/auto/SpriteModel_DestructBase.c:
     complete
     .text       start:0x020bb9ac end:0x020bb9f8
 
-src/auto/func_ov004_020c24d4.c:
+src/auto/CameraFCurveEvent_Destruct.c:
     complete
     .text       start:0x020c24d4 end:0x020c2540
 
-src/auto/func_ov004_020c2540.c:
+src/auto/CameraFCurveEvent_DeleteDtor.c:
     complete
     .text       start:0x020c2540 end:0x020c25b4
 
-src/auto/func_ov004_020c2eb8.c:
+src/auto/PivotMotionEvent_Destruct.c:
     complete
     .text       start:0x020c2eb8 end:0x020c2ef4
 
-src/auto/func_ov004_020c2ef4.c:
+src/auto/PivotMotionEvent_DeleteDtor.c:
     complete
     .text       start:0x020c2ef4 end:0x020c2f38
 
-src/auto/func_ov004_020c3220.c:
+src/auto/CameraColorEvent_Destruct.c:
     complete
     .text       start:0x020c3220 end:0x020c325c
 
-src/auto/func_ov004_020c325c.c:
+src/auto/CameraColorEvent_DeleteDtor.c:
     complete
     .text       start:0x020c325c end:0x020c32a0
 
-src/auto/func_ov004_020c3b88.c:
+src/auto/UnitColorEvent_Destruct.c:
     complete
     .text       start:0x020c3b88 end:0x020c3bc4
 
-src/auto/func_ov004_020c3bc4.c:
+src/auto/UnitColorEvent_DeleteDtor.c:
     complete
     .text       start:0x020c3bc4 end:0x020c3c08
 
-src/auto/func_ov004_020c3fbc.c:
+src/auto/UnitMotionEvent_Destruct.c:
     complete
     .text       start:0x020c3fbc end:0x020c3ff8
 
-src/auto/func_ov004_020c3ff8.c:
+src/auto/UnitMotionEvent_DeleteDtor.c:
     complete
     .text       start:0x020c3ff8 end:0x020c403c
 
-src/auto/func_ov004_020c551c.c:
+src/auto/SpritePaletteSet_Refresh.c:
     complete
     .text       start:0x020c551c end:0x020c5530
 
-src/auto/func_ov004_020c6200.c:
+src/auto/SpriteAnim_Destruct.c:
     complete
     .text       start:0x020c6200 end:0x020c624c
 
-src/auto/func_ov004_020c624c.c:
+src/auto/SpriteAnim_DeleteDtor.c:
     complete
     .text       start:0x020c624c end:0x020c62a0
 
-src/auto/func_ov004_020b691c.c:
+src/auto/Texture_CalcByteSize.c:
     complete
     .text       start:0x020b691c end:0x020b69e4
 
-src/auto/func_ov004_020b8594.c:
+src/auto/GEngine_SetPolygonMode.c:
     complete
     .text       start:0x020b8594 end:0x020b85e0
 
-src/auto/func_ov004_020b8874.c:
+src/auto/KeyingFCurvePlayer_GetFrameCount.c:
     complete
     .text       start:0x020b8874 end:0x020b888c
 
-src/auto/func_ov004_020b8d30.c:
+src/auto/SinFCurvePlayer_GetFrameCount.c:
     complete
     .text       start:0x020b8d30 end:0x020b8d48
 
-src/auto/func_ov004_020b8ef0.c:
+src/auto/EnvelopeFCurvePlayer_GetFrameCount.c:
     complete
     .text       start:0x020b8ef0 end:0x020b8f08
 
-src/auto/func_ov004_020b9550.c:
+src/auto/KeyingColorCurvePlayer_GetFrameCount.c:
     complete
     .text       start:0x020b9550 end:0x020b9568
 
-src/auto/func_ov004_020b9c50.c:
+src/auto/KeyingMotionPlayer_GetFrameCount.c:
     complete
     .text       start:0x020b9c50 end:0x020b9c68
 
-src/auto/func_ov004_020bbbfc.c:
+src/auto/SpriteModel_GetAnimFrame.c:
     complete
     .text       start:0x020bbbfc end:0x020bbc14
 
-src/auto/func_ov004_020bbc14.c:
+src/auto/SpriteModel_GetAnimFrameCount.c:
     complete
     .text       start:0x020bbc14 end:0x020bbc2c
 
-src/auto/func_ov004_020bbc2c.c:
+src/auto/SpriteModel_UpdateAnim.c:
     complete
     .text       start:0x020bbc2c end:0x020bbc44
 
-src/auto/func_ov004_020c0688.c:
+src/auto/ObjMotionEvent_IsFinished.c:
     complete
     .text       start:0x020c0688 end:0x020c06c4
 
-src/auto/func_ov004_020c1510.c:
+src/auto/NceMotionEvent_IsFinished.c:
     complete
     .text       start:0x020c1510 end:0x020c154c
 
-src/auto/func_ov004_020c1a78.c:
+src/auto/SpriteModelProxy_Update.c:
     complete
     .text       start:0x020c1a78 end:0x020c1a90
 
-src/auto/func_ov004_020c1a90.c:
+src/auto/SpriteModelProxy_GetAnimFrame.c:
     complete
     .text       start:0x020c1a90 end:0x020c1aa8
 
-src/auto/func_ov004_020c1aa8.c:
+src/auto/SpriteModelProxy_GetAnimFrameCount.c:
     complete
     .text       start:0x020c1aa8 end:0x020c1ac0
 
-src/auto/func_ov004_020c1af0.c:
+src/auto/SpriteModelProxy_IsBillboard.c:
     complete
     .text       start:0x020c1af0 end:0x020c1b08
 
-src/auto/func_ov004_020c1b20.c:
+src/auto/SpriteModelProxy_IsTranslucent.c:
     complete
     .text       start:0x020c1b20 end:0x020c1b38
 
-src/auto/func_ov004_020c21a8.c:
+src/auto/CameraMotionEvent_IsFinished.c:
     complete
     .text       start:0x020c21a8 end:0x020c21e4
 
-src/auto/func_ov004_020c2f38.c:
+src/auto/PivotMotionEvent_IsFinished.c:
     complete
     .text       start:0x020c2f38 end:0x020c2f74
 
-src/auto/func_ov004_020c32a0.c:
+src/auto/CameraColorEvent_IsFinished.c:
     complete
     .text       start:0x020c32a0 end:0x020c32f4
 
-src/auto/func_ov004_020c3c08.c:
+src/auto/UnitColorEvent_IsFinished.c:
     complete
     .text       start:0x020c3c08 end:0x020c3c5c
 
-src/auto/func_ov004_020c403c.c:
+src/auto/UnitMotionEvent_IsFinished.c:
     complete
     .text       start:0x020c403c end:0x020c4078
 
-src/auto/func_ov004_020bc130.c:
+src/auto/SceneCamera_Destruct.c:
     complete
     .text       start:0x020bc130 end:0x020bc15c
 
-src/auto/func_ov004_020bc15c.c:
+src/auto/SceneCamera_DeleteDtor.c:
     complete
     .text       start:0x020bc15c end:0x020bc190
 
-src/auto/func_ov004_020b85e0.c:
+src/auto/GEngine_BeginTriangles.c:
     complete
     .text       start:0x020b85e0 end:0x020b8640
 
-src/auto/func_ov004_020b8640.c:
+src/auto/GEngine_BeginQuads.c:
     complete
     .text       start:0x020b8640 end:0x020b86a0
 
-src/auto/func_ov004_020b5b94.c:
+src/auto/DataStream_ReadS16.c:
     complete
     .text       start:0x020b5b94 end:0x020b5ba8
 
-src/auto/func_ov004_020b5ba8.c:
+src/auto/DataStream_ReadS32.c:
     complete
     .text       start:0x020b5ba8 end:0x020b5bbc
 
-src/auto/func_ov004_020c1de0.c:
+src/auto/NceMotionEventData_GetAnimRange.c:
     complete
     .text       start:0x020c1de0 end:0x020c1df4
 
-src/auto/func_ov004_020c491c.c:
+src/auto/EventBootData_GetCountRange.c:
     complete
     .text       start:0x020c491c end:0x020c4930
 
-src/auto/func_ov004_020c4930.c:
+src/auto/EventBootData_GetIntervalRange.c:
     complete
     .text       start:0x020c4930 end:0x020c4944
 
-src/auto/func_ov004_020c1ad8.c:
+src/auto/SpriteModelProxy_SetOrientationMtx.c:
     complete
     .text       start:0x020c1ad8 end:0x020c1af0
 
-src/auto/func_ov004_020c1b08.c:
+src/auto/SpriteModelProxy_SetBillboard.c:
     complete
     .text       start:0x020c1b08 end:0x020c1b20
 
-src/auto/func_ov004_020c1b38.c:
+src/auto/SpriteModelProxy_SetTranslucent.c:
     complete
     .text       start:0x020c1b38 end:0x020c1b50
 
-src/auto/func_ov004_020c1b68.c:
+src/auto/SpriteModelProxy_SetScale.c:
     complete
     .text       start:0x020c1b68 end:0x020c1b80
 
-src/auto/func_ov004_020c1b98.c:
+src/auto/SpriteModelProxy_SetRotation.c:
     complete
     .text       start:0x020c1b98 end:0x020c1bb0
 
-src/auto/func_ov004_020c1bc8.c:
+src/auto/SpriteModelProxy_SetPosition.c:
     complete
     .text       start:0x020c1bc8 end:0x020c1be0
 
-src/auto/func_ov004_020c1c04.c:
+src/auto/SpriteModelProxy_SetColor.c:
     complete
     .text       start:0x020c1c04 end:0x020c1c1c
 
-src/auto/func_ov004_020c1a28.c:
+src/auto/NceMotionEvent_Draw.c:
     complete
     .text       start:0x020c1a28 end:0x020c1a60
 
-src/auto/func_ov004_020c1a60.c:
+src/auto/SpriteModelProxy_Draw.c:
     complete
     .text       start:0x020c1a60 end:0x020c1a78
 
-src/auto/func_ov004_020bb9f8.c:
+src/auto/SpriteModel_SetAnimIndex.c:
     complete
     .text       start:0x020bb9f8 end:0x020bba14
 
-src/auto/func_ov004_020bba1c.c:
+src/auto/SpriteModel_SetColor.c:
     complete
     .text       start:0x020bba1c end:0x020bba54
 
-src/auto/func_ov004_020c0b60.c:
+src/auto/ObjMotionEvent_Draw.c:
     complete
     .text       start:0x020c0b60 end:0x020c0b98
 
-src/auto/func_ov004_020c1b50.c:
+src/auto/SpriteModelProxy_GetScale.c:
     complete
     .text       start:0x020c1b50 end:0x020c1b68
 
-src/auto/func_ov004_020c1b80.c:
+src/auto/SpriteModelProxy_GetRotation.c:
     complete
     .text       start:0x020c1b80 end:0x020c1b98
 
-src/auto/func_ov004_020c1bb0.c:
+src/auto/SpriteModelProxy_GetPosition.c:
     complete
     .text       start:0x020c1bb0 end:0x020c1bc8
 
-src/auto/func_ov004_020c1bec.c:
+src/auto/SpriteModelProxy_GetColor.c:
     complete
     .text       start:0x020c1bec end:0x020c1c04
 
-src/auto/func_ov004_020c1ac0.c:
+src/auto/SpriteModelProxy_GetOrientationMtx.c:
     complete
     .text       start:0x020c1ac0 end:0x020c1ad8
 
-src/auto/func_ov004_020c5674.c:
+src/auto/SpritePartList_GetPart.c:
     complete
     .text       start:0x020c5674 end:0x020c56a4
 
-src/auto/func_ov004_020c2fb4.c:
+src/auto/PivotMotionEventClass_CreateInstance.c:
     complete
     .text       start:0x020c2fb4 end:0x020c2fe4
 
-src/auto/func_ov004_020c4114.c:
+src/auto/UnitMotionEventClass_CreateInstance.c:
     complete
     .text       start:0x020c4114 end:0x020c4144
 
-src/auto/func_ov004_020b977c.c:
+src/auto/KeyingColorCurveData_GetFrameCount.c:
     complete
     .text       start:0x020b977c end:0x020b97c8
 
-src/auto/func_ov004_020b9ff0.c:
+src/auto/KeyingMotionData_GetFrameCount.c:
     complete
     .text       start:0x020b9ff0 end:0x020ba03c
 
-src/auto/func_ov004_020ba920.c:
+src/auto/TexAnimData_GetTotalDuration.c:
     complete
     .text       start:0x020ba920 end:0x020ba96c
 
-src/auto/func_ov004_020b8a9c.c:
+src/auto/KeyingFCurveData_Load.c:
     complete
     .text       start:0x020b8a9c end:0x020b8ba4
 
-src/auto/func_ov004_020c62a0.c:
+src/auto/SpriteAnim_SetLoop.c:
     complete
     .text       start:0x020c62a0 end:0x020c62b8
 
-src/auto/func_ov004_020c6338.c:
+src/auto/SpriteAnim_SetFlagBit1.c:
     complete
     .text       start:0x020c6338 end:0x020c6350
 
@@ -4077,111 +4077,111 @@ src/data/ov004_rodata_020c8884.c:
     complete
     .rodata     start:0x020c8884 end:0x020c88a8
 
-src/auto/func_ov004_020b87dc.c:
+src/auto/KeyingFCurvePlayer_Reset.c:
     complete
     .text       start:0x020b87dc end:0x020b8874
 
-src/auto/func_ov004_020b60e8.c:
+src/auto/TextureMemory_AllocPaletteArea.c:
     complete
     .text       start:0x020b60e8 end:0x020b615c
 
-src/auto/func_ov004_020bc8ac.c:
+src/auto/SceneCamera_DrawFadeOverlay.c:
     complete
     .text       start:0x020bc8ac end:0x020bc980
 
-src/auto/func_ov004_020b5d7c.c:
+src/auto/TextureMemory_Release.c:
     complete
     .text       start:0x020b5d7c end:0x020b5dc8
 
-src/auto/func_ov004_020b72f0.c:
+src/auto/TextureImagePool_Release.c:
     complete
     .text       start:0x020b72f0 end:0x020b733c
 
-src/auto/func_ov004_020b7bf0.c:
+src/auto/TexturePltPool_Release.c:
     complete
     .text       start:0x020b7bf0 end:0x020b7c3c
 
-src/auto/func_ov004_020b8064.c:
+src/auto/GEngine_Release.c:
     complete
     .text       start:0x020b8064 end:0x020b80b0
 
-src/auto/func_ov004_020bd600.c:
+src/auto/BattleUnitPool_Release.c:
     complete
     .text       start:0x020bd600 end:0x020bd64c
 
-src/auto/func_ov004_020b5000.c:
+src/auto/Math_RandomRange.c:
     complete
     .text       start:0x020b5000 end:0x020b5044
 
-src/auto/func_ov004_020b6cd4.c:
+src/auto/TextureImage_ApplyTexParam.c:
     complete
     .text       start:0x020b6cd4 end:0x020b6d20
 
-src/auto/func_ov004_020b6f30.c:
+src/auto/TextureImage_MakeColor0Bit.c:
     complete
     .text       start:0x020b6f30 end:0x020b6f40
 
-src/auto/func_ov004_020b74dc.c:
+src/auto/TextureImagePool_LowerBound.c:
     complete
     .text       start:0x020b74dc end:0x020b7534
 
-src/auto/func_ov004_020b7578.c:
+src/auto/TextureImagePool_FindIndex.c:
     complete
     .text       start:0x020b7578 end:0x020b75ec
 
-src/auto/func_ov004_020b7ddc.c:
+src/auto/TexturePltPool_LowerBound.c:
     complete
     .text       start:0x020b7ddc end:0x020b7e34
 
-src/auto/func_ov004_020c2f74.c:
+src/auto/PivotMotionEvent_Update.c:
     complete
     .text       start:0x020c2f74 end:0x020c2fb0
 
-src/auto/func_ov004_020c4d28.c:
+src/auto/CmpFile_Decompress.c:
     complete
     .text       start:0x020c4d28 end:0x020c4d64
 
-src/auto/func_ov004_020b6d20.c:
+src/auto/TextureImage_FormatToGxFormat.c:
     complete
     .text       start:0x020b6d20 end:0x020b6d88
 
-src/auto/func_ov004_020b7768.c:
+src/auto/TexturePalette_ColorCountForFormat.c:
     complete
     .text       start:0x020b7768 end:0x020b77d0
 
-src/auto/func_ov004_020b77d0.c:
+src/auto/TexturePalette_FormatToGxFormat.c:
     complete
     .text       start:0x020b77d0 end:0x020b7838
 
-src/auto/func_ov004_020b89f8.c:
+src/auto/KeyingFCurveData_GetNextKey.c:
     complete
     .text       start:0x020b89f8 end:0x020b8a4c
 
-src/auto/func_ov004_020b9728.c:
+src/auto/KeyingColorCurveData_GetNextKey.c:
     complete
     .text       start:0x020b9728 end:0x020b977c
 
-src/auto/func_ov004_020b9f9c.c:
+src/auto/KeyingMotionData_GetNextKey.c:
     complete
     .text       start:0x020b9f9c end:0x020b9ff0
 
-src/auto/func_ov004_020ba8cc.c:
+src/auto/TexAnimData_GetNextFrame.c:
     complete
     .text       start:0x020ba8cc end:0x020ba920
 
-src/auto/func_ov004_020bb488.c:
+src/auto/WavefrontObjData_GetNextFrame.c:
     complete
     .text       start:0x020bb488 end:0x020bb4dc
 
-src/auto/func_ov004_020c32f4.c:
+src/auto/CameraColorEvent_Update.c:
     complete
     .text       start:0x020c32f4 end:0x020c338c
 
-src/auto/func_ov004_020c3c5c.c:
+src/auto/UnitColorEvent_Update.c:
     complete
     .text       start:0x020c3c5c end:0x020c3d08
 
-src/auto/func_ov004_020c6b5c.c:
+src/auto/AikyoEffect_Start.c:
     complete
     .text       start:0x020c6b5c end:0x020c6b80
 
@@ -4193,263 +4193,263 @@ src/data/ov004_rodata_020c88a8.c:
     complete
     .rodata     start:0x020c88a8 end:0x020c8bc8
 
-src/auto/func_ov004_020b6024.c:
+src/auto/TextureMemory_QueueImageLoad.c:
     complete
     .text       start:0x020b6024 end:0x020b60e8
 
-src/auto/func_ov004_020b97c8.c:
+src/auto/KeyingColorCurveData_Load.c:
     complete
     .text       start:0x020b97c8 end:0x020b98e8
 
-src/auto/func_ov004_020bb51c.c:
+src/auto/WavefrontObjData_Load.c:
     complete
     .text       start:0x020bb51c end:0x020bb63c
 
-src/auto/func_ov004_020c4580.c:
+src/auto/SoundEvent_Update.c:
     complete
     .text       start:0x020c4580 end:0x020c45cc
 
-src/auto/func_ov004_020bddb0.c:
+src/auto/BattleScene_QueueEventStart.c:
     complete
     .text       start:0x020bddb0 end:0x020bde78
 
-src/auto/func_ov004_020b7070.c:
+src/auto/Texture4bpp_GetPixel.c:
     complete
     .text       start:0x020b7070 end:0x020b709c
 
-src/auto/func_ov004_020bb4dc.c:
+src/auto/WavefrontObjData_GetTotalDuration.c:
     complete
     .text       start:0x020bb4dc end:0x020bb51c
 
-src/auto/func_ov004_020b5bf4.c:
+src/auto/DataStream_ReadColor4.c:
     complete
     .text       start:0x020b5bf4 end:0x020b5c40
 
-src/auto/func_ov004_020b7534.c:
+src/auto/TextureImagePool_Acquire.c:
     complete
     .text       start:0x020b7534 end:0x020b7578
 
-src/auto/func_ov004_020b7e34.c:
+src/auto/TexturePltPool_Acquire.c:
     complete
     .text       start:0x020b7e34 end:0x020b7e78
 
-src/auto/func_ov004_020b81e8.c:
+src/auto/GEngine_SetMatrixMode.c:
     complete
     .text       start:0x020b81e8 end:0x020b8230
 
-src/auto/func_ov004_020c430c.c:
+src/auto/WaitEvent_Construct.c:
     complete
     .text       start:0x020c430c end:0x020c4344
 
-src/auto/func_ov004_020c44e0.c:
+src/auto/SoundEvent_Construct.c:
     complete
     .text       start:0x020c44e0 end:0x020c452c
 
-src/auto/func_ov004_020c6ae0.c:
+src/auto/AikyoEffect_GetResourceNo.c:
     complete
     .text       start:0x020c6ae0 end:0x020c6b0c
 
-src/auto/func_ov004_020c7488.c:
+src/auto/AikyoEffect_HideAll.c:
     complete
     .text       start:0x020c7488 end:0x020c74c4
 
-src/auto/func_ov004_020b4c60.c:
+src/auto/ClassRegistry_GetList.c:
     complete
     .text       start:0x020b4c60 end:0x020b4c98
 
-src/auto/func_ov004_020c68f0.c:
+src/auto/ArchiveRes_ReadEntry.c:
     complete
     .text       start:0x020c68f0 end:0x020c69ac
 
-src/auto/func_ov004_020be5c0.c:
+src/auto/BattleEffectData_Load.c:
     complete
     .text       start:0x020be5c0 end:0x020be684
 
-src/auto/func_ov004_020c2b90.c:
+src/auto/CameraResetEvent_Construct.c:
     complete
     .text       start:0x020c2b90 end:0x020c2c3c
 
-src/auto/func_ov004_020b9498.c:
+src/auto/KeyingColorCurvePlayer_Reset.c:
     complete
     .text       start:0x020b9498 end:0x020b9550
 
-src/auto/func_ov004_020c2d88.c:
+src/auto/PivotMotionEvent_Construct.c:
     complete
     .text       start:0x020c2d88 end:0x020c2eb8
 
-src/auto/func_ov004_020b6328.c:
+src/auto/TextureMemory_FlushTransfers.c:
     complete
     .text       start:0x020b6328 end:0x020b6474
 
-src/auto/func_ov004_020c02dc.c:
+src/auto/ObjMotionEvent_Construct.c:
     complete
     .text       start:0x020c02dc end:0x020c0530
 
-src/auto/func_ov004_020b4fb0.c:
+src/auto/Fx32_WrapDeg360.c:
     complete
     .text       start:0x020b4fb0 end:0x020b4fec
 
-src/auto/func_ov004_020b5ec8.c:
+src/auto/TextureMemory_AllocImageArea.c:
     complete
     .text       start:0x020b5ec8 end:0x020b5f24
 
-src/auto/func_ov004_020b99d8.c:
+src/auto/KeyingColorKey_Load.c:
     complete
     .text       start:0x020b99d8 end:0x020b9a2c
 
-src/auto/func_ov004_020b5b24.c:
+src/auto/DataStream_ReadBlob.c:
     complete
     .text       start:0x020b5b24 end:0x020b5b78
 
-src/auto/func_ov004_020b8148.c:
+src/auto/GEngine_SetAlphaBlend.c:
     complete
     .text       start:0x020b8148 end:0x020b8194
 
-src/auto/func_ov004_020b5ca0.c:
+src/auto/Color_Rgb888ToRgb555.c:
     complete
     .text       start:0x020b5ca0 end:0x020b5d18
 
-src/auto/func_ov004_020b6474.c:
+src/auto/TextureMemory_FreeQueuedImages.c:
     complete
     .text       start:0x020b6474 end:0x020b64d4
 
-src/auto/func_ov004_020b64d4.c:
+src/auto/TextureMemory_FreeQueuedPalettes.c:
     complete
     .text       start:0x020b64d4 end:0x020b6540
 
-src/auto/func_ov004_020b8314.c:
+src/auto/GEngine_ApplyCameraBillboardMtx.c:
     complete
     .text       start:0x020b8314 end:0x020b8388
 
-src/auto/func_ov004_020b9128.c:
+src/auto/EnvelopeFCurveData_Load.c:
     complete
     .text       start:0x020b9128 end:0x020b9200
 
-src/auto/func_ov004_020bfcc8.c:
+src/auto/GlowEffectParam_Load.c:
     complete
     .text       start:0x020bfcc8 end:0x020bfd4c
 
-src/auto/func_ov004_020c318c.c:
+src/auto/CameraColorEvent_Construct.c:
     complete
     .text       start:0x020c318c end:0x020c3220
 
-src/auto/func_ov004_020c34c8.c:
+src/auto/UnitSelector_Resolve.c:
     complete
     .text       start:0x020c34c8 end:0x020c352c
 
-src/auto/func_ov004_020c4078.c:
+src/auto/UnitMotionEvent_Update.c:
     complete
     .text       start:0x020c4078 end:0x020c4110
 
-src/auto/func_ov004_020c4c58.c:
+src/auto/CmpFile_Load.c:
     complete
     .text       start:0x020c4c58 end:0x020c4d00
 
-src/auto/func_ov004_020c4dac.c:
+src/auto/CclPalette_Load.c:
     complete
     .text       start:0x020c4dac end:0x020c4e50
 
-src/auto/func_ov004_020c53c0.c:
+src/auto/SpritePaletteSet_Destruct.c:
     complete
     .text       start:0x020c53c0 end:0x020c541c
 
-src/auto/func_ov004_020b92a0.c:
+src/auto/LightWaveFCurvePlayer_GetValue.c:
     complete
     .text       start:0x020b92a0 end:0x020b9308
 
-src/auto/func_ov004_020bafd0.c:
+src/auto/ObjModel_UpdateAnim.c:
     complete
     .text       start:0x020bafd0 end:0x020bb038
 
-src/auto/func_ov004_020bc0a4.c:
+src/auto/SceneCamera_BackupSceneState.c:
     complete
     .text       start:0x020bc0a4 end:0x020bc130
 
-src/auto/func_ov004_020c541c.c:
+src/auto/SpritePaletteSet_DeleteDtor.c:
     complete
     .text       start:0x020c541c end:0x020c5480
 
-src/auto/func_ov004_020be128.c:
+src/auto/BattleScene_StartEventsAtFrame.c:
     complete
     .text       start:0x020be128 end:0x020be1a0
 
-src/auto/func_ov004_020be3b8.c:
+src/auto/BattleScene_AllEventsDone.c:
     complete
     .text       start:0x020be3b8 end:0x020be438
 
-src/auto/func_ov004_020be438.c:
+src/auto/BattleScene_Draw.c:
     complete
     .text       start:0x020be438 end:0x020be4a0
 
-src/auto/func_ov004_020c5958.c:
+src/auto/SpriteCell_Destruct.c:
     complete
     .text       start:0x020c5958 end:0x020c59bc
 
-src/auto/func_ov004_020c59bc.c:
+src/auto/SpriteCell_DeleteDtor.c:
     complete
     .text       start:0x020c59bc end:0x020c5a28
 
-src/auto/func_ov004_020c6f8c.c:
+src/auto/AikyoEffect_SetLoop.c:
     complete
     .text       start:0x020c6f8c end:0x020c700c
 
-src/auto/func_ov004_020b5c40.c:
+src/auto/DataStream_ReadVec3.c:
     complete
     .text       start:0x020b5c40 end:0x020b5ca0
 
-src/auto/func_ov004_020b9570.c:
+src/auto/KeyingColorCurvePlayer_Update.c:
     complete
     .text       start:0x020b9570 end:0x020b96d8
 
-src/auto/func_ov004_020b9b24.c:
+src/auto/KeyingMotionPlayer_Reset.c:
     complete
     .text       start:0x020b9b24 end:0x020b9c50
 
-src/auto/func_ov004_020c72f4.c:
+src/auto/AikyoEffect_DrawAndUpdateAll.c:
     complete
     .text       start:0x020c72f4 end:0x020c7488
 
-src/auto/func_ov004_020bd2bc.c:
+src/auto/BattleUnit_ApplyPendingChanges.c:
     complete
     .text       start:0x020bd2bc end:0x020bd420
 
-src/auto/func_ov004_020bd7d8.c:
+src/auto/BattleUnitPool_ReleaseUnit.c:
     complete
     .text       start:0x020bd7d8 end:0x020bd8bc
 
-src/auto/func_ov004_020b8894.c:
+src/auto/KeyingFCurvePlayer_Update.c:
     complete
     .text       start:0x020b8894 end:0x020b8990
 
-src/auto/func_ov004_020c23d8.c:
+src/auto/CameraFCurveEvent_Construct.c:
     complete
     .text       start:0x020c23d8 end:0x020c24d4
 
-src/auto/func_ov004_020c4fe4.c:
+src/auto/ObjData_Load.c:
     complete
     .text       start:0x020c4fe4 end:0x020c5140
 
-src/auto/func_ov004_020bcb84.c:
+src/auto/BattleUnit_LoadPalette.c:
     complete
     .text       start:0x020bcb84 end:0x020bcc78
 
-src/auto/func_ov004_020b8194.c:
+src/auto/GEngine_SetAlphaTest.c:
     complete
     .text       start:0x020b8194 end:0x020b81e8
 
-src/auto/func_ov004_020b8454.c:
+src/auto/GEngine_RotateY.c:
     complete
     .text       start:0x020b8454 end:0x020b84c8
 
-src/auto/func_ov004_020bd6b0.c:
+src/auto/BattleUnitPool_Acquire.c:
     complete
     .text       start:0x020bd6b0 end:0x020bd7d8
 
-src/auto/func_ov004_020c7554.c:
+src/auto/SceneData_ForceLinkTypes.c:
     complete
     .text       start:0x020c7554 end:0x020c77d8
 
-src/auto/func_ov004_020c700c.c:
+src/auto/AikyoEffect_WaitAndStop.c:
     complete
     .text       start:0x020c700c end:0x020c70f0
 
@@ -4457,15 +4457,15 @@ src/data/ov004_data_020c9428.c:
     complete
     .data       start:0x020c9428 end:0x020c9430
 
-src/auto/func_ov004_020b7e78.c:
+src/auto/TexturePltPool_FindIndex.c:
     complete
     .text       start:0x020b7e78 end:0x020b7eec
 
-src/auto/func_ov004_020b83e0.c:
+src/auto/GEngine_RotateX.c:
     complete
     .text       start:0x020b83e0 end:0x020b8454
 
-src/auto/func_ov004_020b84c8.c:
+src/auto/GEngine_RotateZ.c:
     complete
     .text       start:0x020b84c8 end:0x020b853c
 
@@ -4665,375 +4665,375 @@ src/data/ov004_ctor_020c9418.c:
     complete
     .ctor       start:0x020c9418 end:0x020c941c
 
-src/auto/func_ov004_020b5b78.c:
+src/auto/DataStream_ReadBool.c:
     complete
     .text       start:0x020b5b78 end:0x020b5b94
 
-src/auto/func_ov004_020b5bbc.c:
+src/auto/DataStream_ReadFx32.c:
     complete
     .text       start:0x020b5bbc end:0x020b5bd0
 
-src/auto/func_ov004_020bd260.c:
+src/auto/BattleUnit_SetRotation.c:
     complete
     .text       start:0x020bd260 end:0x020bd280
 
-src/auto/func_ov004_020c0210.c:
+src/auto/TrailEffectParam_Load.c:
     complete
     .text       start:0x020c0210 end:0x020c02ac
 
-src/auto/func_ov004_020c5618.c:
+src/auto/SpritePaletteSet_GetPalette.c:
     complete
     .text       start:0x020c5618 end:0x020c5624
 
-src/auto/func_ov004_020c5a70.c:
+src/auto/SpriteCell_GetTexture.c:
     complete
     .text       start:0x020c5a70 end:0x020c5a7c
 
-src/auto/func_ov004_020c5200.c:
+src/auto/ObjData_GetShape.c:
     complete
     .text       start:0x020c5200 end:0x020c5214
 
-src/auto/func_ov004_020c521c.c:
+src/auto/ObjData_GetAnim.c:
     complete
     .text       start:0x020c521c end:0x020c5230
 
-src/auto/func_ov004_020c69d0.c:
+src/auto/ArchiveRes_MakeBlob.c:
     complete
     .text       start:0x020c69d0 end:0x020c69e8
 
-src/auto/func_ov004_020c6ac8.c:
+src/auto/EffectImage_GetBlob.c:
     complete
     .text       start:0x020c6ac8 end:0x020c6ae0
 
-src/auto/func_ov004_020c6870.cpp:
+src/auto/ArchiveRes_Destruct.cpp:
     complete
     .text       start:0x020c6870 end:0x020c6898
 
-src/auto/func_ov004_020c6898.cpp:
+src/auto/ArchiveRes_DeleteDtor.cpp:
     complete
     .text       start:0x020c6898 end:0x020c68c8
 
-src/auto/func_ov004_020c68c8.cpp:
+src/auto/ArchiveRes_DestructBase.cpp:
     complete
     .text       start:0x020c68c8 end:0x020c68f0
 
-src/auto/func_ov004_020b9418.cpp:
+src/auto/KeyingColorCurvePlayer_Construct.cpp:
     complete
     .text       start:0x020b9418 end:0x020b945c
 
-src/auto/func_ov004_020ba458.cpp:
+src/auto/TexAnimPlayer_Construct.cpp:
     complete
     .text       start:0x020ba458 end:0x020ba490
 
-src/auto/func_ov004_020c5480.cpp:
+src/auto/SpritePaletteSet_ReleasePalette.cpp:
     complete
     .text       start:0x020c5480 end:0x020c54c0
 
-src/auto/func_ov004_020c5a28.cpp:
+src/auto/SpriteCell_ReleaseTexture.cpp:
     complete
     .text       start:0x020c5a28 end:0x020c5a68
 
-src/auto/func_ov004_020b8768.cpp:
+src/auto/KeyingFCurvePlayer_Construct.cpp:
     complete
     .text       start:0x020b8768 end:0x020b879c
 
-src/auto/func_ov004_020b879c.cpp:
+src/auto/KeyingFCurvePlayer_ConstructFromData.cpp:
     complete
     .text       start:0x020b879c end:0x020b87d0
 
-src/auto/func_ov004_020b8cbc.cpp:
+src/auto/SinFCurvePlayer_Construct.cpp:
     complete
     .text       start:0x020b8cbc end:0x020b8cf0
 
-src/auto/func_ov004_020b8e98.cpp:
+src/auto/EnvelopeFCurvePlayer_Construct.cpp:
     complete
     .text       start:0x020b8e98 end:0x020b8ecc
 
-src/auto/func_ov004_020b6f40.cpp:
+src/auto/Texture4bpp_Construct.cpp:
     complete
     .text       start:0x020b6f40 end:0x020b6f90
 
-src/auto/func_ov004_020b70f4.cpp:
+src/auto/Texture8bpp_Construct.cpp:
     complete
     .text       start:0x020b70f4 end:0x020b7144
 
-src/auto/func_ov004_020b7abc.cpp:
+src/auto/Palette256_UploadColors.cpp:
     complete
     .text       start:0x020b7abc end:0x020b7b10
 
-src/auto/func_ov004_020b6a70.cpp:
+src/auto/TextureImage_SetRepeatS.cpp:
     complete
     .text       start:0x020b6a70 end:0x020b6ac8
 
-src/auto/func_ov004_020b6ac8.cpp:
+src/auto/TextureImage_SetRepeatT.cpp:
     complete
     .text       start:0x020b6ac8 end:0x020b6b20
 
-src/auto/func_ov004_020b6b20.cpp:
+src/auto/TextureImage_SetFlipS.cpp:
     complete
     .text       start:0x020b6b20 end:0x020b6b78
 
-src/auto/func_ov004_020b6b78.cpp:
+src/auto/TextureImage_SetFlipT.cpp:
     complete
     .text       start:0x020b6b78 end:0x020b6bd0
 
-src/auto/func_ov004_020be4a0.cpp:
+src/auto/BattleScene_HideUnits.cpp:
     complete
     .text       start:0x020be4a0 end:0x020be4f8
 
-src/auto/func_ov004_020be4f8.cpp:
+src/auto/BattleScene_ShowUnits.cpp:
     complete
     .text       start:0x020be4f8 end:0x020be550
 
-src/auto/func_ov004_020b86a0.cpp:
+src/auto/GEngine_BindTexture.cpp:
     complete
     .text       start:0x020b86a0 end:0x020b8708
 
-src/auto/func_ov004_020b9a40.cpp:
+src/auto/KeyingMotionPlayer_Construct.cpp:
     complete
     .text       start:0x020b9a40 end:0x020b9ab8
 
-src/auto/func_ov004_020bcdb0.cpp:
+src/auto/BattleUnit_ReleasePalette.cpp:
     complete
     .text       start:0x020bcdb0 end:0x020bce1c
 
-src/auto/func_ov004_020c3594.cpp:
+src/auto/UnitShadowChangeEvent_Construct.cpp:
     complete
     .text       start:0x020c3594 end:0x020c362c
 
-src/auto/func_ov004_020c6a58.cpp:
+src/auto/EffectImage_Load.cpp:
     complete
     .text       start:0x020c6a58 end:0x020c6ac4
 
-src/auto/func_ov004_020c37c0.cpp:
+src/auto/UnitAnimChangeEvent_Construct.cpp:
     complete
     .text       start:0x020c37c0 end:0x020c3858
 
-src/auto/func_ov004_020c66bc.cpp:
+src/auto/SpriteAnim_ForceAnim.cpp:
     complete
     .text       start:0x020c66bc end:0x020c6730
 
-src/auto/func_ov004_020c6730.cpp:
+src/auto/SpriteAnim_SetFrameClamped.cpp:
     complete
     .text       start:0x020c6730 end:0x020c67b0
 
-src/auto/func_ov004_020b4cfc.cpp:
+src/auto/ClassRegistry_FindByName.cpp:
     complete
     .text       start:0x020b4cfc end:0x020b4da8
 
-src/auto/func_ov004_020be1a0.cpp:
+src/auto/BattleScene_StartEventsOnStart.cpp:
     complete
     .text       start:0x020be1a0 end:0x020be244
 
-src/auto/func_ov004_020be244.cpp:
+src/auto/BattleScene_StartEventsOnEnd.cpp:
     complete
     .text       start:0x020be244 end:0x020be2e8
 
-src/auto/func_ov004_020c0530.cpp:
+src/auto/ObjMotionEvent_Destruct.cpp:
     complete
     .text       start:0x020c0530 end:0x020c05d8
 
-src/auto/func_ov004_020c05d8.cpp:
+src/auto/ObjMotionEvent_DeleteDtor.cpp:
     complete
     .text       start:0x020c05d8 end:0x020c0688
 
-src/auto/func_ov004_020c13a4.cpp:
+src/auto/NceMotionEvent_Destruct.cpp:
     complete
     .text       start:0x020c13a4 end:0x020c144c
 
-src/auto/func_ov004_020c144c.cpp:
+src/auto/NceMotionEvent_DeleteDtor.cpp:
     complete
     .text       start:0x020c144c end:0x020c14fc
 
-src/auto/func_ov004_020c2068.cpp:
+src/auto/CameraMotionEvent_Construct.cpp:
     complete
     .text       start:0x020c2068 end:0x020c2148
 
-src/auto/func_ov004_020c6030.cpp:
+src/auto/SpriteSeqList_FindStepAtFrame.cpp:
     complete
     .text       start:0x020c6030 end:0x020c60ec
 
-src/auto/func_ov004_020c67b0.cpp:
+src/auto/SpriteAnim_RefreshCell.cpp:
     complete
     .text       start:0x020c67b0 end:0x020c6858
 
-src/auto/func_ov004_020b6644.cpp:
+src/auto/TextureImage_Construct.cpp:
     complete
     .text       start:0x020b6644 end:0x020b67c4
 
-src/auto/func_ov004_020ba5ac.cpp:
+src/auto/TexAnimPlayer_LoadFrameTexture.cpp:
     complete
     .text       start:0x020ba5ac end:0x020ba760
 
-src/auto/func_ov004_020bdb0c.cpp:
+src/auto/BattleScene_Destruct.cpp:
     complete
     .text       start:0x020bdb0c end:0x020bdc24
 
-src/auto/func_ov004_020bdc24.cpp:
+src/auto/BattleScene_DeleteDtor.cpp:
     complete
     .text       start:0x020bdc24 end:0x020bdd44
 
-src/auto/func_ov004_020c5240.cpp:
+src/auto/SpritePaletteSet_Load.cpp:
     complete
     .text       start:0x020c5240 end:0x020c5344
 
-src/auto/func_ov004_020c56a4.cpp:
+src/auto/SpriteCell_Construct.cpp:
     complete
     .text       start:0x020c56a4 end:0x020c583c
 
-src/auto/func_ov004_020c583c.cpp:
+src/auto/SpriteCell_FetchTexture.cpp:
     complete
     .text       start:0x020c583c end:0x020c5958
 
-src/auto/func_ov004_020c70f0.cpp:
+src/auto/AikyoEffect_Stop.cpp:
     complete
     .text       start:0x020c70f0 end:0x020c7284
 
-src/auto/func_ov004_020c1004.cpp:
+src/auto/NceMotionEvent_Construct.cpp:
     complete
     .text       start:0x020c1004 end:0x020c13a4
 
-src/auto/func_ov004_020bd420.cpp:
+src/auto/BattleUnit_ApplyColorTint.cpp:
     complete
     .text       start:0x020bd420 end:0x020bd588
 
-src/auto/func_ov004_020b9c70.cpp:
+src/auto/KeyingMotionPlayer_Update.cpp:
     complete
     .text       start:0x020b9c70 end:0x020b9f4c
 
-src/auto/func_ov004_020b7a44.cpp:
+src/auto/Palette16_GetColor.cpp:
     complete
     .text       start:0x020b7a44 end:0x020b7a64
 
-src/auto/func_ov004_020b7b6c.cpp:
+src/auto/Palette256_GetColor.cpp:
     complete
     .text       start:0x020b7b6c end:0x020b7b8c
 
-src/auto/func_ov004_020b6bd0.cpp:
+src/auto/TextureImage_SetColor0Transparent.cpp:
     complete
     .text       start:0x020b6bd0 end:0x020b6c10
 
-src/auto/func_ov004_020b7990.cpp:
+src/auto/Palette16_UploadColors.cpp:
     complete
     .text       start:0x020b7990 end:0x020b79e8
 
-src/auto/func_ov004_020b7b10.cpp:
+src/auto/Palette256_SetColor.cpp:
     complete
     .text       start:0x020b7b10 end:0x020b7b58
 
-src/auto/func_ov004_020b8388.cpp:
+src/auto/GEngine_Translate.cpp:
     complete
     .text       start:0x020b8388 end:0x020b83e0
 
-src/auto/func_ov004_020bc33c.cpp:
+src/auto/SceneCamera_SetYaw.cpp:
     complete
     .text       start:0x020bc33c end:0x020bc358
 
-src/auto/func_ov004_020bc37c.cpp:
+src/auto/SceneCamera_SetPitch.cpp:
     complete
     .text       start:0x020bc37c end:0x020bc398
 
-src/auto/func_ov004_020bc3bc.cpp:
+src/auto/SceneCamera_SetDistance.cpp:
     complete
     .text       start:0x020bc3bc end:0x020bc3d8
 
-src/auto/func_ov004_020c4f1c.cpp:
+src/auto/CclPaletteView_GetColorCount.cpp:
     complete
     .text       start:0x020c4f1c end:0x020c4f34
 
-src/auto/func_ov004_020c4f34.cpp:
+src/auto/CclPaletteView_GetColors.cpp:
     complete
     .text       start:0x020c4f34 end:0x020c4f48
 
-src/auto/func_ov004_020c4f48.cpp:
+src/auto/CclPaletteView_GetColor.cpp:
     complete
     .text       start:0x020c4f48 end:0x020c4f68
 
-src/auto/func_ov004_020c4f68.cpp:
+src/auto/CclPaletteView_ForwardSlot3.cpp:
     complete
     .text       start:0x020c4f68 end:0x020c4f7c
 
-src/auto/func_ov004_020c4f7c.cpp:
+src/auto/CclPaletteView_ForwardSlot4.cpp:
     complete
     .text       start:0x020c4f7c end:0x020c4f90
 
-src/auto/func_ov004_020c4f90.cpp:
+src/auto/CclPaletteView_GetPalette.cpp:
     complete
     .text       start:0x020c4f90 end:0x020c4fac
 
-src/auto/func_ov004_020c5ff8.cpp:
+src/auto/SpriteSeqList_GetStep.cpp:
     complete
     .text       start:0x020c5ff8 end:0x020c6030
 
-src/auto/func_ov004_020c6324.cpp:
+src/auto/SpriteAnim_SetSpeed.cpp:
     complete
     .text       start:0x020c6324 end:0x020c6338
 
-src/auto/func_ov004_020c63f8.cpp:
+src/auto/SpriteAnim_GetSeqSlot3.cpp:
     complete
     .text       start:0x020c63f8 end:0x020c640c
 
-src/auto/func_ov004_020b7178.cpp:
+src/auto/Texture8bpp_UploadLine.cpp:
     complete
     .text       start:0x020b7178 end:0x020b71b0
 
-src/auto/func_ov004_020c5344.cpp:
+src/auto/SpritePaletteSet_FetchPalette.cpp:
     complete
     .text       start:0x020c5344 end:0x020c53c0
 
-src/auto/func_ov004_020b79e8.cpp:
+src/auto/Palette16_SetColor.cpp:
     complete
     .text       start:0x020b79e8 end:0x020b7a30
 
-src/auto/func_ov004_020b6fc4.cpp:
+src/auto/Texture4bpp_UploadLine.cpp:
     complete
     .text       start:0x020b6fc4 end:0x020b6ffc
 
-src/auto/func_ov004_020b70bc.cpp:
+src/auto/Texture4bpp_CalcPixelAddr.cpp:
     complete
     .text       start:0x020b70bc end:0x020b70f4
 
-src/auto/func_ov004_020b7254.cpp:
+src/auto/Texture8bpp_CalcPixelAddr.cpp:
     complete
     .text       start:0x020b7254 end:0x020b728c
 
-src/auto/func_ov004_020b8a4c.cpp:
+src/auto/KeyingFCurveData_GetFrameCount.cpp:
     complete
     .text       start:0x020b8a4c end:0x020b8a9c
 
-src/auto/func_ov004_020c4b48.cpp:
+src/auto/BlockFile_FindSection.cpp:
     complete
     .text       start:0x020c4b48 end:0x020c4be4
 
-src/auto/func_ov004_020c4e90.cpp:
+src/auto/CclPaletteView_Construct.cpp:
     complete
     .text       start:0x020c4e90 end:0x020c4ecc
 
-src/auto/func_ov004_020c62b8.cpp:
+src/auto/SpriteAnim_SetAnim.cpp:
     complete
     .text       start:0x020c62b8 end:0x020c62e8
 
-src/auto/func_ov004_020c2978.c:
+src/auto/CameraSettingEvent_Construct.c:
     complete
     .text       start:0x020c2978 end:0x020c29e8
 
-src/auto/func_ov004_020c5530.c:
+src/auto/CclPaletteView_GetRgba.c:
     complete
     .text       start:0x020c5530 end:0x020c5590
 
-src/auto/func_ov004_020bd8e4.cpp:
+src/auto/BattleScene_Construct.cpp:
     complete
     .text       start:0x020bd8e4 end:0x020bdb0c
 
-src/auto/func_ov004_020c5590.cpp:
+src/auto/SpritePaletteSet_GetRgba.cpp:
     complete
     .text       start:0x020c5590 end:0x020c5610
 
-src/auto/func_ov004_020c64b4.c:
+src/auto/SpriteAnim_Update.c:
     complete
     .text       start:0x020c64b4 end:0x020c6518
 
-src/auto/func_ov004_020bb700.c:
+src/auto/ObjMeshFrame_Load.c:
     complete
     .text       start:0x020bb700 end:0x020bb778
 
@@ -5225,211 +5225,211 @@ src/auto/__sinit_ov004_020c92a8.c:
     complete
     .init       start:0x020c92a8 end:0x020c92d0
 
-src/auto/func_ov004_020be7a4.cpp:
+src/auto/AxisSource_ResolveBasis.cpp:
     complete
     .text       start:0x020be7a4 end:0x020bea84
 
-src/auto/func_ov004_020b8f18.c:
+src/auto/EnvelopeFCurvePlayer_Update.c:
     complete
     .text       start:0x020b8f18 end:0x020b90d4
 
-src/auto/func_ov004_020c54c0.cpp:
+src/auto/SpritePaletteSet_SetColor.cpp:
     complete
     .text       start:0x020c54c0 end:0x020c551c
 
-src/auto/func_ov004_020be2e8.cpp:
+src/auto/BattleScene_StartEvent.cpp:
     complete
     .text       start:0x020be2e8 end:0x020be394
 
-src/auto/func_ov004_020b853c.c:
+src/auto/GEngine_Scale.c:
     complete
     .text       start:0x020b853c end:0x020b8594
 
-src/auto/func_ov004_020b5154.cpp:
+src/auto/Vec3_FromPolar.cpp:
     complete
     .text       start:0x020b5154 end:0x020b523c
 
-src/auto/func_ov004_020b5f24.c:
+src/auto/TextureMemory_QueueImageFree.c:
     complete
     .text       start:0x020b5f24 end:0x020b6024
 
-src/auto/func_ov004_020b826c.c:
+src/auto/GEngine_MultMtx33.c:
     complete
     .text       start:0x020b826c end:0x020b8314
 
-src/auto/func_ov004_020c1f38.c:
+src/auto/NceMotionEventDataClass_CreateInstance.c:
     complete
     .text       start:0x020c1f38 end:0x020c2044
 
-src/auto/func_ov004_020b6264.cpp:
+src/auto/TextureMemory_QueuePaletteLoad.cpp:
     complete
     .text       start:0x020b6264 end:0x020b6328
 
-src/auto/func_ov004_020c74c4.c:
+src/auto/AikyoEffect_ShowAll.c:
     complete
     .text       start:0x020c74c4 end:0x020c753c
 
-src/auto/func_ov004_020c6b0c.c:
+src/auto/AikyoEffect_IsBlocking.c:
     complete
     .text       start:0x020c6b0c end:0x020c6b34
 
-src/auto/func_ov004_020b615c.c:
+src/auto/TextureMemory_QueuePaletteFree.c:
     complete
     .text       start:0x020b615c end:0x020b6264
 
-src/auto/func_ov004_020c21e4.c:
+src/auto/CameraMotionEvent_Update.c:
     complete
     .text       start:0x020c21e4 end:0x020c2298
 
-src/auto/func_ov004_020c39ec.cpp:
+src/auto/UnitColorEvent_Construct.cpp:
     complete
     .text       start:0x020c39ec end:0x020c3b88
 
-src/auto/func_ov004_020c62e8.cpp:
+src/auto/SpriteAnim_SetFrame.cpp:
     complete
     .text       start:0x020c62e8 end:0x020c6324
 
-src/auto/func_ov004_020c25d0.cpp:
+src/auto/CameraFCurveEvent_Update.cpp:
     complete
     .text       start:0x020c25d0 end:0x020c27c8
 
-src/auto/func_ov004_020b54e0.cpp:
+src/auto/Vec3_Cross.cpp:
     complete
     .text       start:0x020b54e0 end:0x020b55cc
 
-src/auto/func_ov004_020b523c.cpp:
+src/auto/Vec3_RotateY.cpp:
     complete
     .text       start:0x020b523c end:0x020b5330
 
-src/auto/func_ov004_020b5778.cpp:
+src/auto/Mtx33_TransformVec3.cpp:
     complete
     .text       start:0x020b5778 end:0x020b58a4
 
-src/auto/func_ov004_020ba03c.c:
+src/auto/KeyingMotionData_Load.c:
     complete
     .text       start:0x020ba03c end:0x020ba178
 
-src/auto/func_ov004_020b4e1c.cpp:
+src/auto/Fx32_Atan2Deg.cpp:
     complete
     .text       start:0x020b4e1c end:0x020b4f60
 
-src/auto/func_ov004_020bc760.cpp:
+src/auto/SceneCamera_ApplyToScene.cpp:
     complete
     .text       start:0x020bc760 end:0x020bc8ac
 
-src/auto/func_ov004_020b4dd0.cpp:
+src/auto/Fx32_SinDeg.cpp:
     complete
     .text       start:0x020b4dd0 end:0x020b4e1c
 
-src/auto/func_ov004_020b4f60.cpp:
+src/auto/Fx32_CosDeg.cpp:
     complete
     .text       start:0x020b4f60 end:0x020b4fb0
 
-src/auto/func_ov004_020b7ca0.c:
+src/auto/TexturePltPool_Insert.c:
     complete
     .text       start:0x020b7ca0 end:0x020b7ddc
 
-src/auto/func_ov004_020b5044.cpp:
+src/auto/Math_LerpInt.cpp:
     complete
     .text       start:0x020b5044 end:0x020b508c
 
-src/auto/func_ov004_020b508c.cpp:
+src/auto/Fx32_Lerp.cpp:
     complete
     .text       start:0x020b508c end:0x020b5154
 
-src/auto/func_ov004_020c472c.cpp:
+src/auto/EventBootEvent_Construct.cpp:
     complete
     .text       start:0x020c472c end:0x020c47ac
 
-src/auto/func_ov004_020b75ec.c:
+src/auto/TextureImagePool_ReleaseImage.c:
     complete
     .text       start:0x020b75ec end:0x020b76d8
 
-src/auto/func_ov004_020b7eec.c:
+src/auto/TexturePltPool_ReleasePalette.c:
     complete
     .text       start:0x020b7eec end:0x020b7fd8
 
-src/auto/func_ov004_020ba96c.c:
+src/auto/TexAnimData_Load.c:
     complete
     .text       start:0x020ba96c end:0x020baa8c
 
-src/auto/func_ov004_020b5470.cpp:
+src/auto/Vec3_LengthSquaredInt.cpp:
     complete
     .text       start:0x020b5470 end:0x020b54e0
 
-src/auto/func_ov004_020c7a14.cpp:
+src/auto/NceMotionData_ConstructLocal.cpp:
     complete
     .text       start:0x020c7a14 end:0x020c7b14
 
-src/auto/func_ov004_020b5330.c:
+src/auto/Fx32_Mul.c:
     complete
     .text       start:0x020b5330 end:0x020b5380
 
-src/auto/func_ov004_020bac84.cpp:
+src/auto/ObjModel_Construct.cpp:
     complete
     .text       start:0x020bac84 end:0x020bad9c
 
-src/auto/func_ov004_020c6e54.cpp:
+src/auto/AikyoEffect_GetPositionOffset.cpp:
     complete
     .text       start:0x020c6e54 end:0x020c6f8c
 
-src/auto/func_ov004_020b6ffc.cpp:
+src/auto/Texture4bpp_UploadRect.cpp:
     complete
     .text       start:0x020b6ffc end:0x020b7070
 
-src/auto/func_ov004_020b71b0.cpp:
+src/auto/Texture8bpp_UploadRect.cpp:
     complete
     .text       start:0x020b71b0 end:0x020b7224
 
-src/auto/func_ov004_020b73a0.c:
+src/auto/TextureImagePool_Insert.c:
     complete
     .text       start:0x020b73a0 end:0x020b74dc
 
-src/auto/func_ov004_020bbd70.cpp:
+src/auto/NceAnimData_Load.cpp:
     complete
     .text       start:0x020bbd70 end:0x020bbdcc
 
-src/auto/func_ov004_020bf3c0.cpp:
+src/auto/ObjMotion_ComputeEndpoint.cpp:
     complete
     .text       start:0x020bf3c0 end:0x020bf540
 
-src/auto/func_ov004_020bea8c.cpp:
+src/auto/PointSource_ResolvePosition.cpp:
     complete
     .text       start:0x020bea8c end:0x020beefc
 
-src/auto/func_ov004_020c5a7c.cpp:
+src/auto/SpriteCell_Draw.cpp:
     complete
     .text       start:0x020c5a7c end:0x020c5f94
 
-src/auto/func_ov004_020c6b34.c:
+src/auto/AikyoEffect_IsLooping.c:
     complete
     .text       start:0x020c6b34 end:0x020c6b5c
 
-src/auto/null.cpp:
+src/auto/DataStream_ReadObject.cpp:
     complete
     .text       start:0x020b58c0 end:0x020b5b04
 
-src/auto/func_ov004_020bde78.cpp:
+src/auto/BattleScene_Update.cpp:
     complete
     .text       start:0x020bde78 end:0x020be128
 
-src/auto/func_ov004_020bf8c0.cpp:
+src/auto/ObjMotionParam_Load.cpp:
     complete
     .text       start:0x020bf8c0 end:0x020bfa28
 
-src/auto/func_ov004_020bb790.cpp:
+src/auto/SpriteModel_Construct.cpp:
     complete
     .text       start:0x020bb790 end:0x020bb90c
 
-src/auto/func_ov004_020c3e74.c:
+src/auto/UnitMotionEvent_Construct.c:
     complete
     .text       start:0x020c3e74 end:0x020c3fbc
 
-src/auto/func_ov004_020ba2cc.cpp:
+src/auto/KeyingMotionKey_Load.cpp:
     complete
     .text       start:0x020ba2cc end:0x020ba38c
 
-src/auto/func_ov004_020c47f4.cpp:
+src/auto/EventBootEvent_Update.cpp:
     complete
     .text       start:0x020c47f4 end:0x020c4890
 
@@ -5437,83 +5437,83 @@ src/auto/__sinit_ov004_020c9320.cpp:
     complete
     .init       start:0x020c9320 end:0x020c935c
 
-src/auto/func_ov004_020b539c.cpp:
+src/auto/Vec2_Length.cpp:
     complete
     .text       start:0x020b539c end:0x020b53f4
 
-src/auto/func_ov004_020b53f4.cpp:
+src/auto/Vec3_Length.cpp:
     complete
     .text       start:0x020b53f4 end:0x020b5470
 
-src/auto/func_ov004_020bbe48.cpp:
+src/auto/SceneCamera_Construct.cpp:
     complete
     .text       start:0x020bbe48 end:0x020bc0a4
 
-src/auto/func_ov004_020bc43c.cpp:
+src/auto/SceneCamera_ComputeVectors.cpp:
     complete
     .text       start:0x020bc43c end:0x020bc760
 
-src/auto/func_ov004_020bc980.cpp:
+src/auto/BattleUnit_Construct.cpp:
     complete
     .text       start:0x020bc980 end:0x020bcb78
 
-src/auto/func_ov004_020bcf04.cpp:
+src/auto/BattleUnit_ReadScenePosition.cpp:
     complete
     .text       start:0x020bcf04 end:0x020bcfdc
 
-src/auto/func_ov004_020bd014.cpp:
+src/auto/BattleUnit_UpdateDirectionVectors.cpp:
     complete
     .text       start:0x020bd014 end:0x020bd1c0
 
-src/auto/func_ov004_020bef4c.cpp:
+src/auto/ObjMotion_Construct.cpp:
     complete
     .text       start:0x020bef4c end:0x020bf3c0
 
-src/auto/func_ov004_020bf5f8.cpp:
+src/auto/ObjMotion_Update.cpp:
     complete
     .text       start:0x020bf5f8 end:0x020bf83c
 
-src/auto/func_ov004_020bfa4c.cpp:
+src/auto/GlowEffect_Draw.cpp:
     complete
     .text       start:0x020bfa4c end:0x020bfcc8
 
-src/auto/func_ov004_020bfd84.cpp:
+src/auto/TrailEffect_Update.cpp:
     complete
     .text       start:0x020bfd84 end:0x020bffa0
 
-src/auto/func_ov004_020bffc0.cpp:
+src/auto/TrailEffect_Draw.cpp:
     complete
     .text       start:0x020bffc0 end:0x020c0210
 
-src/auto/func_ov004_020c06c4.cpp:
+src/auto/ObjMotionEvent_Update.cpp:
     complete
     .text       start:0x020c06c4 end:0x020c0b60
 
-src/auto/func_ov004_020c0edc.cpp:
+src/auto/ObjMotionEventDataClass_CreateInstance.cpp:
     complete
     .text       start:0x020c0edc end:0x020c0fe0
 
-src/auto/func_ov004_020c154c.cpp:
+src/auto/NceMotionEvent_Update.cpp:
     complete
     .text       start:0x020c154c end:0x020c1a28
 
-src/auto/func_ov004_020c60ec.cpp:
+src/auto/SpriteAnim_Construct.cpp:
     complete
     .text       start:0x020c60ec end:0x020c6200
 
-src/auto/func_ov004_020c6518.cpp:
+src/auto/SpriteAnim_Draw.cpp:
     complete
     .text       start:0x020c6518 end:0x020c66bc
 
-src/auto/func_ov004_020c6b80.cpp:
+src/auto/AikyoEffect_StartAt.cpp:
     complete
     .text       start:0x020c6b80 end:0x020c6e54
 
-src/auto/func_ov004_020bb038.cpp:
+src/auto/ObjModel_Draw.cpp:
     complete
     .text       start:0x020bb038 end:0x020bb438
 
-src/auto/func_ov004_020c791c.cpp:
+src/auto/ObjMotionData_ConstructLocal.cpp:
     complete
     .text       start:0x020c791c end:0x020c7a14
 
@@ -5805,6 +5805,6 @@ src/data/ov004_data_020ca964.c:
     complete
     .data       start:0x020ca964 end:0x020ca980
 
-src/auto/func_ov004_020bbde4.c:
+src/auto/NceAnimData_BaseDeleteDtor.c:
     complete
     .text       start:0x020bbde4 end:0x020bbdf8

@@ -47,7 +47,7 @@ typedef struct {
 extern G *data_0203673c;
 extern H *data_ov000_02051548;
 void SetTrsObjCommand(s32, s32, s32, s32);
-void func_02002304(s32, s32);
+void Units_RemoveUnit(s32, s32);
 void checkUnitKazuInShip(s32);
 void Make2DeleteForUnit(s32 a, s32 b) {
     s32 i;
@@ -63,7 +63,7 @@ void Make2DeleteForUnit(s32 a, s32 b) {
             if (data_ov000_02051548->b29 != 0 && data_ov000_02051548->b28 == 0) {
                 ((E *) ((u8 *) data_0203673c->p24 + off))->f = 15;
             }
-            func_02002304(a, i);
+            Units_RemoveUnit(a, i);
         }
     }
     checkUnitKazuInShip(a);

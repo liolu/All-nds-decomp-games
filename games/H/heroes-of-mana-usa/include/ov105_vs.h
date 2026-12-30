@@ -63,14 +63,14 @@ void CancelPutShipInner(void);
 void WaitShipInnerToBtlField(void);
 void Put__MISSION_TIMEUP(void);
 void delete__MISSION_WINLOSEDRAW(void);
-void func_ov105_020d0140(s32);
+void Scenario100_FadeToBgm(s32);
 void Put__MISSION_WIN(void);
 void Put__MISSION_LOSE(void);
 void Put__MISSION_DRAW(void);
 void Routine_FadeOutAll(void);
 void VS_Battle_Endding(void);
 void EndScriptRoutine(void);
-void func_ov105_020d017c(void *);
+void Scenario100_OnUnitDeathVS(void *);
 
 extern u16 data_ov105_020d08e0[];
 extern u16 data_ov105_020d08e4[];

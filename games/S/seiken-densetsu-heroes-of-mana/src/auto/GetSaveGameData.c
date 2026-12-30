@@ -205,12 +205,12 @@ extern u8 data_020378fc[];
 void MIi_CpuClear16(u16, void *, u32);
 void MIi_CpuCopy16(const void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
-void *func_0200f948(s32, s32, u32);
+void *OS_AllocFromHeap(s32, s32, u32);
 void StoreNowGameData(void);
 void AddDiscoveryItemToBag(void *);
 void Local2Global_ObjPara(void);
 s32 CountSetUpEventOccur(void);
-void func_020026c4(void);
+void Save_ClearTransientFlags(void);
 
 SaveHead *GetSaveGameData(s32 *size) {
     u8 *a;
@@ -234,9 +234,9 @@ SaveHead *GetSaveGameData(s32 *size) {
 
     switch (data_ov000_0204d468->fc_24) {
         case 1:
-            a = func_0200f948(0, -1, 0x14);
+            a = OS_AllocFromHeap(0, -1, 0x14);
             MIi_CpuCopy16(data_02038538->buf30, a, 0x14);
-            p = func_0200f948(0, -1, 0x113C);
+            p = OS_AllocFromHeap(0, -1, 0x113C);
             MIi_CpuCopy16(data_02038538->buf2c, p, 0x113C);
             StoreNowGameData();
             MIi_CpuCopy16(p, data_02038538->buf2c, 0xA00);
@@ -277,7 +277,7 @@ SaveHead *GetSaveGameData(s32 *size) {
     s684  = (*data_ov000_0204d468->p684 + 3) & ~3;
     sev   = (nev * 4 + 3) & ~3;
     *size = extra + (sev + (s684 + (s680 + 0x2CC8)));
-    h     = func_0200f948(0, -1, *size);
+    h     = OS_AllocFromHeap(0, -1, *size);
     MIi_CpuClear16(0, h, *size);
     h->w0    = data_ov000_0204d468->w1a0;
     h->f4_0  = data_ov000_0204d468->f14_21;
@@ -310,7 +310,7 @@ SaveHead *GetSaveGameData(s32 *size) {
     su  = h->units;
     blk = h->blocks;
     p   = (u8 *) (su + 0x58);
-    func_020026c4();
+    Save_ClearTransientFlags();
     for (i = 0; i < 4; i++) {
         MIi_CpuCopy16(&data_02038538->blocks[i], blk, sizeof(SaveBlock));
         blk++;

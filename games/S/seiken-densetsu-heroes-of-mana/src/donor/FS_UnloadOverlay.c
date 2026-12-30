@@ -20,12 +20,12 @@ typedef struct UnkOverlayInfo {
     u32 filePos;
     u32 fileLen;
 } UnkOverlayInfo;
-extern BOOL func_02014ed4(UnkOverlayInfo *info, u32 target, u32 id);
+extern BOOL FS_LoadOverlayInfo(UnkOverlayInfo *info, u32 target, u32 id);
 extern BOOL FS_UnloadOverlayImage(UnkOverlayInfo *info);
 BOOL FS_UnloadOverlay(u32 target, u32 id) {
     UnkOverlayInfo info;
 
-    if (!func_02014ed4(&info, target, id) || !FS_UnloadOverlayImage(&info)) {
+    if (!FS_LoadOverlayInfo(&info, target, id) || !FS_UnloadOverlayImage(&info)) {
         return 0;
     }
     return 1;

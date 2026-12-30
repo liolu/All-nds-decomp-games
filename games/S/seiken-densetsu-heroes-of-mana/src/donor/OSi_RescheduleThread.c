@@ -1,15 +1,113 @@
-/* compiler: 1.2/sp2p3  */
-/* func_02005f4c from atama-de-do-kotencotenco/src/donor/func_02005f4c.c (same code in another game of this workspace), reused
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02006480 from atama-de-do-kotencotenco/src/donor/func_02006480.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_0200e714();
-extern s32 func_02010560();
-extern M2C_UNK func_02010574(s32);
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef int s32;
+extern u32 OS_GetProcMode(void);
+typedef struct OSContext {
+    u32 cpsr;
+    u32 r[13];
+    u32 sp;
+    u32 lr;
+    u32 pc;
+    char unk_40[0x20];
+} OSContext;
+typedef struct OSThread OSThread;
+typedef struct OSMutex OSMutex;
+typedef void (*OSThreadSwitchCallback)(OSThread *oldThread, OSThread *newThread);
+typedef void (*OSThreadDestructor)(void *);
+typedef struct OSThreadLinkedList {
+    OSThread *prev;
+    OSThread *next;
+} OSThreadLinkedList;
+typedef struct OSMutexQueue {
+    OSMutex *head;
+    OSMutex *tail;
+} OSMutexQueue;
+typedef struct OSMutexLinkedList {
+    OSMutex *next;
+    OSMutex *prev;
+} OSMutexLinkedList;
+typedef struct OSThreadQueue {
+    OSThread *head;
+    OSThread *tail;
+} OSThreadQueue;
+typedef struct OSThreadInfo {
+    u16 isSchedulerWaiting;
+    u16 irqDepth;
+    OSThread *current;
+    OSThread *list;
+    OSThreadSwitchCallback callback;
+} OSThreadInfo;
+typedef struct OSThread {
+    OSContext context;
+    s32 state;
+    OSThread *next;
+    u32 id;
+    u32 priority;
+    void *profiler;
+    OSThreadQueue *queue;
+    OSThreadLinkedList list;
+    OSMutex *mutex;
+    OSMutexQueue mutexQueue;
+    u32 stackTop;
+    u32 stackBottom;
+    u32 stackOffset;
+    OSThreadQueue joinQueue;
+    void *unk_A4[3];
+    void *unk_B0;
+    OSThreadDestructor destructor;
+    void *userParam;
+    s32 error;
+} OSThread;
+extern OSThreadInfo OSi_ThreadInfo;
+typedef struct OSMutex {
+    OSThreadQueue queue;
+    OSThread *thread;
+    s32 count;
+    OSMutexLinkedList list;
+} OSMutex;
+extern void OSi_RescheduleThread(void);
+extern OSThread *OS_SelectThread(void);
+extern s32 OS_SaveContext(OSContext *context);
+extern void OS_LoadContext(OSContext *context);
+extern u32 data_0203a438;
+extern OSThread **data_0203a444;
+extern OSThreadSwitchCallback data_0203a440;
+extern OSThreadInfo OSi_ThreadInfo;
 void OSi_RescheduleThread(void) {
-    s32 temp_r4;
+    if (data_0203a438 <= 0) {
+        OSThreadInfo *info = &OSi_ThreadInfo;
+        OSThread *current;
+        OSThread *next;
 
-    temp_r4 = func_02010560();
-    func_0200e714();
-    func_02010574(temp_r4);
+        if (OSi_ThreadInfo.irqDepth > 0 || OS_GetProcMode() == 0x12) {
+            info->isSchedulerWaiting = 1;
+            return;
+        }
+
+        current = *data_0203a444;
+        next    = OS_SelectThread();
+
+        if (current == next || next == 0) {
+            return;
+        }
+
+        if (current->state != 2 && OS_SaveContext(&current->context)) {
+            return;
+        }
+
+        if (data_0203a440 != 0) {
+            data_0203a440(current, next);
+        }
+
+        if (info->callback != 0) {
+            info->callback(current, next);
+        }
+
+        OSi_ThreadInfo.current = next;
+        OS_LoadContext(&next->context);
+    }
 }
+extern OSThread *OS_SelectThread(void);

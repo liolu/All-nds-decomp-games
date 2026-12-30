@@ -8,8 +8,8 @@ typedef unsigned long long int u64;
 typedef signed long s32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -278,7 +278,7 @@ extern FSArchive fsi_arc_rom;
 u32 FS_SetDefaultDMA(u32 dma_no) {
     ;
     {
-        OSIntrMode bak_psr = func_02010560();
+        OSIntrMode bak_psr = OS_DisableInterrupts();
         u32 bak_dma_no     = data_0203c3a0;
 
         BOOL bak_stat = FS_SuspendArchive(&fsi_arc_rom);
@@ -289,7 +289,7 @@ u32 FS_SetDefaultDMA(u32 dma_no) {
             (void) FS_ResumeArchive(&fsi_arc_rom);
         }
 
-        (void) func_02010574(bak_psr);
+        (void) OS_RestoreInterrupts(bak_psr);
         return bak_dma_no;
     }
 }

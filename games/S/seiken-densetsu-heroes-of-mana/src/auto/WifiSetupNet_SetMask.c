@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+M2C_UNK WifiSetup_ParseIpDigits(M2C_UNK, s32);          /* extern */
+extern s32 data_ov123_020dfb90;
+
+void WifiSetupNet_SetMask(M2C_UNK arg0) {
+    WifiSetup_ParseIpDigits(arg0, data_ov123_020dfb90 + 0x4F0);
+}

@@ -7,14 +7,14 @@ typedef unsigned char u8;
 typedef int s32;
 typedef volatile u16 vu16;
 typedef s32 BOOL;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 extern void OS_ResetRequestIrqMask(u32 mask);
 extern void OS_SetIrqFunction(u32 mask, void *handler);
 extern u32 OS_EnableIrqMask(u32 mask);
 typedef void (*PxiCallback)(u32 tag, u32 data, BOOL err);
 extern void PXI_InitFifo(void);
-extern void func_02011954(void);
+extern void PXIi_HandlerRecvFifoNotEmpty(void);
 typedef struct UnkPxiSystemWork {
     u8 unk_000[0x388];
     u32 unk_388[2];
@@ -25,7 +25,7 @@ static inline UnkPxiSystemWork *GetPxiSystemWork(void) {
 extern u16 FifoCtrlInit;
 extern PxiCallback FifoRecvCallbackTable[32];
 void PXI_InitFifo(void) {
-    u32 enabled = func_0200fa98();
+    u32 enabled = OS_DisableInterrupts();
     s32 i;
 
     if (!FifoCtrlInit) {
@@ -36,7 +36,7 @@ void PXI_InitFifo(void) {
         }
         (*(vu16 *) 0x04000184) = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
-        OS_SetIrqFunction(0x40000, func_02011954);
+        OS_SetIrqFunction(0x40000, PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(0x40000);
 
         for (i = 0;; i++) {
@@ -56,6 +56,6 @@ void PXI_InitFifo(void) {
             }
         }
     }
-    func_0200faac(enabled);
+    OS_RestoreInterrupts(enabled);
 }
-void func_02011954(void);
+void PXIi_HandlerRecvFifoNotEmpty(void);

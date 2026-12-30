@@ -94,7 +94,7 @@ typedef struct Fly {
 extern D *data_02038538;
 extern Obj data_ov003_020acb90[];
 
-void *func_0200f948(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void SetUpOneMapObjByFirstPos(s32, Obj *, Pos *, s32, s32, s32);
 s32 SetUpOneFlyShip(s32, Obj *, Fly *, s32);
@@ -115,7 +115,7 @@ void setOneAooByUD_ST(s32 a, s32 b) {
 
     ent = &data_02038538->ents[b];
     obj = &data_ov003_020acb90[a];
-    pos = func_0200f948(0, -1, 8);
+    pos = OS_AllocFromHeap(0, -1, 8);
     MIi_CpuClear16(0, pos, 8);
     pos->x      = ent->x1a;
     pos->y      = ent->y1b;

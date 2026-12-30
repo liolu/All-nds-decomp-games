@@ -9,7 +9,7 @@ typedef struct G {
     u8 pad[0x24];
     E *e;
 } G;
-u32 func_0200273c(E *, s32);
+u32 Units_RecalcEquipStats(E *, s32);
 extern G *data_0203673c;
 void RestoreUpDownParaUD_ST(void) {
     E *p;
@@ -20,7 +20,7 @@ void RestoreUpDownParaUD_ST(void) {
     p   = data_0203673c->e;
     do {
         if (p->f != 0) {
-            func_0200273c(p, one);
+            Units_RecalcEquipStats(p, one);
         }
         i++;
         p++;

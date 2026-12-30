@@ -4,7 +4,7 @@
 M2C_UNK GX_DispOn();                                /* extern */
 M2C_UNK GXx_SetMasterBrightness_(s32, M2C_UNK);     /* extern */
 M2C_UNK MIi_CpuClear16(M2C_UNK, s32, M2C_UNK);      /* extern */
-M2C_UNK func_020105dc();                           /* extern */
+M2C_UNK OS_WaitVBlankIntr();                           /* extern */
 M2C_UNK ResetTexPalMap();                      /* extern */
 extern void *data_ov000_0204d468;
 extern M2C_UNK data_ov003_020a20e0;
@@ -28,7 +28,7 @@ void AnaInitialize(void) {
     M2C_FIELD(data_ov000_0204d468, s32 *, 0x18) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x18) & ~3);
     GXx_SetMasterBrightness_(0x0400006C, -0x10);
     GXx_SetMasterBrightness_(0x0400106C, -0x10);
-    func_020105dc();
+    OS_WaitVBlankIntr();
     GX_DispOn();
     *(s32 *) 0x04001000 |= 0x10000;
     MIi_CpuClear16(0, 0x06208000, 0x6000);

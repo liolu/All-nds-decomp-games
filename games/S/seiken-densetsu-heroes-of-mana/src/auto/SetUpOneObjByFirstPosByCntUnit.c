@@ -194,7 +194,7 @@ void SetConsiderFromData(Obj *, u32, s32, s32);
 void ReadySetUpWaza(Obj *);
 void changeOccasion(s32, void *, Obj *, s32, s32);
 void SetOrderUnit(Obj *);
-s32 func_0200f948(s32, s32, s32);
+s32 OS_AllocFromHeap(s32, s32, s32);
 void SetUnitsGraYofs(Obj *);
 void changeAnimationObj(Obj *, s32, s32);
 void SetTexPaletteData(s32, s32, u32, s32);
@@ -305,7 +305,7 @@ s32 SetUpOneObjByFirstPosByCntUnit(u8 n, Obj *obj, ObjPrm *op, s32 flag, s32 cnt
     changeOccasion(4, obj->cc, obj, 0, 0);
     SetOrderUnit(obj);
     obj->wb0 = *obj->pat->p10;
-    obj->wac = func_0200f948(0, -1, obj->wb0 + 0xc);
+    obj->wac = OS_AllocFromHeap(0, -1, obj->wb0 + 0xc);
     SetUnitsGraYofs(obj);
     changeAnimationObj(obj, 0, obj->f8);
     SetTexPaletteData(obj->pal->w4, obj->wc0, obj->pal->w8, 0);

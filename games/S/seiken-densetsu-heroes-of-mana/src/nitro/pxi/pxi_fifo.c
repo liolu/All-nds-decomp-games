@@ -4,8 +4,8 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 typedef void (*PxiCallback)(u32 tag, u32 data, BOOL err);
 extern void PXI_SetFifoRecvCallback(u32 tag, PxiCallback callback);
 typedef struct UnkPxiSystemWork {
@@ -21,7 +21,7 @@ static inline UnkPxiSystemWork *GetPxiSystemWork(void) {
 }
 
 void PXI_SetFifoRecvCallback(u32 tag, PxiCallback callback) {
-    u32 enabled = func_02010560();
+    u32 enabled = OS_DisableInterrupts();
 
     FifoRecvCallbackTable[tag] = callback;
     if (callback) {
@@ -29,5 +29,5 @@ void PXI_SetFifoRecvCallback(u32 tag, PxiCallback callback) {
     } else {
         GetPxiSystemWork()->unk_388[0] &= ~(1 << tag);
     }
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
 }

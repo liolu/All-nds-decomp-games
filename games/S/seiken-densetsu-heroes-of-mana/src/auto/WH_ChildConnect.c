@@ -20,7 +20,7 @@ extern u8 data_ov003_020aa294[];
 extern u8 data_ov003_020aa2ac[];
 extern u8 data_ov003_020b23c0[];
 extern u8 data_ov003_020aa848[];
-void func_02010910(void);
+void OS_Terminate(void);
 void WH_ChangeSysState(s32);
 s32 WH_StateInSetChildWEPKey(void);
 s32 WH_StateInStartChild(void);
@@ -29,7 +29,7 @@ void DC_FlushRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 
 s32 WH_ChildConnect(s32 mode, u8 *bss) {
-    (void) (data_ov003_020b22e0.sysState == 1 || (func_02010910(), 0));
+    (void) (data_ov003_020b22e0.sysState == 1 || (OS_Terminate(), 0));
     data_ov003_020b22e0.size30 = 0x480;
     data_ov003_020b22e0.size28 = 0x100;
     if (data_ov003_020b22e0.trace != NULL) {

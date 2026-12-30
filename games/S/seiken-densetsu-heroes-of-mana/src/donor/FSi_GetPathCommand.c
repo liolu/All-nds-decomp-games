@@ -175,7 +175,7 @@ static inline void MI_WriteByte(void *address, u8 value) {
 }
 extern void FSi_SeekDirDirect(FSFile *p_dir, u32 id);
 extern FSResult FSi_TranslateCommand(FSFile *p_file, FSCommandType command);
-extern void func_02014788(FSFile *p_file);
+extern void FS_InitFile(FSFile *p_file);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern const char data_02037928[];
 FSResult FSi_GetPathCommand(FSFile *p_file) {
@@ -192,7 +192,7 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         INVALID_ID = 0x10000
     };
 
-    func_02014788(&tmp);
+    FS_InitFile(&tmp);
     tmp.arc = p_file->arc;
 
     if (FS_IsDir(p_file)) {

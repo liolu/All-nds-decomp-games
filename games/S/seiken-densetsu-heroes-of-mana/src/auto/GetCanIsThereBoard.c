@@ -6,11 +6,11 @@ typedef struct Tb {
     u8 *map;
 } Tb;
 extern Tb *data_ov000_0204d468;
-void *func_0200f948(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 
 u8 *GetCanIsThereBoard(s32 kind) {
-    u8 *out = func_0200f948(0, -1, 0x640);
+    u8 *out = OS_AllocFromHeap(0, -1, 0x640);
     u16 *idx;
     u8 *o;
     s32 x, y;

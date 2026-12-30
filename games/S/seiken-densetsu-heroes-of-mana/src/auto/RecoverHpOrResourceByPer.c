@@ -23,7 +23,7 @@ void ChgPalletToDarkByHP(void *);
 O *Get_aONEOBJadrsByCharno(s32);
 void Status2Normal(void *);
 void changeAnimationObj(void *, s32, u32);
-s32 func_02002414(s32);
+s32 Units_FindByTagId(s32);
 extern D *data_02038538;
 
 void RecoverHpOrResourceByPer(s32 chr, s32 per) {
@@ -35,7 +35,7 @@ void RecoverHpOrResourceByPer(s32 chr, s32 per) {
     u8 *t3;
     u8 *ip;
 
-    i = func_02002414(chr);
+    i = Units_FindByTagId(chr);
     if (i != -1) {
         off = i * 0x34;
         t3  = *(u8 **) ((u8 *) data_02038538 + 0x24);

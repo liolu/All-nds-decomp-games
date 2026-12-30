@@ -6,8 +6,8 @@ typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct WMMpRecvBuf {
     u16 rsv1[3];
     u16 length;
@@ -157,17 +157,17 @@ typedef struct {
 extern MBiParam *p_mbi_param;
 extern BOOL MBi_IsCommSizeValid(u16 sendSize, u16 recvSize, u16 entry_num);
 BOOL MB_SetParentCommParam(u16 sendSize, u16 maxChildren) {
-    OSIntrMode enabled = func_02010560();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     if (p_mbi_param->mbIsStarted) {
         ((void) 0);
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         return 0;
     }
 
     if (0 == MBi_IsCommSizeValid(sendSize, (8), maxChildren)) {
         ((void) 0);
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         return 0;
     }
 
@@ -175,6 +175,6 @@ BOOL MB_SetParentCommParam(u16 sendSize, u16 maxChildren) {
     p_mbi_param->p_sendlen            = sendSize;
     p_mbi_param->p_recvlen            = (8);
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
     return 1;
 }

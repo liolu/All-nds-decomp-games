@@ -2,7 +2,7 @@
 #include "m2c.h"
 extern u8 sPrioList[];
 extern u8 data_020385bc[];
-void func_020078b4(void *, void *);
+void NNS_FndRemoveListObject(void *, void *);
 void NNS_FndAppendListObject(void *, void *);
 
 typedef struct Seq {
@@ -20,14 +20,14 @@ void ShutdownPlayer(Seq *p) {
         p->a  = NULL;
     }
     owner = p->owner;
-    func_020078b4(owner, p);
+    NNS_FndRemoveListObject(owner, p);
     p->owner = NULL;
     if (p->c != NULL) {
         NNS_FndAppendListObject(owner + 0xc, p->c);
         p->c[3] = 0;
         p->c    = NULL;
     }
-    func_020078b4(sPrioList, p);
+    NNS_FndRemoveListObject(sPrioList, p);
     NNS_FndAppendListObject(data_020385bc, p);
     p->state = 0;
 }

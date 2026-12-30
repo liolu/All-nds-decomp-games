@@ -73,7 +73,7 @@ typedef struct {
 extern u8 *data_ov000_0205154c;
 extern Bank *data_ov000_02051550;
 extern void setStringToObj(s32, s32, s32, Str *);
-extern Node *func_0200ed38(s32, s32, s32);
+extern Node *OS_AllocFromHeap(s32, s32, s32);
 extern Sprite *SetNoAnimeObject(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void PutStringByObj(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4, s32 bank, u32 flags, s32 a7, s32 a8, s32 a9, s32 a10) {
@@ -120,7 +120,7 @@ void PutStringByObj(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4, s32 bank, u32 flags,
         r7 = -r7 / 2;
     }
     for (r4 = 0; r4 < L.e[0].a; r4++) {
-        n = func_0200ed38(0, -1, 0xC);
+        n = OS_AllocFromHeap(0, -1, 0xC);
         MIi_CpuClear16(0, n, 0xC);
         n->w4.v = a10;
         n->spr  = SetNoAnimeObject(r5 + L.e[r4].f.lo, L.e[r4].f.d, a2, r7 + (a3 + L.e[r4].x), a4 + L.e[r4].y, L.e[r4].f.b,

@@ -1,6 +1,6 @@
-func_ov065_020d0140 kind:function(arm,size=0x1a8) addr:0x020d0140
-func_ov065_020d02e8 kind:function(arm,size=0x50) addr:0x020d02e8
-func_ov065_020d0338 kind:function(arm,size=0x4d8) addr:0x020d0338
+Scenario60_SetupBattle kind:function(arm,size=0x1a8) addr:0x020d0140
+Scenario60_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020d02e8
+Scenario60_Main kind:function(arm,size=0x4d8) addr:0x020d0338
 data_ov065_020d0810 kind:data(any) addr:0x020d0810
 data_ov065_020d081c kind:data(any) addr:0x020d081c ambiguous
 data_ov065_020d082c kind:data(any) addr:0x020d082c

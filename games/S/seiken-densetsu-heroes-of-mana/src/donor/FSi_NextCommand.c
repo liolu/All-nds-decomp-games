@@ -345,8 +345,8 @@ static inline BOOL FSi_IsArchiveAsync(const volatile FSArchive *p_arc) {
 static inline BOOL FSi_IsArchiveSync(const volatile FSArchive *p_arc) {
     return ((p_arc->flag & 0x00000200) != 0);
 }
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void OS_SleepThread(OSThreadQueue *queue);
 extern void OS_WakeupThread(OSThreadQueue *queue);
 typedef struct {
@@ -367,7 +367,7 @@ extern void FSi_ReleaseCommand(FSFile *p_file, FSResult ret);
 extern void FSi_ExecuteAsyncCommand(FSFile *p_file);
 extern FSFile *FSi_NextCommand(FSArchive *p_arc);
 extern BOOL FSi_SendCommand(FSFile *p_file, FSCommandType command);
-extern void func_02014788(FSFile *p_file);
+extern void FS_InitFile(FSFile *p_file);
 extern BOOL FS_CloseFile(FSFile *p_file);
 extern BOOL FS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 image_bottom, u32 file_index);
 extern BOOL FS_OpenFileFast(FSFile *p_file, FSFileID file_id);
@@ -377,7 +377,7 @@ extern FSArchive *FS_FindArchive(const char *name, int name_len);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 FSFile *FSi_NextCommand(FSArchive *p_arc) {
-    OSIntrMode bak_psr = func_02010560();
+    OSIntrMode bak_psr = OS_DisableInterrupts();
 
     if (FSi_IsArchiveCanceling(p_arc)) {
         FSFile *p, *q;
@@ -404,7 +404,7 @@ FSFile *FSi_NextCommand(FSArchive *p_arc) {
             p_arc->flag |= 0x00000010;
         }
 
-        (void) func_02010574(bak_psr);
+        (void) OS_RestoreInterrupts(bak_psr);
 
         if (is_start) {
             if ((p_arc->proc_flag & (1 << FS_COMMAND_ACTIVATE)) != 0) {
@@ -412,15 +412,15 @@ FSFile *FSi_NextCommand(FSArchive *p_arc) {
             }
         }
 
-        bak_psr = func_02010560();
+        bak_psr = OS_DisableInterrupts();
         p_file->stat |= 0x00000040;
 
         if (FS_IsFileSyncMode(p_file)) {
             OS_WakeupThread(p_file->queue);
-            (void) func_02010574(bak_psr);
+            (void) OS_RestoreInterrupts(bak_psr);
             return ((void *) 0);
         } else {
-            (void) func_02010574(bak_psr);
+            (void) OS_RestoreInterrupts(bak_psr);
             return p_file;
         }
     }
@@ -430,7 +430,7 @@ FSFile *FSi_NextCommand(FSArchive *p_arc) {
 
         if ((p_arc->proc_flag & (1 << FS_COMMAND_IDLE)) != 0) {
             FSFile tmp;
-            func_02014788(&tmp);
+            FS_InitFile(&tmp);
             tmp.arc = p_arc;
             (void) (*p_arc->proc)(&tmp, FS_COMMAND_IDLE);
         }
@@ -442,7 +442,7 @@ FSFile *FSi_NextCommand(FSArchive *p_arc) {
         OS_WakeupThread(&p_arc->stat_q);
     }
 
-    (void) func_02010574(bak_psr);
+    (void) OS_RestoreInterrupts(bak_psr);
 
     return ((void *) 0);
 }

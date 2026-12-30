@@ -14,10 +14,10 @@ typedef struct G {
     E *tbl;
 } G;
 extern G *data_0203673c;
-s32 func_02002414(s32);
+s32 Units_FindByTagId(s32);
 
 void SetUpSallyForCharNo(s32 arg0, s32 arg1) {
-    s32 r = func_02002414(arg0);
+    s32 r = Units_FindByTagId(arg0);
     if (r != -1) {
         data_0203673c->tbl[r].v = arg1;
         data_0203673c->tbl[r].f = 1;

@@ -26,22 +26,22 @@ typedef struct KBLines {
     u8 v[5];
 } KBLines;
 
-void func_ov123_020c5520(void *canvas, int x, int y, void *cell, int prio); /* DWCi_FNTlDisp */
-void *func_ov123_020c5a84(int lcd, int width, int height, u8 head, int *obj, int font); /* DWCi_FNTlFormEx */
-void func_ov123_020c55d0(void *canvas, int x, int y, int w, int h, int color, u32 flag, u16 *txt); /* DWCi_FNTlDrawRect */
-void func_ov123_020c4afc(void *cell, int idx, int effect, int affine); /* DWCi_CELLlSetEffect */
-void func_ov123_020c4968(void *cell, int idx, int x, int y);           /* DWCi_CELLlSetPosition */
-void func_ov123_020c48f4(void *cell, int idx, int priority);           /* DWCi_CELLlSetPriority */
-void *func_ov123_020c4c54(int lcd, int num, int head);                 /* DWCi_CELLlForm */
-void *func_ov123_020c4eec(int lcd, int idx, u8 head);                  /* DWCi_CEINlSetExCell */
-u16 *func_ov123_020ae60c(void *msg, int id, int n, int num);           /* DWCi_MSGlGetEx */
-void *func_ov123_020c60c0(u32 size, int alignment);                    /* DWCi_HEAPlAllocEx */
-int func_ov123_020aa068(void);                                         /* DWCi_CMNlFontFlag */
-void func_ov123_020c5cac(int lcd, int wnd, int plane, int effect);     /* DWCi_GXlSetWndPlane */
-void func_ov123_020c5e18(int lcd, int wnd, const RECT *r);             /* DWCi_GXlSetWndPosition */
-void *func_ov123_020c72a4(int kind, void (*func)(void *, void *), void *work, u8 prio); /* DWCi_TSKlForm */
+void DWCi_FNTlDisp(void *canvas, int x, int y, void *cell, int prio); /* DWCi_FNTlDisp */
+void *DWCi_FNTlFormEx(int lcd, int width, int height, u8 head, int *obj, int font); /* DWCi_FNTlFormEx */
+void DWCi_FNTlDraw(void *canvas, int x, int y, int w, int h, int color, u32 flag, u16 *txt); /* DWCi_FNTlDrawRect */
+void WifiSetupOam_SetVisibility(void *cell, int idx, int effect, int affine); /* DWCi_CELLlSetEffect */
+void WifiSetupOamBlock_SetPosition(void *cell, int idx, int x, int y);           /* DWCi_CELLlSetPosition */
+void WifiSetupOamBlock_SetPriority(void *cell, int idx, int priority);           /* DWCi_CELLlSetPriority */
+void *WifiSetupOamBlock_Alloc(int lcd, int num, int head);                 /* DWCi_CELLlForm */
+void *WifiSetupOamTemplate_AllocBlock(int lcd, int idx, u8 head);                  /* DWCi_CEINlSetExCell */
+u16 *WifiSetupText_GetStringWithDigit(void *msg, int id, int n, int num);           /* DWCi_MSGlGetEx */
+void *WifiSetupHeap_Alloc(u32 size, int alignment);                    /* DWCi_HEAPlAllocEx */
+int WifiSetup_GetTextFlags(void);                                         /* DWCi_CMNlFontFlag */
+void DWCi_GXlSetWndPlane(int lcd, int wnd, int plane, int effect);     /* DWCi_GXlSetWndPlane */
+void DWCi_GXlSetWndPosition(int lcd, int wnd, const RECT *r);             /* DWCi_GXlSetWndPosition */
+void *WifiSetupTask_Create(int kind, void (*func)(void *, void *), void *work, u8 prio); /* DWCi_TSKlForm */
 void G2x_SetBlendBrightness_(u32 addr, int plane, int brightness);
-int func_02008e20(int a, int b); /* FX_ModS32 */
+int FX_ModS32(int a, int b); /* FX_ModS32 */
 
 static inline void G2_SetOBJEffect(GXOamAttr *oam, int effect, int affine) {
     oam->attr01 = (oam->attr01 & ~(0x0300 | 0x3E000000)) | effect | (affine << 25);
@@ -132,8 +132,8 @@ extern const RECT data_ov123_020d3c10;
 extern const u8 data_ov123_020d3c30[][2]; /* button cells, by type */
 extern const COORD data_ov123_020d3c50[]; /* text size, by type */
 
-void func_ov123_020c0a98(int y);                        /* disp (window) */
-void func_ov123_020c0f00(void *task, void *work);       /* taskV */
-void func_ov123_020c0e1c(void *task, void *work);       /* taskMove */
+void WifiSetupDialog_SetY(int y);                        /* disp (window) */
+void WifiSetupDialog_FadeInTask(void *task, void *work);       /* taskV */
+void WifiSetupDialog_SlideInTask(void *task, void *work);       /* taskMove */
 
 #endif

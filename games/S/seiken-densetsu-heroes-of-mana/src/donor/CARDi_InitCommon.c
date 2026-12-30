@@ -409,7 +409,7 @@ extern void CARDi_SetTask(void (*task)(CARDiCommon *));
 extern void CARDi_InitCommon(void);
 extern BOOL CARD_IsEnabled(void);
 extern void CARD_CheckEnabled(void);
-extern void func_02018644(BOOL enable);
+extern void CARD_Enable(BOOL enable);
 extern BOOL CARDi_WaitAsync(void);
 extern BOOL CARDi_TryWaitAsync(void);
 extern CARDResult CARD_GetResultCode(void);
@@ -568,13 +568,13 @@ void CARDi_InitCommon(void) {
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_FS, CARDi_OnFifoRecv);
 
     if (!MB_IsMultiBootChild()) {
-        func_02018644(1);
+        CARD_Enable(1);
     }
 }
 extern BOOL CARDi_EnableFlag;
 extern BOOL CARD_IsEnabled(void);
 extern void CARD_CheckEnabled(void);
-extern void func_02018644(BOOL enable);
+extern void CARD_Enable(BOOL enable);
 extern BOOL CARDi_WaitAsync(void);
 extern BOOL CARDi_TryWaitAsync(void);
 extern CARDResult CARD_GetResultCode(void);

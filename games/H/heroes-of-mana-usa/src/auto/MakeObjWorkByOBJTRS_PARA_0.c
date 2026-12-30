@@ -182,7 +182,7 @@ typedef struct {
     u16 b;
 } Pair;
 
-u16 func_02002474(s32, s32, s32);
+u16 Units_CreateUnit(s32, s32, s32);
 u32 GetJunbanKuniUnit(u32, u32);
 Pat *getNewPattern(s32, s32);
 Pat *getNewPatternPalette(s32, s32);
@@ -194,7 +194,7 @@ s32 SetNowDownId_i2(s32, s32, Obj *);
 s32 SetHikusenMdl(s32);
 s32 SetHikusenChainMdl(void);
 s32 SetHikusenAnchorMdl(s32);
-s32 func_0200ed38(s32, s32, u32);
+s32 OS_AllocFromHeap(s32, s32, u32);
 void SetUnitsGraYofs(Obj *);
 void changeAnimationObj(Obj *, s32, s32);
 void SetObjActionToNONE(Obj *);
@@ -233,7 +233,7 @@ void MakeObjWorkByOBJTRS_PARA_0(s32 idx, Para *para, s32 mode) {
         o->z48    = para->h8 << 4;
         o->w6c    = para->wc;
         if (para->h16 == 0xffff) {
-            para->h16 = func_02002474(o->b8_29, 0, para->f8);
+            para->h16 = Units_CreateUnit(o->b8_29, 0, para->f8);
             if (para->h16 == 0xffff) {
                 para->h16 = 0;
             }
@@ -349,7 +349,7 @@ void MakeObjWorkByOBJTRS_PARA_0(s32 idx, Para *para, s32 mode) {
             o->wa4 = SetHikusenAnchorMdl(0);
         } else {
             o->wb0 = *o->pat->p10;
-            o->wac = func_0200ed38(0, -1, o->wb0 + 12);
+            o->wac = OS_AllocFromHeap(0, -1, o->wb0 + 12);
             SetUnitsGraYofs(o);
             changeAnimationObj(o, 0, o->dir);
             SetObjActionToNONE(o);

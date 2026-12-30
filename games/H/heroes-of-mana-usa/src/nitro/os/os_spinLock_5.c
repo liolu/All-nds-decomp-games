@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_0200ca2c(M2C_UNK, s32, M2C_UNK *);
+M2C_UNK OS_LockByWord(M2C_UNK, s32, M2C_UNK *);
 
-extern M2C_UNK func_0200cbe0;
+extern M2C_UNK OSi_AllocateCardBus;
 M2C_UNK OS_UnlockByWord(M2C_UNK, s32, M2C_UNK *);
 
 extern M2C_UNK OSi_FreeCardBus;
@@ -16,7 +16,7 @@ void OSi_FreeCartridgeBus(void) {
 }
 
 void OS_LockCard(M2C_UNK arg0) {
-    func_0200ca2c(arg0, 0x027FFFE0, &func_0200cbe0);
+    OS_LockByWord(arg0, 0x027FFFE0, &OSi_AllocateCardBus);
 }
 
 void OS_UnlockCard(M2C_UNK arg0) {

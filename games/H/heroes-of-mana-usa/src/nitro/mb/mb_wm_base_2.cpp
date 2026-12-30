@@ -83,12 +83,12 @@ MbCommon *mbc;
 WMscanParam scanParam __attribute__((aligned(32)));
 
 u16 WM_GetNextTgid(void);
-u32 func_0200fa98(void);
-void func_0200faac(u32);
+u32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(u32);
 void MIi_CpuClear32(u32 data, void *dest, u32 size);
 void MIi_CpuClear16(u16 data, void *dest, u32 size);
 void MI_CpuCopy8(const void *src, void *dest, u32 size);
-u16 func_0201eac0(void);
+u16 MBi_GetBeaconPeriodDispersion(void);
 
 /* The game never calls the next two functions of the library: the linker drops them. */
 void MB_SetLifeTime(u16 tableNumber, u16 camLifeTime, u16 frameLifeTime, u16 mpLifeTime) {
@@ -107,7 +107,7 @@ int WM_Initialize(void *work, void *callback, u16 dma);
 int WM_SetIndCallback(void *callback);
 void MBi_OnInitializeDone(void);
 
-int func_0201eb28(void *work, const MBUserInfo *user, u32 ggid, u32 tgid, u32 dma) {
+int MB_Init(void *work, const MBUserInfo *user, u32 ggid, u32 tgid, u32 dma) {
     MbParent *p;
     MbCommon *c;
     u32 enabled;
@@ -123,7 +123,7 @@ int func_0201eb28(void *work, const MBUserInfo *user, u32 ggid, u32 tgid, u32 dm
     if (tgid == 0x10000) {
         tgid = WM_GetNextTgid();
     }
-    enabled     = func_0200fa98();
+    enabled     = OS_DisableInterrupts();
     WM_DMA_NO   = dma;
     p_mbi_param = p;
     mbc         = c;
@@ -156,13 +156,13 @@ int func_0201eb28(void *work, const MBUserInfo *user, u32 ggid, u32 tgid, u32 dm
     p->unk_014  = 0;
     p->ggid     = ggid;
     p->tgid     = tgid;
-    p->unk_018  = func_0201eac0() + 200;
+    p->unk_018  = MBi_GetBeaconPeriodDispersion() + 200;
     p->unk_010  = 0xf;
     p->unk_50c  = 0;
     p->unk_50d  = 0;
     c->unk_1316 = 1;
     c->unk_131c = 0;
-    func_0200faac(enabled);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
@@ -183,20 +183,20 @@ int MBi_IsCommSizeValid(u16 sendSize, u16 recvSize, u16 entryNum) {
 }
 
 int MB_SetParentCommParam(u16 sendSize, u16 maxChildren) {
-    u32 enabled = func_0200fa98();
+    u32 enabled = OS_DisableInterrupts();
 
     if (p_mbi_param->unk_50d) {
-        func_0200faac(enabled);
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
     if (!MBi_IsCommSizeValid(sendSize, 8, maxChildren)) {
-        func_0200faac(enabled);
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
     p_mbi_param->unk_010 = maxChildren;
     p_mbi_param->unk_500 = sendSize;
     p_mbi_param->unk_502 = 8;
-    func_0200faac(enabled);
+    OS_RestoreInterrupts(enabled);
     return 1;
 }
 

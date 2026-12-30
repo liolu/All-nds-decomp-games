@@ -8,8 +8,8 @@ typedef unsigned long long int u64;
 typedef signed long s32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -236,11 +236,11 @@ BOOL CARDi_WaitAsync(void) {
     ((void) 0);
 
     {
-        OSIntrMode bak_psr = func_02010560();
+        OSIntrMode bak_psr = OS_DisableInterrupts();
         while ((p->flag & CARD_STAT_BUSY) != 0) {
             OS_SleepThread(p->busy_q);
         }
-        (void) func_02010574(bak_psr);
+        (void) OS_RestoreInterrupts(bak_psr);
     }
 
     return (p->cmd->result == CARD_RESULT_SUCCESS);

@@ -1,92 +1,92 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020bf9dc[];
-extern u8 func_ov004_020c0034[];
-extern u8 func_ov004_020c9ba8[];
-extern u8 func_ov004_020c9c0c[];
-extern u8 func_ov004_020c9cb8[];
-extern u8 func_ov004_020c9cc0[];
-extern u8 func_ov004_020c9ccc[];
-extern u8 func_ov004_020ca1fc[];
-extern u8 func_ov004_020ca200[];
-extern u8 func_ov004_020ca214[];
-extern u8 func_ov004_020ca220[];
-extern u8 func_ov004_020ca234[];
-extern u8 func_ov004_020ca248[];
-extern u8 func_ov004_020ca280[];
-extern u8 func_ov004_020ca450[];
-extern u8 func_ov004_020ca49c[];
-extern u8 func_ov004_020ca4f0[];
-extern u8 func_ov004_020ca508[];
-extern u8 func_ov004_020ca538[];
-extern u8 func_ov004_020ca574[];
-extern u8 func_ov004_020ca588[];
-extern u8 func_ov004_020ca5a0[];
-extern u8 func_ov004_020ca5bc[];
-extern u8 func_ov004_020ca5d8[];
-extern u8 func_ov004_020ca5f4[];
-extern u8 func_ov004_020ca618[];
-extern u8 func_ov004_020ca620[];
-extern u8 func_ov004_020ca634[];
-extern u8 func_ov004_020ca63c[];
-extern u8 func_ov004_020ca648[];
-extern u8 func_ov004_020ca65c[];
-extern u8 func_ov004_020ca668[];
-extern u8 func_ov004_020ca67c[];
-extern u8 func_ov004_020ca698[];
-extern u8 func_ov004_020ca6b4[];
-extern u8 func_ov004_020ca6d0[];
-extern u8 func_ov004_020ca6f4[];
-extern u8 func_ov004_020ca6fc[];
-extern u8 func_ov004_020ca704[];
-extern u8 func_ov004_020ca768[];
+extern u8 SharedPtr_SerialBlob_Dtor[];
+extern u8 SerialBlob_DeleteDtor[];
+extern u8 SpriteCell_Destruct[];
+extern u8 SpriteCell_DeleteDtor[];
+extern u8 SpriteCell_GetTextureCount[];
+extern u8 SpriteCell_GetTexture[];
+extern u8 SpriteCell_Draw[];
+extern u8 SpriteSeqList_Destruct[];
+extern u8 SpriteSeqList_DeleteDtor[];
+extern u8 SpriteSeqList_SetData[];
+extern u8 SpriteSeqList_GetCount[];
+extern u8 SpriteSeqList_GetDuration[];
+extern u8 SpriteSeqList_GetStep[];
+extern u8 SpriteSeqList_FindStepAtFrame[];
+extern u8 SpriteAnim_Destruct[];
+extern u8 SpriteAnim_DeleteDtor[];
+extern u8 SpriteAnim_SetLoop[];
+extern u8 SpriteAnim_SetAnim[];
+extern u8 SpriteAnim_SetFrame[];
+extern u8 SpriteAnim_SetSpeed[];
+extern u8 SpriteAnim_SetFlagBit1[];
+extern u8 SpriteAnim_SetPosition[];
+extern u8 SpriteAnim_SetRotation[];
+extern u8 SpriteAnim_SetScale[];
+extern u8 SpriteAnim_SetColor[];
+extern u8 SpriteAnim_SetDrawParam[];
+extern u8 SpriteAnim_IsLooping[];
+extern u8 SpriteAnim_GetAnimNo[];
+extern u8 SpriteAnim_GetFrame[];
+extern u8 SpriteAnim_GetSeqSlot3[];
+extern u8 SpriteAnim_GetSpeed[];
+extern u8 SpriteAnim_GetFlagBit1[];
+extern u8 SpriteAnim_GetPosition[];
+extern u8 SpriteAnim_GetRotation[];
+extern u8 SpriteAnim_GetScale[];
+extern u8 SpriteAnim_GetColor[];
+extern u8 SpriteAnim_GetDrawParam[];
+extern u8 SpriteAnim_GetCurrentCell[];
+extern u8 SpriteAnim_Update[];
+extern u8 SpriteAnim_Draw[];
 
-u32 data_ov004_020cf72c[7]  = {(u32) &func_ov004_020c9ba8,
-                               (u32) &func_ov004_020c9c0c,
-                               (u32) &func_ov004_020c9cb8,
-                               (u32) &func_ov004_020c9cc0,
-                               (u32) &func_ov004_020c9ccc,
+u32 data_ov004_020cf72c[7]  = {(u32) &SpriteCell_Destruct,
+                               (u32) &SpriteCell_DeleteDtor,
+                               (u32) &SpriteCell_GetTextureCount,
+                               (u32) &SpriteCell_GetTexture,
+                               (u32) &SpriteCell_Draw,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf748[9]  = {(u32) &func_ov004_020ca1fc,
-                               (u32) &func_ov004_020ca200,
-                               (u32) &func_ov004_020ca214,
-                               (u32) &func_ov004_020ca220,
-                               (u32) &func_ov004_020ca234,
-                               (u32) &func_ov004_020ca248,
-                               (u32) &func_ov004_020ca280,
+u32 data_ov004_020cf748[9]  = {(u32) &SpriteSeqList_Destruct,
+                               (u32) &SpriteSeqList_DeleteDtor,
+                               (u32) &SpriteSeqList_SetData,
+                               (u32) &SpriteSeqList_GetCount,
+                               (u32) &SpriteSeqList_GetDuration,
+                               (u32) &SpriteSeqList_GetStep,
+                               (u32) &SpriteSeqList_FindStepAtFrame,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf76c[32] = {(u32) &func_ov004_020ca450,
-                               (u32) &func_ov004_020ca49c,
-                               (u32) &func_ov004_020ca4f0,
-                               (u32) &func_ov004_020ca508,
-                               (u32) &func_ov004_020ca538,
-                               (u32) &func_ov004_020ca574,
-                               (u32) &func_ov004_020ca588,
-                               (u32) &func_ov004_020ca5a0,
-                               (u32) &func_ov004_020ca5bc,
-                               (u32) &func_ov004_020ca5d8,
-                               (u32) &func_ov004_020ca5f4,
-                               (u32) &func_ov004_020ca618,
-                               (u32) &func_ov004_020ca620,
-                               (u32) &func_ov004_020ca634,
-                               (u32) &func_ov004_020ca63c,
-                               (u32) &func_ov004_020ca648,
-                               (u32) &func_ov004_020ca65c,
-                               (u32) &func_ov004_020ca668,
-                               (u32) &func_ov004_020ca67c,
-                               (u32) &func_ov004_020ca698,
-                               (u32) &func_ov004_020ca6b4,
-                               (u32) &func_ov004_020ca6d0,
-                               (u32) &func_ov004_020ca6f4,
-                               (u32) &func_ov004_020ca6fc,
-                               (u32) &func_ov004_020ca704,
-                               (u32) &func_ov004_020ca768,
+u32 data_ov004_020cf76c[32] = {(u32) &SpriteAnim_Destruct,
+                               (u32) &SpriteAnim_DeleteDtor,
+                               (u32) &SpriteAnim_SetLoop,
+                               (u32) &SpriteAnim_SetAnim,
+                               (u32) &SpriteAnim_SetFrame,
+                               (u32) &SpriteAnim_SetSpeed,
+                               (u32) &SpriteAnim_SetFlagBit1,
+                               (u32) &SpriteAnim_SetPosition,
+                               (u32) &SpriteAnim_SetRotation,
+                               (u32) &SpriteAnim_SetScale,
+                               (u32) &SpriteAnim_SetColor,
+                               (u32) &SpriteAnim_SetDrawParam,
+                               (u32) &SpriteAnim_IsLooping,
+                               (u32) &SpriteAnim_GetAnimNo,
+                               (u32) &SpriteAnim_GetFrame,
+                               (u32) &SpriteAnim_GetSeqSlot3,
+                               (u32) &SpriteAnim_GetSpeed,
+                               (u32) &SpriteAnim_GetFlagBit1,
+                               (u32) &SpriteAnim_GetPosition,
+                               (u32) &SpriteAnim_GetRotation,
+                               (u32) &SpriteAnim_GetScale,
+                               (u32) &SpriteAnim_GetColor,
+                               (u32) &SpriteAnim_GetDrawParam,
+                               (u32) &SpriteAnim_GetCurrentCell,
+                               (u32) &SpriteAnim_Update,
+                               (u32) &SpriteAnim_Draw,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bf9dc,
-                               (u32) &func_ov004_020c0034,
+                               (u32) &SharedPtr_SerialBlob_Dtor,
+                               (u32) &SerialBlob_DeleteDtor,
                                0x00000000,
                                0x00000000};

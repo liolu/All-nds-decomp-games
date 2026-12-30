@@ -1,53 +1,53 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bc228[];
-extern u8 func_ov004_020bc270[];
-extern u8 func_ov004_020bc290[];
-extern u8 func_ov004_020bc8b8[];
-extern u8 func_ov004_020bc8d4[];
-extern u8 func_ov004_020bcb08[];
-extern u8 func_ov004_020bcb1c[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 GEngine_TouchStatic[];
+extern u8 GEngine_Destruct[];
+extern u8 GEngine_DeleteDtor[];
+extern u8 GEngineClass_CreateInstance[];
+extern u8 GEngineClass_GetName[];
+extern u8 SharedPtrCtrl_KeyingEntryA_DeleteDtor[];
+extern u8 SharedPtrCtrl_KeyingEntryA_Dtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
 
-u32 data_ov004_020cd974[4]  = {(u32) &func_ov004_020bc8d4, (u32) &func_ov004_020bc8b8, 0x00000000, 0x00000000};
-u32 data_ov004_020cd984[38] = {(u32) &func_ov004_020bc270,
-                               (u32) &func_ov004_020bc290,
-                               (u32) &func_ov004_020bc228,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+u32 data_ov004_020cd974[4]  = {(u32) &GEngineClass_GetName, (u32) &GEngineClass_CreateInstance, 0x00000000, 0x00000000};
+u32 data_ov004_020cd984[38] = {(u32) &GEngine_Destruct,
+                               (u32) &GEngine_DeleteDtor,
+                               (u32) &GEngine_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb1c,
-                               (u32) &func_ov004_020bcb08,
+                               (u32) &SharedPtrCtrl_KeyingEntryA_Dtor,
+                               (u32) &SharedPtrCtrl_KeyingEntryA_DeleteDtor,
                                0x00000000,
                                0x00000000,
                                0x00000000,

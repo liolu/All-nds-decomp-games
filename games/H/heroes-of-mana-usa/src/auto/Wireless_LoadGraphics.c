@@ -1,0 +1,144 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_0[0x24];
+    u32 top;
+    u32 bottom;
+    u8 unk_2c[0x48 - 0x2C];
+} FSFile;
+
+typedef struct {
+    u32 flags;
+    u8 unk_4[0x748 - 4];
+    void *p748;
+    void *p74c;
+    void *p750;
+    void *p754;
+} Obj6608;
+
+typedef struct {
+    u8 unk_0[0xA50];
+    void *bg[11];
+} Obj6d60;
+
+void Wireless_FreeCommonSpriteData(void);
+void FS_InitFile(FSFile *);
+s32 FS_OpenFile(FSFile *, s32);
+void *OS_AllocFromHeap(s32, s32, u32);
+void FS_ReadFile(FSFile *, void *, u32);
+void MI_UncompressLZ8(const void *, void *);
+void DC_FlushRange(const void *, u32);
+void MIi_CpuCopy16(const void *, void *, u32);
+static inline void MI_CpuCopy16(const void *src, void *dst, u32 size) {
+    MIi_CpuCopy16(src, dst, size);
+}
+void *G2_GetBG1CharPtr(void);
+void *G2S_GetBG0CharPtr(void);
+void *G2S_GetBG1CharPtr(void);
+void *G2S_GetBG2CharPtr(void);
+void *G2S_GetBG2ScrPtr(void);
+void *G2S_GetBG3ScrPtr(void);
+void *G2_GetBG2ScrPtr(void);
+void *G2_GetBG3ScrPtr(void);
+void Wireless_LoadObjExtPalette(void *, s32);
+s32 Wireless_ExpandNibblesToHalfwords(void *, void *);
+void OS_FreeToHeap(s32, s32, void *);
+void FS_CloseFile(FSFile *);
+
+extern s32 data_ov121_020f5940;
+extern Obj6608 data_ov121_020f65e8;
+extern Obj6d60 data_ov121_020f6d40;
+
+void Wireless_LoadGraphics(void) {
+    FSFile file;
+    u8 *va;
+    u8 *vb;
+    s32 id;
+    u8 *buf;
+    u32 *comp;
+    u32 size;
+    u32 usize;
+    s32 i;
+    s32 off;
+    u32 *p;
+    u32 n;
+    u32 bytes;
+
+    id = data_ov121_020f5940;
+    Wireless_FreeCommonSpriteData();
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, id) == 0) {
+        return;
+    }
+    size = file.bottom - file.top;
+    comp = OS_AllocFromHeap(0, -1, size);
+    if (comp != NULL) {
+        FS_ReadFile(&file, comp, size);
+        usize = *comp >> 8;
+        buf   = OS_AllocFromHeap(0, -1, usize);
+        if (buf != NULL) {
+            va = (u8 *) 0x06400000;
+            vb = (u8 *) 0x06600000;
+            MI_UncompressLZ8(comp, buf);
+            DC_FlushRange(buf, usize);
+            MI_CpuCopy16(buf, (void *) 0x05000000, 0x200);
+            MI_CpuCopy16(buf, (void *) 0x05000400, 0x200);
+            MI_CpuCopy16(buf + 0x200, (void *) 0x05000200, 0x200);
+            MI_CpuCopy16(buf + 0x200, (void *) 0x05000600, 0x200);
+            MI_CpuCopy16(buf + 0x400, G2_GetBG1CharPtr(), 0x8000);
+            MI_CpuCopy16(buf + 0x400, G2S_GetBG0CharPtr(), 0x8000);
+            MI_CpuCopy16(buf + 0x400, G2S_GetBG1CharPtr(), 0x8000);
+            MI_CpuCopy16(buf + 0x400, G2S_GetBG2CharPtr(), 0x8000);
+            MI_CpuCopy16(buf + 0x8400, va, 0xD200);
+            MI_CpuCopy16(buf + 0x8400, vb, 0xD200);
+            MI_CpuCopy16(buf + 0x8400, vb + 0x10000, 0xD200);
+            MI_CpuCopy16(buf + 0x16E00, G2S_GetBG2ScrPtr(), 0x800);
+            MI_CpuCopy16(buf + 0x15E00, G2S_GetBG3ScrPtr(), 0x800);
+            MI_CpuCopy16(buf + 0x16E00, (u8 *) G2_GetBG2ScrPtr() + 0x800, 0x800);
+            MI_CpuCopy16(buf + 0x15E00, (u8 *) G2_GetBG3ScrPtr() + 0x800, 0x800);
+            MI_CpuCopy16(buf + 0x16600, G2_GetBG2ScrPtr(), 0x800);
+            MI_CpuCopy16(buf + 0x15600, G2_GetBG3ScrPtr(), 0x800);
+            MI_CpuCopy16(buf + 0x16600, (u8 *) G2S_GetBG2ScrPtr() + 0x800, 0x800);
+            MI_CpuCopy16(buf + 0x15600, (u8 *) G2S_GetBG3ScrPtr() + 0x800, 0x800);
+            MI_CpuCopy16(buf + 0x17600, data_ov121_020f6d40.bg[0], 0x800);
+            MI_CpuCopy16(buf + 0x17E00, data_ov121_020f6d40.bg[1], 0x800);
+            MI_CpuCopy16(buf + 0x18600, data_ov121_020f6d40.bg[2], 0x800);
+            MI_CpuCopy16(buf + 0x18E00, data_ov121_020f6d40.bg[3], 0x800);
+            MI_CpuCopy16(buf + 0x19600, data_ov121_020f6d40.bg[4], 0x800);
+            MI_CpuCopy16(buf + 0x19E00, data_ov121_020f6d40.bg[5], 0x800);
+            MI_CpuCopy16(buf + 0x1A600, data_ov121_020f6d40.bg[6], 0x800);
+            MI_CpuCopy16(buf + 0x1AE00, data_ov121_020f6d40.bg[7], 0x800);
+            MI_CpuCopy16(buf + 0x1B600, data_ov121_020f6d40.bg[8], 0x800);
+            MI_CpuCopy16(buf + 0x1BE00, data_ov121_020f6d40.bg[9], 0x800);
+            MI_CpuCopy16(buf + 0x1C600, data_ov121_020f6d40.bg[10], 0x800);
+            for (i = 0, off = 0; i < 16; i++, off += 0x20) {
+                Wireless_LoadObjExtPalette(buf + 0x1CE00 + off, i);
+            }
+            Wireless_ExpandNibblesToHalfwords(buf + 0x1D000, va + 0xFE00);
+            p                        = (u32 *) (buf + 0x1D080);
+            n                        = *p++;
+            bytes                    = n * 4;
+            data_ov121_020f65e8.p748 = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, data_ov121_020f65e8.p748, bytes);
+            p += n * 4 / sizeof(u32);
+            n                        = *p++;
+            bytes                    = n * 8;
+            data_ov121_020f65e8.p74c = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, data_ov121_020f65e8.p74c, bytes);
+            p += n * 8 / sizeof(u32);
+            n                        = *p++;
+            bytes                    = n * 4;
+            data_ov121_020f65e8.p750 = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, data_ov121_020f65e8.p750, bytes);
+            p += n * 4 / sizeof(u32);
+            n                        = *p * 4;
+            data_ov121_020f65e8.p754 = OS_AllocFromHeap(0, -1, n);
+            MI_CpuCopy16(p + 1, data_ov121_020f65e8.p754, n);
+            data_ov121_020f65e8.flags |= 2;
+            OS_FreeToHeap(0, -1, buf);
+        }
+        OS_FreeToHeap(0, -1, comp);
+    }
+    FS_CloseFile(&file);
+}

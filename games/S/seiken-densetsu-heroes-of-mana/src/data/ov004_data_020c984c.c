@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b8a4c[];
-extern u8 func_ov004_020b9314[];
-extern u8 func_ov004_020b9320[];
-extern u8 func_ov004_020b934c[];
-extern u8 func_ov004_020b9378[];
-extern u8 func_ov004_020b93a0[];
-extern u8 func_ov004_020b93d0[];
-extern u8 func_ov004_020b940c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 KeyingFCurveData_GetFrameCount[];
+extern u8 LightWaveFCurveData_TouchStatic[];
+extern u8 LightWaveFCurveData_CreatePlayer[];
+extern u8 LightWaveFCurveData_Load[];
+extern u8 LightWaveFCurveData_Destruct[];
+extern u8 LightWaveFCurveData_DeleteDtor[];
+extern u8 LightWaveFCurveDataClass_CreateInstance[];
+extern u8 LightWaveFCurveDataClass_GetName[];
 
-u32 data_ov004_020c984c[4]  = {(u32) &func_ov004_020b940c, (u32) &func_ov004_020b93d0, 0x00000000, 0x00000000};
-u32 data_ov004_020c985c[10] = {(u32) &func_ov004_020b9378,
-                               (u32) &func_ov004_020b93a0,
-                               (u32) &func_ov004_020b9314,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020b934c,
-                               (u32) &func_ov004_020b9320,
-                               (u32) &func_ov004_020b8a4c,
+u32 data_ov004_020c984c[4]  = {(u32) &LightWaveFCurveDataClass_GetName, (u32) &LightWaveFCurveDataClass_CreateInstance,
+                               0x00000000, 0x00000000};
+u32 data_ov004_020c985c[10] = {(u32) &LightWaveFCurveData_Destruct,
+                               (u32) &LightWaveFCurveData_DeleteDtor,
+                               (u32) &LightWaveFCurveData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &LightWaveFCurveData_Load,
+                               (u32) &LightWaveFCurveData_CreatePlayer,
+                               (u32) &KeyingFCurveData_GetFrameCount,
                                0x00000000,
                                0x00000000};

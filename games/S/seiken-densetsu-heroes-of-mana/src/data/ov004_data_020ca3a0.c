@@ -1,33 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020be6ec[];
-extern u8 func_ov004_020be6f4[];
-extern u8 func_ov004_020be6fc[];
-extern u8 func_ov004_020be704[];
-extern u8 func_ov004_020c3588[];
-extern u8 func_ov004_020c362c[];
-extern u8 func_ov004_020c3640[];
-extern u8 func_ov004_020c365c[];
-extern u8 func_ov004_020c3664[];
-extern u8 func_ov004_020c3668[];
-extern u8 func_ov004_020c366c[];
-extern u8 func_ov004_020c368c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 UnitShadowChangeEvent_TouchStatic[];
+extern u8 UnitShadowChange_Destruct[];
+extern u8 UnitShadowChange_DeleteDtor[];
+extern u8 UnitShadowChangeEvent_IsFinished[];
+extern u8 UnitShadowChangeEvent_Update[];
+extern u8 UnitShadowChangeEvent_Draw[];
+extern u8 UnitShadowChangeClass_CreateInstance[];
+extern u8 UnitShadowChangeClass_GetName[];
 
-u32 data_ov004_020ca3a0[4]  = {(u32) &func_ov004_020c368c, (u32) &func_ov004_020c366c, 0x00000000, 0x00000000};
-u32 data_ov004_020ca3b0[14] = {(u32) &func_ov004_020c362c,
-                               (u32) &func_ov004_020c3640,
-                               (u32) &func_ov004_020c3588,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020be6ec,
-                               (u32) &func_ov004_020be6f4,
-                               (u32) &func_ov004_020be6fc,
-                               (u32) &func_ov004_020be704,
-                               (u32) &func_ov004_020c365c,
-                               (u32) &func_ov004_020c3664,
-                               (u32) &func_ov004_020c3668,
+u32 data_ov004_020ca3a0[4]  = {(u32) &UnitShadowChangeClass_GetName, (u32) &UnitShadowChangeClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ca3b0[14] = {(u32) &UnitShadowChange_Destruct,
+                               (u32) &UnitShadowChange_DeleteDtor,
+                               (u32) &UnitShadowChangeEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &UnitShadowChangeEvent_IsFinished,
+                               (u32) &UnitShadowChangeEvent_Update,
+                               (u32) &UnitShadowChangeEvent_Draw,
                                0x00000000,
                                0x00000000};

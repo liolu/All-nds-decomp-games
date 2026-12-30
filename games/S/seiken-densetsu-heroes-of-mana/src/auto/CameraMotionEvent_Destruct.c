@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+M2C_UNK MSL_OperatorDelete(s32);                         /* extern */
+M2C_UNK SceneEvent_NoopHook(void *);                /* extern */
+extern M2C_UNK data_ov004_020ca0a8;
+
+void *CameraMotionEvent_Destruct(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ca0a8;
+    MSL_OperatorDelete(M2C_FIELD(arg0, s32 *, 0x24));
+    SceneEvent_NoopHook(arg0);
+    return arg0;
+}

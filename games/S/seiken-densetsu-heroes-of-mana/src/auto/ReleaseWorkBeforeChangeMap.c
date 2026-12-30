@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200f580(M2C_UNK, s32);                /* extern */
+M2C_UNK Sys_CheckHeapStub(M2C_UNK, s32);                /* extern */
 M2C_UNK ModelWorkInit();                      /* extern */
 M2C_UNK ResetTexPalMap();                      /* extern */
 M2C_UNK ObjTexGetInit();                      /* extern */
@@ -43,5 +43,5 @@ void ReleaseWorkBeforeChangeMap(M2C_UNK arg0) {
     Initial_polygon_work();
     InitObjectETC();
     AreaMapRoll();
-    func_0200f580(0, data_02038524);
+    Sys_CheckHeapStub(0, data_02038524);
 }

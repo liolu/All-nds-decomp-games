@@ -90,7 +90,7 @@ struct OSMutex {
 
     OSMutexLink link;
 };
-extern void func_0200eed4(OSMutex *mutex);
+extern void OS_UnlockMutex(OSMutex *mutex);
 extern void OS_LockMutex(OSMutex *mtx);
 typedef unsigned long size_t;
 typedef u64 OSTick;
@@ -439,7 +439,7 @@ extern u8 *data_02039508;
 extern OSMutex data_02039518;
 extern s16 DecodeAdpcm(int code, AdpcmState *state);
 extern void MakeWaveData(LoadCommand *command);
-extern void func_02006ff8(NNSSndStrmPlayer *player);
+extern void OnDataEnd(NNSSndStrmPlayer *player);
 static inline s16 DecodeAdpcm(int code, AdpcmState *state) {
     int step;
     int sample;
@@ -487,7 +487,7 @@ static inline s16 DecodeAdpcm(int code, AdpcmState *state) {
 
     return (s16) sample;
 }
-void func_02006ff8(NNSSndStrmPlayer *player);
+void OnDataEnd(NNSSndStrmPlayer *player);
 void MakeWaveData(LoadCommand *command) {
     NNSSndStrmPlayer *player = command->player;
     BOOL loopFlag;
@@ -615,7 +615,7 @@ void MakeWaveData(LoadCommand *command) {
                     loopFlag           = 0;
                     player->finishFlag = 1;
                     if (player->info.format == STRM_FORMAT_ADPCM) {
-                        func_0200eed4(&data_02039518);
+                        OS_UnlockMutex(&data_02039518);
                     }
                     break;
                 }
@@ -650,7 +650,7 @@ void MakeWaveData(LoadCommand *command) {
                         *destp++ = DecodeAdpcm(*srcp & 0x0f, state);
                         i++;
                     }
-                    func_0200eed4(&data_02039518);
+                    OS_UnlockMutex(&data_02039518);
                 }
             } else {
                 if (player->monoFlag) {
@@ -677,7 +677,7 @@ void MakeWaveData(LoadCommand *command) {
         restSize -= size;
 
         if (player->finishFlag && player->sndArcStrmCallback) {
-            func_02006ff8(player);
+            OnDataEnd(player);
         }
     }
 

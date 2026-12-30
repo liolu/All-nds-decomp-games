@@ -78,8 +78,8 @@ typedef struct ApConnectWork {
     u16 chMask; /* 0xD16 */
 } ApConnectWork;
 
-int func_02024ea0(const char *a, const char *b, u32 n); /* strncmp */
-int func_ov123_02091dd4(ApBss *ap);                     /* DWCi_AC_MatchSpecialSsid */
-int func_ov123_02092cf0(ApBss *ap);                     /* DWCi_AC_MatchFreeSpotSsid */
+int strncmp(const char *a, const char *b, u32 n); /* strncmp */
+int DWCi_AC_MatchSpecialSsid(ApBss *ap);                     /* DWCi_AC_MatchSpecialSsid */
+int DWCi_AC_MatchFreeSpotSsid(ApBss *ap);                     /* DWCi_AC_MatchFreeSpotSsid */
 
 #endif

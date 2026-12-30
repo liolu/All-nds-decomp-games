@@ -36,8 +36,8 @@ extern struct {
     QW *wc;
 } WM_DMA_NO;
 
-s32 func_0200fa98(void);
-void func_0200faac(s32);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 void MIi_CpuClear16(s32, void *, s32);
 void MB_CommSetParentStateCallback(s32);
 void MBi_SetChildMPMaxSize(s32);
@@ -46,7 +46,7 @@ void MI_CpuFill8(void *, s32, s32);
 void MB_InitSendGameInfoStatus(void);
 s32 MBi_StartCommon(void);
 s32 PXI_IsCallbackReady(s32, s32);
-extern void func_0201b260(void);
+extern void MBi_CommParentCallback(void);
 extern void MBi_ParentCallback(void);
 
 s32 MBi_StartParentCore(u16 arg) {
@@ -55,7 +55,7 @@ s32 MBi_StartParentCore(u16 arg) {
     s32 cb;
     s32 i;
     u8 *w;
-    old               = func_0200fa98();
+    old               = OS_DisableInterrupts();
     WM_DMA_NO.w8->h32 = arg;
     w                 = (u8 *) WM_DMA_NO.wc;
     WM_DMA_NO.w4      = ((u32) w + 0x1f + 0x7d00) & ~0x1f;
@@ -73,7 +73,7 @@ s32 MBi_StartParentCore(u16 arg) {
     MIi_CpuClear16(0, (u8 *) WM_DMA_NO.wc + 0x1788, 0x5d40);
     MI_CpuFill8((u8 *) WM_DMA_NO.wc + 0x1754, 0, 0x1e);
     WM_DMA_NO.w8->h524 = 1;
-    WM_DMA_NO.w8->p51c = func_0201b260;
+    WM_DMA_NO.w8->p51c = MBi_CommParentCallback;
     WM_DMA_NO.w8->p508 = MBi_ParentCallback;
     WM_DMA_NO.w8->h34  = WM_DMA_NO.w8->h500;
     WM_DMA_NO.w8->h518 = (WM_DMA_NO.w8->h34 + 0x23) & ~0x1f;
@@ -81,7 +81,7 @@ s32 MBi_StartParentCore(u16 arg) {
     WM_DMA_NO.w8->h51a = ((WM_DMA_NO.w8->h36 + 0xe) * 15 + 0x29 & ~0x1f) << 1;
     MB_InitSendGameInfoStatus();
     r = MBi_StartCommon();
-    func_0200faac(old);
+    OS_RestoreInterrupts(old);
     *(s32 *) ((u8 *) WM_DMA_NO.wc + 0x74c8) = PXI_IsCallbackReady(0xf, 1);
     return r;
 }

@@ -6,15 +6,15 @@ typedef long s32;
 typedef s32 M2C_UNK;
 extern M2C_UNK OS_SleepThread(void *);
 extern M2C_UNK OSi_EnqueueTail(void *, void *);
-extern s32 func_02010560();
-extern M2C_UNK func_02010574(s32);
+extern s32 OS_DisableInterrupts();
+extern M2C_UNK OS_RestoreInterrupts(s32);
 extern M2C_UNK OSi_ThreadInfo;
 void OS_LockMutex(void *arg0) {
     s32 temp_r4;
     void *temp_r0;
     void *temp_r7;
 
-    temp_r4 = func_02010560();
+    temp_r4 = OS_DisableInterrupts();
     temp_r7 = (*(void **) ((s8 *) (&OSi_ThreadInfo) + (4)));
 loop_1:
     temp_r0 = (*(void **) ((s8 *) (arg0) + (8)));
@@ -30,5 +30,5 @@ loop_1:
         (*(void **) ((s8 *) (temp_r7) + (0x84))) = ((void *) 0);
         goto loop_1;
     }
-    func_02010574(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
 }

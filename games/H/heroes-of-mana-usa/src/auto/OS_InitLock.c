@@ -13,7 +13,7 @@ typedef struct {
     u32 sharedLock[10];
 } OSLockArea;
 
-extern void func_0200ca2c(int lockID, OSLockWord *lockp, void (*ctrl)(void));
+extern void OS_LockByWord(int lockID, OSLockWord *lockp, void (*ctrl)(void));
 extern void OS_UnlockByWord(int lockID, OSLockWord *lockp, void (*ctrl)(void));
 extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
 extern void WaitByLoop(int count);
@@ -31,7 +31,7 @@ void OS_InitLock(void) {
     isInitialized   = 1;
     lockp           = (OSLockWord *) 0x27ffff0;
     lockp->lockFlag = 0;
-    func_0200ca2c(0x7e, (OSLockWord *) 0x27ffff0, 0);
+    OS_LockByWord(0x7e, (OSLockWord *) 0x27ffff0, 0);
     lockp = (OSLockWord *) 0x27ffff0;
     if (lockp->extension != 0) {
         t = 0x400;
@@ -47,5 +47,5 @@ void OS_InitLock(void) {
     *exmemcnt |= 0x800;
     *exmemcnt |= 0x80;
     OS_UnlockByWord(0x7e, (OSLockWord *) 0x27ffff0, 0);
-    func_0200ca2c(0x7f, (OSLockWord *) 0x27ffff0, 0);
+    OS_LockByWord(0x7f, (OSLockWord *) 0x27ffff0, 0);
 }

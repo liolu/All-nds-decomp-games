@@ -3,11 +3,11 @@
     .ctor       start:0x020cb960 end:0x020cb960 kind:rodata align:4
     .bss        start:0x020cb980 end:0x020cb980 kind:bss align:32
 
-src/auto/func_ov082_020cb404.c:
+src/auto/Scenario77_SetEnemyAiOrder.c:
     complete
     .text       start:0x020cb404 end:0x020cb454
 
-src/auto/func_ov082_020cb260.c:
+src/auto/Scenario77_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb404
 
@@ -27,6 +27,6 @@ src/data/ov082_rodata_020cb958.c:
     complete
     .rodata     start:0x020cb958 end:0x020cb960
 
-src/auto/func_ov082_020cb454.c:
+src/auto/Scenario77_Main.c:
     complete
     .text       start:0x020cb454 end:0x020cb928

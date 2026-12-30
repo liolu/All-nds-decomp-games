@@ -14,9 +14,9 @@ typedef struct {
 const BankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
 const WaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
 void *NNS_SndArcGetFileAddress(u32 fileId);
-void *func_02005cb4(u32 fileId, void *heap, s32 b);
-s32 func_02005ebc(s32 waveArcNo, u32 flag, void *heap, s32 b, void **out);
-s32 func_02005804(void *waveArc, void *bank, s32 i, u32 fileId, void *heap);
+void *LoadBank(u32 fileId, void *heap, s32 b);
+s32 NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 flag, void *heap, s32 b, void **out);
+s32 LoadSingleWaves(void *waveArc, void *bank, s32 i, u32 fileId, void *heap);
 void SND_AssignWaveArc(void *bank, s32 i, void *waveArc);
 
 s32 NNSi_SndArcLoadBank(s32 bankNo, u32 flag, void *heap, s32 b, void **out) {
@@ -32,7 +32,7 @@ s32 NNSi_SndArcLoadBank(s32 bankNo, u32 flag, void *heap, s32 b, void **out) {
         return 4;
     }
     if (flag & 2) {
-        bank = func_02005cb4(info->fileId, heap, b);
+        bank = LoadBank(info->fileId, heap, b);
         if (bank == NULL) {
             return 8;
         }
@@ -47,12 +47,12 @@ s32 NNSi_SndArcLoadBank(s32 bankNo, u32 flag, void *heap, s32 b, void **out) {
         if (wa == NULL) {
             return 5;
         }
-        result = func_02005ebc(info->waveArc[i], flag, heap, b, &waveArc);
+        result = NNSi_SndArcLoadWaveArc(info->waveArc[i], flag, heap, b, &waveArc);
         if (result != 0) {
             return result;
         }
         if ((wa->flags & 1) && (flag & 4)) {
-            if (func_02005804(waveArc, bank, i, wa->fileId, heap) == 0) {
+            if (LoadSingleWaves(waveArc, bank, i, wa->fileId, heap) == 0) {
                 return 9;
             }
         }

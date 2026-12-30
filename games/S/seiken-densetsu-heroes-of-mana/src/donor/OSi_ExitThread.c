@@ -3,7 +3,7 @@
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_02010560(void);
+extern u32 OS_DisableInterrupts(void);
 typedef struct OSContext {
     u32 cpsr;
     u32 r[13];
@@ -68,7 +68,7 @@ void OSi_ExitThread(void *arg) {
     if (destructor != 0) {
         current->destructor = 0;
         destructor(arg);
-        func_02010560();
+        OS_DisableInterrupts();
     }
 
     OSi_ExitThread_Destroy();

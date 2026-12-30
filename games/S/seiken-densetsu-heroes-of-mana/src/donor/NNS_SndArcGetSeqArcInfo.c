@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0201bd08 from projets/simpsons-game/src/donor/func_0201bd08.c (same code in another game of this workspace), reused by
+/* WM_SetDCFData from projets/simpsons-game/src/donor/WM_SetDCFData.c (same code in another game of this workspace), reused by
  * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;

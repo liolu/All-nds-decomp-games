@@ -1,12 +1,12 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02000930();
+extern void INITi_CpuClear32();
 extern void MIi_UncompressBackward();
 extern void do_autoload();
 extern void init_cp15();
-extern void func_02000b54();
-extern void func_0202ddc4();
+extern void _start_AutoloadDoneCallback();
+extern void _fp_init();
 extern void __call_static_initializers();
 extern char BuildInfo[];
 extern char SDK_AUTOLOAD_DTCM_START[];
@@ -40,15 +40,15 @@ asm void Entry(void) {
     mov r0, #0x0
     ldr r1, =SDK_AUTOLOAD_DTCM_START
     mov r2, #0x4000
-    bl func_02000930
+    bl INITi_CpuClear32
     mov r0, #0x0
     ldr r1, =0x5000000
     mov r2, #0x400
-    bl func_02000930
+    bl INITi_CpuClear32
     mov r0, #0x200
     ldr r1, =0x7000000
     mov r2, #0x400
-    bl func_02000930
+    bl INITi_CpuClear32
     ldr r1, =BuildInfo
     ldr r0, [r1, #0x14]
     bl MIi_UncompressBackward
@@ -77,8 +77,8 @@ L_020008b8:
     add r1, r1, #0x3c
     ldr r0, =OS_IrqHandler
     str r0, [r1, #0x0]
-    bl func_0202ddc4
-    bl func_02000b54
+    bl _fp_init
+    bl _start_AutoloadDoneCallback
     bl __call_static_initializers
     ldr r1, =main
     ldr lr, =0xffff0000

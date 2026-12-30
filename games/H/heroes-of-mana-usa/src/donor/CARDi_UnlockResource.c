@@ -52,8 +52,8 @@ typedef struct OSThread {
     s32 error;
 } OSThread;
 extern void OS_WakeupThread(OSThreadQueue *queue);
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct UnkCardCmd {
     u32 unk_00;
     u32 unk_04;
@@ -106,19 +106,19 @@ typedef struct UnkCardCommon {
     u8 unk_120[0x100];
 } UnkCardCommon;
 extern UnkCardCommon cardi_common;
-extern void func_0200fddc(void);
+extern void OS_Terminate(void);
 extern void CARDi_UnlockResource(u16 lockId, u32 target);
 extern UnkCardCommon cardi_common;
 void CARDi_UnlockResource(u16 lockId, u32 target) {
     UnkCardCommon *const p = &cardi_common;
-    u32 prevIRQState       = func_0200fa98();
+    u32 prevIRQState       = OS_DisableInterrupts();
 
     if (p->unk_008 != lockId || p->unk_00c == 0) {
-        func_0200fddc();
+        OS_Terminate();
     } else {
         s32 ref;
         if (p->unk_018 != target) {
-            func_0200fddc();
+            OS_Terminate();
         }
         ref        = p->unk_00c - 1;
         p->unk_00c = ref;
@@ -129,5 +129,5 @@ void CARDi_UnlockResource(u16 lockId, u32 target) {
         }
     }
     p->unk_000->unk_00 = 0;
-    func_0200faac(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
 }

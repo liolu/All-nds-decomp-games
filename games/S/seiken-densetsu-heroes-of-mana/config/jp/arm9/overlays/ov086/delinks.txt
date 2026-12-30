@@ -3,19 +3,19 @@
     .ctor       start:0x020cca98 end:0x020cca98 kind:rodata align:4
     .bss        start:0x020ccaa0 end:0x020ccaa0 kind:bss align:32
 
-src/auto/func_ov086_020cb52c.c:
+src/auto/Scenario81_EnrageUnitF10.c:
     complete
     .text       start:0x020cb52c end:0x020cb564
 
-src/auto/func_ov086_020cb4f0.c:
+src/auto/Scenario81_EnrageUnitF0F.c:
     complete
     .text       start:0x020cb4f0 end:0x020cb52c
 
-src/auto/func_ov086_020cb564.c:
+src/auto/Scenario81_EnrageUnitF1B.c:
     complete
     .text       start:0x020cb564 end:0x020cb5a0
 
-src/auto/func_ov086_020cb3c8.c:
+src/auto/Scenario81_ResetHeroEquipment.c:
     complete
     .text       start:0x020cb3c8 end:0x020cb4f0
 
@@ -27,10 +27,10 @@ src/data/ov086_rodata_020cca7c.c:
     complete
     .rodata     start:0x020cca7c end:0x020cca98
 
-src/auto/func_ov086_020cb260.c:
+src/auto/Scenario81_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb3c8
 
-src/auto/func_ov086_020cb5a0.c:
+src/auto/Scenario81_Main.c:
     complete
     .text       start:0x020cb5a0 end:0x020cca60

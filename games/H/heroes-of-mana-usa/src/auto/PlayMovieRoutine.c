@@ -39,19 +39,19 @@ typedef struct R {
 void DeleteShisetuInShipByShisetu(u32, s32);
 void MovieMoveGo(s32, s32);
 void SetAikyoWaza(void *, s32);
-void func_02000f44(s32);
-void func_02000f78(s32);
+void Sys_LoadOverlayByIndex(s32);
+void Sys_UnloadOverlayByIndex(s32);
 extern R *data_ov000_02051548;
 extern Ship data_ov003_020b0cf0[];
 extern u32 data_ov000_02050480[];
 
 s32 PlayMovieRoutine(s32 arg0) {
     u8 v;
-    func_02000f44(0x15);
+    Sys_LoadOverlayByIndex(0x15);
     data_ov000_02051548->mov = 1;
     MovieMoveGo(data_ov000_02051548->f28, data_ov000_02051548->f2C);
     data_ov000_02051548->mov = 0;
-    func_02000f78(0x15);
+    Sys_UnloadOverlayByIndex(0x15);
     if (arg0 != 6) {
         return 0;
     }

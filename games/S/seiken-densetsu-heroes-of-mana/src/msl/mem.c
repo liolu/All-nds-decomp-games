@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_02023cac();
+M2C_UNK __fill_mem();
 
 s32 memset(s32 arg0) {
-    func_02023cac();
+    __fill_mem();
     return arg0;
 }

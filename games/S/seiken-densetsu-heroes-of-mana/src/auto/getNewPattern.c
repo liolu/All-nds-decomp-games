@@ -27,7 +27,7 @@ s32 GetFilePosForSkana(s32, Req *, s32 *);
 void MIi_CpuClear16(s32, void *, s32);
 s32 ReadAnaFile(s32, Req *, s32 *);
 Pat *SearchObjPat();
-void *func_0200f948(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 extern Root *data_ov000_0204d468;
 
 Pat *getNewPattern(s16 id, s32 type) {
@@ -37,7 +37,7 @@ Pat *getNewPattern(s16 id, s32 type) {
 
     p = SearchObjPat();
     if (p == NULL) {
-        p = func_0200f948(0, -1, 0x18);
+        p = OS_AllocFromHeap(0, -1, 0x18);
         MIi_CpuClear16(0, p, 0x18);
         p->id   = id;
         p->cnt  = 1;

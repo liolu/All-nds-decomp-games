@@ -3,11 +3,11 @@
     .ctor       start:0x020cbc1c end:0x020cbc1c kind:rodata align:4
     .bss        start:0x020cbc20 end:0x020cbc20 kind:bss align:32
 
-src/auto/func_ov077_020cb610.c:
+src/auto/Scenario72_SetBossAiOrder.c:
     complete
     .text       start:0x020cb610 end:0x020cb640
 
-src/auto/func_ov077_020cb438.c:
+src/auto/Scenario72_ResetHeroEquipment.c:
     complete
     .text       start:0x020cb438 end:0x020cb610
 
@@ -19,10 +19,10 @@ src/data/ov077_rodata_020cbc00.c:
     complete
     .rodata     start:0x020cbc00 end:0x020cbc1c
 
-src/auto/func_ov077_020cb260.c:
+src/auto/Scenario72_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb438
 
-src/auto/func_ov077_020cb640.c:
+src/auto/Scenario72_Main.c:
     complete
     .text       start:0x020cb640 end:0x020cbbe4

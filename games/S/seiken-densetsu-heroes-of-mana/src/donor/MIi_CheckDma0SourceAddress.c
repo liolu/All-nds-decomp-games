@@ -4,7 +4,7 @@
 typedef long s32;
 typedef unsigned long u32;
 typedef s32 M2C_UNK;
-extern M2C_UNK func_02010910();
+extern M2C_UNK OS_Terminate();
 void MIi_CheckDma0SourceAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r1;
     u32 temp_r0;
@@ -29,5 +29,5 @@ void MIi_CheckDma0SourceAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             return;
         }
     }
-    func_02010910();
+    OS_Terminate();
 }

@@ -91,12 +91,12 @@ extern G *data_ov000_02051548;
 extern Sh *data_ov109_020ea320;
 extern Ent data_ov003_020b0cf0[];
 
-s32 func_ov004_020cad5c(u32);
-void *func_0200ed38(u32, s32, s32);
+s32 AikyoEffect_IsBlocking(u32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void deleteHataIcon(void);
-s32 func_ov004_020cadd0(u32, u32, u32, void *, s32, s32, s32);
-s32 func_ov004_020cadac(u32, u32, u32, void *);
-void func_ov004_020cb1dc(s32, u32, s32);
+s32 AikyoEffect_StartAt(u32, u32, u32, void *, s32, s32, s32);
+s32 AikyoEffect_Start(u32, u32, u32, void *);
+void AikyoEffect_SetLoop(s32, u32, s32);
 void OS_FreeToHeap(u32, s32, void *);
 void BGM_Change(s32);
 void ResetUnitSelect(void);
@@ -126,7 +126,7 @@ void GoAikyoEffect(void) {
                 pp = &n->next;
                 continue;
             }
-            if (func_ov004_020cad5c(n->id) == 1) {
+            if (AikyoEffect_IsBlocking(n->id) == 1) {
                 if (data_ov000_02051548->b13 != 0) {
                     data_ov109_020ea320->st = 0xF;
                     break;
@@ -145,7 +145,7 @@ void GoAikyoEffect(void) {
             }
             if (n->f18 == 0) {
                 if (n->cnt != 0) {
-                    buf = func_0200ed38(0, -1, n->cnt * 4);
+                    buf = OS_AllocFromHeap(0, -1, n->cnt * 4);
                     for (k = 0; k < n->cnt; k++) {
                         buf[k] = n->p14[k];
                     }
@@ -162,15 +162,15 @@ void GoAikyoEffect(void) {
                     deleteHataIcon();
                 }
                 if (n->b24 != 0) {
-                    n->f18 = func_ov004_020cadd0(n->id, n->sub, n->cnt, buf, n->s6, n->s8, n->sA);
+                    n->f18 = AikyoEffect_StartAt(n->id, n->sub, n->cnt, buf, n->s6, n->s8, n->sA);
                 } else {
-                    n->f18 = func_ov004_020cadac(n->id, n->sub, n->cnt, buf);
+                    n->f18 = AikyoEffect_Start(n->id, n->sub, n->cnt, buf);
                 }
                 if (r6 == 0) {
                     if (n->f18 == -1) {
                         r6 = 1;
                     } else if (n->b25 != 0) {
-                        func_ov004_020cb1dc(n->f18, n->b25, n->f10);
+                        AikyoEffect_SetLoop(n->f18, n->b25, n->f10);
                     }
                 }
                 if (buf != 0) {

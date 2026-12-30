@@ -11,8 +11,8 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -103,11 +103,11 @@ static inline OSThreadInfo *OS_GetThreadInfo(void) {
 static inline OSThread *OS_GetCurrentThread(void) {
     return OS_GetThreadInfo()->current;
 }
-extern void func_0200e714(void);
+extern void OSi_RescheduleThread(void);
 extern void OS_KillThreadWithPriority(OSThread *thread, void *arg, u32 prio);
 extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 extern BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
-extern u32 func_0200dd58(void);
+extern u32 OS_DisableScheduler(void);
 extern u32 OS_EnableScheduler(void);
 struct OSMutex {
     OSThreadQueue queue;
@@ -135,7 +135,7 @@ extern void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);
 extern void OSi_ExitThread(void *arg);
 extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 extern void OS_KillThreadWithPriority(OSThread *thread, void *arg, u32 prio);
-void func_0200e714(void);
+void OSi_RescheduleThread(void);
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);
 void OSi_ExitThread(void *arg);
 static inline void OSi_KillThreadWithPriority(OSThread *thread, void *arg, u32 prio) {
@@ -144,21 +144,21 @@ static inline void OSi_KillThreadWithPriority(OSThread *thread, void *arg, u32 p
     thread->context.r[0] = (u32) arg;
     thread->context.cpsr |= 0x80;
     thread->state = OS_THREAD_STATE_READY;
-    func_0200dd58();
+    OS_DisableScheduler();
     OS_SetThreadPriority(thread, prio);
     OS_EnableScheduler();
 }
 void OS_KillThreadWithPriority(OSThread *thread, void *arg, u32 prio) {
-    OSIntrMode enable = func_02010560();
+    OSIntrMode enable = OS_DisableInterrupts();
     if (thread == OS_GetCurrentThread()) {
         OSi_ExitThread_ArgSpecified(thread, arg);
     }
     OSi_CancelThreadAlarmForSleep(thread);
     OSi_KillThreadWithPriority(thread, arg, prio);
-    func_0200e714();
-    func_02010574(enable);
+    OSi_RescheduleThread();
+    OS_RestoreInterrupts(enable);
 }
 void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
-u32 func_0200dd58(void);
+u32 OS_DisableScheduler(void);
 u32 OS_EnableScheduler(void);

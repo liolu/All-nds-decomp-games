@@ -9,8 +9,8 @@ typedef signed short int s16;
 typedef signed long s32;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -95,7 +95,7 @@ struct OSMessageQueue {
     s32 usedCount;
 };
 extern void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount);
-extern BOOL func_0200ecf8(OSMessageQueue *mq, OSMessage msg, s32 flags);
+extern BOOL OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
 struct OSMutex {
     OSThreadQueue queue;
     OSThread *thread;
@@ -489,7 +489,7 @@ extern u32 data_0203ce40[10][256 / sizeof(u32)] __attribute__((aligned(32)));
 extern OSMessageQueue bufMsgQ;
 extern OSMessage data_0203cdd0[10];
 extern void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err);
-extern void func_02019d70(void);
+extern void WmClearFifoRecvFlag(void);
 extern WMErrCode WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize);
 WMErrCode WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     OSIntrMode e;
@@ -498,35 +498,35 @@ WMErrCode WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     extern void sdk_compiler_assert__LINE__(char is[(sizeof(WMArm7Buf) <= (256 + 512)) ? +1 : -1]);
     extern void sdk_compiler_assert__LINE__(char is[(sizeof(WMStatus) <= 2048) ? +1 : -1]);
 
-    e = func_02010560();
+    e = OS_DisableInterrupts();
 
     if (data_0203cda8) {
-        (void) func_02010574(e);
+        (void) OS_RestoreInterrupts(e);
         return WM_ERRCODE_ILLEGAL_STATE;
     }
 
     if (wmSysBuf == ((void *) 0)) {
         ((void) 0);
-        (void) func_02010574(e);
+        (void) OS_RestoreInterrupts(e);
         return WM_ERRCODE_INVALID_PARAM;
     }
 
     if (dmaNo > 3) {
         ((void) 0);
-        (void) func_02010574(e);
+        (void) OS_RestoreInterrupts(e);
         return WM_ERRCODE_INVALID_PARAM;
     }
 
     if ((u32) wmSysBuf & 0x01f) {
         ((void) 0);
-        (void) func_02010574(e);
+        (void) OS_RestoreInterrupts(e);
         return WM_ERRCODE_INVALID_PARAM;
     }
 
     PXI_Init();
     if (!PXI_IsCallbackReady(PXI_FIFO_TAG_WM, PXI_PROC_ARM7)) {
         ((void) 0);
-        (void) func_02010574(e);
+        (void) OS_RestoreInterrupts(e);
         return WM_ERRCODE_WM_DISABLE;
     }
 
@@ -539,7 +539,7 @@ WMErrCode WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     wmInitialized->fifo9to7 = (u32 *) ((u32) (wmInitialized->status) + 2048);
     wmInitialized->fifo7to9 = (u32 *) ((u32) (wmInitialized->fifo9to7) + 256);
 
-    func_02019d70();
+    WmClearFifoRecvFlag();
 
     wmInitialized->dmaNo              = dmaNo;
     wmInitialized->connectedAidBitmap = 0x0000;
@@ -562,15 +562,15 @@ WMErrCode WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
 
             *((u16 *) (data_0203ce40[i])) = 0x8000;
             DC_StoreRange(data_0203ce40[i], 2);
-            (void) func_0200ecf8(&bufMsgQ, data_0203ce40[i], 1);
+            (void) OS_SendMessage(&bufMsgQ, data_0203ce40[i], 1);
         }
     }
 
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, WmReceiveFifo);
 
     data_0203cda8 = 1;
-    (void) func_02010574(e);
+    (void) OS_RestoreInterrupts(e);
     return WM_ERRCODE_SUCCESS;
 }
 extern void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err);
-extern void func_02019d70(void);
+extern void WmClearFifoRecvFlag(void);

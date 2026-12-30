@@ -3,31 +3,31 @@
     .ctor       start:0x020d1a70 end:0x020d1a70 kind:rodata align:4
     .bss        start:0x020d1a80 end:0x020d1a80 kind:bss align:32
 
-src/auto/func_ov024_020d0838.c:
+src/auto/Scenario19_ResumeTimerIfFlag40.c:
     complete
     .text       start:0x020d0838 end:0x020d085c
 
-src/auto/func_ov024_020d0140.c:
+src/auto/Scenario19_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0140 end:0x020d0170
 
-src/auto/func_ov024_020d07a8.c:
+src/auto/Scenario19_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d07a8 end:0x020d0838
 
-src/auto/func_ov024_020d0170.c:
+src/auto/Scenario19_SetupLevelSettings.c:
     complete
     .text       start:0x020d0170 end:0x020d06c4
 
-src/auto/func_ov024_020d06c4.c:
+src/auto/Scenario19_GetEventDelayByLevel.c:
     complete
     .text       start:0x020d06c4 end:0x020d0710
 
-src/auto/func_ov024_020d0710.c:
+src/auto/Scenario19_GetLevelParam98.c:
     complete
     .text       start:0x020d0710 end:0x020d075c
 
-src/auto/func_ov024_020d075c.c:
+src/auto/Scenario19_GetLevelParam9C.c:
     complete
     .text       start:0x020d075c end:0x020d07a8
 
@@ -39,6 +39,6 @@ src/data/ov024_rodata_020d1a54.c:
     complete
     .rodata     start:0x020d1a54 end:0x020d1a70
 
-src/auto/func_ov024_020d085c.c:
+src/auto/Scenario19_Main.c:
     complete
     .text       start:0x020d085c end:0x020d1a38

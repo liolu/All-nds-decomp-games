@@ -17,7 +17,7 @@ extern char data_0203c288[];
 extern char SNDi_SharedWork[];
 extern void InitPXI();
 extern void SND_FlushCommand();
-extern void func_02011ca0();
+extern void SND_PushCommand();
 extern void SND_AllocCommand();
 extern void SNDi_InitSharedWork();
 // clang-format off
@@ -73,7 +73,7 @@ L_020192a8:
     str r2, [r0, #4]
     ldr r1, [r1]
     str r1, [r0, #8]
-    bl func_02011ca0
+    bl SND_PushCommand
     mov r0, r8
     bl SND_FlushCommand
     add sp, sp, #4

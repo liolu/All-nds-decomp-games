@@ -20,11 +20,11 @@ typedef struct G {
     E *f24;
 } G;
 
-s32 func_02002414(s32);
+s32 Units_FindByTagId(s32);
 extern G *data_02038538;
 
 void EquipSeirei(s32 a, s32 b) {
-    s32 i = func_02002414(a);
+    s32 i = Units_FindByTagId(a);
     E *e, *d;
     u32 id;
     u8 *t;

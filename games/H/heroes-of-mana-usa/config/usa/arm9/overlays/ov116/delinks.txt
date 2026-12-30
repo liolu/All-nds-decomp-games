@@ -4,95 +4,95 @@
     .data       start:0x020e6360 end:0x020e7160 kind:data align:32
     .bss        start:0x020e7160 end:0x020e7b60 kind:bss align:32
 
-src/auto/func_ov116_020e2184.c:
+src/auto/Result_StepRandom.c:
     complete
     .text       start:0x020e2184 end:0x020e219c
 
-src/auto/func_ov116_020e219c.c:
+src/auto/Result_WaitFrames.c:
     complete
     .text       start:0x020e219c end:0x020e21b4
 
-src/auto/func_ov116_020e4608.c:
+src/auto/Result_InitTextStyle4.c:
     complete
     .text       start:0x020e4608 end:0x020e4620
 
-src/auto/func_ov116_020e4620.c:
+src/auto/Result_InitTextStyle8.c:
     complete
     .text       start:0x020e4620 end:0x020e4640
 
-src/auto/func_ov116_020e559c.c:
+src/auto/Result_GetRankReward.c:
     complete
     .text       start:0x020e559c end:0x020e55c0
 
-src/auto/func_ov116_020e32a0.c:
+src/auto/Result_HighlightStatRow.c:
     complete
     .text       start:0x020e32a0 end:0x020e32c8
 
-src/auto/func_ov116_020e27e4.c:
+src/auto/Result_CopyOamMain.c:
     complete
     .text       start:0x020e27e4 end:0x020e2810
 
-src/auto/func_ov116_020e2150.c:
+src/auto/Result_SleepIfLidClosed.c:
     complete
     .text       start:0x020e2150 end:0x020e2184
 
-src/auto/func_ov116_020e551c.c:
+src/auto/Result_GetOverallRank.c:
     complete
     .text       start:0x020e551c end:0x020e555c
 
-src/auto/func_ov116_020e3404.c:
+src/auto/Result_DrawRankDigit.c:
     complete
     .text       start:0x020e3404 end:0x020e3448
 
-src/auto/func_ov116_020e2258.c:
+src/auto/Result_FadeOut.c:
     complete
     .text       start:0x020e2258 end:0x020e22c0
 
-src/auto/func_ov116_020e21b4.c:
+src/auto/Result_FadeIn.c:
     complete
     .text       start:0x020e21b4 end:0x020e2258
 
-src/auto/func_ov116_020e16bc.c:
+src/auto/Result_ClearVideo.c:
     complete
     .text       start:0x020e16bc end:0x020e1788
 
-src/auto/func_ov116_020e22c0.c:
+src/auto/Result_FrameHookStub.c:
     complete
     .text       start:0x020e22c0 end:0x020e22c4
 
-src/auto/func_ov116_020e2e38.c:
+src/auto/Result_UpdateRewardPageStub.c:
     complete
     .text       start:0x020e2e38 end:0x020e2e3c
 
-src/auto/func_ov116_020e3334.c:
+src/auto/Result_UpdateStatsPageStub.c:
     complete
     .text       start:0x020e3334 end:0x020e3338
 
-src/auto/func_ov116_020e4640.c:
+src/auto/Result_DrawTextBg.c:
     complete
     .text       start:0x020e4640 end:0x020e46a4
 
-src/auto/func_ov116_020e46a4.c:
+src/auto/Result_DrawTextObj.c:
     complete
     .text       start:0x020e46a4 end:0x020e4708
 
-src/auto/func_ov116_020e4708.c:
+src/auto/Result_DrawItemNameBg.c:
     complete
     .text       start:0x020e4708 end:0x020e476c
 
-src/auto/func_ov116_020e476c.c:
+src/auto/Result_DrawTextSection04Bg.c:
     complete
     .text       start:0x020e476c end:0x020e47cc
 
-src/auto/func_ov116_020e47cc.c:
+src/auto/Result_DrawTextSection05Bg.c:
     complete
     .text       start:0x020e47cc end:0x020e4830
 
-src/auto/func_ov116_020e4830.c:
+src/auto/Result_DrawItemNameObj.c:
     complete
     .text       start:0x020e4830 end:0x020e4894
 
-src/auto/func_ov116_020e4894.c:
+src/auto/Result_DrawCategoryHelpBg.c:
     complete
     .text       start:0x020e4894 end:0x020e48f4
 
@@ -156,47 +156,47 @@ src/data/ov116_rodata_020e5c04.c:
     complete
     .rodata     start:0x020e5c04 end:0x020e635c
 
-src/auto/func_ov116_020e2114.c:
+src/auto/Result_FreeScreenBuffers.c:
     complete
     .text       start:0x020e2114 end:0x020e2150
 
-src/auto/func_ov116_020e15a0.c:
+src/auto/Result_SetBgPriorities.c:
     complete
     .text       start:0x020e15a0 end:0x020e16bc
 
-src/auto/func_ov116_020e1d98.c:
+src/auto/Result_AddInventoryItem.c:
     complete
     .text       start:0x020e1d98 end:0x020e1e84
 
-src/auto/func_ov116_020e2810.c:
+src/auto/Result_ClearOam.c:
     complete
     .text       start:0x020e2810 end:0x020e2850
 
-src/auto/func_ov116_020e2850.c:
+src/auto/Result_DrawAnimSprite.c:
     complete
     .text       start:0x020e2850 end:0x020e286c
 
-src/auto/func_ov116_020e5434.c:
+src/auto/Result_ScoreToRankPoints.c:
     complete
     .text       start:0x020e5434 end:0x020e551c
 
-src/auto/func_ov116_020e555c.c:
+src/auto/Result_FindMissionEntry.c:
     complete
     .text       start:0x020e555c end:0x020e559c
 
-src/auto/func_ov116_020e55c0.c:
+src/auto/Result_TestMissionFlag.c:
     complete
     .text       start:0x020e55c0 end:0x020e5648
 
-src/auto/func_ov116_020e2a60.c:
+src/auto/Result_AddOamEntry.c:
     complete
     .text       start:0x020e2a60 end:0x020e2af0
 
-src/auto/func_ov116_020e3238.c:
+src/auto/Result_ResetRowPalettes.c:
     complete
     .text       start:0x020e3238 end:0x020e32a0
 
-src/auto/func_ov116_020e5648.c:
+src/auto/Result_ComputeCategoryRank.c:
     complete
     .text       start:0x020e5648 end:0x020e584c
 
@@ -212,142 +212,142 @@ src/data/ov116_data_020e6550.c:
     complete
     .data       start:0x020e6550 end:0x020e6554
 
-src/auto/func_ov116_020e3af0.c:
+src/auto/Result_DrawActivePage.c:
     complete
     .text       start:0x020e3af0 end:0x020e3b2c
 
-src/auto/func_ov116_020e52b8.c:
+src/auto/Result_DrawNumberWithUnit.c:
     complete
     .text       start:0x020e52b8 end:0x020e52f8
 
-src/auto/func_ov116_020e14e0.c:
+src/auto/Result_Run.c:
     complete
     .text       start:0x020e14e0 end:0x020e15a0
 
-src/auto/func_ov116_020e2068.c:
+src/auto/Result_AllocScreenBuffers.c:
     complete
     .text       start:0x020e2068 end:0x020e2114
 
-src/auto/func_ov116_020e2cec.c:
+src/auto/Result_DrawRewardTexts.c:
     complete
     .text       start:0x020e2cec end:0x020e2e38
 
-src/auto/func_ov116_020e4030.c:
+src/auto/Result_ScrollOneLine.c:
     complete
     .text       start:0x020e4030 end:0x020e4160
 
-src/auto/func_ov116_020e52f8.c:
+src/auto/Result_DrawNumberSprites.c:
     complete
     .text       start:0x020e52f8 end:0x020e5434
 
-src/auto/func_ov116_020e43d8.c:
+src/auto/Result_ShowDetailPopup.c:
     complete
     .text       start:0x020e43d8 end:0x020e4608
 
-src/auto/func_ov116_020e32c8.c:
+src/auto/Result_SetTileRowPalette.c:
     complete
     .text       start:0x020e32c8 end:0x020e3334
 
-src/auto/func_ov116_020e3338.c:
+src/auto/Result_DrawTimeHms.c:
     complete
     .text       start:0x020e3338 end:0x020e3404
 
-src/auto/func_ov116_020e2310.c:
+src/auto/Result_WaitButtonRelease.c:
     complete
     .text       start:0x020e2310 end:0x020e23b4
 
-src/auto/func_ov116_020e42e4.c:
+src/auto/Result_WaitTap.c:
     complete
     .text       start:0x020e42e4 end:0x020e4354
 
-src/auto/func_ov116_020e2b8c.c:
+src/auto/Result_IsButtonActive.c:
     complete
     .text       start:0x020e2b8c end:0x020e2c8c
 
-src/auto/func_ov116_020e3e94.c:
+src/auto/Result_DrawScrollbar.c:
     complete
     .text       start:0x020e3e94 end:0x020e4030
 
-src/auto/func_ov116_020e3448.c:
+src/auto/Result_DrawStatsTable.c:
     complete
     .text       start:0x020e3448 end:0x020e379c
 
-src/auto/func_ov116_020e3ab4.c:
+src/auto/Result_UpdateActivePage.c:
     complete
     .text       start:0x020e3ab4 end:0x020e3af0
 
-src/auto/func_ov116_020e22c4.c:
+src/auto/Result_UpdateFrame.c:
     complete
     .text       start:0x020e22c4 end:0x020e2310
 
-src/auto/func_ov116_020e4354.c:
+src/auto/Result_GetCategoryHelpTextId.c:
     complete
     .text       start:0x020e4354 end:0x020e43d8
 
-src/auto/func_ov116_020e48f4.c:
+src/auto/Result_FillTextArea.c:
     complete
     .text       start:0x020e48f4 end:0x020e49d4
 
-src/auto/func_ov116_020e1e84.c:
+src/auto/Result_ComputeRanksAndRewards.c:
     complete
     .text       start:0x020e1e84 end:0x020e2068
 
-src/auto/func_ov116_020e4160.c:
+src/auto/Result_SwitchPage.c:
     complete
     .text       start:0x020e4160 end:0x020e42e4
 
-src/auto/func_ov116_020e49d4.c:
+src/auto/Result_BuildTextObjChars.c:
     complete
     .text       start:0x020e49d4 end:0x020e4d0c
 
-src/auto/func_ov116_020e2af0.c:
+src/auto/Result_AddBarSprites.c:
     complete
     .text       start:0x020e2af0 end:0x020e2b8c
 
-src/auto/func_ov116_020e2c8c.c:
+src/auto/Result_CaptureScreenToObjVram.c:
     complete
     .text       start:0x020e2c8c end:0x020e2cec
 
-src/auto/func_ov116_020e2744.c:
+src/auto/Result_HitTestButton.c:
     complete
     .text       start:0x020e2744 end:0x020e27e4
 
-src/auto/func_ov116_020e379c.c:
+src/auto/Result_DrawStatsPage.c:
     complete
     .text       start:0x020e379c end:0x020e3ab4
 
-src/auto/func_ov116_020e4f8c.c:
+src/auto/Result_RenderStringObj.c:
     complete
     .text       start:0x020e4f8c end:0x020e5138
 
-src/auto/func_ov116_020e3b2c.c:
+src/auto/Result_DragScrollbar.c:
     complete
     .text       start:0x020e3b2c end:0x020e3e94
 
-src/auto/func_ov116_020e1788.c:
+src/auto/Result_SetupDisplay.c:
     complete
     .text       start:0x020e1788 end:0x020e1b10
 
-src/auto/func_ov116_020e23b4.c:
+src/auto/Result_TouchLoop.c:
     complete
     .text       start:0x020e23b4 end:0x020e2744
 
-src/auto/func_ov116_020e4d0c.c:
+src/auto/Result_RenderStringBg.c:
     complete
     .text       start:0x020e4d0c end:0x020e4f8c
 
-src/auto/func_ov116_020e5138.c:
+src/auto/Result_DrawNumberBg.c:
     complete
     .text       start:0x020e5138 end:0x020e52b8
 
-src/auto/func_ov116_020e1b10.c:
+src/auto/Result_LoadGraphics.c:
     complete
     .text       start:0x020e1b10 end:0x020e1d98
 
-src/auto/func_ov116_020e286c.c:
+src/auto/Result_DrawAnimSpriteAt.c:
     complete
     .text       start:0x020e286c end:0x020e2a60
 
-src/auto/func_ov116_020e2e3c.c:
+src/auto/Result_DrawRewardPage.c:
     complete
     .text       start:0x020e2e3c end:0x020e3238

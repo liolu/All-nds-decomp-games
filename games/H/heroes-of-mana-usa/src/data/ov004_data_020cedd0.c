@@ -1,63 +1,64 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c6cb0[];
-extern u8 func_ov004_020c6cbc[];
-extern u8 func_ov004_020c6cf8[];
-extern u8 func_ov004_020c6d50[];
-extern u8 func_ov004_020c6d64[];
-extern u8 func_ov004_020c6d80[];
-extern u8 func_ov004_020c6dbc[];
-extern u8 func_ov004_020c6dd4[];
-extern u8 func_ov004_020c6e8c[];
-extern u8 func_ov004_020c6ea0[];
-extern u8 func_ov004_020c6ebc[];
-extern u8 func_ov004_020c6ec4[];
-extern u8 func_ov004_020c6ec8[];
-extern u8 func_ov004_020c6ecc[];
-extern u8 func_ov004_020c6eec[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 CameraSettingEventData_TouchStatic[];
+extern u8 CameraSettingEventData_CreateEvent[];
+extern u8 CameraSettingEventData_Load[];
+extern u8 CameraSettingEventData_Destruct[];
+extern u8 CameraSettingEventData_DeleteDtor[];
+extern u8 CameraSettingEventDataClass_CreateInstance[];
+extern u8 CameraSettingEventDataClass_GetName[];
+extern u8 CameraResetEvent_TouchStatic[];
+extern u8 CameraResetEvent_Destruct[];
+extern u8 CameraResetEvent_DeleteDtor[];
+extern u8 CameraResetEvent_IsFinished[];
+extern u8 CameraResetEvent_Update[];
+extern u8 CameraResetEvent_Draw[];
+extern u8 CameraResetEventClass_CreateInstance[];
+extern u8 CameraResetEventClass_GetName[];
 
-u32 data_ov004_020cedd0[4]  = {(u32) &func_ov004_020c6dbc, (u32) &func_ov004_020c6d80, 0x00000000, 0x00000000};
-u32 data_ov004_020cede0[9]  = {(u32) &func_ov004_020c6d50,
-                               (u32) &func_ov004_020c6d64,
-                               (u32) &func_ov004_020c6cb0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c6cf8,
-                               (u32) &func_ov004_020c6cbc,
+u32 data_ov004_020cedd0[4]  = {(u32) &CameraSettingEventDataClass_GetName, (u32) &CameraSettingEventDataClass_CreateInstance,
+                               0x00000000, 0x00000000};
+u32 data_ov004_020cede0[9]  = {(u32) &CameraSettingEventData_Destruct,
+                               (u32) &CameraSettingEventData_DeleteDtor,
+                               (u32) &CameraSettingEventData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &CameraSettingEventData_Load,
+                               (u32) &CameraSettingEventData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cee04[11] = {(u32) &func_ov004_020c6eec,
-                               (u32) &func_ov004_020c6ecc,
+u32 data_ov004_020cee04[11] = {(u32) &CameraResetEventClass_GetName,
+                               (u32) &CameraResetEventClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cee30[14] = {(u32) &func_ov004_020c6e8c,
-                               (u32) &func_ov004_020c6ea0,
-                               (u32) &func_ov004_020c6dd4,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c6ebc,
-                               (u32) &func_ov004_020c6ec4,
-                               (u32) &func_ov004_020c6ec8,
+u32 data_ov004_020cee30[14] = {(u32) &CameraResetEvent_Destruct,
+                               (u32) &CameraResetEvent_DeleteDtor,
+                               (u32) &CameraResetEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &CameraResetEvent_IsFinished,
+                               (u32) &CameraResetEvent_Update,
+                               (u32) &CameraResetEvent_Draw,
                                0x00000000,
                                0x00000000};

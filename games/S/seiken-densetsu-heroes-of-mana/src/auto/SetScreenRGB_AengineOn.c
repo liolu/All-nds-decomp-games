@@ -29,7 +29,7 @@ typedef struct {
     u16 rest : 15;
 } Fl;
 extern Fl *data_ov000_0204d470;
-void func_0200af18(s32, s32, s32, s32, s32);
+void G2x_SetBlendAlpha_(s32, s32, s32, s32, s32);
 
 void SetScreenRGB_AengineOn(void) {
     u16 *p;
@@ -68,7 +68,7 @@ void SetScreenRGB_AengineOn(void) {
             *p++ = 0x117F;
         }
     }
-    func_0200af18(0x4000050, 5, 0x31, data_ov000_0204d468->s124, data_ov000_0204d468->b);
+    G2x_SetBlendAlpha_(0x4000050, 5, 0x31, data_ov000_0204d468->s124, data_ov000_0204d468->b);
     data_ov000_0204d46c->h154 |= 4;
     *(volatile u32 *) 0x4000000 = (*(volatile u32 *) 0x4000000 & ~0x1F00) | (data_ov000_0204d46c->h154 << 8);
     if (data_ov000_0204d470->b0) {

@@ -15,11 +15,11 @@ typedef struct {
 } G;
 
 extern G *data_ov000_02051548;
-Pal *func_0200ed38(s32, s32, s32);
+Pal *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 
 void SetObjPaletteData(u32 a, u32 b, u32 val, u32 flag) {
-    Pal *p = func_0200ed38(0, -1, 0x10);
+    Pal *p = OS_AllocFromHeap(0, -1, 0x10);
     MIi_CpuClear16(0, p, 0x10);
     p->flag                   = flag;
     p->a                      = a;

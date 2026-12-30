@@ -11,14 +11,15 @@ extern void OS_FreeToHeap(s32, s32, void *);
 extern void ReadAnaFileOfsSize(s32, void *, s32);
 extern s32 SearchTexPalMap(u32);
 extern void SetTexPaletteData(s32, s32, s32, s32);
-extern void *func_0200f948(s32, s32, s32);
+extern void *OS_AllocFromHeap(s32, s32, s32);
 
 void TensouKagePatPal(s32 idx) {
     s32 pal;
     u8 *p9;
     u32 area;
 
-    *(void **) ((u8 *) &data_ov003_020ac750[0].buf + idx * 0x110) = func_0200f948(0, -1, data_ov003_020ac750[idx].size + 0xC);
+    *(void **) ((u8 *) &data_ov003_020ac750[0].buf + idx * 0x110) =
+        OS_AllocFromHeap(0, -1, data_ov003_020ac750[idx].size + 0xC);
     ReadAnaFileOfsSize(
         *(s32 *) (data_ov003_020ac750[idx].pat + 4) +
             (*(u32 *) (*(u8 **) (data_ov003_020ac750[idx].pat + 0xC) + data_ov003_020ac750[idx].oc * 4 + 4) & 0xFFFFFF),

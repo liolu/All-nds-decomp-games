@@ -3,11 +3,11 @@
     .ctor       start:0x020d0df0 end:0x020d0df0 kind:rodata align:4
     .bss        start:0x020d0e00 end:0x020d0e00 kind:bss align:32
 
-src/auto/func_ov093_020d0304.c:
+src/auto/Scenario88_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d0304 end:0x020d0380
 
-src/auto/func_ov093_020d0140.c:
+src/auto/Scenario88_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d0304
 
@@ -15,6 +15,6 @@ src/data/ov093_rodata_020d0dc8.c:
     complete
     .rodata     start:0x020d0dc8 end:0x020d0df0
 
-src/auto/func_ov093_020d0380.c:
+src/auto/Scenario88_Main.c:
     complete
     .text       start:0x020d0380 end:0x020d0dc8

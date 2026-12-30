@@ -2,9 +2,9 @@
 #include "m2c.h"
 
 void ChangeKuniNoForUnit(s32, u32);
-s32 func_02002414(s32);
-s32 func_02002474(s32, s32, u32);
-s32 func_02002650(void *, s32);
+s32 Units_FindByTagId(s32);
+s32 Units_CreateUnit(s32, s32, u32);
+s32 Kuni_AddUnitToRoster(void *, s32);
 
 typedef struct {
     u32 pad0 : 2;
@@ -50,16 +50,16 @@ void AddCarisumaToParty(s32 a, s32 b) {
     s32 r;
     s32 i;
     Party *p;
-    if (func_02002414(b) == -1) {
-        r = func_02002474(a, b, data_ov000_0204d468->n);
+    if (Units_FindByTagId(b) == -1) {
+        r = Units_CreateUnit(a, b, data_ov000_0204d468->n);
         if (r != 0xFFFF) {
-            if (func_02002650(data_02038538->w28 + data_ov000_0204d468->n * 0x2D0, r) == -1) {
+            if (Kuni_AddUnitToRoster(data_02038538->w28 + data_ov000_0204d468->n * 0x2D0, r) == -1) {
                 return;
             }
         }
     } else {
         ChangeKuniNoForUnit(b, data_ov000_0204d468->n);
-        i = func_02002414(b);
+        i = Units_FindByTagId(b);
         if (i != -1) {
             p = &data_02038538->party[i];
             if (p->f2 != a) {

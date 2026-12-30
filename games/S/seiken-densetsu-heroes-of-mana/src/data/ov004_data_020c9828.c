@@ -1,20 +1,20 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b87dc[];
-extern u8 func_ov004_020b8874[];
-extern u8 func_ov004_020b888c[];
-extern u8 func_ov004_020b8894[];
-extern u8 func_ov004_020b9288[];
-extern u8 func_ov004_020b928c[];
-extern u8 func_ov004_020b92a0[];
+extern u8 KeyingFCurvePlayer_Reset[];
+extern u8 KeyingFCurvePlayer_GetFrameCount[];
+extern u8 KeyingFCurvePlayer_GetFrame[];
+extern u8 KeyingFCurvePlayer_Update[];
+extern u8 LightWaveFCurvePlayer_Destruct[];
+extern u8 LightWaveFCurvePlayer_DeleteDtor[];
+extern u8 LightWaveFCurvePlayer_GetValue[];
 
-u32 data_ov004_020c9828[9] = {(u32) &func_ov004_020b9288,
-                              (u32) &func_ov004_020b928c,
-                              (u32) &func_ov004_020b92a0,
-                              (u32) &func_ov004_020b87dc,
-                              (u32) &func_ov004_020b8874,
-                              (u32) &func_ov004_020b888c,
-                              (u32) &func_ov004_020b8894,
+u32 data_ov004_020c9828[9] = {(u32) &LightWaveFCurvePlayer_Destruct,
+                              (u32) &LightWaveFCurvePlayer_DeleteDtor,
+                              (u32) &LightWaveFCurvePlayer_GetValue,
+                              (u32) &KeyingFCurvePlayer_Reset,
+                              (u32) &KeyingFCurvePlayer_GetFrameCount,
+                              (u32) &KeyingFCurvePlayer_GetFrame,
+                              (u32) &KeyingFCurvePlayer_Update,
                               0x00000000,
                               0x00000000};

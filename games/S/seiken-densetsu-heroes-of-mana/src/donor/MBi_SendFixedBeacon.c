@@ -42,7 +42,7 @@ extern MbSendStatus data_0203d8d0;
 extern MbBeacon data_0203d900 __attribute__((aligned(32)));
 extern void MIi_CpuClear16(unsigned short data, void *destp, unsigned long size);
 extern void MIi_CpuCopy16(const void *srcp, void *destp, unsigned long size);
-extern unsigned short func_0201f2bc(unsigned short *buf, int length);
+extern unsigned short MBi_calc_cksum(unsigned short *buf, int length);
 extern int WM_SetGameInfo(void *callback, unsigned short *userGameInfo, unsigned short size, unsigned long ggid,
                           unsigned short tgid, unsigned char attr);
 static inline void MI_CpuClear16(void *dest, unsigned long size) {
@@ -71,7 +71,7 @@ void MBi_SendFixedBeacon(unsigned long ggid, unsigned short tgid, unsigned char 
     data_0203d900.fileNo                    = data_0203d8d0.nowGInfop[0x4B5];
     data_0203d900.beaconNo                  = data_0203d8d0.beaconNo++;
     data_0203d900.data.fixed.sum            = 0;
-    data_0203d900.data.fixed.sum = func_0201f2bc((unsigned short *) &data_0203d900.data, sizeof(data_0203d900.data));
+    data_0203d900.data.fixed.sum = MBi_calc_cksum((unsigned short *) &data_0203d900.data, sizeof(data_0203d900.data));
     data_0203d8d0.fragmentNo++;
     if (data_0203d8d0.fragmentNo < data_0203d8d0.fragmentMaxNum) {
         data_0203d8d0.nowFixedp += 0x62;

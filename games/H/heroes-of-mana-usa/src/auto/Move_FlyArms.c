@@ -82,8 +82,8 @@ void SprendBomb(Fly *);
 u16 FX_Atan2Idx(s32, s32);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
 void CheckThereGrid(Fly *, s32, s32, s32);
-void func_020085a4(Mtx33 *, s32, s32);
-void func_020085c0(Mtx33 *, s32, s32);
+void MTX_RotX33_(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void SetFlyAnimation(Arm *, int, int);
 
 static inline s32 SinIdx(u16 a) {
@@ -140,7 +140,7 @@ s32 Move_FlyArms(Fly *f) {
             v.y    = 0;
             v.z    = -w->x4e;
             a      = (-w->x1c << 16) / 1200;
-            func_020085c0(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&v, &m, &out);
             CheckThereGrid(f, w->x40 + out.x * data_ov000_0205154c->spd / 4, y, w->x48 + out.z * data_ov000_0205154c->spd / 4);
             CheckThereGrid(f, w->x40 + out.x * data_ov000_0205154c->spd / 2, y, w->x48 + out.z * data_ov000_0205154c->spd / 2);
@@ -154,13 +154,13 @@ s32 Move_FlyArms(Fly *f) {
         case 5:
             w->x4c = w->x4c - data_ov000_0205154c->spd;
             a      = (-w->x1e << 16) / 1200;
-            func_020085a4(&m, SinIdx(a), CosIdx(a));
+            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
             v.x = 0;
             v.y = w->x4e * data_ov000_0205154c->spd;
             v.z = 0;
             MTX_MultVec33(&v, &m, &mid);
             a = (-w->x1c << 16) / 1200;
-            func_020085c0(&m, SinIdx(a), CosIdx(a));
+            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
             MTX_MultVec33(&mid, &m, &out);
             CheckThereGrid(f, w->x40 + out.x / 4, w->x44 + out.y / 4, w->x48 + out.z / 4);
             CheckThereGrid(f, w->x40 + out.x / 2, w->x44 + out.y / 2, w->x48 + out.z / 2);

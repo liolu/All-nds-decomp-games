@@ -106,12 +106,12 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
-extern void func_0200e714(void);
+extern void OSi_RescheduleThread(void);
 void OS_WakeupThread(OSThreadQueue *queue) {
-    OSIntrMode enabled = func_02010560();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     if (queue->head) {
         while (queue->head) {
@@ -123,8 +123,8 @@ void OS_WakeupThread(OSThreadQueue *queue) {
         }
 
         OS_InitThreadQueue(queue);
-        func_0200e714();
+        OSi_RescheduleThread();
     }
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 }

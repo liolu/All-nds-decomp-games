@@ -3,8 +3,8 @@
 
 void MIi_CpuClear16();
 void MIi_CpuCopy16();
-void func_020015cc();
-void func_0200273c();
+void Units_ResetForRetry();
+void Units_RecalcEquipStats();
 
 typedef struct {
     u32 a : 7;
@@ -168,7 +168,7 @@ void GetUncompressDataForRetry(Src *src) {
 
     data_ov000_02051548->w1a0 = src->w0;
     n                         = src->n;
-    func_020015cc();
+    Units_ResetForRetry();
     MIi_CpuClear16(0, data_0203673c->p24, 0x11E0);
     s0 = data_0203673c->p28;
     for (slotNo = 0; slotNo < 0x25; slotNo++) {
@@ -236,7 +236,7 @@ void GetUncompressDataForRetry(Src *src) {
         for (j = 0; 2 > j; j++) {
             p->h14[j] = q->h[j];
         }
-        func_0200273c(p, 1);
+        Units_RecalcEquipStats(p, 1);
         slot->list[i] = i;
         p++;
         q++;

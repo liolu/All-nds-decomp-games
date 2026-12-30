@@ -13,12 +13,12 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern u32 func_0200fb80(void);
+extern u32 OS_GetDTCMAddress(void);
 static inline u32 OS_GetITCMAddress(void) {
     return (u32) 0x01FF8000;
 }
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -250,7 +250,7 @@ extern BOOL CARDi_TryReadCardDma(CARDRomStat *p);
 static inline BOOL CARDi_IsInTcm(u32 buf, u32 len) {
 
     const u32 i = OS_GetITCMAddress();
-    const u32 d = func_0200fb80();
+    const u32 d = OS_GetDTCMAddress();
     return ((i < buf + len) && (i + 0x00008000 > buf)) || ((d < buf + len) && (d + 0x00004000 > buf));
 }
 static inline u32 CARDi_GetRomFlag(u32 flag) {
@@ -259,8 +259,8 @@ static inline u32 CARDi_GetRomFlag(u32 flag) {
 }
 extern BOOL CARDi_TryReadCardDma(CARDRomStat *p);
 extern u32 data_02037b4c;
-void func_020196e0(void);
-void func_02019600(void);
+void CARDi_SetCardDma(void);
+void CARDi_OnReadCard(void);
 BOOL CARDi_TryReadCardDma(CARDRomStat *p)
 
 {
@@ -272,7 +272,7 @@ BOOL CARDi_TryReadCardDma(CARDRomStat *p)
         !(dst & 31) && (c->dma <= 3) && !CARDi_IsInTcm(dst, len) && !(((u32) (c->src | len)) & ((512) - 1)) && (len > 0);
     p->ctrl = CARDi_GetRomFlag(0x01000000);
     if (is_async) {
-        OSIntrMode bak_psr = func_02010560();
+        OSIntrMode bak_psr = OS_DisableInterrupts();
 
         IC_InvalidateRange((void *) dst, len);
 
@@ -289,11 +289,11 @@ BOOL CARDi_TryReadCardDma(CARDRomStat *p)
             DC_WaitWriteBufferEmpty();
         }
 
-        (void) OS_SetIrqFunction((1UL << 19), func_02019600);
+        (void) OS_SetIrqFunction((1UL << 19), CARDi_OnReadCard);
         (void) OS_ResetRequestIrqMask((1UL << 19));
         (void) OS_EnableIrqMask((1UL << 19));
-        (void) func_02010574(bak_psr);
-        func_020196e0();
+        (void) OS_RestoreInterrupts(bak_psr);
+        CARDi_SetCardDma();
     }
     return is_async;
 }

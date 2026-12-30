@@ -1,83 +1,83 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020bf658[];
-extern u8 func_ov004_020bf66c[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c4520[];
-extern u8 func_ov004_020c4780[];
-extern u8 func_ov004_020c4828[];
-extern u8 func_ov004_020c48d8[];
-extern u8 func_ov004_020c4914[];
-extern u8 func_ov004_020c4db0[];
-extern u8 func_ov004_020c4de8[];
-extern u8 func_ov004_020c4dec[];
-extern u8 func_ov004_020c4df0[];
-extern u8 func_ov004_020c4df8[];
-extern u8 func_ov004_020c4e00[];
-extern u8 func_ov004_020c4e0c[];
-extern u8 func_ov004_020c4e10[];
-extern u8 func_ov004_020c4e18[];
-extern u8 func_ov004_020c4e1c[];
-extern u8 func_ov004_020c4e24[];
-extern u8 func_ov004_020c4e28[];
-extern u8 func_ov004_020c4e48[];
-extern u8 func_ov004_020c4e4c[];
-extern u8 func_ov004_020c4e6c[];
-extern u8 func_ov004_020c4e70[];
-extern u8 func_ov004_020c4e90[];
-extern u8 func_ov004_020c4e94[];
-extern u8 func_ov004_020c4e9c[];
-extern u8 func_ov004_020c4ea0[];
-extern u8 func_ov004_020c4ebc[];
-extern u8 func_ov004_020c4f48[];
-extern u8 func_ov004_020c4f4c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_ObjModel_DeleteDtor[];
+extern u8 SharedPtrCtrl_ObjModel_Dtor[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 ObjMotionEvent_TouchStatic[];
+extern u8 ObjMotionEvent_Destruct[];
+extern u8 ObjMotionEvent_DeleteDtor[];
+extern u8 ObjMotionEvent_IsFinished[];
+extern u8 ObjMotionEvent_Update[];
+extern u8 ObjMotionEvent_Draw[];
+extern u8 NullModel_Draw[];
+extern u8 NullModel_Update[];
+extern u8 NullModel_GetAnimFrame[];
+extern u8 NullModel_GetAnimFrameCount[];
+extern u8 NullModel_GetOrientationMtx[];
+extern u8 NullModel_SetOrientationMtx[];
+extern u8 NullModel_IsBillboard[];
+extern u8 NullModel_SetBillboard[];
+extern u8 NullModel_IsTranslucent[];
+extern u8 NullModel_SetTranslucent[];
+extern u8 NullModel_GetScale[];
+extern u8 NullModel_SetScale[];
+extern u8 NullModel_GetRotation[];
+extern u8 NullModel_SetRotation[];
+extern u8 NullModel_GetPosition[];
+extern u8 NullModel_SetPosition[];
+extern u8 NullModel_GetTextureAnim[];
+extern u8 NullModel_SetTextureAnim[];
+extern u8 NullModel_GetColor[];
+extern u8 NullModel_SetColor[];
+extern u8 NullModel_Destruct[];
+extern u8 NullModel_DeleteDtor[];
 
-u32 data_ov004_020ce838[14] = {(u32) &func_ov004_020c4780,
-                               (u32) &func_ov004_020c4828,
-                               (u32) &func_ov004_020c4520,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c48d8,
-                               (u32) &func_ov004_020c4914,
-                               (u32) &func_ov004_020c4db0,
+u32 data_ov004_020ce838[14] = {(u32) &ObjMotionEvent_Destruct,
+                               (u32) &ObjMotionEvent_DeleteDtor,
+                               (u32) &ObjMotionEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &ObjMotionEvent_IsFinished,
+                               (u32) &ObjMotionEvent_Update,
+                               (u32) &ObjMotionEvent_Draw,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ce870[48] = {(u32) &func_ov004_020c4f48,
-                               (u32) &func_ov004_020c4f4c,
-                               (u32) &func_ov004_020c4ebc,
-                               (u32) &func_ov004_020c4ea0,
-                               (u32) &func_ov004_020c4e9c,
-                               (u32) &func_ov004_020c4e94,
-                               (u32) &func_ov004_020c4e90,
-                               (u32) &func_ov004_020c4e70,
-                               (u32) &func_ov004_020c4e6c,
-                               (u32) &func_ov004_020c4e4c,
-                               (u32) &func_ov004_020c4e48,
-                               (u32) &func_ov004_020c4e28,
-                               (u32) &func_ov004_020c4e24,
-                               (u32) &func_ov004_020c4e1c,
-                               (u32) &func_ov004_020c4e18,
-                               (u32) &func_ov004_020c4e10,
-                               (u32) &func_ov004_020c4e0c,
-                               (u32) &func_ov004_020c4e00,
-                               (u32) &func_ov004_020c4df8,
-                               (u32) &func_ov004_020c4df0,
-                               (u32) &func_ov004_020c4dec,
-                               (u32) &func_ov004_020c4de8,
+u32 data_ov004_020ce870[48] = {(u32) &NullModel_Destruct,
+                               (u32) &NullModel_DeleteDtor,
+                               (u32) &NullModel_SetColor,
+                               (u32) &NullModel_GetColor,
+                               (u32) &NullModel_SetTextureAnim,
+                               (u32) &NullModel_GetTextureAnim,
+                               (u32) &NullModel_SetPosition,
+                               (u32) &NullModel_GetPosition,
+                               (u32) &NullModel_SetRotation,
+                               (u32) &NullModel_GetRotation,
+                               (u32) &NullModel_SetScale,
+                               (u32) &NullModel_GetScale,
+                               (u32) &NullModel_SetTranslucent,
+                               (u32) &NullModel_IsTranslucent,
+                               (u32) &NullModel_SetBillboard,
+                               (u32) &NullModel_IsBillboard,
+                               (u32) &NullModel_SetOrientationMtx,
+                               (u32) &NullModel_GetOrientationMtx,
+                               (u32) &NullModel_GetAnimFrameCount,
+                               (u32) &NullModel_GetAnimFrame,
+                               (u32) &NullModel_Update,
+                               (u32) &NullModel_Draw,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bf66c,
-                               (u32) &func_ov004_020bf658,
+                               (u32) &SharedPtrCtrl_ObjModel_Dtor,
+                               (u32) &SharedPtrCtrl_ObjModel_DeleteDtor,
                                0x00000000,
                                0x00000000,
                                0x00000000,

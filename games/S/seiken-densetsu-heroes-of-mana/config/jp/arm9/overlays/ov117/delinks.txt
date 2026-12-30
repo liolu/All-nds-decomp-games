@@ -4,255 +4,255 @@
     .data       start:0x020eaca0 end:0x020ebfc0 kind:data align:32
     .bss        start:0x020ebfc0 end:0x020eeec0 kind:bss align:32
 
-src/auto/func_ov117_020de7f0.c:
+src/auto/Memo_FreeAnimData.c:
     complete
     .text       start:0x020de7f0 end:0x020de800
 
-src/auto/func_ov117_020de940.c:
+src/auto/Memo_StepRandom.c:
     complete
     .text       start:0x020de940 end:0x020de958
 
-src/auto/func_ov117_020de958.c:
+src/auto/Memo_WaitFrames.c:
     complete
     .text       start:0x020de958 end:0x020de970
 
-src/auto/func_ov117_020e5100.c:
+src/auto/Memo_ClearAllListMarks.c:
     complete
     .text       start:0x020e5100 end:0x020e5118
 
-src/auto/func_ov117_020e6ec8.c:
+src/auto/Memo_InitTextStyle4.c:
     complete
     .text       start:0x020e6ec8 end:0x020e6ee0
 
-src/auto/func_ov117_020e6f00.c:
+src/auto/Memo_InitTextStyle8Plain.c:
     complete
     .text       start:0x020e6f00 end:0x020e6f1c
 
-src/auto/func_ov117_020e6ee0.c:
+src/auto/Memo_InitTextStyle8.c:
     complete
     .text       start:0x020e6ee0 end:0x020e6f00
 
-src/auto/func_ov117_020e2570.c:
+src/auto/Memo_HighlightStatRow.c:
     complete
     .text       start:0x020e2570 end:0x020e2598
 
-src/auto/func_ov117_020e0034.c:
+src/auto/Memo_CopyOamMain.c:
     complete
     .text       start:0x020e0034 end:0x020e0060
 
-src/auto/func_ov117_020e0060.c:
+src/auto/Memo_CopyOamSub.c:
     complete
     .text       start:0x020e0060 end:0x020e0090
 
-src/auto/func_ov117_020de90c.c:
+src/auto/Memo_SleepIfLidClosed.c:
     complete
     .text       start:0x020de90c end:0x020de940
 
-src/auto/func_ov117_020e160c.c:
+src/auto/Memo_RedrawMissionNames.c:
     complete
     .text       start:0x020e160c end:0x020e1648
 
-src/auto/func_ov117_020e1774.c:
+src/auto/Memo_RedrawCharacterNames.c:
     complete
     .text       start:0x020e1774 end:0x020e17b0
 
-src/auto/func_ov117_020e18d8.c:
+src/auto/Memo_RedrawMonsterNames.c:
     complete
     .text       start:0x020e18d8 end:0x020e1914
 
-src/auto/func_ov117_020e1a44.c:
+src/auto/Memo_RedrawTopicNames.c:
     complete
     .text       start:0x020e1a44 end:0x020e1a80
 
-src/auto/func_ov117_020e82d4.c:
+src/auto/Memo_GetOverallRank.c:
     complete
     .text       start:0x020e82d4 end:0x020e8314
 
-src/auto/func_ov117_020e63d8.c:
+src/auto/Memo_CompareById.c:
     complete
     .text       start:0x020e63d8 end:0x020e6420
 
-src/auto/func_ov117_020e2f30.c:
+src/auto/Memo_DrawEmptySubScreen.c:
     complete
     .text       start:0x020e2f30 end:0x020e2f84
 
-src/auto/func_ov117_020dea14.c:
+src/auto/Memo_FadeOut.c:
     complete
     .text       start:0x020dea14 end:0x020dea7c
 
-src/auto/func_ov117_020de6f8.c:
+src/auto/Memo_FreeMonsterSprite.c:
     complete
     .text       start:0x020de6f8 end:0x020de774
 
-src/auto/func_ov117_020de774.c:
+src/auto/Memo_FreeCharacterPortrait.c:
     complete
     .text       start:0x020de774 end:0x020de7f0
 
-src/auto/func_ov117_020de970.c:
+src/auto/Memo_FadeIn.c:
     complete
     .text       start:0x020de970 end:0x020dea14
 
-src/auto/func_ov117_020e4d84.c:
+src/auto/Memo_DrawMainScreen.c:
     complete
     .text       start:0x020e4d84 end:0x020e4e28
 
-src/auto/func_ov117_020dc7fc.c:
+src/auto/Memo_ClearVideo.c:
     complete
     .text       start:0x020dc7fc end:0x020dc8c8
 
-src/auto/func_ov117_020de554.c:
+src/auto/Memo_InitFirstPage.c:
     complete
     .text       start:0x020de554 end:0x020de628
 
-src/auto/func_ov117_020e232c.c:
+src/auto/Memo_DrawHeaderTabs.c:
     complete
     .text       start:0x020e232c end:0x020e2400
 
-src/auto/func_ov117_020dc600.c:
+src/auto/Memo_Run.c:
     complete
     .text       start:0x020dc600 end:0x020dc6e0
 
-src/auto/func_ov117_020e4e28.c:
+src/auto/Memo_DrawSubScreen.c:
     complete
     .text       start:0x020e4e28 end:0x020e4f44
 
-src/auto/func_ov117_020e4fe4.c:
+src/auto/Memo_CloseOtherDetails.c:
     complete
     .text       start:0x020e4fe4 end:0x020e5100
 
-src/auto/func_ov117_020dea7c.c:
+src/auto/Memo_FrameHookStub.c:
     complete
     .text       start:0x020dea7c end:0x020dea80
 
-src/auto/func_ov117_020e6420.c:
+src/auto/Memo_CompareByCharacterOrder.c:
     complete
     .text       start:0x020e6420 end:0x020e647c
 
-src/auto/func_ov117_020e647c.c:
+src/auto/Memo_CompareByTopicOrder.c:
     complete
     .text       start:0x020e647c end:0x020e64d8
 
-src/auto/func_ov117_020e24c4.c:
+src/auto/Memo_DrawRankDigit.c:
     complete
     .text       start:0x020e24c4 end:0x020e2508
 
-src/auto/func_ov117_020e2a00.c:
+src/auto/Memo_DrawRewardNames.c:
     complete
     .text       start:0x020e2a00 end:0x020e2b18
 
-src/auto/func_ov117_020e0e68.c:
+src/auto/Memo_GetStatLabelSprite.c:
     complete
     .text       start:0x020e0e68 end:0x020e0f98
 
-src/auto/func_ov117_020e6a94.c:
+src/auto/Memo_SyncScreenRegisters.c:
     complete
     .text       start:0x020e6a94 end:0x020e6b2c
 
-src/auto/func_ov117_020dea80.c:
+src/auto/Memo_UpdateFrame.c:
     complete
     .text       start:0x020dea80 end:0x020deb2c
 
-src/auto/func_ov117_020e3810.c:
+src/auto/Memo_DrawMissionListScreen.c:
     complete
     .text       start:0x020e3810 end:0x020e38e0
 
-src/auto/func_ov117_020e3d88.c:
+src/auto/Memo_DrawCharacterListScreen.c:
     complete
     .text       start:0x020e3d88 end:0x020e3eac
 
-src/auto/func_ov117_020e451c.c:
+src/auto/Memo_DrawTopicListScreen.c:
     complete
     .text       start:0x020e451c end:0x020e4640
 
-src/auto/func_ov117_020e4c60.c:
+src/auto/Memo_DrawMonsterListScreen.c:
     complete
     .text       start:0x020e4c60 end:0x020e4d84
 
-src/auto/func_ov117_020e6f1c.c:
+src/auto/Memo_DrawTextBg0C.c:
     complete
     .text       start:0x020e6f1c end:0x020e6f80
 
-src/auto/func_ov117_020e6f80.c:
+src/auto/Memo_DrawTextObj0C.c:
     complete
     .text       start:0x020e6f80 end:0x020e6fe4
 
-src/auto/func_ov117_020e6fe4.c:
+src/auto/Memo_DrawItemNameBg.c:
     complete
     .text       start:0x020e6fe4 end:0x020e7044
 
-src/auto/func_ov117_020e7044.c:
+src/auto/Memo_DrawTextBg04.c:
     complete
     .text       start:0x020e7044 end:0x020e70a4
 
-src/auto/func_ov117_020e70a4.c:
+src/auto/Memo_DrawTextBg05.c:
     complete
     .text       start:0x020e70a4 end:0x020e7104
 
-src/auto/func_ov117_020e7104.c:
+src/auto/Memo_DrawItemNameObj.c:
     complete
     .text       start:0x020e7104 end:0x020e7168
 
-src/auto/func_ov117_020e7168.c:
+src/auto/Memo_DrawNameObj.c:
     complete
     .text       start:0x020e7168 end:0x020e71cc
 
-src/auto/func_ov117_020e71cc.c:
+src/auto/Memo_DrawNameObjLong.c:
     complete
     .text       start:0x020e71cc end:0x020e7230
 
-src/auto/func_ov117_020e7230.c:
+src/auto/Memo_DrawNameObjType4.c:
     complete
     .text       start:0x020e7230 end:0x020e7294
 
-src/auto/func_ov117_020e7294.c:
+src/auto/Memo_DrawTextObj0E.c:
     complete
     .text       start:0x020e7294 end:0x020e72f8
 
-src/auto/func_ov117_020e72f8.c:
+src/auto/Memo_DrawTextBgPlain02.c:
     complete
     .text       start:0x020e72f8 end:0x020e735c
 
-src/auto/func_ov117_020e735c.c:
+src/auto/Memo_DrawTextObj0D.c:
     complete
     .text       start:0x020e735c end:0x020e73c8
 
-src/auto/func_ov117_020e73c8.c:
+src/auto/Memo_DrawDescriptionBg.c:
     complete
     .text       start:0x020e73c8 end:0x020e7434
 
-src/auto/func_ov117_020e7434.c:
+src/auto/Memo_DrawTextBgPlain01.c:
     complete
     .text       start:0x020e7434 end:0x020e7498
 
-src/auto/func_ov117_020e7498.c:
+src/auto/Memo_DrawTextBgPlain04.c:
     complete
     .text       start:0x020e7498 end:0x020e74fc
 
-src/auto/func_ov117_020e74fc.c:
+src/auto/Memo_DrawHelpTextBg.c:
     complete
     .text       start:0x020e74fc end:0x020e755c
 
-src/auto/func_ov117_020e755c.c:
+src/auto/Memo_DrawTextBg13.c:
     complete
     .text       start:0x020e755c end:0x020e75bc
 
-src/auto/func_ov117_020e75bc.c:
+src/auto/Memo_DrawMissionNameObj.c:
     complete
     .text       start:0x020e75bc end:0x020e7620
 
-src/auto/func_ov117_020dd594.c:
+src/auto/Memo_ClearMissionMarks.c:
     complete
     .text       start:0x020dd594 end:0x020dd5d4
 
-src/auto/func_ov117_020dd5d4.c:
+src/auto/Memo_ClearCharacterMarks.c:
     complete
     .text       start:0x020dd5d4 end:0x020dd5fc
 
-src/auto/func_ov117_020dd5fc.c:
+src/auto/Memo_ClearTopicMarks.c:
     complete
     .text       start:0x020dd5fc end:0x020dd624
 
-src/auto/func_ov117_020dd624.c:
+src/auto/Memo_ClearMonsterMarks.c:
     complete
     .text       start:0x020dd624 end:0x020dd64c
 
@@ -408,67 +408,67 @@ src/data/ov117_rodata_020e9bcc.c:
     complete
     .rodata     start:0x020e9bcc end:0x020ea028
 
-src/auto/func_ov117_020dd54c.c:
+src/auto/Memo_ResetScrollState.c:
     complete
     .text       start:0x020dd54c end:0x020dd594
 
-src/auto/func_ov117_020dc6e0.c:
+src/auto/Memo_SetBgPriorities.c:
     complete
     .text       start:0x020dc6e0 end:0x020dc7fc
 
-src/auto/func_ov117_020e0090.c:
+src/auto/Memo_ClearOam.c:
     complete
     .text       start:0x020e0090 end:0x020e00d0
 
-src/auto/func_ov117_020e00d0.c:
+src/auto/Memo_DrawAnimSprite.c:
     complete
     .text       start:0x020e00d0 end:0x020e00ec
 
-src/auto/func_ov117_020e2b18.c:
+src/auto/Memo_DrawMissionTabTitle.c:
     complete
     .text       start:0x020e2b18 end:0x020e2b60
 
-src/auto/func_ov117_020e2b60.c:
+src/auto/Memo_DrawCharacterTabTitle.c:
     complete
     .text       start:0x020e2b60 end:0x020e2ba8
 
-src/auto/func_ov117_020e2ba8.c:
+src/auto/Memo_DrawTopicTabTitle.c:
     complete
     .text       start:0x020e2ba8 end:0x020e2bf0
 
-src/auto/func_ov117_020e2bf0.c:
+src/auto/Memo_DrawMonsterTabTitle.c:
     complete
     .text       start:0x020e2bf0 end:0x020e2c38
 
-src/auto/func_ov117_020e4f44.c:
+src/auto/Memo_ClearStatTextOam.c:
     complete
     .text       start:0x020e4f44 end:0x020e4f94
 
-src/auto/func_ov117_020e4f94.c:
+src/auto/Memo_ClearListTextOam.c:
     complete
     .text       start:0x020e4f94 end:0x020e4fe4
 
-src/auto/func_ov117_020e81ec.c:
+src/auto/Memo_ScoreToRankPoints.c:
     complete
     .text       start:0x020e81ec end:0x020e82d4
 
-src/auto/func_ov117_020e8314.c:
+src/auto/Memo_FindMissionEntry.c:
     complete
     .text       start:0x020e8314 end:0x020e8354
 
-src/auto/func_ov117_020e8354.c:
+src/auto/Memo_TestMissionFlag.c:
     complete
     .text       start:0x020e8354 end:0x020e83dc
 
-src/auto/func_ov117_020e0494.c:
+src/auto/Memo_AddOamEntry.c:
     complete
     .text       start:0x020e0494 end:0x020e052c
 
-src/auto/func_ov117_020e2508.c:
+src/auto/Memo_ResetRowPalettes.c:
     complete
     .text       start:0x020e2508 end:0x020e2570
 
-src/auto/func_ov117_020e83dc.c:
+src/auto/Memo_ComputeCategoryRank.c:
     complete
     .text       start:0x020e83dc end:0x020e85e0
 
@@ -492,247 +492,247 @@ src/data/ov117_data_020eb3b0.c:
     complete
     .data       start:0x020eb3b0 end:0x020eb3b4
 
-src/auto/func_ov117_020e0d40.c:
+src/auto/Memo_GetUnitTraitSprite.c:
     complete
     .text       start:0x020e0d40 end:0x020e0e68
 
-src/auto/func_ov117_020e36a4.c:
+src/auto/Memo_DrawMissionInfoPage.c:
     complete
     .text       start:0x020e36a4 end:0x020e3810
 
-src/auto/func_ov117_020e4398.c:
+src/auto/Memo_DrawTopicDetail.c:
     complete
     .text       start:0x020e4398 end:0x020e451c
 
-src/auto/func_ov117_020e38e0.c:
+src/auto/Memo_DrawCharacterDetail.c:
     complete
     .text       start:0x020e38e0 end:0x020e3af4
 
-src/auto/func_ov117_020e805c.c:
+src/auto/Memo_DrawNumberWithUnit.c:
     complete
     .text       start:0x020e805c end:0x020e809c
 
-src/auto/func_ov117_020deb2c.c:
+src/auto/Memo_WaitTap.c:
     complete
     .text       start:0x020deb2c end:0x020debdc
 
-src/auto/func_ov117_020e809c.c:
+src/auto/Memo_DrawNumberSprites.c:
     complete
     .text       start:0x020e809c end:0x020e81ec
 
-src/auto/func_ov117_020dcf40.c:
+src/auto/Memo_LoadMissionPicture.c:
     complete
     .text       start:0x020dcf40 end:0x020dd13c
 
-src/auto/func_ov117_020debdc.c:
+src/auto/Memo_WaitButtonRelease.c:
     complete
     .text       start:0x020debdc end:0x020dec80
 
-src/auto/func_ov117_020e2598.c:
+src/auto/Memo_SetTileRowPalette.c:
     complete
     .text       start:0x020e2598 end:0x020e2604
 
-src/auto/func_ov117_020ddc94.c:
+src/auto/Memo_MarkMissionRead.c:
     complete
     .text       start:0x020ddc94 end:0x020ddd24
 
-src/auto/func_ov117_020dde1c.c:
+src/auto/Memo_MarkTopicRead.c:
     complete
     .text       start:0x020dde1c end:0x020ddef4
 
-src/auto/func_ov117_020ddd24.c:
+src/auto/Memo_MarkMonsterRead.c:
     complete
     .text       start:0x020ddd24 end:0x020dde1c
 
-src/auto/func_ov117_020ddef4.c:
+src/auto/Memo_MarkCharacterRead.c:
     complete
     .text       start:0x020ddef4 end:0x020ddfec
 
-src/auto/func_ov117_020de800.c:
+src/auto/Memo_Shutdown.c:
     complete
     .text       start:0x020de800 end:0x020de90c
 
-src/auto/func_ov117_020e1bb0.c:
+src/auto/Memo_DrawScrollbar.c:
     complete
     .text       start:0x020e1bb0 end:0x020e1d28
 
-src/auto/func_ov117_020e6bc8.c:
+src/auto/Memo_ShowDetailPopup.c:
     complete
     .text       start:0x020e6bc8 end:0x020e6ec8
 
-src/auto/func_ov117_020e7a44.c:
+src/auto/Memo_RenderStringBg.c:
     complete
     .text       start:0x020e7a44 end:0x020e7cf0
 
-src/auto/func_ov117_020dd348.c:
+src/auto/Memo_LoadMonsterSprite.c:
     complete
     .text       start:0x020dd348 end:0x020dd54c
 
-src/auto/func_ov117_020e2400.c:
+src/auto/Memo_DrawTimeHms.c:
     complete
     .text       start:0x020e2400 end:0x020e24c4
 
-src/auto/func_ov117_020de628.c:
+src/auto/Memo_AllocBuffers.c:
     complete
     .text       start:0x020de628 end:0x020de6f8
 
-src/auto/func_ov117_020ddfec.c:
+src/auto/Memo_ComputeMissionRanks.c:
     complete
     .text       start:0x020ddfec end:0x020de1c4
 
-src/auto/func_ov117_020dff84.c:
+src/auto/Memo_HitTestButton.c:
     complete
     .text       start:0x020dff84 end:0x020e0034
 
-src/auto/func_ov117_020e07bc.c:
+src/auto/Memo_ClearRowNameOam.c:
     complete
     .text       start:0x020e07bc end:0x020e07f4
 
-src/auto/func_ov117_020e07f4.c:
+src/auto/Memo_ClearSpriteSet16.c:
     complete
     .text       start:0x020e07f4 end:0x020e0828
 
-src/auto/func_ov117_020e0828.c:
+src/auto/Memo_ClearStatOam.c:
     complete
     .text       start:0x020e0828 end:0x020e085c
 
-src/auto/func_ov117_020e0f98.c:
+src/auto/Memo_CaptureScreenToObjVram.c:
     complete
     .text       start:0x020e0f98 end:0x020e1008
 
-src/auto/func_ov117_020e085c.c:
+src/auto/Memo_IsButtonActive.c:
     complete
     .text       start:0x020e085c end:0x020e0d40
 
-src/auto/func_ov117_020e1d28.c:
+src/auto/Memo_ScrollOneStep.c:
     complete
     .text       start:0x020e1d28 end:0x020e232c
 
-src/auto/func_ov117_020e2c38.c:
+src/auto/Memo_DrawMissionRows.c:
     complete
     .text       start:0x020e2c38 end:0x020e2f30
 
-src/auto/func_ov117_020e3258.c:
+src/auto/Memo_DrawMissionRankPage.c:
     complete
     .text       start:0x020e3258 end:0x020e36a4
 
-src/auto/func_ov117_020e3af4.c:
+src/auto/Memo_DrawCharacterRows.c:
     complete
     .text       start:0x020e3af4 end:0x020e3d88
 
-src/auto/func_ov117_020e3eac.c:
+src/auto/Memo_DrawMonsterRows.c:
     complete
     .text       start:0x020e3eac end:0x020e4140
 
-src/auto/func_ov117_020e4140.c:
+src/auto/Memo_DrawTopicRows.c:
     complete
     .text       start:0x020e4140 end:0x020e4398
 
-src/auto/func_ov117_020e4640.c:
+src/auto/Memo_DrawMonsterDetail.c:
     complete
     .text       start:0x020e4640 end:0x020e4c60
 
-src/auto/func_ov117_020dcc48.c:
+src/auto/Memo_LoadCommonGraphics.c:
     complete
     .text       start:0x020dcc48 end:0x020dcf40
 
-src/auto/func_ov117_020e1648.c:
+src/auto/Memo_DrawMissionRowName.c:
     complete
     .text       start:0x020e1648 end:0x020e1774
 
-src/auto/func_ov117_020dd870.c:
+src/auto/Memo_BuildTopicList.c:
     complete
     .text       start:0x020dd870 end:0x020dda5c
 
-src/auto/func_ov117_020e770c.c:
+src/auto/Memo_BuildTextObjChars.c:
     complete
     .text       start:0x020e770c end:0x020e7a44
 
-src/auto/func_ov117_020dd13c.c:
+src/auto/Memo_LoadCharacterPortrait.c:
     complete
     .text       start:0x020dd13c end:0x020dd348
 
-src/auto/func_ov117_020e6b2c.c:
+src/auto/Memo_GetCategoryHelpTextId.c:
     complete
     .text       start:0x020e6b2c end:0x020e6bc8
 
-src/auto/func_ov117_020e052c.c:
+src/auto/Memo_AddBarSprites.c:
     complete
     .text       start:0x020e052c end:0x020e05c8
 
-src/auto/func_ov117_020e2f84.c:
+src/auto/Memo_DrawMissionStatsPage.c:
     complete
     .text       start:0x020e2f84 end:0x020e3258
 
-src/auto/func_ov117_020e7ec8.c:
+src/auto/Memo_DrawNumberBg.c:
     complete
     .text       start:0x020e7ec8 end:0x020e805c
 
-src/auto/func_ov117_020dc8c8.c:
+src/auto/Memo_SetupDisplay.c:
     complete
     .text       start:0x020dc8c8 end:0x020dcc48
 
-src/auto/func_ov117_020e2604.c:
+src/auto/Memo_DrawMissionStatsTable.c:
     complete
     .text       start:0x020e2604 end:0x020e2a00
 
-src/auto/func_ov117_020e7620.c:
+src/auto/Memo_FillTextArea.c:
     complete
     .text       start:0x020e7620 end:0x020e770c
 
-src/auto/func_ov117_020dda5c.c:
+src/auto/Memo_BuildCharacterList.c:
     complete
     .text       start:0x020dda5c end:0x020ddc94
 
-src/auto/func_ov117_020e17b0.c:
+src/auto/Memo_DrawCharacterRowName.c:
     complete
     .text       start:0x020e17b0 end:0x020e18d8
 
-src/auto/func_ov117_020e1914.c:
+src/auto/Memo_DrawMonsterRowName.c:
     complete
     .text       start:0x020e1914 end:0x020e1a44
 
-src/auto/func_ov117_020e1a80.c:
+src/auto/Memo_DrawTopicRowName.c:
     complete
     .text       start:0x020e1a80 end:0x020e1bb0
 
-src/auto/func_ov117_020dd64c.c:
+src/auto/Memo_BuildMonsterList.c:
     complete
     .text       start:0x020dd64c end:0x020dd870
 
-src/auto/func_ov117_020de1c4.c:
+src/auto/Memo_BuildMissionList.c:
     complete
     .text       start:0x020de1c4 end:0x020de554
 
-src/auto/func_ov117_020e7cf0.c:
+src/auto/Memo_RenderStringObj.c:
     complete
     .text       start:0x020e7cf0 end:0x020e7ec8
 
-src/auto/func_ov117_020dec80.c:
+src/auto/Memo_TouchLoop.c:
     complete
     .text       start:0x020dec80 end:0x020dff84
 
-src/auto/func_ov117_020e5118.c:
+src/auto/Memo_OpenCurrentPage.c:
     complete
     .text       start:0x020e5118 end:0x020e63d8
 
-src/auto/func_ov117_020e64d8.c:
+src/auto/Memo_SortList.c:
     complete
     .text       start:0x020e64d8 end:0x020e6a94
 
-src/auto/func_ov117_020e1008.c:
+src/auto/Memo_DragScrollbar.c:
     complete
     .text       start:0x020e1008 end:0x020e160c
 
-src/auto/func_ov117_020e02e0.c:
+src/auto/Memo_BuildCharacterOam.c:
     complete
     .text       start:0x020e02e0 end:0x020e0494
 
-src/auto/func_ov117_020e00ec.c:
+src/auto/Memo_DrawAnimSpriteAt.c:
     complete
     .text       start:0x020e00ec end:0x020e02e0
 
-src/auto/func_ov117_020e05c8.c:
+src/auto/Memo_DrawMonsterAnim.c:
     complete
     .text       start:0x020e05c8 end:0x020e07bc
 

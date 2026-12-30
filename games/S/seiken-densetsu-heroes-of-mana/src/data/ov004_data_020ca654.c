@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020c4608[];
-extern u8 func_ov004_020c4614[];
-extern u8 func_ov004_020c4668[];
-extern u8 func_ov004_020c46ac[];
-extern u8 func_ov004_020c46c0[];
-extern u8 func_ov004_020c46dc[];
-extern u8 func_ov004_020c4708[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SoundEventData_TouchStatic[];
+extern u8 SoundEventData_CreateEvent[];
+extern u8 SoundEventData_Load[];
+extern u8 SoundEventData_Destruct[];
+extern u8 SoundEventData_DeleteDtor[];
+extern u8 SoundEventDataClass_CreateInstance[];
+extern u8 SoundEventDataClass_GetName[];
 
-u32 data_ov004_020ca654[4] = {(u32) &func_ov004_020c4708, (u32) &func_ov004_020c46dc, 0x00000000, 0x00000000};
-u32 data_ov004_020ca664[9] = {(u32) &func_ov004_020c46ac,
-                              (u32) &func_ov004_020c46c0,
-                              (u32) &func_ov004_020c4608,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020c4668,
-                              (u32) &func_ov004_020c4614,
+u32 data_ov004_020ca654[4] = {(u32) &SoundEventDataClass_GetName, (u32) &SoundEventDataClass_CreateInstance, 0x00000000,
+                              0x00000000};
+u32 data_ov004_020ca664[9] = {(u32) &SoundEventData_Destruct,
+                              (u32) &SoundEventData_DeleteDtor,
+                              (u32) &SoundEventData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &SoundEventData_Load,
+                              (u32) &SoundEventData_CreateEvent,
                               0x00000000,
                               0x00000000};

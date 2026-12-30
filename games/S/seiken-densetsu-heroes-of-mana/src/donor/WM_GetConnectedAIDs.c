@@ -5,19 +5,19 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern M2C_UNK func_02010560(void);
-extern void func_02010574(M2C_UNK);
+extern M2C_UNK OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(M2C_UNK);
 extern void *wmInitialized;
 s32 WM_GetConnectedAIDs(void) {
     s32 temp_r0;
     s32 var_r4;
 
-    temp_r0 = func_02010560();
+    temp_r0 = OS_DisableInterrupts();
     if (wmInitialized != ((void *) 0)) {
         var_r4 = (*(s32 *) ((s8 *) (wmInitialized) + (0x14C)));
     } else {
         var_r4 = 0;
     }
-    func_02010574(temp_r0);
+    OS_RestoreInterrupts(temp_r0);
     return (s32) (u16) var_r4;
 }

@@ -81,24 +81,24 @@ typedef struct CARDRomStat {
     u8 cache_buf[512];
 } CARDRomStat;
 extern u32 data_020423e8;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void OS_SleepThread(OSThreadQueue *queue);
 extern void OS_WakeupThread(OSThreadQueue *queue);
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void CARDi_SetRomOp(u32 cmd1, u32 cmd2);
 extern CARDiCommon cardi_common __attribute__((aligned(32)));
 void CARDi_UnlockResource(CARDiOwner owner, CARDTargetMode target) {
     CARDiCommon *p     = &cardi_common;
-    OSIntrMode bak_psr = func_02010560();
+    OSIntrMode bak_psr = OS_DisableInterrupts();
 
     if ((p->lock_owner != owner) || !p->lock_ref) {
-        func_02010910();
+        OS_Terminate();
     } else {
         if (p->lock_target != target) {
-            func_02010910();
+            OS_Terminate();
         }
         if (!--p->lock_ref) {
             p->lock_owner  = (-3);
@@ -107,5 +107,5 @@ void CARDi_UnlockResource(CARDiOwner owner, CARDTargetMode target) {
         }
     }
     p->cmd->result = 0;
-    (void) func_02010574(bak_psr);
+    (void) OS_RestoreInterrupts(bak_psr);
 }

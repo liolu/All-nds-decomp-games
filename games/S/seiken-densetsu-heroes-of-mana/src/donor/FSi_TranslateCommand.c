@@ -345,8 +345,8 @@ static inline BOOL FSi_IsArchiveAsync(const volatile FSArchive *p_arc) {
 static inline BOOL FSi_IsArchiveSync(const volatile FSArchive *p_arc) {
     return ((p_arc->flag & 0x00000200) != 0);
 }
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void OS_SleepThread(OSThreadQueue *queue);
 extern void OS_WakeupThread(OSThreadQueue *queue);
 typedef struct {
@@ -412,14 +412,14 @@ FSResult FSi_TranslateCommand(FSFile *p_file, FSCommandType command) {
 
     if (ret == FS_RESULT_PROC_ASYNC) {
         if (FS_IsFileSyncMode(p_file)) {
-            OSIntrMode bak_psr = func_02010560();
+            OSIntrMode bak_psr = OS_DisableInterrupts();
 
             while (FSi_IsArchiveSync(p_arc)) {
                 OS_SleepThread(&p_arc->sync_q);
             }
 
             ret = p_file->error;
-            (void) func_02010574(bak_psr);
+            (void) OS_RestoreInterrupts(bak_psr);
         }
     } else if (!FS_IsFileSyncMode(p_file)) {
         p_arc->flag &= ~0x00000100;

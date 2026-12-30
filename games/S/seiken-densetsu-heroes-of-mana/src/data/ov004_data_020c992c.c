@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b9f58[];
-extern u8 func_ov004_020b9f64[];
-extern u8 func_ov004_020b9ff0[];
-extern u8 func_ov004_020ba03c[];
-extern u8 func_ov004_020ba1d8[];
-extern u8 func_ov004_020ba200[];
-extern u8 func_ov004_020ba230[];
-extern u8 func_ov004_020ba264[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 KeyingMotionData_TouchStatic[];
+extern u8 KeyingMotionData_CreatePlayer[];
+extern u8 KeyingMotionData_GetFrameCount[];
+extern u8 KeyingMotionData_Load[];
+extern u8 KeyingMotionData_Destruct[];
+extern u8 KeyingMotionData_DeleteDtor[];
+extern u8 KeyingMotionDataClass_CreateInstance[];
+extern u8 KeyingMotionDataClass_GetName[];
 
-u32 data_ov004_020c992c[4]  = {(u32) &func_ov004_020ba264, (u32) &func_ov004_020ba230, 0x00000000, 0x00000000};
-u32 data_ov004_020c993c[10] = {(u32) &func_ov004_020ba1d8,
-                               (u32) &func_ov004_020ba200,
-                               (u32) &func_ov004_020b9f58,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020ba03c,
-                               (u32) &func_ov004_020b9f64,
-                               (u32) &func_ov004_020b9ff0,
+u32 data_ov004_020c992c[4]  = {(u32) &KeyingMotionDataClass_GetName, (u32) &KeyingMotionDataClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020c993c[10] = {(u32) &KeyingMotionData_Destruct,
+                               (u32) &KeyingMotionData_DeleteDtor,
+                               (u32) &KeyingMotionData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingMotionData_Load,
+                               (u32) &KeyingMotionData_CreatePlayer,
+                               (u32) &KeyingMotionData_GetFrameCount,
                                0x00000000,
                                0x00000000};

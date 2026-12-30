@@ -5,8 +5,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern s32 func_02010560();
-extern M2C_UNK func_02010574();
+extern s32 OS_DisableInterrupts();
+extern M2C_UNK OS_RestoreInterrupts();
 extern s32 MBi_CallReset();
 extern M2C_UNK MBi_EndTaskThread();
 extern s32 MBi_IsTaskAvailable();
@@ -17,7 +17,7 @@ s32 MBi_CommEnd(void) {
     s32 var_r5;
 
     var_r5  = 1;
-    temp_r4 = func_02010560();
+    temp_r4 = OS_DisableInterrupts();
     if ((*(u16 *) ((s8 *) (p_mbi_param) + (0x526))) == 0) {
         (*(s32 *) ((s8 *) (p_mbi_param) + (0x5E4))) = 0;
         (*(u16 *) ((s8 *) (p_mbi_param) + (0x526))) = 1U;
@@ -28,6 +28,6 @@ s32 MBi_CommEnd(void) {
             var_r5 = MBi_CallReset();
         }
     }
-    func_02010574(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
     return var_r5;
 }

@@ -46,7 +46,7 @@ extern GS *data_ov000_0204d46c;
 void OS_SleepThread(s32);
 void GX_SetBankForBG(s32);
 void MIi_CpuClear16(s32, void *, s32);
-u8 *func_02001598(s32, s32 *);
+u8 *File_LoadDatabaseTable(s32, s32 *);
 void *ReadFileAndUncomp(s32, FPrm *, s32 *);
 void *ReadAnaFile(s32, FPrm *, s32 *);
 void MIi_CpuCopy16(void *, void *, s32);
@@ -94,7 +94,7 @@ void PutEventTitle(s32 no, s32 sub) {
     MIi_CpuClear16(0, chr[1], 0x20);
     MIi_CpuClear16(0, scr[1], 0x800);
     if (no != 0) {
-        buf  = func_02001598(4, &tmp);
+        buf  = File_LoadDatabaseTable(4, &tmp);
         base = buf + no * 12 + sub * 6 + 8;
         for (i = 0; i < 2; i++) {
             prm.a = 7;

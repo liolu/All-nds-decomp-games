@@ -3,9 +3,9 @@
 
 M2C_UNK OSi_RescheduleThread();
 
-s32 func_0200fa98();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_0200faac(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 struct Thread02001ff0 {
     char _0[0x64];
     int field_64;
@@ -20,10 +20,10 @@ extern struct Globals02001ff0 OSi_SystemCallbackInSwitchThread;
 void OS_WakeupThreadDirect(void *arg0) {
     s32 temp_r4;
 
-    temp_r4                      = func_0200fa98();
+    temp_r4                      = OS_DisableInterrupts();
     M2C_FIELD(arg0, s32 *, 0x64) = 1;
     OSi_RescheduleThread();
-    func_0200faac(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
 }
 
 /* OSi_SelectThread from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/os/calls/OSi_SelectThread.c (license:

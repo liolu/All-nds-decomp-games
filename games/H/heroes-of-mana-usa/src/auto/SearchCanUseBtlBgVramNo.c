@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern void func_0200fddc();
+extern void OS_Terminate();
 extern u8 *data_ov000_02051550;
 
 u32 SearchCanUseBtlBgVramNo(u32 n, s32 idx) {
@@ -23,7 +23,7 @@ u32 SearchCanUseBtlBgVramNo(u32 n, s32 idx) {
                     i   = i + 1;
                     cnt = cnt + 1;
                     if (i >= 0x1C0) {
-                        func_0200fddc();
+                        OS_Terminate();
                     }
                 } while (cnt < n);
             }
@@ -37,7 +37,7 @@ u32 SearchCanUseBtlBgVramNo(u32 n, s32 idx) {
             i = i + 1;
         }
         if (i >= 0x1C0) {
-            func_0200fddc();
+            OS_Terminate();
         }
     }
 }

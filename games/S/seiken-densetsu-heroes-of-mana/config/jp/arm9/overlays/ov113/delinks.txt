@@ -4,99 +4,99 @@
     .data       start:0x020df8c0 end:0x020df940 kind:data align:32
     .bss        start:0x020df940 end:0x020e03c0 kind:bss align:32
 
-src/auto/func_ov113_020dd3b8.c:
+src/auto/Title_FadeIn.c:
     complete
     .text       start:0x020dd3b8 end:0x020dd3c8
 
-src/auto/func_ov113_020dd2e4.c:
+src/auto/Title_StepRandom.c:
     complete
     .text       start:0x020dd2e4 end:0x020dd2fc
 
-src/auto/func_ov113_020dd2fc.c:
+src/auto/Title_WaitFrames.c:
     complete
     .text       start:0x020dd2fc end:0x020dd314
 
-src/auto/func_ov113_020ddd8c.c:
+src/auto/Title_UpdateSubScreenMain.c:
     complete
     .text       start:0x020ddd8c end:0x020ddda8
 
-src/auto/func_ov113_020ddda8.c:
+src/auto/Title_UpdateSubScreenSecond.c:
     complete
     .text       start:0x020ddda8 end:0x020dddc4
 
-src/auto/func_ov113_020de7cc.c:
+src/auto/Title_MakeTextKey.c:
     complete
     .text       start:0x020de7cc end:0x020de7ec
 
-src/auto/func_ov113_020dd2b8.c:
+src/auto/Title_InitRandom.c:
     complete
     .text       start:0x020dd2b8 end:0x020dd2e4
 
-src/auto/func_ov113_020dd84c.c:
+src/auto/Title_TransferMainOam.c:
     complete
     .text       start:0x020dd84c end:0x020dd878
 
-src/auto/func_ov113_020dd878.c:
+src/auto/Title_TransferSubOam.c:
     complete
     .text       start:0x020dd878 end:0x020dd8a8
 
-src/auto/func_ov113_020dd284.c:
+src/auto/Title_CheckLidSleep.c:
     complete
     .text       start:0x020dd284 end:0x020dd2b8
 
-src/auto/func_ov113_020ddf64.c:
+src/auto/Title_UpdateSubScreenByMode.c:
     complete
     .text       start:0x020ddf64 end:0x020ddf9c
 
-src/auto/func_ov113_020ddf9c.c:
+src/auto/Title_DrawMenuByMode.c:
     complete
     .text       start:0x020ddf9c end:0x020ddfd4
 
-src/auto/func_ov113_020ddfd4.c:
+src/auto/Title_InitBg1ByMode.c:
     complete
     .text       start:0x020ddfd4 end:0x020de030
 
-src/auto/func_ov113_020dd3c8.c:
+src/auto/Title_FadeOut.c:
     complete
     .text       start:0x020dd3c8 end:0x020dd430
 
-src/auto/func_ov113_020ddef8.c:
+src/auto/Title_DrawSecondMenuButtons.c:
     complete
     .text       start:0x020ddef8 end:0x020ddf64
 
-src/auto/func_ov113_020dd314.c:
+src/auto/Title_FadeInEx.c:
     complete
     .text       start:0x020dd314 end:0x020dd3b8
 
-src/auto/func_ov113_020dce5c.c:
+src/auto/Title_ClearVideoMemory.c:
     complete
     .text       start:0x020dce5c end:0x020dcf08
 
-src/auto/func_ov113_020dc6ec.c:
+src/auto/Title_Run.c:
     complete
     .text       start:0x020dc6ec end:0x020dc7c8
 
-src/auto/func_ov113_020dc600.c:
+src/auto/Title_RunSecondMenu.c:
     complete
     .text       start:0x020dc600 end:0x020dc6ec
 
-src/auto/func_ov113_020dddc4.c:
+src/auto/Title_DrawMainMenuButtons.c:
     complete
     .text       start:0x020dddc4 end:0x020ddef8
 
-src/auto/func_ov113_020dd430.c:
+src/auto/Title_FrameHookStub.c:
     complete
     .text       start:0x020dd430 end:0x020dd434
 
-src/auto/func_ov113_020dd434.c:
+src/auto/Title_RunFrame.c:
     complete
     .text       start:0x020dd434 end:0x020dd4e0
 
-src/auto/func_ov113_020dcdb0.c:
+src/auto/Title_SetBgPriorities.c:
     complete
     .text       start:0x020dcdb0 end:0x020dce5c
 
-src/auto/func_ov113_020de7ec.c:
+src/auto/Title_DrawMessage.c:
     complete
     .text       start:0x020de7ec end:0x020de850
 
@@ -136,87 +136,87 @@ src/data/ov113_data_020df8d4.c:
     complete
     .data       start:0x020df8d4 end:0x020df940
 
-src/auto/func_ov113_020dcd04.c:
+src/auto/Title_SetLogoFadeStep.c:
     complete
     .text       start:0x020dcd04 end:0x020dcd54
 
-src/auto/func_ov113_020dc8f8.c:
+src/auto/Title_FreeBuffers.c:
     complete
     .text       start:0x020dc8f8 end:0x020dc9a8
 
-src/auto/func_ov113_020dc840.c:
+src/auto/Title_AllocBuffers.c:
     complete
     .text       start:0x020dc840 end:0x020dc8f8
 
-src/auto/func_ov113_020dd8a8.c:
+src/auto/Title_ResetOamBuffer.c:
     complete
     .text       start:0x020dd8a8 end:0x020dd8e8
 
-src/auto/func_ov113_020dd580.c:
+src/auto/Title_IsScreenTouched.c:
     complete
     .text       start:0x020dd580 end:0x020dd5b8
 
-src/auto/func_ov113_020dc7c8.c:
+src/auto/Title_InitMenuState.c:
     complete
     .text       start:0x020dc7c8 end:0x020dc840
 
-src/auto/func_ov113_020dd4e0.c:
+src/auto/Title_WaitButtonRelease.c:
     complete
     .text       start:0x020dd4e0 end:0x020dd580
 
-src/auto/func_ov113_020ddd04.c:
+src/auto/Title_IsButtonPressed.c:
     complete
     .text       start:0x020ddd04 end:0x020ddd8c
 
-src/auto/func_ov113_020dec70.c:
+src/auto/Title_DrawSkanaTextToBg.c:
     complete
     .text       start:0x020dec70 end:0x020def28
 
-src/auto/func_ov113_020dd5b8.c:
+src/auto/Title_MenuLoop.c:
     complete
     .text       start:0x020dd5b8 end:0x020dd84c
 
-src/auto/func_ov113_020ddc60.c:
+src/auto/Title_HitTestButtons.c:
     complete
     .text       start:0x020ddc60 end:0x020ddd04
 
-src/auto/func_ov113_020de030.c:
+src/auto/Title_AnimatePaletteCycle.c:
     complete
     .text       start:0x020de030 end:0x020de0ac
 
-src/auto/func_ov113_020de0ac.c:
+src/auto/Title_SlideMenuButtons.c:
     complete
     .text       start:0x020de0ac end:0x020de0dc
 
-src/auto/func_ov113_020dcd54.c:
+src/auto/Title_CyclePromptPalette.c:
     complete
     .text       start:0x020dcd54 end:0x020dcdb0
 
-src/auto/func_ov113_020de850.c:
+src/auto/Title_ClearTextTilemapRect.c:
     complete
     .text       start:0x020de850 end:0x020de938
 
-src/auto/func_ov113_020de938.c:
+src/auto/Title_RenderStringTiles.c:
     complete
     .text       start:0x020de938 end:0x020dec70
 
-src/auto/func_ov113_020dcf08.c:
+src/auto/Title_InitVideo.c:
     complete
     .text       start:0x020dcf08 end:0x020dd284
 
-src/auto/func_ov113_020de0dc.c:
+src/auto/Title_IntroStateMachine.c:
     complete
     .text       start:0x020de0dc end:0x020de7cc
 
-src/auto/func_ov113_020dd8e8.c:
+src/auto/Title_DrawAnimCell.c:
     complete
     .text       start:0x020dd8e8 end:0x020ddae0
 
-src/auto/func_ov113_020ddae0.c:
+src/auto/Title_DrawFileAnimCell.c:
     complete
     .text       start:0x020ddae0 end:0x020ddc60
 
-src/auto/func_ov113_020dc9a8.c:
+src/auto/Title_LoadAssets.c:
     complete
     .text       start:0x020dc9a8 end:0x020dcd04
 

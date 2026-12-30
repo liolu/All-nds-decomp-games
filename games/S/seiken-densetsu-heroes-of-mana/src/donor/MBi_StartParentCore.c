@@ -6,8 +6,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern s32 func_02010560();
-extern M2C_UNK func_02010574();
+extern s32 OS_DisableInterrupts();
+extern M2C_UNK OS_RestoreInterrupts();
 extern M2C_UNK MIi_CpuClear16();
 extern M2C_UNK MI_CpuFill8();
 extern s32 PXI_IsCallbackReady();
@@ -19,7 +19,7 @@ extern M2C_UNK MBi_SetChildMPMaxSize();
 extern s32 wmBuf;
 extern void *p_mbi_param;
 extern void *mbc;
-extern M2C_UNK func_0201dd3c;
+extern M2C_UNK MBi_CommParentCallback;
 extern M2C_UNK MBi_ParentCallback;
 s32 MBi_StartParentCore(s16 arg0) {
     s32 temp_r0;
@@ -28,7 +28,7 @@ s32 MBi_StartParentCore(s16 arg0) {
     s32 var_r5;
     void *temp_r1;
 
-    temp_r0                                    = func_02010560();
+    temp_r0                                    = OS_DisableInterrupts();
     (*(s16 *) ((s8 *) (p_mbi_param) + (0x32))) = arg0;
     wmBuf                                      = (s32) (mbc + 0x7D1F) & ~0x1F;
     temp_r5_2                                  = (*(s32 *) ((s8 *) (mbc) + (0x14E4)));
@@ -48,7 +48,7 @@ s32 MBi_StartParentCore(s16 arg0) {
     MIi_CpuClear16(0, mbc + 0x1788, 0x5D40);
     MI_CpuFill8(mbc + 0x1754, 0, 0x1E);
     (*(s16 *) ((s8 *) (p_mbi_param) + (0x524)))      = 1;
-    (*(M2C_UNK **) ((s8 *) (p_mbi_param) + (0x51C))) = &func_0201dd3c;
+    (*(M2C_UNK **) ((s8 *) (p_mbi_param) + (0x51C))) = &MBi_CommParentCallback;
     (*(M2C_UNK **) ((s8 *) (p_mbi_param) + (0x508))) = &MBi_ParentCallback;
     (*(u16 *) ((s8 *) (p_mbi_param) + (0x34)))       = (u16) (*(u16 *) ((s8 *) (p_mbi_param) + (0x500)));
     (*(s16 *) ((s8 *) (p_mbi_param) + (0x518)))      = (s16) (((*(u16 *) ((s8 *) (p_mbi_param) + (0x34))) + 0x23) & ~0x1F);
@@ -57,7 +57,7 @@ s32 MBi_StartParentCore(s16 arg0) {
         (s16) ((((((*(u16 *) ((s8 *) (p_mbi_param) + (0x36))) + 0xE) * 0xF) + 0x29) & ~0x1F) * 2);
     MB_InitSendGameInfoStatus();
     temp_r5 = MBi_StartCommon();
-    func_02010574(temp_r0);
+    OS_RestoreInterrupts(temp_r0);
     (*(s32 *) ((s8 *) (mbc) + (0x74C8))) = PXI_IsCallbackReady(0xF, 1);
     return temp_r5;
 }

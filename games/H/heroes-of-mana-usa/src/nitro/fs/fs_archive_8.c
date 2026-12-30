@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-s32 func_0200fa98();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_0200faac(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 s32 FSi_GetPackedName(M2C_UNK, M2C_UNK);
 
@@ -17,7 +17,7 @@ s32 FS_RegisterArchiveName(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *var_r1;
 
     var_r8  = 0;
-    temp_r4 = func_0200fa98();
+    temp_r4 = OS_DisableInterrupts();
     if (FS_FindArchive(arg1, arg2) == 0) {
         var_r1 = M2C_FIELD(&arc_list, void **, 0);
         if (var_r1 == NULL) {
@@ -41,6 +41,6 @@ s32 FS_RegisterArchiveName(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         var_r8                       = 1;
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 1);
     }
-    func_0200faac(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
     return var_r8;
 }

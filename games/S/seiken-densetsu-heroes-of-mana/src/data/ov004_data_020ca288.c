@@ -1,33 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020be6ec[];
-extern u8 func_ov004_020be6f4[];
-extern u8 func_ov004_020be6fc[];
-extern u8 func_ov004_020be704[];
-extern u8 func_ov004_020c2d7c[];
-extern u8 func_ov004_020c2eb8[];
-extern u8 func_ov004_020c2ef4[];
-extern u8 func_ov004_020c2f38[];
-extern u8 func_ov004_020c2f74[];
-extern u8 func_ov004_020c2fb0[];
-extern u8 func_ov004_020c2fb4[];
-extern u8 func_ov004_020c2fe4[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 PivotMotionEvent_TouchStatic[];
+extern u8 PivotMotionEvent_Destruct[];
+extern u8 PivotMotionEvent_DeleteDtor[];
+extern u8 PivotMotionEvent_IsFinished[];
+extern u8 PivotMotionEvent_Update[];
+extern u8 PivotMotionEvent_Draw[];
+extern u8 PivotMotionEventClass_CreateInstance[];
+extern u8 PivotMotionEventClass_GetName[];
 
-u32 data_ov004_020ca288[4]  = {(u32) &func_ov004_020c2fe4, (u32) &func_ov004_020c2fb4, 0x00000000, 0x00000000};
-u32 data_ov004_020ca298[14] = {(u32) &func_ov004_020c2eb8,
-                               (u32) &func_ov004_020c2ef4,
-                               (u32) &func_ov004_020c2d7c,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020be6ec,
-                               (u32) &func_ov004_020be6f4,
-                               (u32) &func_ov004_020be6fc,
-                               (u32) &func_ov004_020be704,
-                               (u32) &func_ov004_020c2f38,
-                               (u32) &func_ov004_020c2f74,
-                               (u32) &func_ov004_020c2fb0,
+u32 data_ov004_020ca288[4]  = {(u32) &PivotMotionEventClass_GetName, (u32) &PivotMotionEventClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ca298[14] = {(u32) &PivotMotionEvent_Destruct,
+                               (u32) &PivotMotionEvent_DeleteDtor,
+                               (u32) &PivotMotionEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &PivotMotionEvent_IsFinished,
+                               (u32) &PivotMotionEvent_Update,
+                               (u32) &PivotMotionEvent_Draw,
                                0x00000000,
                                0x00000000};

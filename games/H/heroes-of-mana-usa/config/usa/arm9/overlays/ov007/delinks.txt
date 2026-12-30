@@ -3,75 +3,75 @@
     .ctor       start:0x020d3b44 end:0x020d3b44 kind:rodata align:4
     .bss        start:0x020d3b60 end:0x020d3b60 kind:bss align:32
 
-src/auto/func_ov007_020d0980.c:
+src/auto/Scenario2_SetMessageRectTop.c:
     complete
     .text       start:0x020d0980 end:0x020d099c
 
-src/auto/func_ov007_020d099c.c:
+src/auto/Scenario2_SetShipMessageRectNarrow.c:
     complete
     .text       start:0x020d099c end:0x020d09b8
 
-src/auto/func_ov007_020d09b8.c:
+src/auto/Scenario2_SetShipMessageRectWide.c:
     complete
     .text       start:0x020d09b8 end:0x020d09d4
 
-src/auto/func_ov007_020d0764.c:
+src/auto/Scenario2_FaceUnits0And1.c:
     complete
     .text       start:0x020d0764 end:0x020d078c
 
-src/auto/func_ov007_020d078c.c:
+src/auto/Scenario2_FocusCameraOnUnit11.c:
     complete
     .text       start:0x020d078c end:0x020d07c8
 
-src/auto/func_ov007_020d08b0.c:
+src/auto/Scenario2_ShowPictureEvent.c:
     complete
     .text       start:0x020d08b0 end:0x020d08ec
 
-src/auto/func_ov007_020d0870.c:
+src/auto/Scenario2_ShowDarkScreenMessage.c:
     complete
     .text       start:0x020d0870 end:0x020d08b0
 
-src/auto/func_ov007_020d0488.c:
+src/auto/Scenario2_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d0488 end:0x020d04d8
 
-src/auto/func_ov007_020d0638.c:
+src/auto/Scenario2_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d0638 end:0x020d069c
 
-src/auto/func_ov007_020d069c.c:
+src/auto/Scenario2_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d069c end:0x020d0700
 
-src/auto/func_ov007_020d0700.c:
+src/auto/Scenario2_GameOverUnit1Lost.c:
     complete
     .text       start:0x020d0700 end:0x020d0764
 
-src/auto/func_ov007_020d05bc.c:
+src/auto/Scenario2_UnlockMemoEntries.c:
     complete
     .text       start:0x020d05bc end:0x020d0638
 
-src/auto/func_ov007_020d08ec.c:
+src/auto/Scenario2_LightningFlashAndShake.c:
     complete
     .text       start:0x020d08ec end:0x020d0980
 
-src/auto/func_ov007_020d07c8.c:
+src/auto/Scenario2_MoveInEventUnit.c:
     complete
     .text       start:0x020d07c8 end:0x020d0870
 
-src/auto/func_ov007_020d0140.c:
+src/auto/Scenario2_SetupLevelSettings.c:
     complete
     .text       start:0x020d0140 end:0x020d0488
 
-src/auto/func_ov007_020d04d8.c:
+src/auto/Scenario2_GetLevelParam94.c:
     complete
     .text       start:0x020d04d8 end:0x020d0524
 
-src/auto/func_ov007_020d0524.c:
+src/auto/Scenario2_GetLevelParam98.c:
     complete
     .text       start:0x020d0524 end:0x020d0570
 
-src/auto/func_ov007_020d0570.c:
+src/auto/Scenario2_GetLevelParam9C.c:
     complete
     .text       start:0x020d0570 end:0x020d05bc
 
@@ -87,6 +87,6 @@ src/data/ov007_rodata_020d3b04.c:
     complete
     .rodata     start:0x020d3b04 end:0x020d3b44
 
-src/auto/func_ov007_020d09d4.c:
+src/auto/Scenario2_Main.c:
     complete
     .text       start:0x020d09d4 end:0x020d3a84

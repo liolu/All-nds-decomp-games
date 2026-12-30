@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_020105dc();                           /* extern */
+M2C_UNK OS_WaitVBlankIntr();                           /* extern */
 M2C_UNK TrsGameWorkInit(M2C_UNK);               /* extern */
 M2C_UNK InitTransBigSizeData(s32, M2C_UNK);          /* extern */
 M2C_UNK ReleaseWmWorksTrnsWork();                      /* extern */
@@ -23,7 +23,7 @@ s32 WH_InitializeForAna(s32 arg8) {
     M2C_FIELD(data_ov000_0204d468, s32 *, 0x7A8) = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x7A8) & ~0x38) | 0x38);
     ReleaseWmWorksTrnsWork();
     do {
-        func_020105dc();
+        OS_WaitVBlankIntr();
         if (WH_GetSystemState() != 3) {
             if (WH_GetSystemState() == 0xA) {
                 if (var_r5 == 0) {

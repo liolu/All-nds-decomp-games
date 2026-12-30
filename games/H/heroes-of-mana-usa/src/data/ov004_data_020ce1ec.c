@@ -1,30 +1,31 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020bea9c[];
-extern u8 func_ov004_020beb74[];
-extern u8 func_ov004_020bee30[];
-extern u8 func_ov004_020bee3c[];
-extern u8 func_ov004_020bee50[];
-extern u8 func_ov004_020bee6c[];
-extern u8 func_ov004_020bee98[];
-extern u8 func_ov004_020bf658[];
-extern u8 func_ov004_020bf66c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 TexAnimData_CreatePlayer[];
+extern u8 TexAnimData_Load[];
+extern u8 NceTextureData_TouchStatic[];
+extern u8 NceTextureData_Destruct[];
+extern u8 NceTextureData_DeleteDtor[];
+extern u8 NceTextureDataClass_CreateInstance[];
+extern u8 NceTextureDataClass_GetName[];
+extern u8 SharedPtrCtrl_ObjModel_DeleteDtor[];
+extern u8 SharedPtrCtrl_ObjModel_Dtor[];
 
-u32 data_ov004_020ce1ec[4]  = {(u32) &func_ov004_020bee98, (u32) &func_ov004_020bee6c, 0x00000000, 0x00000000};
-u32 data_ov004_020ce1fc[33] = {(u32) &func_ov004_020bee3c,
-                               (u32) &func_ov004_020bee50,
-                               (u32) &func_ov004_020bee30,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020beb74,
-                               (u32) &func_ov004_020bea9c,
+u32 data_ov004_020ce1ec[4]  = {(u32) &NceTextureDataClass_GetName, (u32) &NceTextureDataClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ce1fc[33] = {(u32) &NceTextureData_Destruct,
+                               (u32) &NceTextureData_DeleteDtor,
+                               (u32) &NceTextureData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &TexAnimData_Load,
+                               (u32) &TexAnimData_CreatePlayer,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bf66c,
-                               (u32) &func_ov004_020bf658,
+                               (u32) &SharedPtrCtrl_ObjModel_Dtor,
+                               (u32) &SharedPtrCtrl_ObjModel_DeleteDtor,
                                0x00000000,
                                0x00000000,
                                0x00000000,

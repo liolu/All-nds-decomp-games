@@ -2,14 +2,14 @@
     .ctor       start:0x020d0704 end:0x020d0704 kind:rodata align:4
     .bss        start:0x020d0720 end:0x020d0720 kind:bss align:32
 
-src/auto/func_ov085_020d02e0.c:
+src/auto/Scenario80_SetEnemyAiOrder.c:
     complete
     .text       start:0x020d02e0 end:0x020d0330
 
-src/auto/func_ov085_020d0140.c:
+src/auto/Scenario80_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d02e0
 
-src/auto/func_ov085_020d0330.c:
+src/auto/Scenario80_Main.c:
     complete
     .text       start:0x020d0330 end:0x020d0704

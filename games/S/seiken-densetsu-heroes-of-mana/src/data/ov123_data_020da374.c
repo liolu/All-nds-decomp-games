@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov123_020cb26c[];
-extern u8 func_ov123_020cb274[];
-extern u8 func_ov123_020cb278[];
-extern u8 func_ov123_020cc240[];
-extern u8 func_ov123_020cc250[];
-extern u8 func_ov123_020cc260[];
-extern u8 func_ov123_020cc2c0[];
-extern u8 func_ov123_020cc2c4[];
-extern u8 func_ov123_020cc2d8[];
-extern u8 func_ov123_020cc330[];
-extern u8 func_ov123_020cc388[];
-extern u8 func_ov123_020cc390[];
-extern u8 func_ov123_020cc398[];
-extern u8 func_ov123_020cc3a0[];
-extern u8 func_ov123_020cc3a8[];
+extern u8 WifiSetupStream_ReturnZeroA[];
+extern u8 WifiSetupStream_EmptyHookC[];
+extern u8 WifiSetupStream_ReturnZeroB[];
+extern u8 WifiSetupNews_DeletingDtorThunk[];
+extern u8 WifiSetupNews_DeserializeThunk[];
+extern u8 WifiSetupNews_DtorThunk[];
+extern u8 WifiSetupScore_Dtor[];
+extern u8 WifiSetupScore_DeletingDtor[];
+extern u8 WifiSetupScore_Serialize[];
+extern u8 WifiSetupScore_Deserialize[];
+extern u8 WifiSetupScore_GetId[];
+extern u8 WifiSetupScore_GetRank[];
+extern u8 WifiSetupScore_GetValue10[];
+extern u8 WifiSetupScore_GetTitle[];
+extern u8 WifiSetupScore_Empty[];
 
-u32 data_ov123_020da374[8]  = {(u32) &func_ov123_020cc260,
-                               (u32) &func_ov123_020cc240,
-                               (u32) &func_ov123_020cb278,
-                               (u32) &func_ov123_020cb274,
-                               (u32) &func_ov123_020cb26c,
-                               (u32) &func_ov123_020cc250,
+u32 data_ov123_020da374[8]  = {(u32) &WifiSetupNews_DtorThunk,
+                               (u32) &WifiSetupNews_DeletingDtorThunk,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
+                               (u32) &WifiSetupNews_DeserializeThunk,
                                0x00000000,
                                0x00000000};
-u32 data_ov123_020da394[11] = {(u32) &func_ov123_020cc2c0,
-                               (u32) &func_ov123_020cc2c4,
-                               (u32) &func_ov123_020cc2d8,
-                               (u32) &func_ov123_020cc330,
-                               (u32) &func_ov123_020cc388,
-                               (u32) &func_ov123_020cc390,
-                               (u32) &func_ov123_020cc398,
-                               (u32) &func_ov123_020cc3a0,
-                               (u32) &func_ov123_020cc3a8,
+u32 data_ov123_020da394[11] = {(u32) &WifiSetupScore_Dtor,
+                               (u32) &WifiSetupScore_DeletingDtor,
+                               (u32) &WifiSetupScore_Serialize,
+                               (u32) &WifiSetupScore_Deserialize,
+                               (u32) &WifiSetupScore_GetId,
+                               (u32) &WifiSetupScore_GetRank,
+                               (u32) &WifiSetupScore_GetValue10,
+                               (u32) &WifiSetupScore_GetTitle,
+                               (u32) &WifiSetupScore_Empty,
                                0x00000000,
                                0x00000000};

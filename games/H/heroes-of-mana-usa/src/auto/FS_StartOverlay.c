@@ -19,9 +19,9 @@ extern OvEntry data_02036720[];
 extern OvEntry data_02036720_end[];
 
 u32 FSi_GetOverlayBinarySize(OvInfo *p);
-s32 func_02013c88(OvEntry *e, u8 *ram, u32 size);
+s32 FSi_CompareDigest(OvEntry *e, u8 *ram, u32 size);
 void MI_CpuFill8(u8 *dst, s32 v, u32 n);
-void func_0200fddc(void);
+void OS_Terminate(void);
 void MIi_UncompressBackward(u8 *end);
 void DC_FlushRange(u8 *p, u32 n);
 
@@ -33,12 +33,12 @@ void FS_StartOverlay(OvInfo *p) {
         s32 ok = 0;
         if (((p->flags >> 24) & 2) != 0) {
             if (p->id < (u32) (data_02036720_end - data_02036720)) {
-                ok = func_02013c88(&data_02036720[p->id], p->ram, size);
+                ok = FSi_CompareDigest(&data_02036720[p->id], p->ram, size);
             }
         }
         if (ok == 0) {
             MI_CpuFill8(p->ram, 0, size);
-            func_0200fddc();
+            OS_Terminate();
             return;
         }
     }

@@ -46,7 +46,7 @@ typedef struct {
 extern MsgW *data_ov000_0204d470;
 
 void OS_FreeToHeap(s32, s32, void *);
-u16 *func_0200f948(s32, s32, s32);
+u16 *OS_AllocFromHeap(s32, s32, s32);
 void OS_GetOwnerInfo(OwnerInfo *);
 u8 *ChgNumIPLtoUseFont(u16 *, u16 *, s32 *);
 u8 *getNameString(s32, s32, s32 *);
@@ -130,7 +130,7 @@ u16 StringToChrData(u8 *str, u8 *end, u8 *dst, s32 x0, LineOut *out, s32 mode) {
                 case 0xF9: {
                     v   = data_ov000_0204d470->num[c - 0xF6];
                     div = 10000;
-                    buf = func_0200f948(0, -1, 12);
+                    buf = OS_AllocFromHeap(0, -1, 12);
                     p   = buf;
                     do {
                         u32 q = v / div;

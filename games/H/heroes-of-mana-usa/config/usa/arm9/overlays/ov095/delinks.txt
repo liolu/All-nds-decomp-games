@@ -3,31 +3,31 @@
     .ctor       start:0x020d187c end:0x020d187c kind:rodata align:4
     .bss        start:0x020d1880 end:0x020d18a0 kind:bss align:32
 
-src/auto/func_ov095_020d0424.c:
+src/auto/Scenario90_SetGodBeastFlag.c:
     complete
     .text       start:0x020d0424 end:0x020d0438
 
-src/auto/func_ov095_020d02c0.c:
+src/auto/Scenario90_HealGroupF0B.c:
     complete
     .text       start:0x020d02c0 end:0x020d030c
 
-src/auto/func_ov095_020d030c.c:
+src/auto/Scenario90_HealGroupF0E.c:
     complete
     .text       start:0x020d030c end:0x020d0358
 
-src/auto/func_ov095_020d0358.c:
+src/auto/Scenario90_HealGroupF19.c:
     complete
     .text       start:0x020d0358 end:0x020d03a4
 
-src/auto/func_ov095_020d03a4.c:
+src/auto/Scenario90_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d03a4 end:0x020d0424
 
-src/auto/func_ov095_020d0438.c:
+src/auto/Scenario90_FlashAndShakeScreen.c:
     complete
     .text       start:0x020d0438 end:0x020d04b8
 
-src/auto/func_ov095_020d0140.c:
+src/auto/Scenario90_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d02c0
 
@@ -39,6 +39,6 @@ src/data/ov095_rodata_020d1854.c:
     complete
     .rodata     start:0x020d1854 end:0x020d187c
 
-src/auto/func_ov095_020d04b8.c:
+src/auto/Scenario90_Main.c:
     complete
     .text       start:0x020d04b8 end:0x020d1854

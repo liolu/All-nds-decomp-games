@@ -22,7 +22,7 @@ typedef struct Bow {
 } Bow;
 
 extern s16 data_02030644[];
-void *func_0200ed38(s32 a, s32 b, s32 size);
+void *OS_AllocFromHeap(s32 a, s32 b, s32 size);
 s16 FX_Atan2Idx(s32 y, s32 x);
 s32 FX_Sqrt(s32 x);
 void SetFlyArmAOM(void *work, Bow *bow, u32 aom);
@@ -52,7 +52,7 @@ void SetYUMIworkBoth(Bow *bow) {
     ty    = bow->ty;
     tz    = bow->tz;
     aimY  = ty << 4;
-    work  = func_0200ed38(0, -1, 0xc);
+    work  = OS_AllocFromHeap(0, -1, 0xc);
     pos.x = bow->sx << 4;
     pos.y = bow->sy << 4;
     pos.z = bow->sz << 4;

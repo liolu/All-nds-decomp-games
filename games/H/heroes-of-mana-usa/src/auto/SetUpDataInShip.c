@@ -42,13 +42,13 @@ extern u8 *data_ov000_02051550;
 extern Ht *data_ov000_0205154c;
 extern Wk *data_ov109_020ea320;
 extern s32 data_02036724;
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 void EndMessageScreenForDS(s32);
 void ReleaseTexPaletteTrans(void);
 void *ReadShipsFile(s32, s32, s32 *);
-s32 func_0200f018(s32, s32);
-void func_0200fddc(void);
+s32 OS_CheckHeap(s32, s32);
+void OS_Terminate(void);
 void ObjWorkInitialize(void);
 void DeleteNoAnimeObj(void);
 void deleteObjCharDataInVBlank(void);
@@ -62,10 +62,10 @@ void SetUpDataInShip(void) {
     *(u32 *) 0x4000000 &= ~0x1F00;
     *(u32 *) 0x4001000 &= ~0x1F00;
     *(u16 *) ((u8 *) data_ov000_0205154c + 0x154) = 0;
-    data_ov109_020ea320                           = func_0200ed38(0, -1, 0x3E8);
+    data_ov109_020ea320                           = OS_AllocFromHeap(0, -1, 0x3E8);
     MIi_CpuClear16(0, data_ov109_020ea320, 0x3E8);
     for (i = 0; i < 2; i++) {
-        data_ov109_020ea320->w350[i][0] = func_0200ed38(0, -1, 0x800);
+        data_ov109_020ea320->w350[i][0] = OS_AllocFromHeap(0, -1, 0x800);
         MIi_CpuClear16(0, data_ov109_020ea320->w350[i][0], 0x800);
     }
     EndMessageScreenForDS(0);
@@ -82,9 +82,9 @@ void SetUpDataInShip(void) {
     if (data_ov000_02051548->f4 != 0) {
         data_ov109_020ea320->f0 = 0xF;
     }
-    r = func_0200f018(0, data_02036724);
+    r = OS_CheckHeap(0, data_02036724);
     if (r == -1) {
-        func_0200fddc();
+        OS_Terminate();
     }
     ObjWorkInitialize();
     DeleteNoAnimeObj();

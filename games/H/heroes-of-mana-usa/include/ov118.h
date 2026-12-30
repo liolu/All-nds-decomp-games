@@ -4,7 +4,7 @@
 
 #include "m2c.h"
 
-/* from func_ov118_020e1e28 */
+/* from Story_DrawAnimSprite */
 typedef struct {
     u16 s;
     u16 n;

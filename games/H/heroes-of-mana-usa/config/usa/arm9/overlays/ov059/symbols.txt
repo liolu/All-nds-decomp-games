@@ -1,5 +1,5 @@
-func_ov059_020d0140 kind:function(arm,size=0x180) addr:0x020d0140
-func_ov059_020d02c0 kind:function(arm,size=0x4dc) addr:0x020d02c0
+Scenario54_SetupBattle kind:function(arm,size=0x180) addr:0x020d0140
+Scenario54_Main kind:function(arm,size=0x4dc) addr:0x020d02c0
 data_ov059_020d079c kind:data(any) addr:0x020d079c
 data_ov059_020d07ac kind:data(any) addr:0x020d07ac ambiguous
 data_ov059_020d07b8 kind:data(any) addr:0x020d07b8

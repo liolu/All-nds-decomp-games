@@ -2,12 +2,12 @@
 
 typedef unsigned long size_t;
 typedef unsigned short wchar_t;
-extern char *func_02027588(char *dest, const char *src, size_t n);
+extern char *strncpy(char *dest, const char *src, size_t n);
 int wctomb(char *s, wchar_t wchar);
 
 /* wcstombs from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/mbstring.c (license: none), reused by
  * tools/donor_match.py */
-int func_02023b1c(char *s, const wchar_t *pwcs, unsigned int n) {
+int wcstombs(char *s, const wchar_t *pwcs, unsigned int n) {
     int chars_written = 0;
     int result;
     char temp[3];
@@ -25,7 +25,7 @@ int func_02023b1c(char *s, const wchar_t *pwcs, unsigned int n) {
         } else {
             result = wctomb(temp, *source++);
             if ((chars_written + result) <= n) {
-                func_02027588(s + chars_written, temp, result);
+                strncpy(s + chars_written, temp, result);
                 chars_written += result;
             } else {
                 break;

@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b78c4[];
-extern u8 func_ov004_020b78cc[];
-extern u8 func_ov004_020b78d4[];
-extern u8 func_ov004_020b78dc[];
-extern u8 func_ov004_020b78e4[];
-extern u8 func_ov004_020b790c[];
-extern u8 func_ov004_020b7a8c[];
-extern u8 func_ov004_020b7aa0[];
-extern u8 func_ov004_020b7abc[];
-extern u8 func_ov004_020b7b10[];
-extern u8 func_ov004_020b7b58[];
-extern u8 func_ov004_020b7b6c[];
+extern u8 TexturePalette_GetFormat[];
+extern u8 TexturePalette_GetColorCount[];
+extern u8 TexturePalette_GetVramAddr[];
+extern u8 TexturePalette_GetByteSize[];
+extern u8 TexturePalette_QueueUpload[];
+extern u8 TexturePalette_ApplyPlttBase[];
+extern u8 Palette256_Destruct[];
+extern u8 Palette256_DeleteDtor[];
+extern u8 Palette256_UploadColors[];
+extern u8 Palette256_SetColor[];
+extern u8 Palette256_EndEdit[];
+extern u8 Palette256_GetColor[];
 
-u32 data_ov004_020c9650[14] = {(u32) &func_ov004_020b7a8c,
-                               (u32) &func_ov004_020b7aa0,
-                               (u32) &func_ov004_020b78c4,
-                               (u32) &func_ov004_020b78cc,
-                               (u32) &func_ov004_020b78d4,
-                               (u32) &func_ov004_020b78dc,
-                               (u32) &func_ov004_020b78e4,
-                               (u32) &func_ov004_020b790c,
-                               (u32) &func_ov004_020b7abc,
-                               (u32) &func_ov004_020b7b10,
-                               (u32) &func_ov004_020b7b58,
-                               (u32) &func_ov004_020b7b6c,
+u32 data_ov004_020c9650[14] = {(u32) &Palette256_Destruct,
+                               (u32) &Palette256_DeleteDtor,
+                               (u32) &TexturePalette_GetFormat,
+                               (u32) &TexturePalette_GetColorCount,
+                               (u32) &TexturePalette_GetVramAddr,
+                               (u32) &TexturePalette_GetByteSize,
+                               (u32) &TexturePalette_QueueUpload,
+                               (u32) &TexturePalette_ApplyPlttBase,
+                               (u32) &Palette256_UploadColors,
+                               (u32) &Palette256_SetColor,
+                               (u32) &Palette256_EndEdit,
+                               (u32) &Palette256_GetColor,
                                0x00000000,
                                0x00000000};

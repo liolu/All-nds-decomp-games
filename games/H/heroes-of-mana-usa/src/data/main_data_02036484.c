@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_0202f3f4[];
-extern u8 func_0202f4a8[];
-extern u8 func_0202f4bc[];
+extern u8 _ZNSt9bad_allocD1Ev[];
+extern u8 MSL_BadAllocDeletingDtor[];
+extern u8 MSL_BadAllocWhat[];
 
-u32 data_02036484[3] = {(u32) &func_0202f3f4, (u32) &func_0202f4a8, (u32) &func_0202f4bc};
+u32 data_02036484[3] = {(u32) &_ZNSt9bad_allocD1Ev, (u32) &MSL_BadAllocDeletingDtor, (u32) &MSL_BadAllocWhat};

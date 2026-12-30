@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020bb444[];
-extern u8 func_ov004_020bb450[];
-extern u8 func_ov004_020bb51c[];
-extern u8 func_ov004_020bb668[];
-extern u8 func_ov004_020bb690[];
-extern u8 func_ov004_020bb6c0[];
-extern u8 func_ov004_020bb6f4[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 WavefrontObjData_TouchStatic[];
+extern u8 WavefrontObjData_CreateModel[];
+extern u8 WavefrontObjData_Load[];
+extern u8 WavefrontObjData_Destruct[];
+extern u8 WavefrontObjData_DeleteDtor[];
+extern u8 WavefrontObjDataClass_CreateInstance[];
+extern u8 WavefrontObjDataClass_GetName[];
 
-u32 data_ov004_020c9af4[4] = {(u32) &func_ov004_020bb6f4, (u32) &func_ov004_020bb6c0, 0x00000000, 0x00000000};
-u32 data_ov004_020c9b04[9] = {(u32) &func_ov004_020bb668,
-                              (u32) &func_ov004_020bb690,
-                              (u32) &func_ov004_020bb444,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020bb51c,
-                              (u32) &func_ov004_020bb450,
+u32 data_ov004_020c9af4[4] = {(u32) &WavefrontObjDataClass_GetName, (u32) &WavefrontObjDataClass_CreateInstance, 0x00000000,
+                              0x00000000};
+u32 data_ov004_020c9b04[9] = {(u32) &WavefrontObjData_Destruct,
+                              (u32) &WavefrontObjData_DeleteDtor,
+                              (u32) &WavefrontObjData_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &WavefrontObjData_Load,
+                              (u32) &WavefrontObjData_CreateModel,
                               0x00000000,
                               0x00000000};

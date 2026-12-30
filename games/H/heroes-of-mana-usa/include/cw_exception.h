@@ -12,8 +12,8 @@ inline char *__DecodeAddress(char *p, void **paddr) {
     *paddr = (void *) addr;
     return (p + 4);
 }
-extern "C" char *func_0202de8c(char *p, long *pnum);
-extern "C" char *func_0202df18(char *p, unsigned long *pnum);
+extern "C" char *_Z20__DecodeSignedNumberPcPl(char *p, long *pnum);
+extern "C" char *_Z22__DecodeUnsignedNumberPcPm(char *p, unsigned long *pnum);
 typedef struct ExceptionTableIndex {
     char *function_address;
     unsigned long function_size;
@@ -63,9 +63,9 @@ typedef struct ExceptionInfo {
     ExceptionTableIndex *exception_table_end;
     TargetExceptionInfo target;
 } ExceptionInfo;
-extern "C" void func_0202f8dc();
-extern "C" char *func_0202fadc(ThrowContext *context, ExceptionInfo *info);
-extern "C" void func_0202fb38(ThrowContext *context, ExceptionInfo *info);
+extern "C" void _ZSt9terminatev();
+extern "C" char *_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo(ThrowContext *context, ExceptionInfo *info);
+extern "C" void _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(ThrowContext *context, ExceptionInfo *info);
 
 typedef struct ex_specification {
     unsigned long nspecs;
@@ -73,14 +73,15 @@ typedef struct ex_specification {
     long cinfo_ref;
     char *specs;
 } ex_specification;
-extern "C" void func_0202e4b4(ThrowContext *context, ExceptionInfo *info, char *catcher);
-extern "C" void func_0202fc28(ThrowContext *context, ExceptionInfo *info, char *address);
+extern "C" void _Z11UnwindStackP12ThrowContextP13ExceptionInfoPc(ThrowContext *context, ExceptionInfo *info, char *catcher);
+extern "C" void _Z17__TransferControlP12ThrowContextP13ExceptionInfoPc(ThrowContext *context, ExceptionInfo *info,
+                                                                       char *address);
 
 extern "C" {
-int func_0202eeb8(const char *extype, ex_specification *spec); /* IsInSpecification */
-void func_0202f8f4(void);                         /* std::unexpected */
-void func_0202fc58(const char *type, void *object, void *dtor); /* __throw */
-void *func_0202efe4(void *object);                 /* bad_exception::~bad_exception */
+int _Z17IsInSpecificationPcP16ex_specification(const char *extype, ex_specification *spec); /* IsInSpecification */
+void MSL_CallUnexpectedHandler(void);                         /* std::unexpected */
+void __throw(const char *type, void *object, void *dtor); /* __throw */
+void *MSL_UnexpectedStub(void *object);                 /* bad_exception::~bad_exception */
 extern char data_02036410[]; /* "!!std::bad_exception!!" */
 extern char data_02036428[]; /* "!std::exception!!std::bad_exception!!" */
 extern void *data_020363e0[]; /* vtable of bad_exception */

@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov123_020cd33c[];
-extern u8 func_ov123_020cd340[];
-extern u8 func_ov123_020cd354[];
-extern u8 func_ov123_020cd3dc[];
-extern u8 func_ov123_020cd404[];
-extern u8 func_ov123_020cd428[];
+extern u8 WifiSetupLogin_Dtor[];
+extern u8 WifiSetupLogin_DeletingDtor[];
+extern u8 WifiSetupLogin_Start[];
+extern u8 WifiSetupLogin_Poll[];
+extern u8 WifiSetupLogin_IsLoggedIn[];
+extern u8 WifiSetupLogin_Logout[];
 
-u32 data_ov123_020da56c[6] = {(u32) &func_ov123_020cd33c, (u32) &func_ov123_020cd340, (u32) &func_ov123_020cd354,
-                              (u32) &func_ov123_020cd3dc, (u32) &func_ov123_020cd404, (u32) &func_ov123_020cd428};
+u32 data_ov123_020da56c[6] = {(u32) &WifiSetupLogin_Dtor, (u32) &WifiSetupLogin_DeletingDtor, (u32) &WifiSetupLogin_Start,
+                              (u32) &WifiSetupLogin_Poll, (u32) &WifiSetupLogin_IsLoggedIn,   (u32) &WifiSetupLogin_Logout};

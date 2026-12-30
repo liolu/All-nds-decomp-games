@@ -24,13 +24,13 @@ extern H *data_ov109_020ea320;
 extern T *data_0203673c;
 extern void GX_SetBankForSubBG(s32);
 extern void GX_SetBankForSubOBJ(s32);
-extern void func_020096b0(s32);
+extern void GXS_SetGraphicsMode(s32);
 extern void *ReadShipsFile(s32, s32, s32 *);
 extern void *ReadShipsCompFile(s32, s32, s32 *);
 extern void DC_FlushAll(void);
 extern void GXS_LoadBGPltt(void *, s32, s32);
-extern void func_0200bce4(void *, s32, s32);
-extern void func_0200bc24(void *, s32, s32);
+extern void GXS_LoadBG0Char(void *, s32, s32);
+extern void GXS_LoadBG3Scr(void *, s32, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern void MIi_CpuCopy16(void *, void *, s32);
 
@@ -45,7 +45,7 @@ void BengineSetUpForShipInner(void) {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & 0xFFCFFFEF) | 0x200010;
-    func_020096b0(0);
+    GXS_SetGraphicsMode(0);
     *(volatile u16 *) 0x04001050 = 0;
     *(volatile s32 *) 0x04001010 = 0;
     *(volatile s32 *) 0x04001014 = 0;
@@ -67,7 +67,7 @@ void BengineSetUpForShipInner(void) {
         r4 = ReadShipsCompFile(1, 2, &sp8);
     }
     DC_FlushAll();
-    func_0200bce4(r4, 0, sp8);
+    GXS_LoadBG0Char(r4, 0, sp8);
     if (r4 != 0) {
         OS_FreeToHeap(0, -1, r4);
     }
@@ -89,7 +89,7 @@ void BengineSetUpForShipInner(void) {
         r4 = ReadShipsCompFile(2, 7, &sp0);
     }
     DC_FlushAll();
-    func_0200bc24(r4, 0, sp0);
+    GXS_LoadBG3Scr(r4, 0, sp0);
     if (r4 != 0) {
         OS_FreeToHeap(0, -1, r4);
     }

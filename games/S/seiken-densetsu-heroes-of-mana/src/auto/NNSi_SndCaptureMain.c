@@ -18,9 +18,9 @@ extern struct SndCtx {
     s32 busy;
     s32 vol;
 } data_02038fac;
-void func_020077f0(void *);
-s32 func_020077d8(void *);
-void func_02004bd4(void);
+void NNSi_SndFaderUpdate(void *);
+s32 NNSi_SndFaderIsFinished(void *);
+void NNSi_SndCaptureStop(void);
 s32 NNSi_SndFaderGet(void *);
 void SND_SetChannelVolume(u32, s32, s32);
 
@@ -35,9 +35,9 @@ void NNSi_SndCaptureMain(void) {
         return;
     }
     f = c->fader;
-    func_020077f0(f);
-    if (c->busy != 0 && func_020077d8(f) != 0) {
-        func_02004bd4();
+    NNSi_SndFaderUpdate(f);
+    if (c->busy != 0 && NNSi_SndFaderIsFinished(f) != 0) {
+        NNSi_SndCaptureStop();
         return;
     }
     v = NNSi_SndFaderGet(f) >> 8;

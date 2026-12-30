@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020c921c[];
-extern u8 func_ov004_020c9220[];
-extern u8 func_ov004_020c9234[];
-extern u8 func_ov004_020c9448[];
-extern u8 func_ov004_020c9450[];
-extern u8 func_ov004_020c9464[];
-extern u8 func_ov004_020c946c[];
-extern u8 func_ov004_020c9480[];
-extern u8 func_ov004_020c9488[];
+extern u8 ObjData_Destruct[];
+extern u8 ObjData_DeleteDtor[];
+extern u8 ObjData_Load[];
+extern u8 ObjData_GetShapeCount[];
+extern u8 ObjData_GetShape[];
+extern u8 ObjData_GetAnimCount[];
+extern u8 ObjData_GetAnim[];
+extern u8 ObjData_GetChrCount[];
+extern u8 ObjData_GetChrData[];
 
-u32 data_ov004_020cf674[9] = {(u32) &func_ov004_020c921c, (u32) &func_ov004_020c9220, (u32) &func_ov004_020c9234,
-                              (u32) &func_ov004_020c9448, (u32) &func_ov004_020c9450, (u32) &func_ov004_020c9464,
-                              (u32) &func_ov004_020c946c, (u32) &func_ov004_020c9480, (u32) &func_ov004_020c9488};
+u32 data_ov004_020cf674[9] = {(u32) &ObjData_Destruct,      (u32) &ObjData_DeleteDtor,  (u32) &ObjData_Load,
+                              (u32) &ObjData_GetShapeCount, (u32) &ObjData_GetShape,    (u32) &ObjData_GetAnimCount,
+                              (u32) &ObjData_GetAnim,       (u32) &ObjData_GetChrCount, (u32) &ObjData_GetChrData};

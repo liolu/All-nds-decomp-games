@@ -3,39 +3,39 @@
     .ctor       start:0x020cd118 end:0x020cd118 kind:rodata align:4
     .bss        start:0x020cd120 end:0x020cd120 kind:bss align:32
 
-src/auto/func_ov017_020cb7b4.c:
+src/auto/Scenario12_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020cb7b4 end:0x020cb804
 
-src/auto/func_ov017_020cb978.c:
+src/auto/Scenario12_UnlockMemoEntries.c:
     complete
     .text       start:0x020cb978 end:0x020cb9cc
 
-src/auto/func_ov017_020cb9cc.c:
+src/auto/Scenario12_GameOverUnit0Lost.c:
     complete
     .text       start:0x020cb9cc end:0x020cba34
 
-src/auto/func_ov017_020cba34.c:
+src/auto/Scenario12_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cba34 end:0x020cba9c
 
-src/auto/func_ov017_020cb8e8.c:
+src/auto/Scenario12_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020cb8e8 end:0x020cb978
 
-src/auto/func_ov017_020cb260.c:
+src/auto/Scenario12_SetupLevelSettings.c:
     complete
     .text       start:0x020cb260 end:0x020cb7b4
 
-src/auto/func_ov017_020cb804.c:
+src/auto/Scenario12_GetLevelParam94.c:
     complete
     .text       start:0x020cb804 end:0x020cb850
 
-src/auto/func_ov017_020cb850.c:
+src/auto/Scenario12_GetSitePercentGoal.c:
     complete
     .text       start:0x020cb850 end:0x020cb89c
 
-src/auto/func_ov017_020cb89c.c:
+src/auto/Scenario12_GetLevelParam9C.c:
     complete
     .text       start:0x020cb89c end:0x020cb8e8
 
@@ -43,6 +43,6 @@ src/data/ov017_rodata_020cd0a0.c:
     complete
     .rodata     start:0x020cd0a0 end:0x020cd118
 
-src/auto/func_ov017_020cba9c.c:
+src/auto/Scenario12_Main.c:
     complete
     .text       start:0x020cba9c end:0x020cd0a0

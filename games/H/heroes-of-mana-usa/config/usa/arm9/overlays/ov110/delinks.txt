@@ -4,127 +4,127 @@
     .data       start:0x020e3c40 end:0x020e3da0 kind:data align:32
     .bss        start:0x020e3da0 end:0x020e3dc0 kind:bss align:32
 
-src/auto/func_ov110_020e2250.c:
+src/auto/Movie_FreeDecoderObject.c:
     complete
     .text       start:0x020e2250 end:0x020e225c
 
-src/auto/func_ov110_020e225c.c:
+src/auto/Movie_AllocDecoderObject.c:
     complete
     .text       start:0x020e225c end:0x020e2268
 
-src/auto/func_ov110_020e27b4.c:
+src/auto/Movie_FreeStreamObject.c:
     complete
     .text       start:0x020e27b4 end:0x020e27c0
 
-src/auto/func_ov110_020e27c0.c:
+src/auto/Movie_AllocStreamObject.c:
     complete
     .text       start:0x020e27c0 end:0x020e27cc
 
-src/auto/func_ov110_020e14e0.c:
+src/auto/Movie_ConstructStreamBase.c:
     complete
     .text       start:0x020e14e0 end:0x020e14f0
 
-src/auto/func_ov110_020e18b4.c:
+src/auto/Movie_ReadAudioChunkCount.c:
     complete
     .text       start:0x020e18b4 end:0x020e18c4
 
-src/auto/func_ov110_020e1b4c.c:
+src/auto/Movie_Rewind.c:
     complete
     .text       start:0x020e1b4c end:0x020e1b5c
 
-src/auto/func_ov110_020e220c.c:
+src/auto/Movie_ShutdownDecoder.c:
     complete
     .text       start:0x020e220c end:0x020e2220
 
-src/auto/func_ov110_020e25d4.c:
+src/auto/Movie_DestructFileStreamNoFree.c:
     complete
     .text       start:0x020e25d4 end:0x020e25f0
 
-src/auto/func_ov110_020e14f0.c:
+src/auto/Movie_DeleteStreamBase.c:
     complete
     .text       start:0x020e14f0 end:0x020e1510
 
-src/auto/func_ov110_020e260c.c:
+src/auto/Movie_StreamWaitAsync.c:
     complete
     .text       start:0x020e260c end:0x020e2634
 
-src/auto/func_ov110_020e2220.c:
+src/auto/Movie_InitDecoderPointers.c:
     complete
     .text       start:0x020e2220 end:0x020e2250
 
-src/auto/func_ov110_020e2778.c:
+src/auto/Movie_StreamAttachFile.c:
     complete
     .text       start:0x020e2778 end:0x020e27b4
 
-src/auto/func_ov110_020e18c4.c:
+src/auto/Movie_AdvanceDisplayIndex.c:
     complete
     .text       start:0x020e18c4 end:0x020e1908
 
-src/auto/func_ov110_020e1de0.c:
+src/auto/Movie_ReadFrameCountField.c:
     complete
     .text       start:0x020e1de0 end:0x020e1de8
 
-src/auto/func_ov110_020e1de8.c:
+src/auto/Movie_ReadFrameRateField.c:
     complete
     .text       start:0x020e1de8 end:0x020e1df0
 
-src/auto/func_ov110_020e1df0.c:
+src/auto/Movie_ReadSampleRateField.c:
     complete
     .text       start:0x020e1df0 end:0x020e1df8
 
-src/auto/func_ov110_020e1540.c:
+src/auto/Movie_GetFrameAudioChunkCount.c:
     complete
     .text       start:0x020e1540 end:0x020e1564
 
-src/auto/func_ov110_020e1624.c:
+src/auto/Movie_GetFrameCount.c:
     complete
     .text       start:0x020e1624 end:0x020e1648
 
-src/auto/func_ov110_020e1648.c:
+src/auto/Movie_GetFrameRate.c:
     complete
     .text       start:0x020e1648 end:0x020e166c
 
-src/auto/func_ov110_020e166c.c:
+src/auto/Movie_GetSampleRate.c:
     complete
     .text       start:0x020e166c end:0x020e1690
 
-src/auto/func_ov110_020e1690.c:
+src/auto/Movie_DestroyDecoder.c:
     complete
     .text       start:0x020e1690 end:0x020e16b4
 
-src/auto/func_ov110_020e1510.c:
+src/auto/Movie_DecodeAudioChunk.c:
     complete
     .text       start:0x020e1510 end:0x020e1540
 
-src/auto/func_ov110_020e1564.c:
+src/auto/Movie_SkipDisplayFrame.c:
     complete
     .text       start:0x020e1564 end:0x020e1594
 
-src/auto/func_ov110_020e1594.c:
+src/auto/Movie_BlitFrame.c:
     complete
     .text       start:0x020e1594 end:0x020e15c4
 
-src/auto/func_ov110_020e15c4.c:
+src/auto/Movie_DecodeVideoFrame.c:
     complete
     .text       start:0x020e15c4 end:0x020e15f4
 
-src/auto/func_ov110_020e15f4.c:
+src/auto/Movie_ReadNextFrame.c:
     complete
     .text       start:0x020e15f4 end:0x020e1624
 
-src/auto/func_ov110_020e17dc.c:
+src/auto/Movie_OpenDecoderOnStream.c:
     complete
     .text       start:0x020e17dc end:0x020e181c
 
-src/auto/func_ov110_020e2724.c:
+src/auto/Movie_StreamSeek.c:
     complete
     .text       start:0x020e2724 end:0x020e2778
 
-src/auto/func_ov110_020e2634.c:
+src/auto/Movie_StreamReadAsync.c:
     complete
     .text       start:0x020e2634 end:0x020e26b8
 
-src/auto/func_ov110_020e25f0.c:
+src/auto/Movie_CallStreamVirtual14.c:
     complete
     .text       start:0x020e25f0 end:0x020e260c
 
@@ -133,7 +133,7 @@ src/auto/VX_Free.c:
     .text       start:0x020e2828 end:0x020e285c
     .data       start:0x020e3ca0 end:0x020e3ca8
 
-src/auto/func_ov110_020e17b0.c:
+src/auto/Movie_DestructFileStream.c:
     complete
     .text       start:0x020e17b0 end:0x020e17dc
 
@@ -149,7 +149,7 @@ src/data/ov110_rodata_020e3b60.c:
     complete
     .rodata     start:0x020e3b60 end:0x020e3c20
 
-src/auto/func_ov110_020e1df8.c:
+src/auto/Movie_ReleaseDecoderBuffers.c:
     complete
     .text       start:0x020e1df8 end:0x020e1ed4
 
@@ -162,11 +162,11 @@ src/auto/VXmovie_GetBackBuffer.c:
     .text       start:0x020e2c40 end:0x020e2ca4
     .data       start:0x020e3d0c end:0x020e3d22
 
-src/auto/func_ov110_020e181c.c:
+src/auto/Movie_DecodeAudioChunkImpl.c:
     complete
     .text       start:0x020e181c end:0x020e18b4
 
-src/auto/func_ov110_020e1908.c:
+src/auto/Movie_ConvertFrameToVram.c:
     complete
     .text       start:0x020e1908 end:0x020e19a8
 
@@ -182,23 +182,23 @@ src/data/ov110_profpad_020e3d22.c:
     complete
     .data       start:0x020e3d22 end:0x020e3d24
 
-src/auto/func_ov110_020e2268.c:
+src/auto/Movie_FreeFrameBuffers.c:
     complete
     .text       start:0x020e2268 end:0x020e2304
 
-src/auto/func_ov110_020e1b5c.cpp:
+src/auto/Movie_SeekKeyframe.cpp:
     complete
     .text       start:0x020e1b5c end:0x020e1c48
 
-src/auto/func_ov110_020e16b4.cpp:
+src/auto/Movie_CreateDecoder.cpp:
     complete
     .text       start:0x020e16b4 end:0x020e17b0
 
-src/auto/func_ov110_020e1c48.cpp:
+src/auto/Movie_ReadNextFrameImpl.cpp:
     complete
     .text       start:0x020e1c48 end:0x020e1de0
 
-src/auto/func_ov110_020e26b8.c:
+src/auto/Movie_StreamRead.c:
     complete
     .text       start:0x020e26b8 end:0x020e2724
 
@@ -207,15 +207,15 @@ src/auto/MovieMoveGo.c:
     .text       start:0x020e3850 end:0x020e3b60
     .data       start:0x020e3d8c end:0x020e3d98
 
-src/auto/func_ov110_020e19a8.c:
+src/auto/Movie_DecodeVideoFrameImpl.c:
     complete
     .text       start:0x020e19a8 end:0x020e1b4c
 
-src/auto/func_ov110_020e2304.c:
+src/auto/Movie_AllocFrameBuffers.c:
     complete
     .text       start:0x020e2304 end:0x020e25d4
 
-src/auto/func_ov110_020e1ed4.cpp:
+src/auto/Movie_ParseVxHeader.cpp:
     complete
     .text       start:0x020e1ed4 end:0x020e220c
 

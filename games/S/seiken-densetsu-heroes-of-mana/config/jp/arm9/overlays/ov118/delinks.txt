@@ -3,83 +3,83 @@
     .data       start:0x020de1a0 end:0x020de2e0 kind:data align:32
     .bss        start:0x020de2e0 end:0x020de840 kind:bss align:32
 
-src/auto/func_ov118_020dcc3c.c:
+src/auto/Story_StepRandom.c:
     complete
     .text       start:0x020dcc3c end:0x020dcc54
 
-src/auto/func_ov118_020dcc54.c:
+src/auto/Story_WaitFrames.c:
     complete
     .text       start:0x020dcc54 end:0x020dcc6c
 
-src/auto/func_ov118_020dcd80.c:
+src/auto/Story_UpdateFrame.c:
     complete
     .text       start:0x020dcd80 end:0x020dcd9c
 
-src/auto/func_ov118_020dd528.c:
+src/auto/Story_InitTextStyle.c:
     complete
     .text       start:0x020dd528 end:0x020dd548
 
-src/auto/func_ov118_020dcc10.c:
+src/auto/Story_InitRandom.c:
     complete
     .text       start:0x020dcc10 end:0x020dcc3c
 
-src/auto/func_ov118_020dced0.c:
+src/auto/Story_CopyOam.c:
     complete
     .text       start:0x020dced0 end:0x020dcefc
 
-src/auto/func_ov118_020dcbdc.c:
+src/auto/Story_SleepIfLidClosed.c:
     complete
     .text       start:0x020dcbdc end:0x020dcc10
 
-src/auto/func_ov118_020dcd9c.c:
+src/auto/Story_DrawFrame.c:
     complete
     .text       start:0x020dcd9c end:0x020dcdd4
 
-src/auto/func_ov118_020dc67c.c:
+src/auto/Story_ResetAnimState.c:
     complete
     .text       start:0x020dc67c end:0x020dc6c0
 
-src/auto/func_ov118_020dcd14.c:
+src/auto/Story_FadeOut.c:
     complete
     .text       start:0x020dcd14 end:0x020dcd7c
 
-src/auto/func_ov118_020dc6c8.c:
+src/auto/Story_FreeAnimData.c:
     complete
     .text       start:0x020dc6c8 end:0x020dc734
 
-src/auto/func_ov118_020dc600.c:
+src/auto/Story_Run.c:
     complete
     .text       start:0x020dc600 end:0x020dc67c
 
-src/auto/func_ov118_020dcc6c.c:
+src/auto/Story_FadeIn.c:
     complete
     .text       start:0x020dcc6c end:0x020dcd14
 
-src/auto/func_ov118_020ddd60.c:
+src/auto/Story_ClearVideo.c:
     complete
     .text       start:0x020ddd60 end:0x020dde0c
 
-src/auto/func_ov118_020dcd7c.c:
+src/auto/Story_FrameHookStub.c:
     complete
     .text       start:0x020dcd7c end:0x020dcd80
 
-src/auto/func_ov118_020dc6c0.c:
+src/auto/Story_AllocStub.c:
     complete
     .text       start:0x020dc6c0 end:0x020dc6c8
 
-src/auto/func_ov118_020dd1c4.c:
+src/auto/Story_GetChapterMarkerX.c:
     complete
     .text       start:0x020dd1c4 end:0x020dd1e8
 
-src/auto/func_ov118_020dd1e8.c:
+src/auto/Story_GetChapterMarkerY.c:
     complete
     .text       start:0x020dd1e8 end:0x020dd20c
 
-src/auto/func_ov118_020ddcb4.c:
+src/auto/Story_SetBgPriorities.c:
     complete
     .text       start:0x020ddcb4 end:0x020ddd60
 
-src/auto/func_ov118_020dd548.c:
+src/auto/Story_DrawCenteredText.c:
     complete
     .text       start:0x020dd548 end:0x020dd5a8
 
@@ -123,11 +123,11 @@ src/data/ov118_data_020de204.c:
     complete
     .data       start:0x020de204 end:0x020de2e0
 
-src/auto/func_ov118_020dd188.c:
+src/auto/Story_ScaleColor.c:
     complete
     .text       start:0x020dd188 end:0x020dd1c4
 
-src/auto/func_ov118_020dcefc.c:
+src/auto/Story_ClearOam.c:
     complete
     .text       start:0x020dcefc end:0x020dcf48
 
@@ -135,46 +135,46 @@ src/data/ov118_bss_020de400.c:
     complete
     .bss        start:0x020de400 end:0x020de42c
 
-src/auto/func_ov118_020dc734.c:
+src/auto/Story_DrawChapterTitle.c:
     complete
     .text       start:0x020dc734 end:0x020dc7a8
 
-src/auto/func_ov118_020dd15c.c:
+src/auto/Story_RotatePaletteColors.c:
     complete
     .text       start:0x020dd15c end:0x020dd188
 
-src/auto/func_ov118_020dcdd4.c:
+src/auto/Story_WaitForInput.c:
     complete
     .text       start:0x020dcdd4 end:0x020dced0
 
-src/auto/func_ov118_020dca78.c:
+src/auto/Story_LoadWorldMap.c:
     complete
     .text       start:0x020dca78 end:0x020dcbdc
 
-src/auto/func_ov118_020dd20c.c:
+src/auto/Story_AnimateMap.c:
     complete
     .text       start:0x020dd20c end:0x020dd528
 
-src/auto/func_ov118_020dd5a8.c:
+src/auto/Story_FillTextArea.c:
     complete
     .text       start:0x020dd5a8 end:0x020dd694
 
-src/auto/func_ov118_020dd694.c:
+src/auto/Story_BuildTextObjChars.c:
     complete
     .text       start:0x020dd694 end:0x020dd9cc
 
-src/auto/func_ov118_020dde0c.c:
+src/auto/Story_SetupDisplay.c:
     complete
     .text       start:0x020dde0c end:0x020de18c
 
-src/auto/func_ov118_020dd9cc.c:
+src/auto/Story_RenderStringBg.c:
     complete
     .text       start:0x020dd9cc end:0x020ddcb4
 
-src/auto/func_ov118_020dcf48.c:
+src/auto/Story_DrawAnimSprite.c:
     complete
     .text       start:0x020dcf48 end:0x020dd15c
 
-src/auto/func_ov118_020dc7a8.c:
+src/auto/Story_LoadChapter.c:
     complete
     .text       start:0x020dc7a8 end:0x020dca78

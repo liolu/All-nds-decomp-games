@@ -49,34 +49,34 @@ s32 SubWindowMessageSet(); /* extern */
 M2C_UNK TrsModeSet();             /* extern */
 u32 __PROFILE_ENTRY();                     /* extern */
 M2C_UNK choiceUnitDataForVS();                      /* extern */
-M2C_UNK func_02000f44();                     /* extern */
-u32 func_02000f78();                         /* extern */
-M2C_UNK func_0200109c();                     /* extern */
-M2C_UNK func_02001a80();                            /* extern */
-M2C_UNK func_02001b1c();                            /* extern */
-M2C_UNK func_02002a5c();                            /* extern */
-M2C_UNK func_02003724();                            /* extern */
-M2C_UNK func_02003734();            /* extern */
-M2C_UNK func_0200378c();            /* extern */
-s32 func_0200f584();                    /* extern */
-M2C_UNK func_0200f580();                /* extern */
-M2C_UNK func_02010910();                            /* extern */
-s32 func_ov110_020dc6e4();                   /* extern */
-M2C_UNK func_ov112_020dc6a8();               /* extern */
-s32 func_ov112_020dc750();              /* extern */
-u32 func_ov113_020dc6ec();                          /* extern */
-M2C_UNK func_ov114_020dc6c8();                      /* extern */
-s32 func_ov119_020e4b20();                  /* extern */
-s16 func_ov120_020e4c44();                          /* extern */
-M2C_UNK func_ov121_020e4b60();                      /* extern */
-M2C_UNK func_ov121_020e520c();                      /* extern */
-s32 func_ov121_020e7c44();                          /* extern */
-s32 func_ov121_020e7db8();                          /* extern */
-M2C_UNK func_ov121_020ee220();      /* extern */
-M2C_UNK func_ov121_020ee468();               /* extern */
-M2C_UNK func_ov122_0204d560();                   /* extern */
-s32 func_ov122_0204d678();                          /* extern */
-M2C_UNK func_ov122_0204d680();                      /* extern */
+M2C_UNK Sys_LoadOverlayByIndex();                     /* extern */
+u32 Sys_UnloadOverlayByIndex();                         /* extern */
+M2C_UNK File_LoadUnitParamTables();                     /* extern */
+M2C_UNK Save_ResetSystemData();                            /* extern */
+M2C_UNK Save_ClearRecordSlots();                            /* extern */
+M2C_UNK Items_UnequipLeaderItems();                            /* extern */
+M2C_UNK Sound_SetStereoDefault();                            /* extern */
+M2C_UNK Sound_SetBgmVolume();            /* extern */
+M2C_UNK Sound_SetSeVolume();            /* extern */
+s32 OS_CheckHeap();                    /* extern */
+M2C_UNK Sys_CheckHeapStub();                /* extern */
+M2C_UNK OS_Terminate();                            /* extern */
+s32 Movie_DecodeVideoFrame();                   /* extern */
+M2C_UNK Sally_RunScreen();               /* extern */
+s32 Sally_RunScreenLinked();              /* extern */
+u32 Title_Run();                          /* extern */
+M2C_UNK SaveSelect_CheckCardAtBoot();                      /* extern */
+s32 Event_Run();                  /* extern */
+s16 FreeBattle_Run();                          /* extern */
+M2C_UNK Wireless_Shutdown();                      /* extern */
+M2C_UNK Wireless_ClearPeerList();                      /* extern */
+s32 Wireless_RunLobbyLoop();                          /* extern */
+s32 Wireless_UpdateLobbyInput();                          /* extern */
+M2C_UNK Wireless_OpenScreen();      /* extern */
+M2C_UNK Wireless_CloseScreen();               /* extern */
+M2C_UNK Wifi_Run();                   /* extern */
+s32 Wifi_ReturnTrue();                          /* extern */
+M2C_UNK Wifi_RunUtilitySettings();                      /* extern */
 M2C_UNK release_AnaGlobalWork();                 /* extern */
 M2C_UNK scscstParameterInit();                      /* extern */
 M2C_UNK setFirstGameCondition();                    /* extern */
@@ -197,35 +197,35 @@ void OverLayControl(s32 mode, Flags *flags) {
                 CallMenuRoutine();
                 break;
             case 10:                                    /* switch 1 */
-                func_02000f44(0xC);
+                Sys_LoadOverlayByIndex(0xC);
                 InShipRoutine();
-                func_02000f78(0xC);
+                Sys_UnloadOverlayByIndex(0xC);
                 var_r6 = 0;
                 var_r9 = 4;
                 break;
             case 7:                                     /* switch 1 */
-                func_02000f44(0xA);
+                Sys_LoadOverlayByIndex(0xA);
                 MIi_CpuClear16(0, buf, 0xC);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) | 0x40000);
                 temp_r4                                  = InShipRoutine(1U, buf);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) & ~0x40000);
-                func_02000f78(0xA);
+                Sys_UnloadOverlayByIndex(0xA);
                 if (temp_r4 == 1) {
-                    func_02000f44(9);
+                    Sys_LoadOverlayByIndex(9);
                     InShipRoutine(0U);
-                    func_02000f78(9);
+                    Sys_UnloadOverlayByIndex(9);
                 }
                 ReflectSystemConfig();
                 var_r6 = 0;
                 var_r9 = 4;
                 break;
             case 1:                                     /* switch 1 */
-                func_02003734(0x7F, 0xA);
-                func_0200378c(0x7F, 0xA);
+                Sound_SetBgmVolume(0x7F, 0xA);
+                Sound_SetSeVolume(0x7F, 0xA);
                 ReleaseSenarioScript();
-                func_02000f44(9);
-                temp_r4_2 = func_ov110_020dc6e4(0);
-                func_02000f78(9);
+                Sys_LoadOverlayByIndex(9);
+                temp_r4_2 = Movie_DecodeVideoFrame(0);
+                Sys_UnloadOverlayByIndex(9);
                 switch (temp_r4_2) {                    /* switch 2; irregular */
                     case 0:                                 /* switch 2 */
                         break;
@@ -238,9 +238,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) & 0x801FFFFF0000);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8) & ~2);
                         ReadUnitLogic(0);
-                        func_02002a5c();
+                        Items_UnequipLeaderItems();
                         SetUpSenarioScript(1);
-                        func_02001b1c();
+                        Save_ClearRecordSlots();
                         break;
                     case 2:                                 /* switch 2 */
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
@@ -251,9 +251,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) & 0x801FFFFF0000);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8) & ~2);
                         ReadUnitLogic(0);
-                        func_02002a5c();
+                        Items_UnequipLeaderItems();
                         SetUpSenarioScript(1);
-                        func_02001b1c();
+                        Save_ClearRecordSlots();
                         break;
                 }
                 if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) << 0xD) >> 0x1F) == 1) {
@@ -261,7 +261,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                 } else {
                     var_r0 = 0;
                 }
-                func_0200109c(var_r0);
+                File_LoadUnitParamTables(var_r0);
                 ReflectSystemConfig();
                 if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0xB) >> 0x1F) == 0) {
                     if (flags->b6 == 0) {
@@ -274,16 +274,16 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 21:                                    /* switch 1 */
-                func_02003734(0x7F, 0xA);
-                func_0200378c(0x7F, 0xA);
+                Sound_SetBgmVolume(0x7F, 0xA);
+                Sound_SetSeVolume(0x7F, 0xA);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF00);
                 ReleaseSenarioScript();
                 temp_r1_2                                         = ((Bit18 *) ((u8 *) data_ov000_0204d468 + 4))->b18;
                 ((Bit18 *) ((u8 *) data_ov000_0204d468 + 4))->b18 = 1;
-                func_02000f44(9);
-                func_ov110_020dc6e4(1);
+                Sys_LoadOverlayByIndex(9);
+                Movie_DecodeVideoFrame(1);
                 M2C_FIELD(data_02038588, s32 *, 0xA0) = 0x26;
-                func_02000f78(9);
+                Sys_UnloadOverlayByIndex(9);
                 ((Bit18 *) ((u8 *) data_ov000_0204d468 + 4))->b18 = temp_r1_2;
                 ReflectSystemConfig();
                 if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0xB) >> 0x1F) == 0) {
@@ -294,7 +294,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                         var_r9 = 0x1A;
                     }
                 } else if (M2C_FIELD(M2C_FIELD(data_02038538, void **, 0x2C), s32 *, 0x1090) != 0) {
-                    func_0200109c(0);
+                    File_LoadUnitParamTables(0);
                     var_r6 = 0;
                     var_r9 = 0x16;
                     StockNowGameData();
@@ -313,9 +313,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                     BGM_Change(0x26);
                     BGM_Fade(0);
                 }
-                func_02000f44(0xF);
-                temp_r4_3 = func_ov120_020e4c44();
-                func_02000f78(0xF);
+                Sys_LoadOverlayByIndex(0xF);
+                temp_r4_3 = FreeBattle_Run();
+                Sys_UnloadOverlayByIndex(0xF);
                 if (temp_r4_3 == -1) {
                     var_r6 = 0;
                     var_r9 = 0x15;
@@ -343,11 +343,11 @@ void OverLayControl(s32 mode, Flags *flags) {
                 if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x690) != 0) {
                     RestoreLoadGameDataOnlyKuni0Item();
                 }
-                func_02000f44(0xF);
+                Sys_LoadOverlayByIndex(0xF);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) | 0x40000);
-                temp_r4_4                                = func_ov119_020e4b20(M2C_FIELD(data_02038538, u32 *, 0x30), unksp4);
+                temp_r4_4                                = Event_Run(M2C_FIELD(data_02038538, u32 *, 0x30), unksp4);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) & ~0x40000);
-                func_02000f78(0xF);
+                Sys_UnloadOverlayByIndex(0xF);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & ~0x03000000);
                 switch (temp_r4_4) {                    /* switch 3; irregular */
                     case 0:                                 /* switch 3 */
@@ -362,7 +362,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x24) | 0x100);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) =
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0x100000);
-                        func_0200109c(0);
+                        File_LoadUnitParamTables(0);
                         SetUpSenarioScript(M2C_FIELD(data_ov000_0204d468, s16 *, 0x38));
                         flags->b4 = 0;
                         break;
@@ -374,7 +374,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                         BGM_Fade(1);
                         BGM_Change(0x26);
                         ReflectSystemConfig();
-                        func_0200109c(0);
+                        File_LoadUnitParamTables(0);
                         break;
                     case 2:
                     default:                                /* switch 3 */
@@ -383,22 +383,22 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 15:                                    /* switch 1 */
-                func_02003734(0x7F, 0xA);
-                func_0200378c(0x7F, 0xA);
-                func_0200f580(0, data_02038524);
-                if (func_0200f584(0, data_02038524) == -1) {
-                    func_02010910();
+                Sound_SetBgmVolume(0x7F, 0xA);
+                Sound_SetSeVolume(0x7F, 0xA);
+                Sys_CheckHeapStub(0, data_02038524);
+                if (OS_CheckHeap(0, data_02038524) == -1) {
+                    OS_Terminate();
                 }
-                func_02003724();
+                Sound_SetStereoDefault();
                 BGM_Fade(1);
                 BGM_Change(0x28);
                 BGM_Fade(0);
                 GetSeireiKazu_ShisetuLevTable();
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF00);
                 ReleaseSenarioScript();
-                func_02000f44(9);
-                func_ov110_020dc6e4(1);
-                func_02000f78(9);
+                Sys_LoadOverlayByIndex(9);
+                Movie_DecodeVideoFrame(1);
+                Sys_UnloadOverlayByIndex(9);
                 M2C_FIELD(data_02038588, s32 *, 0xA0) = 0x28;
                 ReflectSystemConfig();
                 if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0xB) >> 0x1F) == 0) {
@@ -409,7 +409,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                         var_r9 = 0x1A;
                     }
                 } else {
-                    func_0200109c(0);
+                    File_LoadUnitParamTables(0);
                     StockNowGameData();
                     InitKuniDataForVS();
                     choiceUnitDataForVS();
@@ -420,19 +420,19 @@ void OverLayControl(s32 mode, Flags *flags) {
                 break;
             case 17:                                    /* switch 1 */
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF00);
-                func_02000f44(0x10);
-                func_ov119_020e4b20();
+                Sys_LoadOverlayByIndex(0x10);
+                Event_Run();
                 var_r5 = 1;
                 var_r7 = 1;
                 do {
-                    func_ov121_020e520c();
+                    Wireless_ClearPeerList();
                     TrsModeSet(6, &data_ov000_0204c3c8);
                     TrsModeSet(5, &LocGetUpdateParent);
                     if (var_r7 == 1) {
-                        func_ov121_020ee220(1, 0x40000000);
+                        Wireless_OpenScreen(1, 0x40000000);
                         var_r7 = 0;
                     }
-                    temp_r0_5 = func_ov121_020e7c44();
+                    temp_r0_5 = Wireless_RunLobbyLoop();
                     switch (temp_r0_5) {                /* switch 4; irregular */
                         case 3:                             /* switch 4 */
                             TrsModeSet(7, NULL);
@@ -448,7 +448,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                             temp_r0_6 = Sample_VsInvitation();
                             switch (temp_r0_6) {            /* switch 5 */
                                 case 6:                         /* switch 5 */
-                                    func_ov121_020ee468(1);
+                                    Wireless_CloseScreen(1);
                                     var_r5 = 0;
                                     var_r6 = 0;
                                     var_r9 = 0x14;
@@ -532,7 +532,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                             temp_r0_11 = Sample_WaitingConsentVS();
                             switch (temp_r0_11) {           /* switch 6; irregular */
                                 case 5:                         /* switch 6 */
-                                    func_ov121_020ee468(1);
+                                    Wireless_CloseScreen(1);
                                     var_r5 = 0;
                                     var_r6 = 0;
                                     var_r9 = 0x14;
@@ -602,9 +602,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                     }
                 } while (var_r5 != 0);
                 if (var_r9 != 0x14) {
-                    func_ov121_020ee468(1);
-                    func_ov121_020e4b60();
-                    func_02000f78(0x10);
+                    Wireless_CloseScreen(1);
+                    Wireless_Shutdown();
+                    Sys_UnloadOverlayByIndex(0x10);
                 }
                 break;
             case 20:                                    /* switch 1 */
@@ -613,22 +613,22 @@ void OverLayControl(s32 mode, Flags *flags) {
                 switch (temp_r0_17) {                   /* switch 7; irregular */
                     case 13:                                /* switch 7 */
                         TrsModeSet(7, NULL);
-                        func_ov121_020ee220(0x200000, 0x40000000);
+                        Wireless_OpenScreen(0x200000, 0x40000000);
                         var_r7_2 = 1;
                         do {
-                            temp_r0_18 = func_ov121_020e7db8();
+                            temp_r0_18 = Wireless_UpdateLobbyInput();
                             if (temp_r0_18 != 0) {
                                 if (temp_r0_18 == 0xE) {
                                     M2C_FIELD(M2C_FIELD(&data_ov003_020b1388, void **, 0xF44), M2C_UNK(**)(), 0x10)();
                                     var_r7_2 = 0;
                                 } else {
-                                    func_ov121_020ee468(0x200000);
+                                    Wireless_CloseScreen(0x200000);
                                     var_r7_2 = 0;
                                 }
                             }
                         } while (var_r7_2 != 0);
-                        func_ov121_020e4b60();
-                        func_02000f78(0x10);
+                        Wireless_Shutdown();
+                        Sys_UnloadOverlayByIndex(0x10);
                         if (flags->b6 != 0) {
                             flags->b5 = 1;
                         } else {
@@ -637,8 +637,8 @@ void OverLayControl(s32 mode, Flags *flags) {
                         }
                         break;
                     case 5:                                 /* switch 7 */
-                        func_ov121_020e4b60();
-                        func_02000f78(0x10);
+                        Wireless_Shutdown();
+                        Sys_UnloadOverlayByIndex(0x10);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x180000);
                         scscstParameterInit();
@@ -648,23 +648,23 @@ void OverLayControl(s32 mode, Flags *flags) {
                         break;
                     case 4:                                 /* switch 7 */
                         InformationCuttingTrs();
-                        func_ov121_020ee220(0x100000, 0x40000000);
+                        Wireless_OpenScreen(0x100000, 0x40000000);
                         var_r7_3 = 1;
                         do {
-                            temp_r0_20 = func_ov121_020e7db8();
+                            temp_r0_20 = Wireless_UpdateLobbyInput();
                             if (temp_r0_20 != 0) {
                                 if (temp_r0_20 == 0xE) {
                                     M2C_FIELD(M2C_FIELD(&data_ov003_020b1388, void **, 0xF44), M2C_UNK(**)(), 0x10)();
                                     var_r7_3 = 0;
                                 } else {
-                                    func_ov121_020ee468(0x100000);
+                                    Wireless_CloseScreen(0x100000);
                                     var_r7_3 = 0;
                                 }
                             }
                         } while (var_r7_3 != 0);
                         TrsModeSet(7, NULL);
-                        func_ov121_020e4b60();
-                        func_02000f78(0x10);
+                        Wireless_Shutdown();
+                        Sys_UnloadOverlayByIndex(0x10);
                         if (flags->b6 != 0) {
                             flags->b5 = 1;
                         } else {
@@ -674,8 +674,8 @@ void OverLayControl(s32 mode, Flags *flags) {
                         break;
                     case 14:                                /* switch 7 */
                         TrsModeSet(7, NULL);
-                        func_ov121_020e4b60();
-                        func_02000f78(0x10);
+                        Wireless_Shutdown();
+                        Sys_UnloadOverlayByIndex(0x10);
                         if (flags->b6 != 0) {
                             flags->b5 = 1;
                         } else {
@@ -685,8 +685,8 @@ void OverLayControl(s32 mode, Flags *flags) {
                         break;
                     default:                                /* switch 7 */
                         TrsModeSet(7, NULL);
-                        func_ov121_020e4b60();
-                        func_02000f78(0x10);
+                        Wireless_Shutdown();
+                        Sys_UnloadOverlayByIndex(0x10);
                         var_r6 = 0;
                         var_r9 = 0x1A;
                         break;
@@ -725,9 +725,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) & ~0x20000);
                 SetUpCarisumaSally();
                 data_02038534 = 5;
-                func_02000f44(7);
-                temp_r4_5 = func_ov112_020dc750(0, (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) * 8) >> 0x1F);
-                func_02000f78(7);
+                Sys_LoadOverlayByIndex(7);
+                temp_r4_5 = Sally_RunScreenLinked(0, (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) * 8) >> 0x1F);
+                Sys_UnloadOverlayByIndex(7);
                 if (temp_r4_5 == 1) {
                     TrsModeSet(7, NULL);
                     M2C_FIELD(M2C_FIELD(&data_ov003_020b1388, void **, 0xF44), M2C_UNK(**)(), 0x10)();
@@ -744,12 +744,12 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 18:                                    /* switch 1 */
-                func_02000f44(0x10);
-                func_ov119_020e4b20();
+                Sys_LoadOverlayByIndex(0x10);
+                Event_Run();
                 if (CorrectData2PlayerVS() == 0) {
                     TrsModeSet(7, NULL);
-                    func_ov121_020e4b60();
-                    func_02000f78(0x10);
+                    Wireless_Shutdown();
+                    Sys_UnloadOverlayByIndex(0x10);
                     if (flags->b6 != 0) {
                         flags->b5 = 1;
                     } else {
@@ -758,9 +758,9 @@ void OverLayControl(s32 mode, Flags *flags) {
                     }
                 } else {
                     BGM_Change(0);
-                    func_ov121_020e4b60();
-                    func_02000f78(0x10);
-                    func_02003724();
+                    Wireless_Shutdown();
+                    Sys_UnloadOverlayByIndex(0x10);
+                    Sound_SetStereoDefault();
                     ClearDropItemExist();
                     M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
                         (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x180000);
@@ -804,17 +804,17 @@ void OverLayControl(s32 mode, Flags *flags) {
                 GXx_SetMasterBrightness_((void *) 0x04000000 + 0x6C, 0);
                 GXx_SetMasterBrightness_((void *) 0x0400106C, 0);
                 ReleaseAllColorRoll();
-                func_02000f44(0x10);
-                func_ov119_020e4b20();
+                Sys_LoadOverlayByIndex(0x10);
+                Event_Run();
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) =
                     (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & ~0x03000000) | 0x02000000);
                 temp_r4_6                                  = Sample_SeparateOfAfterBattle();
                 M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & ~0x03000000);
-                func_0200109c(0);
+                File_LoadUnitParamTables(0);
                 if (temp_r4_6 == 0) {
                     TrsModeSet(7, NULL);
-                    func_ov121_020e4b60();
-                    func_02000f78(0x10);
+                    Wireless_Shutdown();
+                    Sys_UnloadOverlayByIndex(0x10);
                     if (flags->b6 != 0) {
                         flags->b5 = 1;
                     } else {
@@ -834,16 +834,16 @@ void OverLayControl(s32 mode, Flags *flags) {
                         OS_FreeToHeap(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x688));
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0x688) = 0;
                     }
-                    func_0200f580(0, data_02038524);
+                    Sys_CheckHeapStub(0, data_02038524);
                     temp_r0_28 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) * 8) >> 0x1D;
                     switch (temp_r0_28) {               /* switch 8 */
                         case 1:                             /* switch 8 */
-                            func_02003724();
+                            Sound_SetStereoDefault();
                             BGM_Fade(1);
                             BGM_Change(0x28);
                             BGM_Fade(0);
-                            func_ov121_020e4b60();
-                            func_02000f78(0x10);
+                            Wireless_Shutdown();
+                            Sys_UnloadOverlayByIndex(0x10);
                             M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) =
                                 (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF00);
                             RestoreStock_VSMotoData();
@@ -868,7 +868,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                             }
                             break;
                         case 2:                             /* switch 8 */
-                            func_02003724();
+                            Sound_SetStereoDefault();
                             BGM_Fade(1);
                             BGM_Change(0x28);
                             BGM_Fade(0);
@@ -890,12 +890,12 @@ void OverLayControl(s32 mode, Flags *flags) {
                             }
                             break;
                         case 3:                             /* switch 8 */
-                            func_02003724();
+                            Sound_SetStereoDefault();
                             BGM_Fade(1);
                             BGM_Change(0x28);
                             BGM_Fade(0);
-                            func_ov121_020e4b60();
-                            func_02000f78(0x10);
+                            Wireless_Shutdown();
+                            Sys_UnloadOverlayByIndex(0x10);
                             M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) =
                                 (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) | 0x100000);
                             TrsModeSet(7, NULL);
@@ -908,8 +908,8 @@ void OverLayControl(s32 mode, Flags *flags) {
                         default:                            /* switch 8 */
                         case 0:                             /* switch 8 */
                         case 4:                             /* switch 8 */
-                            func_ov121_020e4b60();
-                            func_02000f78(0x10);
+                            Wireless_Shutdown();
+                            Sys_UnloadOverlayByIndex(0x10);
                             TrsModeSet(7, NULL);
                             if (flags->b6 != 0) {
                                 flags->b5 = 1;
@@ -922,23 +922,23 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 9:                                     /* switch 1 */
-                func_02000f44(0xB);
+                Sys_LoadOverlayByIndex(0xB);
                 InShipRoutine(M2C_FIELD(data_02038538, u32 *, 0x30));
-                func_02000f78(0xB);
+                Sys_UnloadOverlayByIndex(0xB);
                 break;
             case 26:                                    /* switch 1 */
                 AnaGameUnLoad();
             /* fallthrough */
             case 8:                                     /* switch 1 */
-                func_0200f580(0, data_02038524);
-                func_02003734(0x7F, 0xA);
-                func_0200378c(0x7F, 0xA);
-                func_02000f44(9);
-                func_ov114_020dc6c8();
-                func_02000f78(9);
-                func_02000f44(8);
-                temp_r4_7 = func_ov113_020dc6ec();
-                func_02000f78(8);
+                Sys_CheckHeapStub(0, data_02038524);
+                Sound_SetBgmVolume(0x7F, 0xA);
+                Sound_SetSeVolume(0x7F, 0xA);
+                Sys_LoadOverlayByIndex(9);
+                SaveSelect_CheckCardAtBoot();
+                Sys_UnloadOverlayByIndex(9);
+                Sys_LoadOverlayByIndex(8);
+                temp_r4_7 = Title_Run();
+                Sys_UnloadOverlayByIndex(8);
                 switch (temp_r4_7) {                    /* switch 9 */
                     default:                                /* switch 9 */
                         break;
@@ -954,7 +954,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                         ReadUnitLogic(0);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x40000);
-                        func_0200109c(0);
+                        File_LoadUnitParamTables(0);
                         MIi_CpuClear16(0, (M2C_UNK *) M2C_FIELD(data_02038538, s32 *, 0x28), 0xB40);
                         SetUpSenarioScript(1);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0x1A0) = 0;
@@ -964,7 +964,7 @@ void OverLayControl(s32 mode, Flags *flags) {
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & ~0xFFF);
                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) =
                             (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & 0xFF000FFF);
-                        func_02001a80();
+                        Save_ResetSystemData();
                         break;
                     case 1:                                 /* switch 9 */
                         AnaGameLoadAndWorkInit();
@@ -991,36 +991,36 @@ void OverLayControl(s32 mode, Flags *flags) {
                         var_r9_2 = 1;
                         do {
                             InitAnaGlobalWork();
-                            func_02000f44(0x11);
-                            temp_r6 = func_ov122_0204d678();
-                            func_02000f78(0x11);
-                            func_02000f44(8);
+                            Sys_LoadOverlayByIndex(0x11);
+                            temp_r6 = Wifi_ReturnTrue();
+                            Sys_UnloadOverlayByIndex(0x11);
+                            Sys_LoadOverlayByIndex(8);
                             temp_r5_2 = InShipRoutine();
-                            var_r0_2  = func_02000f78(8);
+                            var_r0_2  = Sys_UnloadOverlayByIndex(8);
                             switch (temp_r5_2) {            /* switch 10; irregular */
                                 case 5:                         /* switch 10 */
                                     BGM_Fade(1);
                                     BGM_Change(0x28);
                                     BGM_Fade(0);
-                                    func_02000f44(0x11);
-                                    func_ov122_0204d680();
-                                    var_r0_2 = func_02000f78(0x11);
+                                    Sys_LoadOverlayByIndex(0x11);
+                                    Wifi_RunUtilitySettings();
+                                    var_r0_2 = Sys_UnloadOverlayByIndex(0x11);
                                     break;
                                 case 6:                         /* switch 10 */
                                     BGM_Fade(1);
                                     BGM_Change(0x28);
                                     BGM_Fade(0);
-                                    func_02000f44(9);
-                                    func_ov110_020dc6e4(1);
-                                    func_02000f78(9);
+                                    Sys_LoadOverlayByIndex(9);
+                                    Movie_DecodeVideoFrame(1);
+                                    Sys_UnloadOverlayByIndex(9);
                                     ReflectSystemConfig();
                                     var_r0_2 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0xB) >> 0x1F;
                                     if (var_r0_2 != 0) {
                                         M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) =
                                             (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xC) & ~0x03000000) | 0x03000000);
-                                        func_02000f44(0x11);
-                                        func_ov122_0204d560(temp_r6);
-                                        var_r0_2 = func_02000f78(0x11);
+                                        Sys_LoadOverlayByIndex(0x11);
+                                        Wifi_Run(temp_r6);
+                                        var_r0_2 = Sys_UnloadOverlayByIndex(0x11);
                                     }
                                     break;
                                 default:                        /* switch 10 */
@@ -1036,24 +1036,24 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 2:                                     /* switch 1 */
-                func_02000f44(7);
-                func_ov112_020dc6a8(0);
-                func_02000f78(7);
+                Sys_LoadOverlayByIndex(7);
+                Sally_RunScreen(0);
+                Sys_UnloadOverlayByIndex(7);
                 break;
             case 13:                                    /* switch 1 */
-                func_02000f44(7);
+                Sys_LoadOverlayByIndex(7);
                 InShipRoutine(0U);
-                func_02000f78(7);
+                Sys_UnloadOverlayByIndex(7);
                 var_r6 = 0;
                 var_r9 = 4;
                 break;
             case 4:                                     /* switch 1 */
-                if (func_0200f584(0, data_02038524) == -1) {
-                    func_02010910();
+                if (OS_CheckHeap(0, data_02038524) == -1) {
+                    OS_Terminate();
                 }
-                func_02000f44(6);
+                Sys_LoadOverlayByIndex(6);
                 temp_r4_8 = InShipRoutine(M2C_FIELD(data_ov000_0204d468, u32 *, 0x28), sp0);
-                func_02000f78(6);
+                Sys_UnloadOverlayByIndex(6);
                 switch (temp_r4_8) {                    /* switch 11 */
                     case 0:                                 /* switch 11 */
                         break;
@@ -1077,17 +1077,17 @@ void OverLayControl(s32 mode, Flags *flags) {
                 }
                 break;
             case 11:                                    /* switch 1 */
-                func_02000f44(0xD);
+                Sys_LoadOverlayByIndex(0xD);
                 InShipRoutine((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) << 0xE) >> 0x18);
-                func_02000f78(0xD);
+                Sys_UnloadOverlayByIndex(0xD);
                 flags->b3 = 0;
                 break;
             case 12:                                    /* switch 1 */
-                func_02000f44(0xE);
+                Sys_LoadOverlayByIndex(0xE);
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) | 0x40000);
-                func_ov119_020e4b20(M2C_FIELD(data_ov000_0204d468, u32 *, 0x28));
+                Event_Run(M2C_FIELD(data_ov000_0204d468, u32 *, 0x28));
                 M2C_FIELD(data_ov000_0204d468, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) & ~0x40000);
-                func_02000f78(0xE);
+                Sys_UnloadOverlayByIndex(0xE);
                 flags->b3 = 0;
                 break;
             case 27:                                    /* switch 1 */

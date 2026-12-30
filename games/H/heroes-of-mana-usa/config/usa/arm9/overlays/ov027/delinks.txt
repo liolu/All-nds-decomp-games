@@ -3,63 +3,63 @@
     .ctor       start:0x020d2540 end:0x020d2540 kind:rodata align:4
     .bss        start:0x020d2560 end:0x020d2560 kind:bss align:32
 
-src/auto/func_ov027_020d08f4.c:
+src/auto/Scenario22_UnlockMemoEntries.c:
     complete
     .text       start:0x020d08f4 end:0x020d0918
 
-src/auto/func_ov027_020d06d0.c:
+src/auto/Scenario22_TransformUnitF10.c:
     complete
     .text       start:0x020d06d0 end:0x020d0708
 
-src/auto/func_ov027_020d0694.c:
+src/auto/Scenario22_TransformUnitF0F.c:
     complete
     .text       start:0x020d0694 end:0x020d06d0
 
-src/auto/func_ov027_020d0708.c:
+src/auto/Scenario22_TransformUnitF11.c:
     complete
     .text       start:0x020d0708 end:0x020d0744
 
-src/auto/func_ov027_020d0744.c:
+src/auto/Scenario22_TransformUnitF12.c:
     complete
     .text       start:0x020d0744 end:0x020d0780
 
-src/auto/func_ov027_020d0918.c:
+src/auto/Scenario22_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d0918 end:0x020d0984
 
-src/auto/func_ov027_020d0984.c:
+src/auto/Scenario22_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d0984 end:0x020d09f0
 
-src/auto/func_ov027_020d0864.c:
+src/auto/Scenario22_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d0864 end:0x020d08f4
 
-src/auto/func_ov027_020d0bb8.c:
+src/auto/Scenario22_LightningFlashAndShake.c:
     complete
     .text       start:0x020d0bb8 end:0x020d0c4c
 
-src/auto/func_ov027_020d0b0c.c:
+src/auto/Scenario22_DefeatBossWithMessage.c:
     complete
     .text       start:0x020d0b0c end:0x020d0bb8
 
-src/auto/func_ov027_020d0c4c.c:
+src/auto/Scenario22_SpawnUnitF16At.c:
     complete
     .text       start:0x020d0c4c end:0x020d0d00
 
-src/auto/func_ov027_020d0140.c:
+src/auto/Scenario22_SetupLevelSettings.c:
     complete
     .text       start:0x020d0140 end:0x020d0694
 
-src/auto/func_ov027_020d0780.c:
+src/auto/Scenario22_GetLevelParam94.c:
     complete
     .text       start:0x020d0780 end:0x020d07cc
 
-src/auto/func_ov027_020d07cc.c:
+src/auto/Scenario22_GetLevelParam98.c:
     complete
     .text       start:0x020d07cc end:0x020d0818
 
-src/auto/func_ov027_020d0818.c:
+src/auto/Scenario22_GetLevelParam9C.c:
     complete
     .text       start:0x020d0818 end:0x020d0864
 
@@ -67,10 +67,10 @@ src/data/ov027_rodata_020d2518.c:
     complete
     .rodata     start:0x020d2518 end:0x020d2540
 
-src/auto/func_ov027_020d09f0.c:
+src/auto/Scenario22_TriggerUnitTransform.c:
     complete
     .text       start:0x020d09f0 end:0x020d0b0c
 
-src/auto/func_ov027_020d0d00.c:
+src/auto/Scenario22_Main.c:
     complete
     .text       start:0x020d0d00 end:0x020d2518

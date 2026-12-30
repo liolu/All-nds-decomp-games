@@ -165,8 +165,8 @@ typedef struct FS_File {
         FS_FileArgs_OpenFromID openFromId;
     } methodArgs;
 } FS_File;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern void FSi_ReleaseCommand(FS_File *file, FS_CommandResult result);
 extern FS_File *FSi_NextCommand(FS_Record *record);
 extern void FSi_ExecuteAsyncCommand(FS_File *file);
@@ -184,10 +184,10 @@ void FS_NotifyArchiveAsyncEnd(FS_Record *record, FS_CommandResult result) {
         }
     } else {
         FS_File *file    = record->fileList.next;
-        u32 prevIRQState = func_0200fa98();
+        u32 prevIRQState = OS_DisableInterrupts();
         file->result     = result;
         record->flags &= ~FS_RECORD_FLAG_SYNC;
         OS_WakeupThread(&record->unk_0C);
-        func_0200faac(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
 }

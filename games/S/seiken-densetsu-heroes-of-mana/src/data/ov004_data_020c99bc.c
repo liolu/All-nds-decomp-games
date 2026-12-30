@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba490[];
-extern u8 func_ov004_020ba4b0[];
-extern u8 func_ov004_020ba4d8[];
-extern u8 func_ov004_020ba4e0[];
-extern u8 func_ov004_020ba4e8[];
-extern u8 func_ov004_020ba520[];
-extern u8 func_ov004_020ba530[];
-extern u8 func_ov004_020ba538[];
+extern u8 TexAnimPlayer_Destruct[];
+extern u8 TexAnimPlayer_DeleteDtor[];
+extern u8 TexAnimPlayer_GetTexture[];
+extern u8 TexAnimPlayer_GetPalette[];
+extern u8 TexAnimPlayer_Reset[];
+extern u8 TexAnimPlayer_GetFrameCount[];
+extern u8 TexAnimPlayer_GetFrame[];
+extern u8 TexAnimPlayer_Update[];
 
-u32 data_ov004_020c99bc[10] = {(u32) &func_ov004_020ba490,
-                               (u32) &func_ov004_020ba4b0,
-                               (u32) &func_ov004_020ba4d8,
-                               (u32) &func_ov004_020ba4e0,
-                               (u32) &func_ov004_020ba4e8,
-                               (u32) &func_ov004_020ba520,
-                               (u32) &func_ov004_020ba530,
-                               (u32) &func_ov004_020ba538,
+u32 data_ov004_020c99bc[10] = {(u32) &TexAnimPlayer_Destruct,
+                               (u32) &TexAnimPlayer_DeleteDtor,
+                               (u32) &TexAnimPlayer_GetTexture,
+                               (u32) &TexAnimPlayer_GetPalette,
+                               (u32) &TexAnimPlayer_Reset,
+                               (u32) &TexAnimPlayer_GetFrameCount,
+                               (u32) &TexAnimPlayer_GetFrame,
+                               (u32) &TexAnimPlayer_Update,
                                0x00000000,
                                0x00000000};

@@ -3,8 +3,8 @@
  * tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern void MIi_CpuClear32(u32 data, void *dst, u32 size);
 typedef struct OSContext {
     u32 cpsr;
@@ -67,7 +67,7 @@ extern void OS_ExitThread(void);
 s32 OSi_GetUnusedThreadId(void);
 void OSi_InsertThreadToList(OSThread *thread);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio) {
-    u32 prev = func_0200fa98();
+    u32 prev = OS_DisableInterrupts();
     s32 id   = OSi_GetUnusedThreadId();
 
     thread->priority = prio;
@@ -107,7 +107,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
 
     thread->unk_B0 = 0;
 
-    func_0200faac(prev);
+    OS_RestoreInterrupts(prev);
 }
 void OS_ExitThread(void);
 void OS_SetThreadDestructor(OSThread *thread, OSThreadDestructor destructor);

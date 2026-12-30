@@ -93,7 +93,7 @@ typedef struct {
 } Pair;
 extern Pair data_ov003_020ad768[];
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 s32 GetRnd(void);
 void *getNewPattern(u16, s32);
@@ -108,7 +108,7 @@ MObj *AddMap_Objects(MSrc *src, int px, int pz) {
     s32 an[3];
     s32 t;
 
-    o = func_0200ed38(0, -1, 0x110);
+    o = OS_AllocFromHeap(0, -1, 0x110);
     MIi_CpuClear16(0, o, 0x110);
     o->a                                     = 1;
     o->v94                                   = 0x1000;
@@ -153,7 +153,7 @@ MObj *AddMap_Objects(MSrc *src, int px, int pz) {
         o->y44 = (src->z * 0x4000) / 10;
     }
     o->vb0 = *o->pat->p10;
-    o->vac = func_0200ed38(0, -1, o->vb0 + 0xc);
+    o->vac = OS_AllocFromHeap(0, -1, o->vb0 + 0xc);
     o->vf4 = src->anim;
     o->vf6 = 0;
     o->q   = 1;

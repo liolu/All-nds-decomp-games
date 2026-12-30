@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200fddc();
+M2C_UNK OS_Terminate();
 
 void MIi_CheckDma0SourceAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r1;
@@ -24,5 +24,5 @@ void MIi_CheckDma0SourceAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((temp_ip != 0x04000000) && (temp_ip < 0x08000000U) && (temp_r0 != 0x04000000) && (temp_r0 < 0x08000000U)) {
         return;
     }
-    func_0200fddc();
+    OS_Terminate();
 }

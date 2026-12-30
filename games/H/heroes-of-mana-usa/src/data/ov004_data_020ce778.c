@@ -1,33 +1,33 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020c4460[];
-extern u8 func_ov004_020c44fc[];
-extern u8 func_ov004_020c4500[];
-extern u8 func_ov004_020c4f60[];
-extern u8 func_ov004_020c4fac[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 TrailEffectParam_Load[];
+extern u8 TrailEffectParam_Destruct[];
+extern u8 TrailEffectParam_DeleteDtor[];
+extern u8 ObjMotionEventClass_CreateInstance[];
+extern u8 ObjMotionEventClass_GetName[];
 
-u32 data_ov004_020ce778[8]  = {(u32) &func_ov004_020c44fc,
-                               (u32) &func_ov004_020c4500,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c4460,
+u32 data_ov004_020ce778[8]  = {(u32) &TrailEffectParam_Destruct,
+                               (u32) &TrailEffectParam_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &TrailEffectParam_Load,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ce798[11] = {(u32) &func_ov004_020c4fac,
-                               (u32) &func_ov004_020c4f60,
+u32 data_ov004_020ce798[11] = {(u32) &ObjMotionEventClass_GetName,
+                               (u32) &ObjMotionEventClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};

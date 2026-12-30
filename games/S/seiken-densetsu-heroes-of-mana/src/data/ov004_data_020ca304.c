@@ -1,33 +1,34 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020be6ec[];
-extern u8 func_ov004_020be6f4[];
-extern u8 func_ov004_020be6fc[];
-extern u8 func_ov004_020be704[];
-extern u8 func_ov004_020c3180[];
-extern u8 func_ov004_020c3220[];
-extern u8 func_ov004_020c325c[];
-extern u8 func_ov004_020c32a0[];
-extern u8 func_ov004_020c32f4[];
-extern u8 func_ov004_020c338c[];
-extern u8 func_ov004_020c3390[];
-extern u8 func_ov004_020c33b0[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 CameraColorEvent_TouchStatic[];
+extern u8 CameraColorEvent_Destruct[];
+extern u8 CameraColorEvent_DeleteDtor[];
+extern u8 CameraColorEvent_IsFinished[];
+extern u8 CameraColorEvent_Update[];
+extern u8 CameraColorEvent_Draw[];
+extern u8 CameraColorEventClass_CreateInstance[];
+extern u8 CameraColorEventClass_GetName[];
 
-u32 data_ov004_020ca304[4]  = {(u32) &func_ov004_020c33b0, (u32) &func_ov004_020c3390, 0x00000000, 0x00000000};
-u32 data_ov004_020ca314[14] = {(u32) &func_ov004_020c3220,
-                               (u32) &func_ov004_020c325c,
-                               (u32) &func_ov004_020c3180,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020be6ec,
-                               (u32) &func_ov004_020be6f4,
-                               (u32) &func_ov004_020be6fc,
-                               (u32) &func_ov004_020be704,
-                               (u32) &func_ov004_020c32a0,
-                               (u32) &func_ov004_020c32f4,
-                               (u32) &func_ov004_020c338c,
+u32 data_ov004_020ca304[4]  = {(u32) &CameraColorEventClass_GetName, (u32) &CameraColorEventClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ca314[14] = {(u32) &CameraColorEvent_Destruct,
+                               (u32) &CameraColorEvent_DeleteDtor,
+                               (u32) &CameraColorEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &CameraColorEvent_IsFinished,
+                               (u32) &CameraColorEvent_Update,
+                               (u32) &CameraColorEvent_Draw,
                                0x00000000,
                                0x00000000};

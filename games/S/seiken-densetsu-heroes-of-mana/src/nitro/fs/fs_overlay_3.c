@@ -23,8 +23,8 @@ typedef struct UnkDestructorChain {
     void *object;
 } UnkDestructorChain;
 extern UnkDestructorChain *__global_destructor_chain;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq);
 
 /* func_020619d0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/overlay.c (license: none), reused by
  * tools/donor_match.py */
@@ -39,7 +39,7 @@ void FS_EndOverlay(UnkOverlayInfo *info) {
         UnkDestructorChain *base;
         UnkDestructorChain *cur;
 
-        irq  = func_02010560();
+        irq  = OS_DisableInterrupts();
         prev = 0;
         base = __global_destructor_chain;
         cur  = base;
@@ -69,7 +69,7 @@ void FS_EndOverlay(UnkOverlayInfo *info) {
             cur = next;
         }
 
-        func_02010574(irq);
+        OS_RestoreInterrupts(irq);
 
         if (head == 0) {
             return;

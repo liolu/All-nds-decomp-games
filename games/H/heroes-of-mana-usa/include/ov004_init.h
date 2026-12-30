@@ -16,7 +16,7 @@ namespace storage {
 extern "C" {
 extern ObjectStorage data_ov004_020cfad0;
 extern u32 data_ov004_020cfadc[];
-void *func_ov004_020cb78c(void *);
+void *AikyoEffect_DestructManager(void *);
 void __register_global_object(void *, void *(*) (void *), u32 *);
 }
 

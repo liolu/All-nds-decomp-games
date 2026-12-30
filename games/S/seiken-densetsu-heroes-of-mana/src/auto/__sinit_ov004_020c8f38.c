@@ -1,4 +1,4 @@
-void func_ov004_020b4c98(void *o);
+void ClassRegistry_Register(void *o);
 extern char data_ov004_020ca0e0[];
 extern void *data_ov004_020caab8[3];
 extern void *data_ov004_020caac4;
@@ -7,6 +7,6 @@ extern void *data_ov004_020caac4;
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020c8f38(void) {
-    func_ov004_020b4c98(&data_ov004_020caab8[3]);
+    ClassRegistry_Register(&data_ov004_020caab8[3]);
     data_ov004_020caac4 = data_ov004_020ca0e0;
 }

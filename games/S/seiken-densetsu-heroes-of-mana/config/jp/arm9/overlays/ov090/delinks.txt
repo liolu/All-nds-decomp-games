@@ -2,14 +2,14 @@
     .ctor       start:0x020cbb4c end:0x020cbb4c kind:rodata align:4
     .bss        start:0x020cbb60 end:0x020cbb60 kind:bss align:32
 
-src/auto/func_ov090_020cb260.c:
+src/auto/Scenario85_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb300
 
-src/auto/func_ov090_020cb300.c:
+src/auto/Scenario85_ResetHero10Equipment.c:
     complete
     .text       start:0x020cb300 end:0x020cb380
 
-src/auto/func_ov090_020cb380.c:
+src/auto/Scenario85_Main.c:
     complete
     .text       start:0x020cb380 end:0x020cbb4c

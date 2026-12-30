@@ -1,43 +1,44 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020c48cc[];
-extern u8 func_ov004_020c48d8[];
-extern u8 func_ov004_020c4944[];
-extern u8 func_ov004_020c4994[];
-extern u8 func_ov004_020c49a8[];
-extern u8 func_ov004_020c49c4[];
-extern u8 func_ov004_020c4a04[];
-extern u8 func_ov004_020c4a30[];
-extern u8 func_ov004_020c4a34[];
-extern u8 func_ov004_020c4a48[];
-extern u8 func_ov004_020c4a74[];
-extern u8 func_ov004_020c4ac0[];
-extern u8 func_ov004_020c4ad4[];
-extern u8 func_ov004_020c4ae8[];
-extern u8 func_ov004_020c4afc[];
-extern u8 func_ov004_020c4b48[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 EventBootData_TouchStatic[];
+extern u8 EventBootData_CreateEvent[];
+extern u8 EventBootData_Load[];
+extern u8 EventBootData_Destruct[];
+extern u8 EventBootData_DeleteDtor[];
+extern u8 EventBootDataClass_CreateInstance[];
+extern u8 EventBootDataClass_GetName[];
+extern u8 BlockFile_Destruct[];
+extern u8 BlockFile_DeleteDtor[];
+extern u8 BlockFile_Open[];
+extern u8 BlockFile_CheckMagic[];
+extern u8 BlockFile_GetHeaderHalf4[];
+extern u8 BlockFile_GetHeaderWord8[];
+extern u8 BlockFile_GetSectionCount[];
+extern u8 BlockFile_GetSectionByIndex[];
+extern u8 BlockFile_FindSection[];
 
-u32 data_ov004_020ca6d0[4]  = {(u32) &func_ov004_020c4a04, (u32) &func_ov004_020c49c4, 0x00000000, 0x00000000};
-u32 data_ov004_020ca6e0[9]  = {(u32) &func_ov004_020c4994,
-                               (u32) &func_ov004_020c49a8,
-                               (u32) &func_ov004_020c48cc,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020c4944,
-                               (u32) &func_ov004_020c48d8,
+u32 data_ov004_020ca6d0[4]  = {(u32) &EventBootDataClass_GetName, (u32) &EventBootDataClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020ca6e0[9]  = {(u32) &EventBootData_Destruct,
+                               (u32) &EventBootData_DeleteDtor,
+                               (u32) &EventBootData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &EventBootData_Load,
+                               (u32) &EventBootData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ca704[11] = {(u32) &func_ov004_020c4a30,
-                               (u32) &func_ov004_020c4a34,
-                               (u32) &func_ov004_020c4a48,
-                               (u32) &func_ov004_020c4a74,
-                               (u32) &func_ov004_020c4ac0,
-                               (u32) &func_ov004_020c4ad4,
-                               (u32) &func_ov004_020c4ae8,
-                               (u32) &func_ov004_020c4afc,
-                               (u32) &func_ov004_020c4b48,
+u32 data_ov004_020ca704[11] = {(u32) &BlockFile_Destruct,
+                               (u32) &BlockFile_DeleteDtor,
+                               (u32) &BlockFile_Open,
+                               (u32) &BlockFile_CheckMagic,
+                               (u32) &BlockFile_GetHeaderHalf4,
+                               (u32) &BlockFile_GetHeaderWord8,
+                               (u32) &BlockFile_GetSectionCount,
+                               (u32) &BlockFile_GetSectionByIndex,
+                               (u32) &BlockFile_FindSection,
                                0x00000000,
                                0x00000000};

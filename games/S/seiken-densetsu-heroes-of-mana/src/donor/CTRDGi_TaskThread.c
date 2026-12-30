@@ -92,8 +92,8 @@ extern void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, v
 extern void OS_ExitThread(void);
 extern void OS_WakeupThreadDirect(void *param1);
 extern u32 OS_EnableIRQ(void);
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 extern u32 OS_EnableFIQ(void);
 extern u32 OS_DisableFIQ(void);
 extern u32 OS_RestoreFIQ(u32 fiq_flag);
@@ -196,33 +196,7 @@ extern u32 OS_GetLockID(void);
 extern void CpuSet(const void *src, void *dst, u32 control);
 extern void WaitByLoop(s32 count);
 extern s32 PXI_SendWordByFifo(u32 tag, u32 data, BOOL err);
-extern void func_0207a074(void);
-extern void func_0207a180(u32 tag, void (*callback)(u32 tag, u32 data, BOOL err));
-extern BOOL func_0207a1cc(u32 tag, BOOL arm7);
-extern u32 func_02077a0c(void *lockWord);
-extern s32 func_02077954(u16 lockId);
-extern void func_02077948(u16 lockId);
-extern void func_020798f4(u32 mask, u32 flags);
-extern u32 func_02077624(u32 mask);
-extern void func_020671bc(u32 dma, const void *src, void *dst, u32 size);
-extern void func_020787c4(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 extern void OS_ExitThread(void);
-extern void func_0205e93c(void);
-extern BOOL func_0205e974(void);
-extern BOOL func_0205e99c(void);
-extern BOOL func_0205e9b4(void);
-extern void func_0205eac0(UnkCtrdgCycles *cycles);
-extern void func_0205eb08(const UnkCtrdgCycles *cycles);
-extern void func_0205eb3c(u16 lockId, UnkCtrdgLock *lock);
-extern void func_0205eb98(u16 lockId, UnkCtrdgLock *lock);
-extern void func_0205ebbc(u32 data);
-extern void func_0205ec0c(BOOL enable);
-extern void func_0205ec54(void);
-extern void func_0205ed08(void);
-extern void func_0205eefc(u32 tag, u32 data, BOOL err);
-extern void func_0205ef28(u32 tag, u32 data, BOOL err);
-extern void func_0205ef84(void);
-extern void func_0205ef98(u32 tag, u32 data, BOOL err);
 extern void func_0205efac(UnkCtrdgThread *thread);
 extern void func_0205f038(UnkCtrdgTask *task);
 extern void CTRDGi_TaskThread(void *arg);
@@ -240,18 +214,18 @@ void CTRDGi_TaskThread(void *arg) {
 
         MI_CpuFill8(&task, 0, sizeof(task));
 
-        prevIRQState = func_02010560();
+        prevIRQState = OS_DisableInterrupts();
         while (thread->unk_c0 == 0) {
             OS_SleepThread(0);
         }
         task = *thread->unk_c0;
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
 
         if (task.unk_00 != 0) {
             task.unk_08 = task.unk_00(&task);
         }
 
-        prevIRQState = func_02010560();
+        prevIRQState = OS_DisableInterrupts();
         {
             const UnkCtrdgTaskCallback callback = task.unk_04;
             ctrdgi_task_list.unk_22             = 0;
@@ -263,7 +237,7 @@ void CTRDGi_TaskThread(void *arg) {
             break;
         }
         thread->unk_c0 = 0;
-        func_02010574(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
     OS_ExitThread();
 }

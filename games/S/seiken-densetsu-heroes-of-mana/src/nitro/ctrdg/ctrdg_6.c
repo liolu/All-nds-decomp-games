@@ -2,9 +2,9 @@
 
 M2C_UNK OS_SetDPermissionsForProtectionRegion(M2C_UNK, M2C_UNK);
 
-s32 func_02010560();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_02010574(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 s32 CTRDG_IsOptionCartridge();
 
@@ -14,7 +14,7 @@ void CTRDG_Enable(s32 arg0) {
     M2C_UNK var_r1;
     s32 temp_r4;
 
-    temp_r4           = func_02010560();
+    temp_r4           = OS_DisableInterrupts();
     CTRDGi_EnableFlag = arg0;
     if (CTRDG_IsOptionCartridge() == 0) {
         if (arg0 != 0) {
@@ -24,5 +24,5 @@ void CTRDG_Enable(s32 arg0) {
         }
         OS_SetDPermissionsForProtectionRegion(0xF000, var_r1);
     }
-    func_02010574(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
 }

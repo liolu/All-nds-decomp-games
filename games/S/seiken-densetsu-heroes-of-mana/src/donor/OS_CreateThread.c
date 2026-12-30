@@ -6,8 +6,8 @@ typedef unsigned long u32;
 typedef unsigned long long int u64;
 typedef signed long s32;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -131,7 +131,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     ((void) 0);
     ((void) 0);
 
-    enable = func_02010560();
+    enable = OS_DisableInterrupts();
 #line 401
     index = OSi_GetUnusedThreadId();
 
@@ -169,7 +169,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     MI_CpuClear32(&thread->specific[0], sizeof(void *) * 3);
 
     thread->alarmForSleep = ((void *) 0);
-    (void) func_02010574(enable);
+    (void) OS_RestoreInterrupts(enable);
 }
 extern void OS_ExitThread(void);
 extern void OS_SetThreadDestructor(OSThread *thread, OSThreadDestructor dtor);

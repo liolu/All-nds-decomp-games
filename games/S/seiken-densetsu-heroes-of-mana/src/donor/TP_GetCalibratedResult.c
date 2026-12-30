@@ -33,7 +33,7 @@ typedef struct {
 } TPData;
 typedef void (*TPRecvCallback)(TPRequestCommand command, TPRequestResult result, u16 index);
 extern u32 TP_GetCalibratedResult(TPData *result);
-extern void func_020160d8(TPData *disp, const TPData *raw);
+extern void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);
 extern const u16(*ctrdgi_fl_maxtime);
 typedef struct {
     s32 x0;
@@ -64,7 +64,7 @@ u32 TP_GetCalibratedResult(TPData *result) {
     }
 
     *result = data_0203c414.buf;
-    func_020160d8(result, result);
+    TP_GetCalibratedPoint(result, result);
     return 0;
 }
-extern void func_020160d8(TPData *disp, const TPData *raw);
+extern void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);

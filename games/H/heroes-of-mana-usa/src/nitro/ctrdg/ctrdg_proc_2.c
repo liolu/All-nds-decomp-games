@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200fddc();
+M2C_UNK OS_Terminate();
 
 extern s16 CTRDGi_Work;
 
@@ -13,7 +13,7 @@ void CTRDGi_CallbackForInitModuleInfo(s32 arg0, s32 arg1) {
         CTRDGi_Work = 1;
         return;
     }
-    func_0200fddc();
+    OS_Terminate();
 }
 
 void CTRDGi_PulledOutCallback(s32 arg0, s32 arg1) {
@@ -33,5 +33,5 @@ void CTRDGi_PulledOutCallback(s32 arg0, s32 arg1) {
         M2C_FIELD(&data_02041640, s32 *, 0xC) = 1;
         return;
     }
-    func_0200fddc();
+    OS_Terminate();
 }

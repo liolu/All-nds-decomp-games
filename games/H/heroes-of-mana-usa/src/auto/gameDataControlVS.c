@@ -88,7 +88,7 @@ void MIi_CpuClear16(s16, void *, s32);
 void RestoreUpDownParaUD_ST(void);
 void SetCarisumaSkillInShip(void);
 void SetShisetuLevelBySeireiKazu(s32, u8);
-u16 func_02002474(s32, s32, s32);
+u16 Units_CreateUnit(s32, s32, s32);
 
 void gameDataControlVS(void) {
     s32 sp0[4];
@@ -161,7 +161,7 @@ void gameDataControlVS(void) {
     k = 0;
     do {
         if (data_0203673c->pl[k].last == 0xFFFF) {
-            data_0203673c->pl[k].last = func_02002474(data_ov003_020b532c[k].fa == 0 ? 0x90 : 0x8E, 0, k);
+            data_0203673c->pl[k].last = Units_CreateUnit(data_ov003_020b532c[k].fa == 0 ? 0x90 : 0x8E, 0, k);
         }
         k += 1;
     } while (k < 2);

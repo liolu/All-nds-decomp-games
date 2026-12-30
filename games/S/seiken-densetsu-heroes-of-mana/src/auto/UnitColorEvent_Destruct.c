@@ -1,0 +1,16 @@
+#include "m2c.h"
+
+M2C_UNK SceneEvent_NoopHook(void *);                /* extern */
+extern M2C_UNK data_ov004_020ca4a8;
+
+void *UnitColorEvent_Destruct(void *arg0) {
+    void **temp_r0;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ca4a8;
+    temp_r0                        = M2C_FIELD(arg0, void ***, 0x1C);
+    if (temp_r0 != NULL) {
+        (*(void (**)(void *))(*(u8 **) temp_r0 + 4))(temp_r0);
+    }
+    SceneEvent_NoopHook(arg0);
+    return arg0;
+}

@@ -40,7 +40,7 @@ typedef struct Dummy {
     int x;
 } Dummy;
 extern u8 *data_ov000_02051548;
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 s32 GetRnd(void);
 void getAnimation(void *, s32, s32, Rr *);
@@ -84,7 +84,7 @@ Obj *SetOneHitMarkWork(s32 a, V3 *b, s32 c) {
     Rr r;
     s32 rnd;
     src = *(Obj **) (data_ov000_02051548 + 0x24C);
-    o   = func_0200ed38(0, -1, 0x110);
+    o   = OS_AllocFromHeap(0, -1, 0x110);
     MIi_CpuClear16(0, o, 0x110);
     o->hcc          = 4;
     o->hce          = c;
@@ -125,7 +125,7 @@ Obj *SetOneHitMarkWork(s32 a, V3 *b, s32 c) {
     if (*(s32 *) (o->p10 + 4) == 0) {
         o->wac = (u8 *) (*(s32 *) (o->p10 + 8) + (*(s32 *) (*(u8 **) (o->p10 + 0xC) + 4) & 0xFFFFFF));
     } else {
-        o->wac = func_0200ed38(0, -1, o->wb0 + 0xC);
+        o->wac = OS_AllocFromHeap(0, -1, o->wb0 + 0xC);
         ReadAnaFileOfsSize(*(s32 *) (o->p10 + 4) + (*(s32 *) (*(u8 **) (o->p10 + 0xC) + 4) & 0xFFFFFF), o->wac, o->wb0 + 0xC);
     }
     o->wb8                                  = -1;

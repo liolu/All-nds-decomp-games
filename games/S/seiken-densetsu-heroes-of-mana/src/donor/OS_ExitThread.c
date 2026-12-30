@@ -5,9 +5,9 @@ typedef signed char s8;
 typedef long s32;
 typedef s32 M2C_UNK;
 extern M2C_UNK OSi_ExitThread_ArgSpecified(s32, M2C_UNK);
-extern M2C_UNK func_02010560();
+extern M2C_UNK OS_DisableInterrupts();
 extern M2C_UNK OSi_ThreadInfo;
 void OS_ExitThread(void) {
-    func_02010560();
+    OS_DisableInterrupts();
     OSi_ExitThread_ArgSpecified((*(s32 *) ((s8 *) (&OSi_ThreadInfo) + (4))), 0);
 }

@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b8f08[];
-extern u8 func_ov004_020b90f8[];
-extern u8 func_ov004_020b9104[];
-extern u8 func_ov004_020b9128[];
-extern u8 func_ov004_020b9200[];
-extern u8 func_ov004_020b9204[];
-extern u8 func_ov004_020b9218[];
-extern u8 func_ov004_020b9254[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 EnvelopeFCurveData_GetFrameCount[];
+extern u8 EnvelopeFCurveData_TouchStatic[];
+extern u8 EnvelopeFCurveData_CreatePlayer[];
+extern u8 EnvelopeFCurveData_Load[];
+extern u8 EnvelopeFCurveData_Destruct[];
+extern u8 EnvelopeFCurveData_DeleteDtor[];
+extern u8 EnvelopeFCurveDataClass_CreateInstance[];
+extern u8 EnvelopeFCurveDataClass_GetName[];
 
-u32 data_ov004_020c97f0[4]  = {(u32) &func_ov004_020b9254, (u32) &func_ov004_020b9218, 0x00000000, 0x00000000};
-u32 data_ov004_020c9800[10] = {(u32) &func_ov004_020b9200,
-                               (u32) &func_ov004_020b9204,
-                               (u32) &func_ov004_020b90f8,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020b9128,
-                               (u32) &func_ov004_020b9104,
-                               (u32) &func_ov004_020b8f08,
+u32 data_ov004_020c97f0[4]  = {(u32) &EnvelopeFCurveDataClass_GetName, (u32) &EnvelopeFCurveDataClass_CreateInstance,
+                               0x00000000, 0x00000000};
+u32 data_ov004_020c9800[10] = {(u32) &EnvelopeFCurveData_Destruct,
+                               (u32) &EnvelopeFCurveData_DeleteDtor,
+                               (u32) &EnvelopeFCurveData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &EnvelopeFCurveData_Load,
+                               (u32) &EnvelopeFCurveData_CreatePlayer,
+                               (u32) &EnvelopeFCurveData_GetFrameCount,
                                0x00000000,
                                0x00000000};

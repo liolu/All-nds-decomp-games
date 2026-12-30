@@ -152,7 +152,7 @@ extern void MI_CpuFill8(void *dst, int value, int size);
 
 extern void MI_CpuCopy8(const void *src, void *dst, u32 len);
 
-extern u8 *func_020222c8(const MBCommParentBlockHeader *hdr, u8 *sendbuf);
+extern u8 *MBi_MakeParentSendBuffer(const MBCommParentBlockHeader *hdr, u8 *sendbuf);
 
 extern int MBi_BlockHeaderEnd(int body_len, u16 pollbmp, u32 *sendbuf);
 
@@ -197,7 +197,7 @@ int MBi_CommParentSendDLFileInfo(void) {
 
     hd.type = 3; /* MB_COMM_TYPE_PARENT_DL_FILEINFO */
     hd.fid  = file_id;
-    databuf = func_020222c8(&hd, (u8 *) ((MB_CommPWork *) mbc)->common.sendbuf);
+    databuf = MBi_MakeParentSendBuffer(&hd, (u8 *) ((MB_CommPWork *) mbc)->common.sendbuf);
     if (databuf) {
         MI_CpuCopy8(&((MB_CommPWork *) mbc)->fileinfo[file_id].dl_fileinfo, databuf, sizeof(MBDownloadFileInfo));
     }

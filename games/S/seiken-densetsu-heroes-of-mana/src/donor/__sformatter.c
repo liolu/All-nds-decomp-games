@@ -16,7 +16,7 @@ static inline int isspace(int c) {
     return ((c < 0) || (c >= 128)) ? 0 : (int) (__ctype_mapC[c] & 0x100);
 }
 extern int __float_nan[];
-extern int func_02023a10(wchar_t *pwc, const char *s, int n);
+extern int mbtowc(wchar_t *pwc, const char *s, int n);
 extern unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                                int *chars_scanned, int *negative, int *overflow);
 extern unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
@@ -357,7 +357,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                             c = rval;
 
                             if (format.argument_options == wchar_argument) {
-                                func_02023a10(((wchar_t *) arg_ptr), (char *) (&c), 1);
+                                mbtowc(((wchar_t *) arg_ptr), (char *) (&c), 1);
                                 arg_ptr++;
                             } else {
                                 *arg_ptr++ = c;
@@ -458,7 +458,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                             }
 
                             if (format.argument_options == wchar_argument) {
-                                func_02023a10(((wchar_t *) arg_ptr), (char *) &c, 1);
+                                mbtowc(((wchar_t *) arg_ptr), (char *) &c, 1);
                                 arg_ptr = (char *) ((wchar_t *) arg_ptr + 1);
                             } else {
                                 *arg_ptr++ = c;

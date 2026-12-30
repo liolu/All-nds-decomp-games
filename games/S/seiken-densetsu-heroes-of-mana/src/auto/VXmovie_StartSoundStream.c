@@ -23,7 +23,7 @@ u64 _ull_mod(u64, u64);
 void MI_CpuCopy8(const void *, void *, u32);
 void DC_StoreRange(void *, u32);
 void SND_LockChannel(s32, s32);
-void func_02011454(s32, s32, const void *, s32, s32, s32, s32, s32, s32, s32);
+void SND_SetupChannelPcm(s32, s32, const void *, s32, s32, s32, s32, s32, s32, s32);
 void SND_SetupAlarm(s32, s32, s32, void (*)(void), s32);
 void SND_StartTimer(s32, s32, s32, s32);
 s32 SND_FlushCommand(s32);
@@ -60,10 +60,10 @@ void VXmovie_StartSoundStream(u32 rate) {
     DC_StoreRange(data_ov110_020deec0->bufL, data_ov110_020deec0->nblk << 8);
     DC_StoreRange(data_ov110_020deec0->bufR, data_ov110_020deec0->nblk << 8);
     SND_LockChannel(0x30, 0);
-    func_02011454(4, 1, data_ov110_020deec0->bufL, 1, 0, (data_ov110_020deec0->nblk << 7) >> 1, data_02038588->vol, 0, timer,
-                  0);
-    func_02011454(5, 1, data_ov110_020deec0->bufR, 1, 0, (data_ov110_020deec0->nblk << 7) >> 1, data_02038588->vol, 0, timer,
-                  0x7F);
+    SND_SetupChannelPcm(4, 1, data_ov110_020deec0->bufL, 1, 0, (data_ov110_020deec0->nblk << 7) >> 1, data_02038588->vol, 0,
+                        timer, 0);
+    SND_SetupChannelPcm(5, 1, data_ov110_020deec0->bufR, 1, 0, (data_ov110_020deec0->nblk << 7) >> 1, data_02038588->vol, 0,
+                        timer, 0x7F);
     SND_SetupAlarm(0, period, period, VXmovie_SoundCallbackFunction, 0);
     SND_StartTimer(0x30, 0, 1, 0);
     SND_FlushCommand(1);

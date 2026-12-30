@@ -35,7 +35,7 @@ typedef struct {
 
 extern void panelOpenRoutine(void);
 extern void SetClearShipSortieTiming(void);
-extern void func_0200229c(void);
+extern void Units_TickSlotCooldowns(void);
 extern void animationAllP_Obj(s32);
 extern void AnimationAllMap_Object(s32);
 extern void FlyArmAllAnime(void);
@@ -47,8 +47,8 @@ extern u16 WM_GetLinkLevel(void);
 extern s32 CallTrsForMainLoop(void);
 extern void CallOtherPersonProgramOnStandAlone(s32, s32, s32);
 extern void GoAikyoEffect(void);
-extern void func_ov004_020c72f4(s32);
-extern void func_ov004_020c7284(s32);
+extern void AikyoEffect_DrawAndUpdateAll(s32);
+extern void AikyoEffect_FlushVram(s32);
 extern G *data_ov000_0204d468;
 
 void MoveUnitAndAnime(s32 a, s32 b) {
@@ -56,7 +56,7 @@ void MoveUnitAndAnime(s32 a, s32 b) {
         panelOpenRoutine();
     }
     SetClearShipSortieTiming();
-    func_0200229c();
+    Units_TickSlotCooldowns();
     animationAllP_Obj(1);
     AnimationAllMap_Object(1);
     FlyArmAllAnime();
@@ -84,6 +84,6 @@ void MoveUnitAndAnime(s32 a, s32 b) {
         data_ov000_0204d468->w4.x = 0;
     }
     GoAikyoEffect();
-    func_ov004_020c72f4(b);
-    func_ov004_020c7284(b);
+    AikyoEffect_DrawAndUpdateAll(b);
+    AikyoEffect_FlushVram(b);
 }

@@ -26,7 +26,7 @@ typedef struct {
 } H;
 
 extern H *data_ov000_02051548;
-extern void *func_0200ed38(s32, s32, s32);
+extern void *OS_AllocFromHeap(s32, s32, s32);
 extern void MIi_CpuClear16(s32, void *, s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetObjBitMap(void *, s32, s32, s32, s32);
@@ -49,9 +49,9 @@ void *OnStartcul2(s32 a0, s32 a1, s32 x, s32 y, s32 a4, s32 a5) {
         (*(u32 *) (data_ov000_02051548->p2e0 + *(u16 *) (data_ov000_02051548->p2e0 + (y * 0x28 + x) * 2)) & 1)) {
         return 0;
     }
-    data_ov000_02051548->p288 = func_0200ed38(0, -1, 0x2400);
-    data_ov000_02051548->p28c = func_0200ed38(0, -1, 0x2400);
-    r10                       = func_0200ed38(0, -1, 0x300);
+    data_ov000_02051548->p288 = OS_AllocFromHeap(0, -1, 0x2400);
+    data_ov000_02051548->p28c = OS_AllocFromHeap(0, -1, 0x2400);
+    r10                       = OS_AllocFromHeap(0, -1, 0x300);
     MIi_CpuClear16(0, data_ov000_02051548->p2d8, 0x1900);
     SetObjBitMap(data_ov000_02051548->p2d8, a0, a1, x, y);
     if (a5 == 0) {
@@ -204,7 +204,7 @@ void *OnStartcul2(s32 a0, s32 a1, s32 x, s32 y, s32 a4, s32 a5) {
         data_ov000_02051548->p28c = 0;
     }
     {
-        void *res = func_0200ed38(0, -1, data_ov000_02051548->h2f4 * 2);
+        void *res = OS_AllocFromHeap(0, -1, data_ov000_02051548->h2f4 * 2);
         MIi_CpuCopy16(r10, res, data_ov000_02051548->h2f4 * 2);
         if (r10 != 0) {
             OS_FreeToHeap(0, -1, r10);

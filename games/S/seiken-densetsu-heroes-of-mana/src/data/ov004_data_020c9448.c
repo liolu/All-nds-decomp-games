@@ -1,100 +1,101 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b5dc8[];
-extern u8 func_ov004_020b5e28[];
-extern u8 func_ov004_020b5e70[];
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b6554[];
-extern u8 func_ov004_020b6570[];
-extern u8 func_ov004_020b69e4[];
-extern u8 func_ov004_020b6a10[];
-extern u8 func_ov004_020b6a70[];
-extern u8 func_ov004_020b6ac8[];
-extern u8 func_ov004_020b6b20[];
-extern u8 func_ov004_020b6b78[];
-extern u8 func_ov004_020b6bd0[];
-extern u8 func_ov004_020b6c10[];
-extern u8 func_ov004_020b6c18[];
-extern u8 func_ov004_020b6c20[];
-extern u8 func_ov004_020b6c28[];
-extern u8 func_ov004_020b6c30[];
-extern u8 func_ov004_020b6c38[];
-extern u8 func_ov004_020b6c40[];
-extern u8 func_ov004_020b6c48[];
-extern u8 func_ov004_020b6c5c[];
-extern u8 func_ov004_020b6c70[];
-extern u8 func_ov004_020b6c84[];
-extern u8 func_ov004_020b6c98[];
-extern u8 func_ov004_020b6cac[];
-extern u8 func_ov004_020b6cd4[];
-extern u8 func_ov004_020b6f90[];
-extern u8 func_ov004_020b6fa4[];
-extern u8 func_ov004_020b6fc0[];
-extern u8 func_ov004_020b6fc4[];
-extern u8 func_ov004_020b6ffc[];
-extern u8 func_ov004_020b7070[];
-extern u8 func_ov004_020b709c[];
-extern u8 func_ov004_020b70b0[];
+extern u8 TextureMemory_TouchStatic[];
+extern u8 TextureMemory_Destruct[];
+extern u8 TextureMemory_DeleteDtor[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 TextureMemoryClass_CreateInstance[];
+extern u8 TextureMemoryClass_GetName[];
+extern u8 TextureImage_Destruct[];
+extern u8 TextureImage_DeleteDtor[];
+extern u8 TextureImage_SetRepeatS[];
+extern u8 TextureImage_SetRepeatT[];
+extern u8 TextureImage_SetFlipS[];
+extern u8 TextureImage_SetFlipT[];
+extern u8 TextureImage_SetColor0Transparent[];
+extern u8 TextureImage_GetFormat[];
+extern u8 TextureImage_GetWidth[];
+extern u8 TextureImage_GetHeight[];
+extern u8 TextureImage_GetTexWidth[];
+extern u8 TextureImage_GetTexHeight[];
+extern u8 TextureImage_GetVramAddr[];
+extern u8 TextureImage_GetByteSize[];
+extern u8 TextureImage_IsRepeatS[];
+extern u8 TextureImage_IsRepeatT[];
+extern u8 TextureImage_IsFlipS[];
+extern u8 TextureImage_IsFlipT[];
+extern u8 TextureImage_IsColor0Transparent[];
+extern u8 TextureImage_QueueUpload[];
+extern u8 TextureImage_ApplyTexParam[];
+extern u8 Texture4bpp_Destruct[];
+extern u8 Texture4bpp_DeleteDtor[];
+extern u8 Texture4bpp_EndEdit[];
+extern u8 Texture4bpp_UploadLine[];
+extern u8 Texture4bpp_UploadRect[];
+extern u8 Texture4bpp_GetPixel[];
+extern u8 Texture4bpp_GetLinePtr[];
+extern u8 Texture4bpp_GetPixelPtr[];
 
-u32 data_ov004_020c9448[4]  = {(u32) &func_ov004_020b6570, (u32) &func_ov004_020b6554, 0x00000000, 0x00000000};
-u32 data_ov004_020c9458[7]  = {(u32) &func_ov004_020b5e28,
-                               (u32) &func_ov004_020b5e70,
-                               (u32) &func_ov004_020b5dc8,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
+u32 data_ov004_020c9448[4]  = {(u32) &TextureMemoryClass_GetName, (u32) &TextureMemoryClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020c9458[7]  = {(u32) &TextureMemory_Destruct,
+                               (u32) &TextureMemory_DeleteDtor,
+                               (u32) &TextureMemory_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020c9474[23] = {(u32) &func_ov004_020b69e4,
-                               (u32) &func_ov004_020b6a10,
-                               (u32) &func_ov004_020b6a70,
-                               (u32) &func_ov004_020b6ac8,
-                               (u32) &func_ov004_020b6b20,
-                               (u32) &func_ov004_020b6b78,
-                               (u32) &func_ov004_020b6bd0,
-                               (u32) &func_ov004_020b6c10,
-                               (u32) &func_ov004_020b6c18,
-                               (u32) &func_ov004_020b6c20,
-                               (u32) &func_ov004_020b6c28,
-                               (u32) &func_ov004_020b6c30,
-                               (u32) &func_ov004_020b6c38,
-                               (u32) &func_ov004_020b6c40,
-                               (u32) &func_ov004_020b6c48,
-                               (u32) &func_ov004_020b6c5c,
-                               (u32) &func_ov004_020b6c70,
-                               (u32) &func_ov004_020b6c84,
-                               (u32) &func_ov004_020b6c98,
-                               (u32) &func_ov004_020b6cac,
-                               (u32) &func_ov004_020b6cd4,
+u32 data_ov004_020c9474[23] = {(u32) &TextureImage_Destruct,
+                               (u32) &TextureImage_DeleteDtor,
+                               (u32) &TextureImage_SetRepeatS,
+                               (u32) &TextureImage_SetRepeatT,
+                               (u32) &TextureImage_SetFlipS,
+                               (u32) &TextureImage_SetFlipT,
+                               (u32) &TextureImage_SetColor0Transparent,
+                               (u32) &TextureImage_GetFormat,
+                               (u32) &TextureImage_GetWidth,
+                               (u32) &TextureImage_GetHeight,
+                               (u32) &TextureImage_GetTexWidth,
+                               (u32) &TextureImage_GetTexHeight,
+                               (u32) &TextureImage_GetVramAddr,
+                               (u32) &TextureImage_GetByteSize,
+                               (u32) &TextureImage_IsRepeatS,
+                               (u32) &TextureImage_IsRepeatT,
+                               (u32) &TextureImage_IsFlipS,
+                               (u32) &TextureImage_IsFlipT,
+                               (u32) &TextureImage_IsColor0Transparent,
+                               (u32) &TextureImage_QueueUpload,
+                               (u32) &TextureImage_ApplyTexParam,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020c94d0[29] = {(u32) &func_ov004_020b6f90,
-                               (u32) &func_ov004_020b6fa4,
-                               (u32) &func_ov004_020b6a70,
-                               (u32) &func_ov004_020b6ac8,
-                               (u32) &func_ov004_020b6b20,
-                               (u32) &func_ov004_020b6b78,
-                               (u32) &func_ov004_020b6bd0,
-                               (u32) &func_ov004_020b6c10,
-                               (u32) &func_ov004_020b6c18,
-                               (u32) &func_ov004_020b6c20,
-                               (u32) &func_ov004_020b6c28,
-                               (u32) &func_ov004_020b6c30,
-                               (u32) &func_ov004_020b6c38,
-                               (u32) &func_ov004_020b6c40,
-                               (u32) &func_ov004_020b6c48,
-                               (u32) &func_ov004_020b6c5c,
-                               (u32) &func_ov004_020b6c70,
-                               (u32) &func_ov004_020b6c84,
-                               (u32) &func_ov004_020b6c98,
-                               (u32) &func_ov004_020b6cac,
-                               (u32) &func_ov004_020b6cd4,
-                               (u32) &func_ov004_020b6fc0,
-                               (u32) &func_ov004_020b6fc4,
-                               (u32) &func_ov004_020b6ffc,
-                               (u32) &func_ov004_020b7070,
-                               (u32) &func_ov004_020b709c,
-                               (u32) &func_ov004_020b70b0,
+u32 data_ov004_020c94d0[29] = {(u32) &Texture4bpp_Destruct,
+                               (u32) &Texture4bpp_DeleteDtor,
+                               (u32) &TextureImage_SetRepeatS,
+                               (u32) &TextureImage_SetRepeatT,
+                               (u32) &TextureImage_SetFlipS,
+                               (u32) &TextureImage_SetFlipT,
+                               (u32) &TextureImage_SetColor0Transparent,
+                               (u32) &TextureImage_GetFormat,
+                               (u32) &TextureImage_GetWidth,
+                               (u32) &TextureImage_GetHeight,
+                               (u32) &TextureImage_GetTexWidth,
+                               (u32) &TextureImage_GetTexHeight,
+                               (u32) &TextureImage_GetVramAddr,
+                               (u32) &TextureImage_GetByteSize,
+                               (u32) &TextureImage_IsRepeatS,
+                               (u32) &TextureImage_IsRepeatT,
+                               (u32) &TextureImage_IsFlipS,
+                               (u32) &TextureImage_IsFlipT,
+                               (u32) &TextureImage_IsColor0Transparent,
+                               (u32) &TextureImage_QueueUpload,
+                               (u32) &TextureImage_ApplyTexParam,
+                               (u32) &Texture4bpp_EndEdit,
+                               (u32) &Texture4bpp_UploadLine,
+                               (u32) &Texture4bpp_UploadRect,
+                               (u32) &Texture4bpp_GetPixel,
+                               (u32) &Texture4bpp_GetLinePtr,
+                               (u32) &Texture4bpp_GetPixelPtr,
                                0x00000000,
                                0x00000000};

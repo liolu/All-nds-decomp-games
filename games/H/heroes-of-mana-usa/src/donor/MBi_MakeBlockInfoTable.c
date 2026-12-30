@@ -44,7 +44,7 @@ typedef struct MB_CommCommonWork {
     u8 padding[28];
 } MB_CommCommonWork;
 extern MB_CommCommonWork *mbc;
-extern BOOL func_0201cfd4(u8 segment_no, u32 address, u32 size);
+extern BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size);
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *mdfi) {
     u16 *seg_headB = table->seg_head_blockno;
     u32 *seg_src   = table->seg_src_offset;
@@ -67,7 +67,7 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *
         MbSegmentInfo *si   = MBi_GetSegmentInfo(mdfi, i);
         u16 next_block_head = (u16) (seg_headB[i] + (u16) ((si->size + mbc->block_size_max - 1) / mbc->block_size_max));
 
-        if (0 == func_0201cfd4(i, si->load_addr, si->size)) {
+        if (0 == IsAbleToLoad(i, si->load_addr, si->size)) {
             return 0;
         }
 
@@ -80,4 +80,4 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *
 
     return 1;
 }
-BOOL func_0201cfd4(u8 segment_no, u32 address, u32 size);
+BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size);

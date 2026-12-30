@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b89b4[];
-extern u8 func_ov004_020b89c0[];
-extern u8 func_ov004_020b8a4c[];
-extern u8 func_ov004_020b8a9c[];
-extern u8 func_ov004_020b8bc0[];
-extern u8 func_ov004_020b8be8[];
-extern u8 func_ov004_020b8c18[];
-extern u8 func_ov004_020b8c4c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 KeyingFCurveData_TouchStatic[];
+extern u8 KeyingFCurveData_CreatePlayer[];
+extern u8 KeyingFCurveData_GetFrameCount[];
+extern u8 KeyingFCurveData_Load[];
+extern u8 KeyingFCurveData_Destruct[];
+extern u8 KeyingFCurveData_DeleteDtor[];
+extern u8 KeyingFCurveDataClass_CreateInstance[];
+extern u8 KeyingFCurveDataClass_GetName[];
 
-u32 data_ov004_020c9710[4]  = {(u32) &func_ov004_020b8c4c, (u32) &func_ov004_020b8c18, 0x00000000, 0x00000000};
-u32 data_ov004_020c9720[10] = {(u32) &func_ov004_020b8bc0,
-                               (u32) &func_ov004_020b8be8,
-                               (u32) &func_ov004_020b89b4,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020b8a9c,
-                               (u32) &func_ov004_020b89c0,
-                               (u32) &func_ov004_020b8a4c,
+u32 data_ov004_020c9710[4]  = {(u32) &KeyingFCurveDataClass_GetName, (u32) &KeyingFCurveDataClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020c9720[10] = {(u32) &KeyingFCurveData_Destruct,
+                               (u32) &KeyingFCurveData_DeleteDtor,
+                               (u32) &KeyingFCurveData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingFCurveData_Load,
+                               (u32) &KeyingFCurveData_CreatePlayer,
+                               (u32) &KeyingFCurveData_GetFrameCount,
                                0x00000000,
                                0x00000000};

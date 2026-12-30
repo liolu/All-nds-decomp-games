@@ -24,21 +24,21 @@ typedef struct GlobalANWork {
     StructANN stopEntry;
 } GlobalANWork;
 extern int MBi_IsTaskAvailable(void);
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 extern int OS_GetThreadPriority(OSThread *thread);
-extern u32 func_02010560(void);
+extern u32 OS_DisableInterrupts(void);
 extern void OS_WakeupThreadDirect(OSThread *thread);
-extern void func_02010574(u32 irqState);
+extern void OS_RestoreInterrupts(u32 irqState);
 extern GlobalANWork *mbi_task_work;
 void MBi_SetTask(StructANN *entry, void (*callback2)(StructANN *entry), void (*callback)(StructANN *entry), u32 priority) {
     GlobalANWork *work = mbi_task_work;
     u32 irqState;
 
     if (MBi_IsTaskAvailable() == 0) {
-        func_02010910();
+        OS_Terminate();
     }
     if (entry->active != 0) {
-        func_02010910();
+        OS_Terminate();
     }
 
     if (priority > 31) {
@@ -63,7 +63,7 @@ void MBi_SetTask(StructANN *entry, void (*callback2)(StructANN *entry), void (*c
         }
     }
 
-    irqState         = func_02010560();
+    irqState         = OS_DisableInterrupts();
     entry->active    = 1;
     entry->priority  = priority;
     entry->callback2 = callback2;
@@ -96,5 +96,5 @@ void MBi_SetTask(StructANN *entry, void (*callback2)(StructANN *entry), void (*c
         }
     }
 
-    func_02010574(irqState);
+    OS_RestoreInterrupts(irqState);
 }

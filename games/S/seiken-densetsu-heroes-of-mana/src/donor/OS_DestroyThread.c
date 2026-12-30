@@ -10,8 +10,8 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -103,8 +103,8 @@ static inline OSThread *OS_GetCurrentThread(void) {
 }
 extern void OS_DestroyThread(OSThread *thread);
 extern void OS_WakeupThread(OSThreadQueue *queue);
-extern void OSi_RescheduleThread(void);
-extern u32 func_0200dd58(void);
+extern void OS_RescheduleThread(void);
+extern u32 OS_DisableScheduler(void);
 extern u32 OS_EnableScheduler(void);
 struct OSMutex {
     OSThreadQueue queue;
@@ -133,23 +133,23 @@ extern OSThreadInfo OSi_ThreadInfo;
 extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 extern void OSi_RemoveThreadFromList(OSThread *thread);
 extern void OSi_ExitThread_Destroy(void);
-OSThread *func_0200e8e0(OSThreadQueue *queue, OSThread *thread);
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 void OSi_RemoveThreadFromList(OSThread *thread);
 void OSi_ExitThread_Destroy(void);
 void OS_DestroyThread(OSThread *thread) {
-    OSIntrMode enabled = func_02010560();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     if (OS_GetCurrentThread() == thread) {
         OSi_ExitThread_Destroy();
     }
 
-    (void) func_0200dd58();
+    (void) OS_DisableScheduler();
 
     OSi_UnlockAllMutex(thread);
     OSi_CancelThreadAlarmForSleep(thread);
 
     if (thread->queue) {
-        (void) func_0200e8e0(thread->queue, thread);
+        (void) OSi_RemoveSpecifiedLinkFromQueue(thread->queue, thread);
     }
 
     OSi_RemoveThreadFromList(thread);
@@ -159,12 +159,12 @@ void OS_DestroyThread(OSThread *thread) {
     OS_WakeupThread(&thread->joinQueue);
 
     (void) OS_EnableScheduler();
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 
-    OSi_RescheduleThread();
+    OS_RescheduleThread();
 }
 void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 void OS_WakeupThread(OSThreadQueue *queue);
-void OSi_RescheduleThread(void);
-u32 func_0200dd58(void);
+void OS_RescheduleThread(void);
+u32 OS_DisableScheduler(void);
 u32 OS_EnableScheduler(void);

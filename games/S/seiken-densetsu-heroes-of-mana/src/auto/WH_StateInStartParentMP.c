@@ -3,7 +3,7 @@
 
 void WH_ChangeSysState(s32);
 void WH_SetError(void);
-s32 func_0201b9ec(void *, void *, u16, void *, u16, s32);
+s32 WM_StartMP(void *, void *, u16, void *, u16, s32);
 extern void WH_StateOutStartParentMP(void);
 extern u8 data_ov003_020b22e0[];
 extern u8 data_ov003_020b38e0[];
@@ -18,8 +18,8 @@ s32 WH_StateInStartParentMP(void) {
         r = 1;
     } else {
         WH_ChangeSysState(4);
-        if (func_0201b9ec((void *) WH_StateOutStartParentMP, data_ov003_020b38e0, (u16) * (s32 *) (data_ov003_020b22e0 + 0x30),
-                          data_ov003_020b36e0, (u16) * (s32 *) (data_ov003_020b22e0 + 0x28), 1) == 2) {
+        if (WM_StartMP((void *) WH_StateOutStartParentMP, data_ov003_020b38e0, (u16) * (s32 *) (data_ov003_020b22e0 + 0x30),
+                       data_ov003_020b36e0, (u16) * (s32 *) (data_ov003_020b22e0 + 0x28), 1) == 2) {
             r = 1;
         } else {
             WH_SetError();

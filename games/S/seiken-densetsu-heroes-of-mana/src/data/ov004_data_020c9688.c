@@ -1,25 +1,26 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020b7c3c[];
-extern u8 func_ov004_020b7c68[];
-extern u8 func_ov004_020b7c80[];
-extern u8 func_ov004_020b7ca0[];
-extern u8 func_ov004_020b7e34[];
-extern u8 func_ov004_020b7eec[];
-extern u8 func_ov004_020b7fd8[];
-extern u8 func_ov004_020b7ff4[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 TexturePltPool_TouchStatic[];
+extern u8 TexturePltPool_Destruct[];
+extern u8 TexturePltPool_DeleteDtor[];
+extern u8 TexturePltPool_Insert[];
+extern u8 TexturePltPool_Acquire[];
+extern u8 TexturePltPool_ReleasePalette[];
+extern u8 TexturePltPoolClass_CreateInstance[];
+extern u8 TexturePltPoolClass_GetName[];
 
-u32 data_ov004_020c9688[4]  = {(u32) &func_ov004_020b7ff4, (u32) &func_ov004_020b7fd8, 0x00000000, 0x00000000};
-u32 data_ov004_020c9698[10] = {(u32) &func_ov004_020b7c68,
-                               (u32) &func_ov004_020b7c80,
-                               (u32) &func_ov004_020b7c3c,
-                               (u32) &func_ov004_020b6548,
-                               (u32) &func_ov004_020b6540,
-                               (u32) &func_ov004_020b7ca0,
-                               (u32) &func_ov004_020b7e34,
-                               (u32) &func_ov004_020b7eec,
+u32 data_ov004_020c9688[4]  = {(u32) &TexturePltPoolClass_GetName, (u32) &TexturePltPoolClass_CreateInstance, 0x00000000,
+                               0x00000000};
+u32 data_ov004_020c9698[10] = {(u32) &TexturePltPool_Destruct,
+                               (u32) &TexturePltPool_DeleteDtor,
+                               (u32) &TexturePltPool_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &TexturePltPool_Insert,
+                               (u32) &TexturePltPool_Acquire,
+                               (u32) &TexturePltPool_ReleasePalette,
                                0x00000000,
                                0x00000000};

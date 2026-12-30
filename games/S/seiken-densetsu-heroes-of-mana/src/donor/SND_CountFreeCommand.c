@@ -3,8 +3,8 @@
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_02010560(void);
-extern u32 func_02010574(u32 state);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 typedef struct UnkSndCommand {
     struct UnkSndCommand *next;
     s32 id;
@@ -13,13 +13,13 @@ typedef struct UnkSndCommand {
 extern s32 SND_CountFreeCommand(void);
 extern UnkSndCommand *data_0203a7cc;
 s32 SND_CountFreeCommand(void) {
-    u32 enabled = func_02010560();
+    u32 enabled = OS_DisableInterrupts();
     s32 count   = 0;
     UnkSndCommand *cmd;
 
     for (cmd = data_0203a7cc; cmd != 0; cmd = cmd->next) {
         count++;
     }
-    func_02010574(enabled);
+    OS_RestoreInterrupts(enabled);
     return count;
 }

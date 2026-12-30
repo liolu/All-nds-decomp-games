@@ -42,7 +42,7 @@ typedef struct {
     u16 *buffer;
 } PMData16;
 extern void PM_Init(void);
-extern void func_02017828(PXIFifoTag tag, u32 data, BOOL err);
+extern void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
 extern void PXI_Init(void);
 typedef struct CPContext {
     u64 div_numer;
@@ -167,7 +167,7 @@ void PM_Init(void) {
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_PM, PXI_PROC_ARM7)) {
     }
 
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, func_02017828);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, PMi_CommonCallback);
 
     for (i = 0; i < 5; i++) {
         data_0203c48c[i].flag = 0;
@@ -177,4 +177,4 @@ void PM_Init(void) {
 
     data_0203c45c = OS_GetVBlankCount();
 }
-extern void func_02017828(PXIFifoTag tag, u32 data, BOOL err);
+extern void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);

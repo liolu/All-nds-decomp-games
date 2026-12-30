@@ -11,13 +11,13 @@ typedef struct R {
     u16 v;
 } R;
 void MIi_CpuCopy16(void *, void *, s32);
-s32 *func_0200ed38(s32, s32, s32);
+s32 *OS_AllocFromHeap(s32, s32, s32);
 extern D *data_0203673c;
 extern R *data_ov000_02051548;
 
 s32 *SetTrsDataFirst(s32 *p) {
     s32 *q;
-    q  = func_0200ed38(0, -1, *p = 0x1D24);
+    q  = OS_AllocFromHeap(0, -1, *p = 0x1D24);
     *q = data_ov000_02051548->v;
     MIi_CpuCopy16(data_0203673c->a, q + 1, 0x11E0);
     MIi_CpuCopy16(data_0203673c->b, (u8 *) q + 0x11E4, 0xB40);

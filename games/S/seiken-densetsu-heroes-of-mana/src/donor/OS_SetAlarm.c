@@ -5,7 +5,7 @@ typedef unsigned long u32;
 typedef unsigned long long int u64;
 typedef struct OSiAlarm OSAlarm;
 typedef u64 OSTick;
-extern OSTick func_0200fdf8(void);
+extern OSTick OS_GetTick(void);
 typedef void (*OSAlarmHandler)(void *);
 struct OSiAlarm {
     OSAlarmHandler handler;
@@ -20,28 +20,28 @@ struct OSiAlarm {
     OSTick start;
 };
 extern void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg);
-extern void func_02010910(void);
+extern void OS_Terminate(void);
 typedef enum {
     OS_INTRMODE_DISABLE_IRQ = 0x80,
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
 void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg) {
     if (!alarm || alarm->handler) {
-        func_02010910();
+        OS_Terminate();
     }
 
-    OSIntrMode enabled = func_02010560();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     alarm->period = 0;
 
     alarm->handler = handler;
     alarm->arg     = arg;
 
-    OSi_InsertAlarm(alarm, func_0200fdf8() + tick);
+    OSi_InsertAlarm(alarm, OS_GetTick() + tick);
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 }

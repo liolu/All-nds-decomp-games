@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_020105dc(void);
+void OS_WaitVBlankIntr(void);
 void InformationCuttingTrs(void);
 u32 SubWindowMessageSet(s32, s32, s32, s32);
 s32 CallTrsForLoop(u32);
@@ -24,7 +24,7 @@ s32 Sample_VsInvitation(void) {
             break;
         default:
             while (1) {
-                func_020105dc();
+                OS_WaitVBlankIntr();
                 f = (u32) (*(s32 *) (data_ov121_020f0b60 + 0x2B8) << 0x1E) >> 0x1F;
                 if (f != 0) {
                     break;

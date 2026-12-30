@@ -13,7 +13,7 @@ s32 FS_WaitAsync(s32 arg0) {
     u32 temp_r4;
 
     var_r5  = 0;
-    temp_r4 = func_02010560();
+    temp_r4 = OS_DisableInterrupts();
     if ((*(volatile s32 *) ((s8 *) (arg0) + (0xC))) & 1) {
         var_r0 = 1;
     } else {
@@ -41,7 +41,7 @@ s32 FS_WaitAsync(s32 arg0) {
             } while (var_r0_2 != 0);
         }
     }
-    func_02010574(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
     if (var_r5 != 0) {
         return FSi_ExecuteSyncCommand((void *) arg0);
     }

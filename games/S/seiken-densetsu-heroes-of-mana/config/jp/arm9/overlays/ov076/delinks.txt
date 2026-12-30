@@ -11,10 +11,10 @@ src/data/ov076_rodata_020cb908.c:
     complete
     .rodata     start:0x020cb908 end:0x020cb924
 
-src/auto/func_ov076_020cb260.c:
+src/auto/Scenario71_SetupBattle.c:
     complete
     .text       start:0x020cb260 end:0x020cb3f8
 
-src/auto/func_ov076_020cb3f8.c:
+src/auto/Scenario71_Main.c:
     complete
     .text       start:0x020cb3f8 end:0x020cb8ec

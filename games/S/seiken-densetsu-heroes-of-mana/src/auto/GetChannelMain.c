@@ -4,7 +4,7 @@ extern s32 WH_GetSystemState(void);
 extern void WH_StartMeasureChannel(void);
 extern void WH_GetMeasureChannel(void);
 extern void WH_Reset(void);
-extern void func_020105dc(void);
+extern void OS_WaitVBlankIntr(void);
 void GetChannelMain(void) {
     while (1) {
         switch (WH_GetSystemState()) {
@@ -24,6 +24,6 @@ void GetChannelMain(void) {
                 WH_Reset();
                 break;
         }
-        func_020105dc();
+        OS_WaitVBlankIntr();
     }
 }

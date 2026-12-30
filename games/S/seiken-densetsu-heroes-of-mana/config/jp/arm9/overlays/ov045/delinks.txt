@@ -3,47 +3,47 @@
     .ctor       start:0x020cc8d8 end:0x020cc8d8 kind:rodata align:4
     .bss        start:0x020cc8e0 end:0x020cc8e0 kind:bss align:32
 
-src/auto/func_ov045_020cb3a4.c:
+src/auto/Scenario40_EnrageUnitF20.c:
     complete
     .text       start:0x020cb3a4 end:0x020cb3e4
 
-src/auto/func_ov045_020cb3e4.c:
+src/auto/Scenario40_EnrageUnitF21.c:
     complete
     .text       start:0x020cb3e4 end:0x020cb428
 
-src/auto/func_ov045_020cb428.c:
+src/auto/Scenario40_EnrageUnitF22.c:
     complete
     .text       start:0x020cb428 end:0x020cb46c
 
-src/auto/func_ov045_020cb46c.c:
+src/auto/Scenario40_EnrageUnitF23.c:
     complete
     .text       start:0x020cb46c end:0x020cb4b0
 
-src/auto/func_ov045_020cb4b0.c:
+src/auto/Scenario40_AlertUnitF18.c:
     complete
     .text       start:0x020cb4b0 end:0x020cb4f4
 
-src/auto/func_ov045_020cb4f4.c:
+src/auto/Scenario40_AlertUnitF19.c:
     complete
     .text       start:0x020cb4f4 end:0x020cb538
 
-src/auto/func_ov045_020cb538.c:
+src/auto/Scenario40_AlertUnitF1A.c:
     complete
     .text       start:0x020cb538 end:0x020cb57c
 
-src/auto/func_ov045_020cb57c.c:
+src/auto/Scenario40_AlertUnitF1B.c:
     complete
     .text       start:0x020cb57c end:0x020cb5c0
 
-src/auto/func_ov045_020cb8a8.c:
+src/auto/Scenario40_GameOverUnit11Lost.c:
     complete
     .text       start:0x020cb8a8 end:0x020cb928
 
-src/auto/func_ov045_020cb784.c:
+src/auto/Scenario40_GrantGroupKillRewards.c:
     complete
     .text       start:0x020cb784 end:0x020cb8a8
 
-src/auto/func_ov045_020cb260.c:
+src/auto/Scenario40_SetupPartyAndResources.c:
     complete
     .text       start:0x020cb260 end:0x020cb3a4
 
@@ -51,18 +51,18 @@ src/data/ov045_rodata_020cc898.c:
     complete
     .rodata     start:0x020cc898 end:0x020cc8d8
 
-src/auto/func_ov045_020cb928.c:
+src/auto/Scenario40_GiveRandomBossItem.c:
     complete
     .text       start:0x020cb928 end:0x020cba60
 
-src/auto/func_ov045_020cb5c0.c:
+src/auto/Scenario40_RandomizeUnitF25AndBgm.c:
     complete
     .text       start:0x020cb5c0 end:0x020cb6a4
 
-src/auto/func_ov045_020cb6a4.c:
+src/auto/Scenario40_HealRandomUnitGroup.c:
     complete
     .text       start:0x020cb6a4 end:0x020cb784
 
-src/auto/func_ov045_020cba60.c:
+src/auto/Scenario40_Main.c:
     complete
     .text       start:0x020cba60 end:0x020cc898

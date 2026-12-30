@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_02000f44(M2C_UNK);                     /* extern */
-M2C_UNK func_02003724();                            /* extern */
+M2C_UNK Sys_LoadOverlayByIndex(M2C_UNK);                     /* extern */
+M2C_UNK Sound_SetStereoDefault();                            /* extern */
 M2C_UNK InitAnaGlobalWork();                      /* extern */
 M2C_UNK ReleaseAllColorRoll();                      /* extern */
 M2C_UNK ReleaseStock_VSMotoData();                      /* extern */
@@ -12,12 +12,12 @@ extern M2C_UNK data_ov000_02050608;
 extern void *data_ov000_02051548;
 
 void AnaGameLoadAndWorkInit(void) {
-    func_02000f44(3);
+    Sys_LoadOverlayByIndex(3);
     InitAnaGlobalWork();
     M2C_FIELD(data_ov000_02051548, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) | 4);
-    func_02000f44(0x12);
+    Sys_LoadOverlayByIndex(0x12);
     M2C_FIELD(data_ov000_02051548, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) | 2);
-    func_02003724();
+    Sound_SetStereoDefault();
     ReleaseAllColorRoll();
     ReleaseSeireiKazu_ShisetuLevTable();
     M2C_FIELD(data_ov000_02051548, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) & ~0xF00);

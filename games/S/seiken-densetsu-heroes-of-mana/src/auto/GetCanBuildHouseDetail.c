@@ -43,7 +43,7 @@ typedef struct {
 extern u8 data_ov003_020a3c44[];
 
 u32 GetHouseBuildCost(House *h, s32 kind);
-void func_02010910(void);
+void OS_Terminate(void);
 void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 s32 GetCanBuildHouseDetail(House *h, Det *out) {
@@ -82,7 +82,7 @@ s32 GetCanBuildHouseDetail(House *h, Det *out) {
                     ok = 0;
                 }
                 if (out->n >= 16) {
-                    func_02010910();
+                    OS_Terminate();
                 }
                 out->v[out->n] = j + 8;
                 out->f[out->n] = ok;
@@ -139,7 +139,7 @@ s32 GetCanBuildHouseDetail(House *h, Det *out) {
             ok = 0;
         }
         if (out->n >= 16) {
-            func_02010910();
+            OS_Terminate();
         }
         out->v[out->n] = i;
         out->f[out->n] = ok;

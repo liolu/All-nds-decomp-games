@@ -11,7 +11,7 @@ typedef struct {
     OSThread **currentThreadPtr;
 } SchedulerGlobals_02056b50;
 extern SchedulerGlobals_02056b50 OSi_SystemCallbackInSwitchThread;
-extern void func_0200fa98(void);
+extern void OS_DisableInterrupts(void);
 extern void OSi_ExitThread_Destroy(void);
 
 /* ExitCurrentThreadWithArg_02002a00 from https://github.com/kh-recoded-decomp/kh-recoded-decomp
@@ -23,7 +23,7 @@ void OSi_ExitThread(void *arg) {
     if (destructor != 0) {
         currentThread->destructor = 0;
         destructor(arg);
-        func_0200fa98();
+        OS_DisableInterrupts();
     }
     OSi_ExitThread_Destroy();
 }

@@ -3,11 +3,11 @@
     .ctor       start:0x020d088c end:0x020d088c kind:rodata align:4
     .bss        start:0x020d08a0 end:0x020d08a0 kind:bss align:32
 
-src/auto/func_ov087_020d0390.c:
+src/auto/Scenario82_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d0390 end:0x020d0410
 
-src/auto/func_ov087_020d02ac.c:
+src/auto/Scenario82_ReviveEnemyWaves.c:
     complete
     .text       start:0x020d02ac end:0x020d0390
 
@@ -15,10 +15,10 @@ src/data/ov087_rodata_020d0864.c:
     complete
     .rodata     start:0x020d0864 end:0x020d088c
 
-src/auto/func_ov087_020d0140.c:
+src/auto/Scenario82_SetupBattle.c:
     complete
     .text       start:0x020d0140 end:0x020d02ac
 
-src/auto/func_ov087_020d0410.c:
+src/auto/Scenario82_Main.c:
     complete
     .text       start:0x020d0410 end:0x020d0864

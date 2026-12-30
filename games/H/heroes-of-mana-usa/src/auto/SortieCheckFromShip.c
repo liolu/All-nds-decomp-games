@@ -87,7 +87,7 @@ void SetConsiderFromData(void *, s32, s32, s32);
 s32 SetNowDownId_a(s8, s8, s32);
 void SetUD_ST_paras(void *, s32);
 void UnitConsiderContinue(s8);
-u32 *func_0200ed38(s32, s32, s32);
+u32 *OS_AllocFromHeap(s32, s32, s32);
 void setOneAooByUD_ST(s8, s32);
 
 void SortieCheckFromShip(void) {
@@ -101,7 +101,7 @@ void SortieCheckFromShip(void) {
     s32 j;
     s8 c;
 
-    buf = func_0200ed38(0, -1, 0x10);
+    buf = OS_AllocFromHeap(0, -1, 0x10);
     MIi_CpuClear16(0, buf, 0x10);
     u = *(U **) (data_0203673c + 0x24);
     for (i = 0; i < 0x58; i++, u++) {

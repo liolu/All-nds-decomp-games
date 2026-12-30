@@ -1,0 +1,28 @@
+#include "m2c.h"
+
+extern void MI_CpuFill8(void *, s32, s32);
+extern s32 RTC_GetTime(s32 *);
+extern void WifiSetup_DWC_CreateUserData(void *, s32);
+extern void WifiSetup_DWC_ReportUserData(void *);
+
+void WifiSetupUser_CreateNew(u8 *arg0) {
+    s32 t[3];
+    s32 v;
+
+    WifiSetup_DWC_CreateUserData(arg0 + 4, 0x4148454a);
+    WifiSetup_DWC_ReportUserData(arg0 + 4);
+    if (RTC_GetTime(t) != 0) {
+        v = *(s32 *) (arg0 + 4);
+    } else {
+        v                      = *(s32 *) (arg0 + 4);
+        *(s32 *) (arg0 + 0x44) = v;
+        v += t[0];
+        *(s32 *) (arg0 + 0x44) = v;
+        v += t[1];
+        *(s32 *) (arg0 + 0x44) = v;
+        v += t[2];
+    }
+    *(s32 *) (arg0 + 0x44) = v;
+    *(s32 *) (arg0 + 0x48) = 0;
+    MI_CpuFill8(arg0 + 0x4c, 0, 0x48);
+}

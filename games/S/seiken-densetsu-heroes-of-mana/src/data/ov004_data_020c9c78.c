@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020b6540[];
-extern u8 func_ov004_020b6548[];
-extern u8 func_ov004_020bd64c[];
-extern u8 func_ov004_020bd678[];
-extern u8 func_ov004_020bd690[];
-extern u8 func_ov004_020bd6b0[];
-extern u8 func_ov004_020bd7d8[];
-extern u8 func_ov004_020bd8bc[];
-extern u8 func_ov004_020bd8d8[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 BattleUnitPool_TouchStatic[];
+extern u8 BattleUnitPool_Destruct[];
+extern u8 BattleUnitPool_DeleteDtor[];
+extern u8 BattleUnitPool_Acquire[];
+extern u8 BattleUnitPool_ReleaseUnit[];
+extern u8 BattleUnitPoolClass_CreateInstance[];
+extern u8 BattleUnitPoolClass_GetName[];
 
-u32 data_ov004_020c9c78[4] = {(u32) &func_ov004_020bd8d8, (u32) &func_ov004_020bd8bc, 0x00000000, 0x00000000};
-u32 data_ov004_020c9c88[9] = {(u32) &func_ov004_020bd678,
-                              (u32) &func_ov004_020bd690,
-                              (u32) &func_ov004_020bd64c,
-                              (u32) &func_ov004_020b6548,
-                              (u32) &func_ov004_020b6540,
-                              (u32) &func_ov004_020bd6b0,
-                              (u32) &func_ov004_020bd7d8,
+u32 data_ov004_020c9c78[4] = {(u32) &BattleUnitPoolClass_GetName, (u32) &BattleUnitPoolClass_CreateInstance, 0x00000000,
+                              0x00000000};
+u32 data_ov004_020c9c88[9] = {(u32) &BattleUnitPool_Destruct,
+                              (u32) &BattleUnitPool_DeleteDtor,
+                              (u32) &BattleUnitPool_TouchStatic,
+                              (u32) &SharedPtrCtrl_DisposeNoop,
+                              (u32) &SharedPtrCtrl_GetDeleterNull,
+                              (u32) &BattleUnitPool_Acquire,
+                              (u32) &BattleUnitPool_ReleaseUnit,
                               0x00000000,
                               0x00000000};

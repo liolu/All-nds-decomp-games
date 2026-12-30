@@ -6,7 +6,7 @@ typedef unsigned long long int u64;
 typedef signed long long int s64;
 typedef struct OSiAlarm OSAlarm;
 typedef u64 OSTick;
-extern OSTick func_0200fdf8(void);
+extern OSTick OS_GetTick(void);
 typedef void (*OSAlarmHandler)(void *);
 struct OSiAlarm {
     OSAlarmHandler handler;
@@ -24,11 +24,11 @@ struct OSiAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
 };
-extern void func_02010440(OSAlarm *alarm);
+extern void OSi_SetTimer(OSAlarm *alarm);
 extern struct OSiAlarmQueue data_0203a774;
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
     if (alarm->period > 0) {
-        OSTick tick = func_0200fdf8();
+        OSTick tick = OS_GetTick();
 
         fire = alarm->start;
         if (alarm->start < tick) {
@@ -54,7 +54,7 @@ void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
             prev->next = alarm;
         } else {
             data_0203a774.head = alarm;
-            func_02010440(alarm);
+            OSi_SetTimer(alarm);
         }
 
         return;
@@ -68,6 +68,6 @@ void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
         prev->next = alarm;
     } else {
         data_0203a774.head = data_0203a774.tail = alarm;
-        func_02010440(alarm);
+        OSi_SetTimer(alarm);
     }
 }

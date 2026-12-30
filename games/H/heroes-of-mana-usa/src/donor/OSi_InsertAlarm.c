@@ -22,7 +22,7 @@ struct OSiAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
 };
-extern OSTick func_0200f510(void);
+extern OSTick OS_GetTick(void);
 extern struct {
     u16 useAlarm;
     u16 pad;
@@ -35,7 +35,7 @@ void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
     OSAlarm *next;
 
     if (alarm->period > 0) {
-        OSTick tick = func_0200f510();
+        OSTick tick = OS_GetTick();
 
         fire = alarm->start;
         if (alarm->start < tick) {

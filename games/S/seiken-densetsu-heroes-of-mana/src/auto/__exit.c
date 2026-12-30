@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-s32 func_0200ee18(void *);
+s32 OS_TryLockMutex(void *);
 void OS_LockMutex(void *);
-void func_0200eed4(void *);
-void func_02023928(s32);
+void OS_UnlockMutex(void *);
+void fflush(s32);
 void _ExitProcess(void);
 extern u8 OSi_ThreadInfo[];
 extern u8 __console_exit[];
@@ -14,7 +14,7 @@ extern u8 __cs[];
 
 void __exit(void) {
     s32 t;
-    if (func_0200ee18(__cs) == 0) {
+    if (OS_TryLockMutex(__cs) == 0) {
         __cs_id  = *(s32 *) (*(u8 **) (OSi_ThreadInfo + 4) + 0x6C);
         __cs_ref = 1;
     } else if (__cs_id == *(s32 *) (*(u8 **) (OSi_ThreadInfo + 4) + 0x6C)) {
@@ -34,12 +34,12 @@ void __exit(void) {
     t        = __cs_ref - 1;
     __cs_ref = t;
     if (t == 0) {
-        func_0200eed4(__cs);
+        OS_UnlockMutex(__cs);
     }
     if (*(void (**)(void)) __console_exit != 0) {
         (*(void (**)(void)) __console_exit)();
         *(void (**)(void)) __console_exit = 0;
     }
-    func_02023928(0);
+    fflush(0);
     _ExitProcess();
 }

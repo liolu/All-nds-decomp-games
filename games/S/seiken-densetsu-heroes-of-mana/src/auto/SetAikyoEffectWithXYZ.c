@@ -6,7 +6,7 @@ typedef struct {
     u8 f38;
 } One;
 
-extern u8 *func_0200f948(s32, s32, s32);
+extern u8 *OS_AllocFromHeap(s32, s32, s32);
 extern One *Get_aONEOBJadrsByCharno(s32);
 extern void *StockAikyoEffect(s32, s32, s32, s32, u8 *);
 extern void SetAikyoEffectXYZ(void *, s32, s32, s32);
@@ -23,7 +23,7 @@ void SetAikyoEffectWithXYZ(s32 arg0, s32 arg1, s32 arg2, u16 *arg3, s32 x, s32 y
     buf = 0;
     cnt = 0;
     if (arg2 != 0) {
-        buf = func_0200f948(0, -1, arg2);
+        buf = OS_AllocFromHeap(0, -1, arg2);
         for (i = 0; i < arg2; i++) {
             o = Get_aONEOBJadrsByCharno(arg3[i]);
             if (o != 0) {

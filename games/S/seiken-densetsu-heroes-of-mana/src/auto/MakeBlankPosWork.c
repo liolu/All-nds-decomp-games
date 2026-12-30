@@ -40,7 +40,7 @@ typedef struct OB {
     u8 pad68[0x110 - 0x68];
 } OB;
 
-extern void *func_0200f948(s32, s32, s32);
+extern void *OS_AllocFromHeap(s32, s32, s32);
 extern void MIi_CpuClear16(s32, void *, s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
@@ -64,9 +64,9 @@ s32 *MakeBlankPosWork(s32 x, s32 y) {
     s32 i;
     u8 *base;
 
-    g = func_0200f948(0, -1, 0x1e4);
+    g = OS_AllocFromHeap(0, -1, 0x1e4);
     MIi_CpuClear16(0, g, 0x1e4);
-    q = func_0200f948(0, -1, 0x3c8);
+    q = OS_AllocFromHeap(0, -1, 0x3c8);
     MIi_CpuClear16(0, q, 0x3c8);
     q->x  = x;
     q->y  = y;

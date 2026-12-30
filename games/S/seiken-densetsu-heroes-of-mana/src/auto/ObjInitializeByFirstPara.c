@@ -50,7 +50,7 @@ typedef struct Un {
 extern Un data_ov003_020acb90[];
 void MIi_CpuClear16(s16, void *, s32);
 Rec *ReadAnaFile(s32, Req *, s32 *);
-u16 func_02002474(int, int, int);
+u16 Units_CreateUnit(int, int, int);
 s32 SetUpOneMapObjByFirstPos(s32, Un *, Rec *, s32, s32, s32);
 s32 SetUpOneFlyShip(s32, Un *, Fly *, s32);
 s32 SetHikusenMdl(s32);
@@ -88,7 +88,7 @@ void ObjInitializeByFirstPara(s32 file, u32 *lim) {
                 rec->c = 0;
                 t      = rec->t;
                 if (t >= 4) {
-                    r = SetUpOneMapObjByFirstPos(i, u, rec, rec->t + 2, func_02002474(0, 0, t), rec->z);
+                    r = SetUpOneMapObjByFirstPos(i, u, rec, rec->t + 2, Units_CreateUnit(0, 0, t), rec->z);
                     if (r == 1) {
                         u++;
                         i++;

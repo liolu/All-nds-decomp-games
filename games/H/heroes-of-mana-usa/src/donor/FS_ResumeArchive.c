@@ -12,8 +12,8 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_0200fa98(void);
-extern OSIntrMode func_0200faac(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef struct CPContext {
     u64 div_numer;
     u64 div_denom;
@@ -282,13 +282,13 @@ extern void FSi_ExecuteAsyncCommand(FSFile *p_file);
 #pragma thumb off
 BOOL FS_ResumeArchive(FSArchive *p_arc) {
     FSFile *p_target    = ((void *) 0);
-    OSIntrMode bak_psr  = func_0200fa98();
+    OSIntrMode bak_psr  = OS_DisableInterrupts();
     const BOOL bak_stat = !FS_IsArchiveSuspended(p_arc);
     if (!bak_stat) {
         p_arc->flag &= ~0x00000008;
         p_target = FSi_NextCommand(p_arc);
     }
-    (void) func_0200faac(bak_psr);
+    (void) OS_RestoreInterrupts(bak_psr);
     if (p_target) {
         FSi_ExecuteAsyncCommand(p_target);
     }

@@ -29,7 +29,7 @@ extern u8 data_ov003_020a7b7c[];
 extern G *data_ov000_02051548;
 extern T *data_0203673c;
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 s32 GetRnd(void);
@@ -48,7 +48,7 @@ u8 DecideMakeUnitFromType(O *o, s32 type) {
     if (t7 == 6) {
         return 0;
     }
-    w = func_0200ed38(0, -1, 12);
+    w = OS_AllocFromHeap(0, -1, 12);
     MIi_CpuClear16(0, w, 12);
     base = t7 * 6;
     cnt  = 0;

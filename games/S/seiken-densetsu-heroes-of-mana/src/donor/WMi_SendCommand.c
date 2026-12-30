@@ -144,9 +144,9 @@ enum {
 typedef int WMErrCode;
 typedef int WMApiid;
 typedef char *va_list;
-extern BOOL func_0200ecf8(OSMessageQueue *queue, OSMessage msg, s32 flags);
+extern BOOL OS_SendMessage(OSMessageQueue *queue, OSMessage msg, s32 flags);
 extern void DC_StoreRange(void *addr, u32 size);
-extern s32 func_02012788(int tag, u32 data, BOOL err);
+extern s32 PXI_SendWordByFifo(int tag, u32 data, BOOL err);
 extern u32 *WmGetCommandBuffer4Arm7(void);
 extern OSMessageQueue bufMsgQ;
 WMErrCode WMi_SendCommand(WMApiid id, u16 paramNum, ...) {
@@ -170,9 +170,9 @@ WMErrCode WMi_SendCommand(WMApiid id, u16 paramNum, ...) {
 
     DC_StoreRange(tmpAddr, 256);
 
-    result = func_02012788(10, (u32) tmpAddr, 0);
+    result = PXI_SendWordByFifo(10, (u32) tmpAddr, 0);
 
-    (void) func_0200ecf8(&bufMsgQ, tmpAddr, 1);
+    (void) OS_SendMessage(&bufMsgQ, tmpAddr, 1);
 
     if (result < 0) {
         return WM_ERRCODE_FIFO_ERROR;

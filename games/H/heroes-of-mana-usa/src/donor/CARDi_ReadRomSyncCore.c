@@ -53,8 +53,8 @@ typedef struct OSThread {
 } OSThread;
 extern void OS_WakeupThread(OSThreadQueue *queue);
 extern void OS_WakeupThreadDirect(void *param1);
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct UnkCardCmd {
     u32 unk_00;
     u32 unk_04;
@@ -119,13 +119,13 @@ static inline void CARDi_EndTask(UnkCardCommon *p) {
     const UnkCardCallback callback = p->unk_038;
     void *const arg                = p->unk_03c;
     {
-        u32 prevIRQState = func_0200fa98();
+        u32 prevIRQState = OS_DisableInterrupts();
         p->unk_114 &= ~0x4C;
         OS_WakeupThread(&p->unk_10c);
         if (p->unk_114 & 0x10) {
             OS_WakeupThreadDirect(&p->unk_044);
         }
-        func_0200faac(prevIRQState);
+        OS_RestoreInterrupts(prevIRQState);
     }
     if (callback != 0) {
         callback(arg);

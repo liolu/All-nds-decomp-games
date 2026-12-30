@@ -35,16 +35,16 @@ typedef struct Oam2 {
     u32 b;
 } Oam2;
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void DC_FlushRange(void *, s32);
 void GXS_LoadOAM(void *, s32, s32);
 void OS_FreeToHeap(u32, s32, void *);
-void func_0200a514(void);
-void func_0200a528(void);
+void GX_ResetBankForSubBG(void);
+void GX_ResetBankForSubOBJ(void);
 void GX_SetBankForSubOBJ(s32);
 void GX_SetBankForSubBG(s32);
-void func_020096b0(s32);
+void GXS_SetGraphicsMode(s32);
 void GX_SetBankForLCDC(s32);
 void GXx_SetMasterBrightness_(void *, s32);
 void SND_Init(void);
@@ -69,12 +69,12 @@ void MovieMoveGo(s32 id, s32 flag) {
         v = 1;
     }
     *(u16 *) 0x4000304  = (*(u16 *) 0x4000304 & ~0x8000) | (v << 15);
-    data_ov110_020e3da0 = func_0200ed38(0, -1, 0x128);
+    data_ov110_020e3da0 = OS_AllocFromHeap(0, -1, 0x128);
     MIi_CpuClear16(0, data_ov110_020e3da0, 0x128);
     data_ov110_020e3da0->b0 = 1;
     data_ov110_020e3da0->b2 = 0;
     data_ov110_020e3da0->b4 = flag;
-    oam                     = func_0200ed38(0, -1, 0x400);
+    oam                     = OS_AllocFromHeap(0, -1, 0x400);
     *(u32 *) 0x4001000      = (*(u32 *) 0x4001000 & ~0x60) | 0x20;
     MIi_CpuClear16(0, oam, 0x400);
     v = 0;
@@ -105,11 +105,11 @@ void MovieMoveGo(s32 id, s32 flag) {
     if (oam != 0) {
         OS_FreeToHeap(0, -1, oam);
     }
-    func_0200a514();
-    func_0200a528();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(8);
     GX_SetBankForSubBG(4);
-    func_020096b0(5);
+    GXS_SetGraphicsMode(5);
     *(u16 *) 0x400100c = (*(u16 *) 0x400100c & 0x43) | 0x84 | 0x4000;
     *(u16 *) 0x400100c = *(u16 *) 0x400100c & ~3;
     *(u16 *) 0x400100c = *(u16 *) 0x400100c & ~0x40;

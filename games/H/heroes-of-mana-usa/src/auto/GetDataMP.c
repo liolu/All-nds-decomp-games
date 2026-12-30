@@ -36,8 +36,8 @@ typedef struct {
 extern Ctx *data_ov000_02051548;
 extern Gl data_ov003_020b5380;
 
-void func_0200fddc(void);
-s32 func_0200ed38(s32, s32, u32);
+void OS_Terminate(void);
+s32 OS_AllocFromHeap(s32, s32, u32);
 
 void GetDataMP(s32 unused, u16 *d, s32 flag) {
     u16 idx;
@@ -67,18 +67,18 @@ void GetDataMP(s32 unused, u16 *d, s32 flag) {
                 e->b1 = 0;
             } else if (h & 0x4000) {
                 if (e->b3 == 0) {
-                    func_0200fddc();
+                    OS_Terminate();
                 }
                 a                                = d[4] | (d[5] << 16);
                 data_ov003_020b5380.ents[idx].f8 = a;
-                data_ov003_020b5380.ents[idx].f4 = func_0200ed38(0, -1, a);
+                data_ov003_020b5380.ents[idx].f4 = OS_AllocFromHeap(0, -1, a);
                 data_ov003_020b5380.ents[idx].b3 = 0;
             } else if (e->b3 == 0) {
                 a   = d[2] | (d[3] << 16);
                 n   = d[4] | (d[5] << 16);
                 dst = (u16 *) (e->f4 + (a & ~1));
                 if (e->f8 < a + n) {
-                    func_0200fddc();
+                    OS_Terminate();
                 }
                 cnt = (n << 15) >> 16;
                 d += 6;

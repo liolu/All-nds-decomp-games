@@ -20,9 +20,9 @@ extern s32 FS_SeekFile(void *, s32, s32);
 extern s32 GetFilePosForSkana(s32, s32 *, s32 *);
 extern void MIi_CpuClear16(s32, void *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
-extern void *func_0200f948(s32, s32, s32);
-extern void func_02010910(void);
-extern s32 func_020142b4(void *, void *, s32);
+extern void *OS_AllocFromHeap(s32, s32, s32);
+extern void OS_Terminate(void);
+extern s32 FS_ReadFile(void *, void *, s32);
 extern G0 *data_02038538;
 extern u8 data_02038540;
 extern G1 *data_ov000_0204d468;
@@ -51,26 +51,26 @@ void SetCreateInShipPara(s32 idx) {
         data_ov000_0204d468->p[idx] = 0;
     }
     if (n != 0) {
-        data_ov000_0204d468->p[idx] = func_0200f948(0, -1, 0x38);
+        data_ov000_0204d468->p[idx] = OS_AllocFromHeap(0, -1, 0x38);
         MIi_CpuClear16(0, data_ov000_0204d468->p[idx], 0x38);
         L.args[0] = 5;
         L.args[1] = 2;
         L.args[2] = 6;
         pos       = GetFilePosForSkana(3, L.args, &L.out);
         if (FS_SeekFile(&data_02038540, pos, 0) == 0) {
-            func_02010910();
+            OS_Terminate();
         }
-        if (func_020142b4(&data_02038540, L.hdr, 8) == 0) {
-            func_02010910();
+        if (FS_ReadFile(&data_02038540, L.hdr, 8) == 0) {
+            OS_Terminate();
         }
         if (n >= L.hdr[1]) {
             n = 0;
         }
         if (FS_SeekFile(&data_02038540, n * 0x38 + pos + 8, 0) == 0) {
-            func_02010910();
+            OS_Terminate();
         }
-        if (func_020142b4(&data_02038540, data_ov000_0204d468->p[idx], 0x38) == 0) {
-            func_02010910();
+        if (FS_ReadFile(&data_02038540, data_ov000_0204d468->p[idx], 0x38) == 0) {
+            OS_Terminate();
         }
     }
 }

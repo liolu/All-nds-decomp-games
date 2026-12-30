@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK OS_DestroyThread(void *);                   /* extern */
-M2C_UNK func_02000f78(s32);                         /* extern */
+M2C_UNK Sys_UnloadOverlayByIndex(s32);                         /* extern */
 M2C_UNK ReleaseRetryData();                      /* extern */
 M2C_UNK SetCarisumaSkillInShip();                      /* extern */
 M2C_UNK scscstParameterInit();                      /* extern */
@@ -13,7 +13,7 @@ void ReleaseSenarioScript(void) {
     if ((M2C_FIELD(data_ov000_0204d468, s16 *, 0x38) != -1) && (M2C_FIELD(data_ov000_0204d468, s32 *, 0x758) != 0)) {
         OS_DestroyThread(data_ov000_0204d468 + 0x698);
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x758) = 0;
-        func_02000f78(M2C_FIELD(data_ov000_0204d468, s16 *, 0x38) + 0x16);
+        Sys_UnloadOverlayByIndex(M2C_FIELD(data_ov000_0204d468, s16 *, 0x38) + 0x16);
         scscstParameterInit();
         SetCarisumaSkillInShip();
         if (M2C_FIELD(data_ov000_0204d468, s16 *, 0x3A) == -1) {

@@ -3,8 +3,8 @@
  * tools/donor_match.py */
 typedef unsigned long u32;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef enum {
     OS_ARENA_MAIN         = 0,
     OS_ARENA_MAIN_SUBPRIV = 1,
@@ -42,7 +42,7 @@ extern void *OSiHeapInfo[OS_ARENA_MAX];
 OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap) {
     OSHeapInfo *heapInfo;
     OSHeapHandle prev;
-    OSIntrMode enabled = func_02010560();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     ((void) 0);
     ((void) 0);
@@ -56,6 +56,6 @@ OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap) {
     prev                  = heapInfo->currentHeap;
     heapInfo->currentHeap = heap;
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
     return prev;
 }

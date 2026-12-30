@@ -50,7 +50,7 @@ typedef struct TexHdr {
     u8 data[4];
 } TexHdr;
 
-TexHdr *func_0200f948(u32, s32, s32);
+TexHdr *OS_AllocFromHeap(u32, s32, s32);
 void GX_BeginLoadTex(void);
 void GX_EndLoadTex(void);
 void GX_LoadTex(void *, u32, s32);
@@ -69,7 +69,7 @@ void NoAnimeTexToVram(AnimeTex *p) {
     if (p->size == 0 || p->cnt == 0) {
         return;
     }
-    buf = func_0200f948(0, -1, p->size + 0xc);
+    buf = OS_AllocFromHeap(0, -1, p->size + 0xc);
     GX_BeginLoadTex();
     for (i = 0; i < p->cnt; i++) {
         ReadAnaFileOfsSize(p->ana->base + (p->ana->tbl[i + 1] & ~0xff000000), buf, p->size + 0xc);

@@ -8,8 +8,8 @@ typedef signed long s32;
 typedef volatile u16 vu16;
 typedef int BOOL;
 typedef u32 OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 typedef enum {
     PXI_FIFO_TAG_EX = 0,
     PXI_FIFO_TAG_USER_0,
@@ -31,7 +31,7 @@ typedef enum {
     PXI_FIFO_TAG_CTRDG_PHI,
     PXI_MAX_FIFO_TAG = 32
 } PXIFifoTag;
-extern int func_02012788(int fifotag, u32 data, BOOL err);
+extern int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 typedef enum {
     TP_REQUEST_COMMAND_SAMPLING      = 0x0,
     TP_REQUEST_COMMAND_AUTO_ON       = 0x1,
@@ -83,7 +83,8 @@ extern struct {
     vu16 command_flg;
 } data_0203c414;
 static inline BOOL TPi_SetupStability(u16 range) {
-    if (0 > func_02012788(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | 0x01000000 | (0 << 16) | (0x0003 << 8) | (u32) range, 0)) {
+    if (0 >
+        PXI_SendWordByFifo(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | 0x01000000 | (0 << 16) | (0x0003 << 8) | (u32) range, 0)) {
         return 0;
     }
 
@@ -105,10 +106,10 @@ void TP_RequestSetStabilityAsync(u8 retry, u16 range) {
     ((void) 0);
     ((void) 0);
 
-    enabled = func_02010560();
+    enabled = OS_DisableInterrupts();
 
     if (TPi_SetupStability(range) == 0) {
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         TPi_ErrorAtPxi(TP_REQUEST_COMMAND_SET_STABILITY);
         return;
     }
@@ -116,5 +117,5 @@ void TP_RequestSetStabilityAsync(u8 retry, u16 range) {
     data_0203c414.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
     data_0203c414.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 }

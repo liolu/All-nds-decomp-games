@@ -3,7 +3,7 @@
 
 void *ReadAnaFile(s32, s32 *, s32 *);
 void DeleteEventObjPosOne(void *, s32);
-void func_02010910(void);
+void OS_Terminate(void);
 void OS_FreeToHeap(u32, s32, void *);
 extern u8 *data_ov000_0204d468;
 
@@ -21,6 +21,6 @@ void DeleteEventObjPos(s32 arg) {
             OS_FreeToHeap(0, -1, a);
         }
     } else {
-        func_02010910();
+        OS_Terminate();
     }
 }

@@ -117,16 +117,16 @@ typedef enum {
     OS_INTRMODE_DISABLE_FIQ = 0x40,
     OS_INTRMODE_ENABLE      = 0
 } OSIntrMode;
-extern OSIntrMode func_02010560(void);
-extern OSIntrMode func_02010574(OSIntrMode state);
-extern void func_0200e714(void);
+extern OSIntrMode OS_DisableInterrupts(void);
+extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
+extern void OSi_RescheduleThread(void);
 extern OSThreadInfo OSi_ThreadInfo;
 void OS_YieldThread(void) {
     OSThread *current      = OS_GetCurrentThread();
     OSThread *pre          = ((void *) 0);
     OSThread *lastThread   = ((void *) 0);
     s32 samePriorityThread = 0;
-    OSIntrMode enabled     = func_02010560();
+    OSIntrMode enabled     = OS_DisableInterrupts();
 
     OSThread *t    = OSi_ThreadInfo.list;
     OSThread *tPre = ((void *) 0);
@@ -146,7 +146,7 @@ void OS_YieldThread(void) {
     }
 
     if (samePriorityThread <= 1 || lastThread == current) {
-        (void) func_02010574(enabled);
+        (void) OS_RestoreInterrupts(enabled);
         return;
     }
 
@@ -159,7 +159,7 @@ void OS_YieldThread(void) {
     current->next    = lastThread->next;
     lastThread->next = current;
 
-    func_0200e714();
+    OSi_RescheduleThread();
 
-    (void) func_02010574(enabled);
+    (void) OS_RestoreInterrupts(enabled);
 }

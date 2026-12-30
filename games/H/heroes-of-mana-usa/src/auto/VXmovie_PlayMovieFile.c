@@ -55,40 +55,40 @@ void AlarmIntrForMovie();
 
 s32 GetFilePosForSkana();
 s32 FS_SeekFile();
-void func_0200fddc();
+void OS_Terminate();
 void MIi_CpuCopy16();
-s32 func_ov110_020e16b4();
-s32 func_ov110_020e1624();
-u32 func_ov110_020e166c();
-u32 func_ov110_020e1648();
-void *func_0200ed38();
+s32 Movie_CreateDecoder();
+s32 Movie_GetFrameCount();
+u32 Movie_GetSampleRate();
+u32 Movie_GetFrameRate();
+void *OS_AllocFromHeap();
 void *memset();
 void OS_CreateAlarm();
-u64 func_0200f510();
-void func_0200f844(void *, u64, u64, void (*)(), void *);
-s32 func_ov110_020e15f4();
+u64 OS_GetTick();
+void OS_SetPeriodicAlarm(void *, u64, u64, void (*)(), void *);
+s32 Movie_ReadNextFrame();
 s32 PM_GetLCDPower();
 s32 PM_SetLCDPower();
-void func_ov110_020e15c4();
+void Movie_DecodeVideoFrame();
 u32 OS_GetConsoleType();
-u32 func_ov110_020e1540();
+u32 Movie_GetFrameAudioChunkCount();
 void DummyCall();
-void func_ov110_020e1510();
+void Movie_DecodeAudioChunk();
 void DC_StoreRange();
 void VXmovie_StartSoundStream();
-void func_ov110_020e1564();
+void Movie_SkipDisplayFrame();
 s32 FadeOutInMovie();
 void *VXmovie_GetBackBuffer();
 void *VXmovie_GetSubBackBuffer();
-void func_ov110_020e1594();
+void Movie_BlitFrame();
 void GetKeyAndTouch();
 s32 GetTouchPanelStatus();
 s32 CallTrsForMainLoop();
 void VXmovie_StopSound();
-void func_0200f8b4();
+void OS_CancelAlarm();
 void OS_FreeToHeap();
-void func_ov110_020e1690();
-void func_020134b8();
+void Movie_DestroyDecoder();
+void FS_CloseFile();
 
 static inline s64 GetFreeBlocks(Movie *m) {
     s64 blocks = m->frame - m->start;
@@ -124,33 +124,33 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
     key.type                   = 0xb;
     key.idx                    = id * 2;
     if (FS_SeekFile(data_02036744, GetFilePosForSkana(2, &key, &size), 0) == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
     MIi_CpuCopy16(data_02036744, data_ov110_020e3da0->hdrA, 0x48);
     key.idx = id * 2 + 1;
     pos     = GetFilePosForSkana(2, &key, &size);
     if (size != 0) {
         if (FS_SeekFile(data_02036744, pos, 0) == 0) {
-            func_0200fddc();
+            OS_Terminate();
         }
         MIi_CpuCopy16(data_02036744, data_ov110_020e3da0->hdrB, 0x48);
         data_ov110_020e3da0->fl.b5 = 1;
     }
-    h = func_ov110_020e16b4(data_ov110_020e3da0->hdrA, 4, 0);
+    h = Movie_CreateDecoder(data_ov110_020e3da0->hdrA, 4, 0);
     if (h == 0) {
         return;
     }
     if (data_ov110_020e3da0->fl.b5) {
-        sub = func_ov110_020e16b4(data_ov110_020e3da0->hdrB, 4, 0);
+        sub = Movie_CreateDecoder(data_ov110_020e3da0->hdrB, 4, 0);
         if (sub == 0) {
             return;
         }
     }
-    nframes                   = func_ov110_020e1624(h);
-    fps                       = (func_ov110_020e166c(h) << 16) / (func_ov110_020e1648(h) << 7);
+    nframes                   = Movie_GetFrameCount(h);
+    fps                       = (Movie_GetSampleRate(h) << 16) / (Movie_GetFrameRate(h) << 7);
     data_ov110_020e3da0->nblk = (fps + 0x11) * 5;
-    data_ov110_020e3da0->bufL = func_0200ed38(0, -1, data_ov110_020e3da0->nblk << 8);
-    data_ov110_020e3da0->bufR = func_0200ed38(0, -1, data_ov110_020e3da0->nblk << 8);
+    data_ov110_020e3da0->bufL = OS_AllocFromHeap(0, -1, data_ov110_020e3da0->nblk << 8);
+    data_ov110_020e3da0->bufR = OS_AllocFromHeap(0, -1, data_ov110_020e3da0->nblk << 8);
     memset(data_ov110_020e3da0->bufL, 0, data_ov110_020e3da0->nblk << 8);
     memset(data_ov110_020e3da0->bufR, 0, data_ov110_020e3da0->nblk << 8);
     data_ov110_020e3da0->start = 0;
@@ -159,10 +159,10 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
     data_ov110_020e3da0->fl.b1 = 0;
     data_ov110_020e3da0->fl.b0 = 1;
     OS_CreateAlarm(data_ov110_020e3da0->alarm);
-    n      = func_0200f510();
-    period = ((u64) (0xF42400000LL / func_ov110_020e1648(h)) * 33514 >> 6) / 1000;
-    func_0200f844(data_ov110_020e3da0->alarm, n + 5, period, AlarmIntrForMovie, NULL);
-    if (func_ov110_020e15f4(h)) {
+    n      = OS_GetTick();
+    period = ((u64) (0xF42400000LL / Movie_GetFrameRate(h)) * 33514 >> 6) / 1000;
+    OS_SetPeriodicAlarm(data_ov110_020e3da0->alarm, n + 5, period, AlarmIntrForMovie, NULL);
+    if (Movie_ReadNextFrame(h)) {
         thr = (fps + 0x11) * 3;
         do {
             if (((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) == 1) {
@@ -176,23 +176,23 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
                 }
             }
             if (data_ov110_020e3da0->fl.b5) {
-                func_ov110_020e15f4(sub);
+                Movie_ReadNextFrame(sub);
             }
-            func_ov110_020e15c4(h);
+            Movie_DecodeVideoFrame(h);
             if (data_ov110_020e3da0->fl.b5) {
-                func_ov110_020e15c4(sub);
+                Movie_DecodeVideoFrame(sub);
             }
             frameCnt++;
             if ((OS_GetConsoleType() & 0x40000000) || (OS_GetConsoleType() & 0x80000000)) {
-                n = func_ov110_020e1540(h);
+                n = Movie_GetFrameAudioChunkCount(h);
                 for (i = 0; i < n; i++) {
                     if (started) {
                         do {
                             DummyCall();
                         } while (GetFreeBlocks(data_ov110_020e3da0) == 0);
                     }
-                    func_ov110_020e1510(h, data_ov110_020e3da0->bufL + data_ov110_020e3da0->pos);
-                    func_ov110_020e1510(h, data_ov110_020e3da0->bufR + data_ov110_020e3da0->pos);
+                    Movie_DecodeAudioChunk(h, data_ov110_020e3da0->bufL + data_ov110_020e3da0->pos);
+                    Movie_DecodeAudioChunk(h, data_ov110_020e3da0->bufR + data_ov110_020e3da0->pos);
                     DC_StoreRange(data_ov110_020e3da0->bufL + data_ov110_020e3da0->pos, 0x100);
                     DC_StoreRange(data_ov110_020e3da0->bufR + data_ov110_020e3da0->pos, 0x100);
                     data_ov110_020e3da0->pos += 0x80;
@@ -202,16 +202,16 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
                     data_ov110_020e3da0->frame++;
                 }
                 if (!started && frameCnt >= 4) {
-                    VXmovie_StartSoundStream(func_ov110_020e166c(h));
+                    VXmovie_StartSoundStream(Movie_GetSampleRate(h));
                     started = 1;
                 }
             }
             if (frameCnt >= 4) {
                 diff = data_ov110_020e3da0->frame - data_ov110_020e3da0->start;
                 if (data_ov110_020e3da0->fl.b3 || (diff <= thr && fadeFlag == 0)) {
-                    func_ov110_020e1564(h);
+                    Movie_SkipDisplayFrame(h);
                     if (data_ov110_020e3da0->fl.b5) {
-                        func_ov110_020e1564(sub);
+                        Movie_SkipDisplayFrame(sub);
                     }
                     fadeFlag = 1;
                     if (FadeOutInMovie(&fade) != 1) {
@@ -229,9 +229,9 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
                         DummyCall();
                     } while (data_ov110_020e3da0->fl.b2 != 1);
                     data_ov110_020e3da0->fl.b2 = 0;
-                    func_ov110_020e1594(h, VXmovie_GetBackBuffer(), 0x100);
+                    Movie_BlitFrame(h, VXmovie_GetBackBuffer(), 0x100);
                     if (data_ov110_020e3da0->fl.b5) {
-                        func_ov110_020e1594(sub, VXmovie_GetSubBackBuffer(), 0x100);
+                        Movie_BlitFrame(sub, VXmovie_GetSubBackBuffer(), 0x100);
                     }
                     fadeFlag                   = 0;
                     data_ov110_020e3da0->fl.b0 = 0;
@@ -256,12 +256,12 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
                     data_ov000_02051548->h0 = 1;
                 }
             }
-        } while (func_ov110_020e15f4(h));
+        } while (Movie_ReadNextFrame(h));
     }
     if (((OS_GetConsoleType() & 0x40000000) || (OS_GetConsoleType() & 0x80000000)) && started == 1) {
         VXmovie_StopSound();
     }
-    func_0200f8b4(data_ov110_020e3da0->alarm);
+    OS_CancelAlarm(data_ov110_020e3da0->alarm);
     if (data_ov110_020e3da0->bufL) {
         OS_FreeToHeap(0, -1, data_ov110_020e3da0->bufL);
         data_ov110_020e3da0->bufL = NULL;
@@ -270,12 +270,12 @@ void VXmovie_PlayMovieFile(s32 id, s32 extra1, s32 extra2, s32 extra3) {
         OS_FreeToHeap(0, -1, data_ov110_020e3da0->bufR);
         data_ov110_020e3da0->bufR = NULL;
     }
-    func_ov110_020e1690(h);
+    Movie_DestroyDecoder(h);
     if (data_ov110_020e3da0->fl.b5) {
-        func_ov110_020e1690(sub);
+        Movie_DestroyDecoder(sub);
     }
-    func_020134b8(data_ov110_020e3da0->hdrA);
+    FS_CloseFile(data_ov110_020e3da0->hdrA);
     if (data_ov110_020e3da0->fl.b5) {
-        func_020134b8(data_ov110_020e3da0->hdrB);
+        FS_CloseFile(data_ov110_020e3da0->hdrB);
     }
 }

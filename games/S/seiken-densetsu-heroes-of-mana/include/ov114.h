@@ -4,7 +4,7 @@
 
 #include "m2c.h"
 
-/* from func_ov114_020dd2b0 */
+/* from SaveSelect_DrawAnimCell */
 typedef struct Ov114Rng {
     u16 start;
     u16 count;
