@@ -1,0 +1,58 @@
+#include "m2c.h"
+
+M2C_UNK func_020274f4();             /* extern */
+M2C_UNK func_020275ec();                         /* extern */
+M2C_UNK func_02027cbc();             /* extern */
+s32 func_02028828();                 /* extern */
+M2C_UNK func_02065b70();                            /* extern */
+s32 func_ov036_02200758();                    /* extern */
+
+s32 func_ov036_022004bc(void *arg0) {
+    s16 temp_r0;
+    s16 temp_r0_2;
+    s16 temp_r0_4;
+    s32 temp_r0_3;
+    s32 var_r4;
+
+    var_r4 = 0;
+    func_02065b70();
+    func_020275ec(arg0 + 0xC);
+    temp_r0 = M2C_FIELD(arg0, s16 *, 0x2A8);
+    switch (temp_r0) {
+        case 1:
+        case 2:
+            break;
+        default:
+            break;
+        case 0:
+            M2C_FIELD(arg0, s16 *, 0x2A8) = 3;
+            func_020274f4(arg0 + 0xC, -1);
+            M2C_FIELD(arg0, s16 *, 0x2B4) = 1;
+            break;
+        case 3:
+            temp_r0_2 = M2C_FIELD(arg0, s16 *, 0x2B4);
+            if ((s32) temp_r0_2 < 0x1F) {
+                M2C_FIELD(arg0, s16 *, 0x2B4) = (s16) (temp_r0_2 + 1);
+            }
+            temp_r0_3                     = M2C_FIELD(arg0, s32 *, 0x2AC) + 1;
+            M2C_FIELD(arg0, s32 *, 0x2AC) = temp_r0_3;
+            if (temp_r0_3 > 0x1E) {
+                M2C_FIELD(arg0, s16 *, 0x2A8) = 1;
+                M2C_FIELD(arg0, s32 *, 0x2AC) = 0;
+            }
+            break;
+        case 4:
+            temp_r0_4 = M2C_FIELD(arg0, s16 *, 0x2B4);
+            if ((s32) temp_r0_4 > 0) {
+                M2C_FIELD(arg0, s16 *, 0x2B4) = (s16) (temp_r0_4 - 1);
+            }
+            var_r4 = func_ov036_02200758(arg0);
+            break;
+    }
+    if (func_02028828(arg0 + 0xC, 5) != 0) {
+        func_02027cbc(arg0 + 0xC, 0x3C);
+        M2C_FIELD(arg0, s16 *, 0x2A8) = 4;
+        M2C_FIELD(arg0, s16 *, 0x2AA) = 0;
+    }
+    return var_r4;
+}

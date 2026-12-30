@@ -1,0 +1,33 @@
+# Functions written in assembly in the original (one per line, with the proof): `asm` is accepted for these only.
+_dadd  Metrowerks software floating point, hand-written: the entry branches into the body of _dsub and the reverse
+_dsub  Metrowerks software floating point, hand-written: the entry branches into the body of _dadd and the reverse
+_fadd  Metrowerks software floating point, hand-written: the entry branches into the body of _fsub and the reverse
+_fsub  Metrowerks software floating point, hand-written: the entry branches into the body of _fadd and the reverse
+_ddiv  Metrowerks double division, hand-written: byte table stored inside the code and read pc-relative
+_fdiv  Metrowerks float division, hand-written: byte table stored inside the code and read by sub r0, pc
+_ll_mod  Metrowerks 64-bit division, hand-written: four entry points sharing one frame and one epilogue
+_ll_udiv  Metrowerks 64-bit division, hand-written: two entry points, branches into the body of _ll_mod
+_u32_div_f  Metrowerks 32-bit division, hand-written: entry point in front of the unrolled loop of _u32_div_not_0_f
+func_01ff8f5c  halfword fill: computed jump `sub pc, r3, ip, lsl #1` into an unrolled run of strh
+func_01ff9008  8-byte copy: computed jump `sub pc, r3, r2, lsl #3` into an unrolled run
+func_01ff9058  byte / halfword copy: flags of one tst or subs used over several blocks, conditional bxeq lr returns without a frame
+func_01ff9a38  interrupt entry: clz, `ldr lr, =...` then bx (return address set by hand); same bytes as OS_IrqHandler of Heroes of Mana
+func_01ff9a90  thread switch at the end of the interrupt entry: msr cpsr_c, popeq {pc} without a push
+func_01ff9bec  reset code: ldm of r0-r10 from r11, writes every callee-saved register without saving them
+func_01ff9cb8  word fill: one cmp for the conditional store and the branch, stmltia of one register
+func_020ca440  SHA-1 block: loads its constants from the words before the function, pc-relative (same bytes as Heroes of Mana)
+func_020c4c98  mcr p15 (instruction the compiler never emits)
+func_020c4ca0  mcr p15 (instruction the compiler never emits)
+func_020c5424  clz (instruction the compiler never emits)
+func_020c5d1c  swp (instruction the compiler never emits)
+func_020de15c  C++ runtime __rethrow: saves r4-r11 below sp by hand, then branches into another function (same bytes as Heroes of Mana)
+func_020bddd8  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020bdf20  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020bdf3c  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be3c0  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be3d8  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be960  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be980  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be9a4  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020be9c8  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020db3bc  Metrowerks 64-bit integer to float, hand-written: clz, and a branch into the middle of _ffltu

@@ -1,0 +1,134 @@
+/* compiler: 1.2/sp3 -O4,p */
+#include "m2c.h"
+
+typedef struct Player Player;
+
+struct Player {
+    u8 pad_0[0xC0];
+    u8 format;
+    u8 unk_C1;
+    u8 channels;
+    u8 unk_C3;
+    u16 rate;
+    u16 timer;
+    u8 pad_C8[0x20];
+    u8 fader[0x28];
+    s32 active : 1;
+    s32 flag1 : 1;
+    s32 flag2 : 1;
+    s32 flag3 : 1;
+    s32 flag4 : 1;
+    s32 flag5 : 1;
+    s32 mono : 1;
+    s32 state;
+    s32 unk_118;
+    s32 unk_11C;
+    u8 pad_120[4];
+    u8 maxChannels;
+    u8 unk_125;
+    u8 tracks[6];
+    void *buffer;
+    u32 bufferSize;
+    s32 unk_134;
+    s32 unk_138;
+    s32 unk_13C;
+    s32 unk_140;
+    s32 unk_144;
+    u8 pad_148[0xC];
+    s32 unk_154;
+    s32 unk_158;
+    u32 position;
+    s32 (*open)(Player *, s32);
+    void (*close)(Player *);
+};
+
+typedef struct {
+    s32 fileId;
+    u8 unk_4;
+    u8 unk_5;
+    u8 unk_6;
+    u8 flags;
+} StreamInfo;
+
+s32 func_020ba6dc();
+s32 func_020ba800();
+void func_020bc5f4();
+void func_020bd048();
+void func_020bd3cc();
+s32 func_020bd408();
+void func_020bd824();
+Player *func_020bd860();
+void func_020bdd74();
+void func_020bdda0();
+
+s32 func_020bd598(void *handle, StreamInfo *info, s32 index, s32 priority, s32 arg4, u32 offset, s32 arg6, s32 arg7, s32 arg8,
+                  s32 arg9) {
+    Player *player = func_020bd860(handle, index, priority);
+    s32 format;
+    s32 channels;
+
+    if (player == NULL) {
+        return 0;
+    }
+    func_020bc5f4(player, info->fileId);
+    if (player->open(player, info->fileId) == 0) {
+        func_020bd824(player);
+        return 0;
+    }
+    player->position = player->rate * offset / 1000;
+    if (player->position != 0 && player->format == 2) {
+        player->flag4 = 1;
+    } else {
+        player->flag4 = 0;
+    }
+    player->state   = 4;
+    player->flag5   = 0;
+    player->flag1   = 0;
+    player->unk_118 = 0;
+    player->flag2   = 0;
+    player->flag3   = 0;
+    player->unk_11C = 0;
+    player->unk_134 = arg6;
+    player->unk_138 = arg7;
+    player->unk_13C = arg8;
+    player->unk_140 = arg9;
+    player->unk_144 = arg4;
+    player->unk_158 = 0;
+    player->unk_154 = info->unk_4;
+    func_020bdda0(player->fader);
+    func_020bdd74(player->fader, 0x7F00, 1);
+    switch (player->format) {
+        case 0:
+            format = 0;
+            break;
+        case 1:
+        case 2:
+            format = 1;
+            break;
+    }
+    channels = player->channels;
+    if (info->flags & 1) {
+        channels = 2;
+    }
+    if (channels > player->maxChannels) {
+        channels = player->maxChannels;
+    }
+    player->mono = channels == 1;
+    if (func_020bd408(player, channels, player->tracks) == 0) {
+        player->close(player);
+        func_020bd824(player);
+        return 0;
+    }
+    if (func_020ba800(player, format, player->buffer, player->bufferSize * channels / player->maxChannels, player->timer, 4,
+                      func_020bd048, player) == 0) {
+        func_020bd3cc(player);
+        player->close(player);
+        func_020bd824(player);
+        return 0;
+    }
+    if (channels == 2) {
+        func_020ba6dc(player, 0, 0);
+        func_020ba6dc(player, 1, 0x7F);
+    }
+    return 1;
+}

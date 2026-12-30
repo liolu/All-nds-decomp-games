@@ -1,0 +1,14 @@
+#include "m2c.h"
+
+s32 func_02009884();
+extern M2C_UNK data_02100d3a;
+
+void func_ov029_022019d4(s32 arg0, s32 arg1, s32 arg2) {
+    s32 sp0[4];
+
+    (*(s32 *) sp0)            = (arg2 + 5) * 8;
+    M2C_FIELD(sp0, s32 *, 4)  = arg1 * 8;
+    M2C_FIELD(sp0, s32 *, 12) = (arg1 + 1) * 8;
+    M2C_FIELD(sp0, s32 *, 8)  = (arg2 + 0xA) * 8;
+    func_02009884((s32) &data_02100d3a, (s32) sp0);
+}

@@ -1,0 +1,24 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 a;
+    s32 b;
+    s32 c;
+} Request;
+
+typedef struct {
+    u8 pad[0x17FC];
+    Request requests[3];
+    u8 pad2[0x6C];
+    s32 count;
+} Obj;
+
+void func_0209f81c();
+
+void func_0209f7cc(Obj *self) {
+    s32 i;
+
+    for (i = 0; i < self->count; i++) {
+        func_0209f81c(self, self->requests[i].a, self->requests[i].b, self->requests[i].c);
+    }
+}

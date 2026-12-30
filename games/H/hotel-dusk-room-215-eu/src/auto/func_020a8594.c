@@ -1,0 +1,19 @@
+#include "m2c.h"
+
+void func_02085468();
+s32 func_02084c34();
+void func_0208a708();
+void func_020a800c();
+extern M2C_UNK data_020fe900;
+extern M2C_UNK data_02101a58;
+
+s32 func_020a8594(s32 arg0) {
+    *(M2C_UNK *) arg0 = &data_020fe900;
+    func_02085468(&data_02101a58, 8, 0, 1, 1);
+    func_02084c34(&data_02101a58, 8, 0);
+    func_02085468(&data_02101a58, 8, 1, 1, 1);
+    func_02084c34(&data_02101a58, 8, 1);
+    func_0208a708(arg0 + 8);
+    func_020a800c(arg0);
+    return arg0;
+}
