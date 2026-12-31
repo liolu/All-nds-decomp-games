@@ -43,7 +43,6 @@ s32 func_020097d8(void *, Rect *);
 u16 func_02009948(void *);
 s32 func_0202d998(s32);
 s16 func_0204beb4(void *, s16);
-s32 func_0204b4a8_usa(Menu *, const s8 *, s32);
 s8 *func_020d09dc(s8 *, const char *);
 void func_0208e3b8(void *, s16, s32, s16, s16, s16);
 void func_0208a600(void *, s32, u16, s16, s16);
@@ -61,6 +60,11 @@ static inline s32 GetIcon(Menu *self, s32 i) {
         icon = 0x20;
     }
     return icon;
+}
+
+/* Width in pixels of the text from start to end (6 per character). */
+static inline s32 TextWidth(s8 *start, s8 *end) {
+    return (end - start) * 6;
 }
 
 s32 func_02047800(Menu *self) {
@@ -117,9 +121,9 @@ s32 func_02047800(Menu *self) {
                     s16 icon = GetIcon(self, i);
 
                     if (func_020d09dc(self->text[i], data_020f3978) != 0) {
-                        s16 width = func_020d09dc(self->text[i], data_020f3978) - &self->text[i][1];
+                        s32 width = TextWidth(&self->text[i][1], func_020d09dc(self->text[i], data_020f3978));
 
-                        func_0208e3b8(data_021077c0, icon, 0, self->sprites[i], self->rects[i].y + 8 + width * 6,
+                        func_0208e3b8(data_021077c0, icon, 0, self->sprites[i], self->rects[i].y + 8 + width,
                                       self->rects[i].x - 6);
                     } else {
                         func_0208e3b8(data_021077c0, icon, 0, self->sprites[i], 0xBF, 0);
@@ -132,7 +136,7 @@ s32 func_02047800(Menu *self) {
                         s32 width = 0;
 
                         if (func_020d09dc(self->text[i], data_020f3978) != 0) {
-                            width = (func_020d09dc(self->text[i], data_020f3978) - &self->text[i][1]) * 6;
+                            width = TextWidth(&self->text[i][1], func_020d09dc(self->text[i], data_020f3978));
                         }
                         func_0208a600(data_02102044, 0, id, width + (self->rects[i].y + 8), self->rects[i].x + 6);
                     }
