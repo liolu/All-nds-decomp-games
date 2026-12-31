@@ -65,6 +65,14 @@ Another marker is for assembly with a table inside a function (mwasm `dcd` words
 The object's `$d` mapping symbols become `$a`, because the delinked object has none inside a function and objdiff would
 otherwise score the same bytes as different (words on one side, instructions on the other). No byte changes.
 
+A marker for a function that uses a class with an inline destructor / constructor:
+
+    /* thunkobj: shared _ZN5ValueD1Ev */
+
+mwcc writes a weak copy of the inline function in every object that needs its address (the exception record names it) and
+the linker keeps one. In a delinked game that one has its own file, so here the copy is dropped and the symbol becomes
+undefined: the record then names the game's function. Found Sakura Note (2026-12-31): func_020253e4 and its family.
+
 Usage:
     thunkobj.py SOURCE OBJECT -- COMPILER COMMAND...   compile, then rewrite OBJECT if SOURCE has the marker
     thunkobj.py --obj IN.o OUT.o NAME TARGET          rewrite only
@@ -284,7 +292,7 @@ def rename_extern(obj: Path, old: str, new: str, sub: int) -> None:
     struct.pack_into("<IIIBBH", b, symtab["off"] + hit[0] * 16, len(names), 0, 0, 0x10, 0, 0)  # GLOBAL, undefined
     names += new.encode() + b"\0"
     for x in secs:
-        if sub and x["type"] == 4:
+        if sub and x["type"] == 4 and secs[x["info"]]["flags"] & 2:  # loaded sections only: the debug data keeps addend 0
             size, = struct.unpack_from("<I", b, x["h"] + 20)  # 0 = relocations of an emptied section
             for r in range(x["off"], x["off"] + size, 12):
                 info, add = struct.unpack_from("<Ii", b, r + 4)
@@ -323,6 +331,52 @@ def join_bss(obj: Path) -> None:
     Path(obj).write_bytes(bytes(b))
 
 
+SHARED = re.compile(r"/\*\s*thunkobj:\s*shared\s+(\S+?)\s*\*/")
+
+
+def share(obj: Path, name: str) -> None:
+    """The weak copy of the inline function NAME that mwcc put in this object becomes an undefined symbol; its section, the
+    relocations against it and its .exceptix entry are emptied."""
+    b = bytearray(Path(obj).read_bytes())
+    secs = _elf(b)
+    symtab = next(x for x in secs if x["type"] == 2)
+    stroff = secs[symtab["link"]]["off"]
+    syms = []
+    for o in range(symtab["off"], symtab["off"] + symtab["size"], 16):
+        at = stroff + struct.unpack_from("<I", b, o)[0]
+        syms.append((o, bytes(b[at:b.index(0, at)]).decode("latin-1"), struct.unpack_from("<H", b, o + 14)[0]))
+    k = [i for i, x in enumerate(syms) if x[1] == name]
+    if len(k) != 1:
+        raise SystemExit(f"thunkobj: {obj}: {len(k)} symbols {name} (want 1)")
+    o, _n, own = syms[k[0]]
+    if not own:
+        return  # already shared
+    others = [x[1] for x in syms if x[2] == own and x[0] != o and b[x[0] + 12] & 0xF == 2 and x[1][:1] != "$"]
+    if others:
+        raise SystemExit(f"thunkobj: {name} shares its section with {others}")
+    drop = {own}
+    for x in secs:  # the .exceptix entry whose first word is NAME
+        if x["type"] in (4, 9) and secs[x["info"]]["name"] == ".exceptix":
+            for r in range(x["off"], x["off"] + x["size"], 12 if x["type"] == 4 else 8):
+                at, info = struct.unpack_from("<II", b, r)
+                if at == 0 and info >> 8 == k[0]:
+                    drop.add(x["info"])
+    for i, x in enumerate(secs):
+        if i in drop or (x["type"] in (4, 9) and x["info"] in drop):
+            struct.pack_into("<I", b, x["h"] + 20, 0)
+    for so, _name, sh in syms:
+        if sh in drop:
+            struct.pack_into("<II", b, so + 4, 0, 0)
+    b[o + 12] = 1 << 4  # GLOBAL, no type
+    struct.pack_into("<H", b, o + 14, 0)
+    for so, sname, sh in syms:  # the dwarf copy of NAME: a global debug symbol, it would clash with the real file's
+        if sname == ".dwarf." + name and sh:
+            b[so + 12] = 1 << 4
+            struct.pack_into("<II", b, so + 4, 0, 0)
+            struct.pack_into("<H", b, so + 14, 0)
+    Path(obj).write_bytes(bytes(b))
+
+
 def rewrite_source(source: str, obj: Path) -> None:
     """Applies the marker of `source`, if it has one, to its object."""
     m = marker(source)
@@ -341,6 +395,8 @@ def rewrite_source(source: str, obj: Path) -> None:
         rename_extern(obj, r.group(1), r.group(2), 0)
     for d in DATA.finditer(source):
         mark_data(obj, d.group(1))
+    for r in SHARED.finditer(source):
+        share(obj, r.group(1))
     if JOINBSS.search(source):
         join_bss(obj)
 
