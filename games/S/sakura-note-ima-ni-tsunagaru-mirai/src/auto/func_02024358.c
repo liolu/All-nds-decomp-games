@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK func_02008700(); /* extern */
+M2C_UNK __cxa_vec_delete2(); /* extern */
 M2C_UNK func_02024268();                            /* extern */
 extern M2C_UNK func_01ffe5b0;
-extern M2C_UNK func_01ffe6fc;
+extern M2C_UNK _ZN6StringD1Ev;
 
 s32 func_02024358(void *arg0) {
     s32 temp_r0;
@@ -30,7 +30,7 @@ s32 func_02024358(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
     if (temp_r0 != 0) {
-        func_02008700(temp_r0, 0x10, 8, &func_01ffe6fc, &func_01ffe5b0);
+        __cxa_vec_delete2(temp_r0, 0x10, 8, &_ZN6StringD1Ev, &func_01ffe5b0);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
     }
     M2C_FIELD(arg0, s32 *, 4)    = 0;

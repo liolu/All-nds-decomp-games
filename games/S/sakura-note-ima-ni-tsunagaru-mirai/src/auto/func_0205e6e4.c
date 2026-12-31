@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK func_0205a298();                  /* extern */
+M2C_UNK _ZN12Cls_0205a298D1Ev();                  /* extern */
 M2C_UNK func_0205e710();         /* extern */
 extern M2C_UNK data_020a1f7c;
 
-M2C_UNK **func_0205e6e4(M2C_UNK **arg0) {
+M2C_UNK **_ZN12Cls_0205e6e4D1Ev(M2C_UNK **arg0) {
     *arg0 = &data_020a1f7c;
     func_0205e710(arg0, 1);
-    func_0205a298(arg0);
+    _ZN12Cls_0205a298D1Ev(arg0);
     return arg0;
 }

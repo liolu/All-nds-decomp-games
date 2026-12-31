@@ -3,7 +3,7 @@
 M2C_UNK func_02008b58(); /* extern */
 M2C_UNK func_0202cd18();                   /* extern */
 M2C_UNK func_0202cdf8();       /* extern */
-M2C_UNK func_0202d70c();                  /* extern */
+M2C_UNK _ZdlPv();                  /* extern */
 extern M2C_UNK data_020937ec;
 extern s32 data_020af340;
 extern M2C_UNK data_020af350;
@@ -18,6 +18,6 @@ M2C_UNK **func_0202cb94(M2C_UNK **arg0) {
         data_020af340 |= 1;
     }
     func_0202cdf8(&data_020af350, arg0);
-    func_0202d70c(arg0);
+    _ZdlPv(arg0);
     return arg0;
 }

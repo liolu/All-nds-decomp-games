@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_0205c088();                            /* extern */
+M2C_UNK _ZN12Cls_0205c088D1Ev();                            /* extern */
 
 s32 func_020607ac(s32 arg0) {
-    func_0205c088();
+    _ZN12Cls_0205c088D1Ev();
     return arg0;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK func_0202d3dc();                      /* extern */
-M2C_UNK func_0202d70c();                      /* extern */
+M2C_UNK _ZdlPv();                      /* extern */
 extern M2C_UNK data_020936f8;
 
 void *func_0202badc(void *arg0) {
@@ -17,6 +17,6 @@ void *func_0202badc(void *arg0) {
         func_0202d3dc(arg0);
     }
     M2C_FIELD(arg0, s32 *, 0x54) = 5;
-    func_0202d70c(arg0);
+    _ZdlPv(arg0);
     return arg0;
 }

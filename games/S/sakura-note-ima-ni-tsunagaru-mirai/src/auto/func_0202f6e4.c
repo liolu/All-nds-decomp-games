@@ -3,7 +3,7 @@
 M2C_UNK func_0201779c();              /* extern */
 M2C_UNK func_02017840();         /* extern */
 s32 func_02017904();                     /* extern */
-void *func_0202d694();                           /* extern */
+void *_Znwm();                           /* extern */
 M2C_UNK func_0202f5dc(); /* extern */
 u32 func_0202f638();                             /* extern */
 M2C_UNK func_0202f640();              /* extern */
@@ -14,7 +14,7 @@ s32 func_0202f6e4(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3) {
     s32 var_r6;
     void *temp_r0;
 
-    temp_r0 = func_0202d694(0xC94);
+    temp_r0 = _Znwm(0xC94);
     if (temp_r0 != NULL) {
         temp_r2                           = M2C_FIELD(arg0, s32 *, 0x84);
         M2C_FIELD(arg0, s32 *, 0x84)      = (s32) (temp_r2 + 1);

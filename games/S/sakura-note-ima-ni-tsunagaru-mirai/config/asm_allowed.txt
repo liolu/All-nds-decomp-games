@@ -1,0 +1,56 @@
+# Functions written in assembly in the original (one per line, with the proof): `asm` is accepted for these only.
+func_01ff8068  thread switch on interrupt: msr cpsr_c, mrs / msr spsr, ldmib / stmib with ^ (user registers), sp rewritten; same bytes as valkyrie func_01ff8068
+func_01ff8218  reset code: ldm of r0-r10 from r11, writes every callee-saved register without saving them; same bytes as hotel-dusk func_01ff9bec
+func_01ff82e4  clear loop: one cmp tested by two branch pairs with the stm between them; same bytes as valkyrie func_02000954
+func_02008ea4  __throw of the exception runtime: stores r4-r11, sp and lr of its caller in a 0x70 context, no return; same bytes as valkyrie func_0201ff6c
+func_01ff8000  interrupt entry: clz, `ldr lr, =func_01ff8068` then bx (return address set by hand); same bytes as valkyrie func_01ff8000
+func_0200e780  OSi_DisplayExContext: mrs / msr cpsr and mov sp, r0 (instructions the compiler never emits), `ldr lr, =` then bx ip (return address set by hand)
+func_0200f6f0  MI_UncompressHuffman (NitroSDK asm): one cmp tested by three beq / b pairs with str and sub between them (condition flags kept across memory writes)
+func_0200f5e8  MI_SwapWord: swp (instruction the compiler never emits)
+func_0200ec30  clz (no intrinsic: instruction the compiler never emits)
+func_0200e5e0  mcr p15 (instruction the compiler never emits)
+func_0200e5d8  mcr p15 (instruction the compiler never emits)
+VBlankIntrWait  BIOS call: svc (instruction the compiler never emits)
+Mod  BIOS call: svc (instruction the compiler never emits)
+WaitByLoop  BIOS call: svc (instruction the compiler never emits)
+Sqrt  BIOS call: svc (instruction the compiler never emits)
+SoftReset  BIOS call: svc (instruction the compiler never emits)
+RLUnCompReadNormalWrite8bit  BIOS call: svc (instruction the compiler never emits)
+RLUnCompReadByCallbackWrite16bit  BIOS call: svc (instruction the compiler never emits)
+LZ77UnCompReadNormalWrite8bit  BIOS call: svc (instruction the compiler never emits)
+LZ77UnCompReadByCallbackWrite16bit  BIOS call: svc (instruction the compiler never emits)
+IsDebugger  BIOS call: svc (instruction the compiler never emits)
+IntrWait  BIOS call: svc (instruction the compiler never emits)
+HuffUnCompReadByCallback  BIOS call: svc (instruction the compiler never emits)
+Halt  BIOS call: svc (instruction the compiler never emits)
+GetCRC16  BIOS call: svc (instruction the compiler never emits)
+Div  BIOS call: svc (instruction the compiler never emits)
+CpuSet  BIOS call: svc (instruction the compiler never emits)
+CpuFastSet  BIOS call: svc (instruction the compiler never emits)
+BitUnPack  BIOS call: svc (instruction the compiler never emits)
+__rethrow  exception runtime, same context store as __throw: r4-r11, sp and lr of its caller, leaves without giving the stack back
+_dadd  Metrowerks software floating point, hand-written: the entry branches into the body of _dsub and the reverse
+_dadd_join  Metrowerks software floating point, hand-written: the entry branches into the body of _dsub and the reverse
+_dsub  Metrowerks software floating point, hand-written: the entry branches into the body of _dadd and the reverse
+_dsub_join  Metrowerks software floating point, hand-written: the entry branches into the body of _dadd and the reverse
+_fadd  Metrowerks software floating point, hand-written: the entry branches into the body of _fsub and the reverse
+_fadd_join  Metrowerks software floating point, hand-written: the entry branches into the body of _fsub and the reverse
+_fsub  Metrowerks software floating point, hand-written: the entry branches into the body of _fadd and the reverse
+_fsub_join  Metrowerks software floating point, hand-written: the entry branches into the body of _fadd and the reverse
+_ll_mod  Metrowerks 64-bit division, hand-written: four entry points sharing one frame and one epilogue
+_ll_sdiv  Metrowerks 64-bit division, hand-written: four entry points sharing one frame and one epilogue
+_ll_sdiv_common  Metrowerks 64-bit division, hand-written: four entry points sharing one frame and one epilogue
+_ll_div_core  Metrowerks 64-bit division, hand-written: four entry points sharing one frame and one epilogue
+_ll_udiv  Metrowerks 64-bit division, hand-written: two entry points, branches into the body of _ll_mod
+_ull_mod  Metrowerks 64-bit division, hand-written: two entry points, branches into the body of _ll_mod
+_ll_udiv_common  Metrowerks 64-bit division, hand-written: branches into the body of _ll_mod
+_u32_div_f  Metrowerks 32-bit division, hand-written: entry point in front of the unrolled loop of _u32_div_not_0_f
+_u32_div_not_0_f  Metrowerks 32-bit division, hand-written: entry point in front of the unrolled loop of _u32_div_not_0_f
+_fflt  Metrowerks integer to float, hand-written: clz, and _ll_sto_f branches into its body
+_fflt_join  body of _fflt, entered by _ll_sto_f
+_ll_sto_f  Metrowerks 64-bit integer to float, hand-written: clz, and a branch into the middle of _fflt
+_fdiv  Metrowerks float division, hand-written: byte table stored inside the code and read by sub r0, pc
+func_02023e6c  SHA-1 block (DGTi_Hash2ProcessBlock): loads its constants from the words just before the function, pc-relative; the compiler puts pools after the code
+func_0200eaf0  OS_ResetSystem: C with one asm block, `ldr r0, =; ldr r1, =; sub r0, r0, r1; mov sp, r0` in the middle of the function (the compiler never moves sp there); everything else is C
+func_02002b74  _ll_sshr, Metrowerks 64-bit shift: instruction for instruction the routine _ll_shl (func_02002b44, asm in the public runtime) with the words exchanged; C forms give predicated code instead of bge (user approval 2026-12-31)
+func_02002f94  _ll_ushr, Metrowerks 64-bit shift: as func_02002b74 (user approval 2026-12-31)

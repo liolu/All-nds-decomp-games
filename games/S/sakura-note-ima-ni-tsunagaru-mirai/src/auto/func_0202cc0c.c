@@ -9,7 +9,7 @@ extern M2C_UNK data_020af350;
 extern M2C_UNK data_020af4a8;
 extern M2C_UNK func_0202cda0;
 
-M2C_UNK **func_0202cc0c(M2C_UNK **arg0) {
+M2C_UNK **_ZN12Cls_0202cc0cD1Ev(M2C_UNK **arg0) {
     *arg0 = &data_020937ec;
     if (!(data_020af340 & 1)) {
         func_0202cd18(&data_020af350);

@@ -2,7 +2,7 @@
 
 M2C_UNK func_01ffebac();              /* extern */
 s32 func_02005e00();               /* extern */
-M2C_UNK func_02024f44();                      /* extern */
+M2C_UNK _ZN12Cls_02024f44D1Ev();                      /* extern */
 s32 func_020465d4();                  /* extern */
 extern M2C_UNK data_02094eac;
 extern M2C_UNK data_02096280;
@@ -19,6 +19,6 @@ void *func_020414b4(void *arg0) {
 
         } while (func_020465d4(&data_021c0648, M2C_FIELD(arg0, s32 *, 0xB8)) != 3);
     }
-    func_02024f44(arg0 + 4);
+    _ZN12Cls_02024f44D1Ev(arg0 + 4);
     return arg0;
 }

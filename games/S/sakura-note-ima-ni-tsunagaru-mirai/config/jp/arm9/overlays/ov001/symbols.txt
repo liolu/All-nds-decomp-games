@@ -344,7 +344,7 @@ data_ov001_021d26b8 kind:data(any) addr:0x021d26b8
 data_ov001_021d26c8 kind:data(any) addr:0x021d26c8
 data_ov001_021d26d0 kind:data(any) addr:0x021d26d0
 data_ov001_021d26e0 kind:data(any) addr:0x021d26e0
-data_ov001_021d2700 kind:bss addr:0x021d2700
+s_frames$7 kind:bss addr:0x021d2700 local
 data_ov001_021d2704 kind:bss addr:0x021d2704
 data_ov001_021d2710 kind:bss addr:0x021d2710
 data_ov001_021d271c kind:bss addr:0x021d271c

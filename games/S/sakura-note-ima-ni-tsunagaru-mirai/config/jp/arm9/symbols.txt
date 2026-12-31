@@ -26,38 +26,46 @@ func_02000b98 kind:function(arm,size=0x4) addr:0x02000b98
 BuildInfo kind:data(any) addr:0x02000b9c
 _SDK_NintendoBackup kind:data(any) addr:0x02000bc0
 main kind:function(arm,size=0x308) addr:0x02000bd8
-func_02000ee0 kind:function(arm,size=0x318) addr:0x02000ee0
+_dadd kind:function(arm,size=0x10) addr:0x02000ee0
+_dadd_join kind:function(arm,size=0x308) addr:0x02000ef0
 func_020011f8 kind:function(arm,size=0x8c) addr:0x020011f8
-func_02001284 kind:function(arm,size=0x364) addr:0x02001284
-func_02001600 kind:function(arm,size=0x3b4) addr:0x02001600
-func_020019b4 kind:function(arm,size=0x21c) addr:0x020019b4
+_dmul kind:function(arm,size=0x364) addr:0x02001284
+_dsub kind:function(arm,size=0x10) addr:0x02001600
+_dsub_join kind:function(arm,size=0x3a4) addr:0x02001610
+_fadd kind:function(arm,size=0xc) addr:0x020019b4
+_fadd_join kind:function(arm,size=0x210) addr:0x020019c0
 func_02001bd0 kind:function(arm,size=0x8) addr:0x02001bd0
-func_02001bd8 kind:function(arm,size=0x9c) addr:0x02001bd8
-func_02001c74 kind:function(arm,size=0x8c) addr:0x02001c74
-func_02001d00 kind:function(arm,size=0x5c) addr:0x02001d00
-func_02001d5c kind:function(arm,size=0x5c) addr:0x02001d5c
-func_02001db8 kind:function(arm,size=0x68) addr:0x02001db8
-func_02001e20 kind:function(arm,size=0x5c) addr:0x02001e20
-func_02001e7c kind:function(arm,size=0x68) addr:0x02001e7c
-func_02001ee4 kind:function(arm,size=0x68) addr:0x02001ee4
-func_02001f58 kind:function(arm,size=0x3b8) addr:0x02001f58
-func_02002310 kind:function(arm,size=0x34) addr:0x02002310
-func_02002344 kind:function(arm,size=0x78) addr:0x02002344
-func_020023bc kind:function(arm,size=0x48) addr:0x020023bc
-func_02002404 kind:function(arm,size=0x48) addr:0x02002404
-func_0200244c kind:function(arm,size=0x6c) addr:0x0200244c
-func_020024b8 kind:function(arm,size=0x1e0) addr:0x020024b8
-func_020026a4 kind:function(arm,size=0x278) addr:0x020026a4
-func_0200291c kind:function(arm,size=0x1c0) addr:0x0200291c
-.L_0200292c kind:label(arm) addr:0x0200292c
-func_02002adc kind:function(arm,size=0x48) addr:0x02002adc
-.L_02002ae8 kind:label(arm) addr:0x02002ae8
+_dls kind:function(arm,size=0x9c) addr:0x02001bd8
+_deq kind:function(arm,size=0x8c) addr:0x02001c74
+_fgeq kind:function(arm,size=0x5c) addr:0x02001d00
+_fgr kind:function(arm,size=0x5c) addr:0x02001d5c
+_fleq kind:function(arm,size=0x68) addr:0x02001db8
+_fls kind:function(arm,size=0x5c) addr:0x02001e20
+_feq kind:function(arm,size=0x68) addr:0x02001e7c
+_fneq kind:function(arm,size=0x68) addr:0x02001ee4
+_fdiv kind:function(arm,size=0x3b8) addr:0x02001f58
+_ffix kind:function(arm,size=0x34) addr:0x02002310
+_ll_sfrom_f kind:function(arm,size=0x78) addr:0x02002344
+_fflt kind:function(arm,size=0xc) addr:0x020023bc
+_fflt_join kind:function(arm,size=0x3c,unknown) addr:0x020023c8
+_ffltu kind:function(arm,size=0x48) addr:0x02002404
+_ll_sto_f kind:function(arm,size=0x6c) addr:0x0200244c
+_fmul kind:function(arm,size=0x1e0) addr:0x020024b8
+_fsub kind:function(arm,size=0xc) addr:0x020026a4
+_fsub_join kind:function(arm,size=0x26c) addr:0x020026b0
+_ll_mod kind:function(arm,size=0x10) addr:0x0200291c
+_ll_sdiv kind:function(arm,size=0x10) addr:0x0200292c
+_ll_sdiv_common kind:function(arm,size=0x64) addr:0x0200293c
+_ll_div_core kind:function(arm,size=0x13c) addr:0x020029a0
+_ll_udiv kind:function(arm,size=0xc) addr:0x02002adc
+_ull_mod kind:function(arm,size=0x8) addr:0x02002ae8
+_ll_udiv_common kind:function(arm,size=0x34) addr:0x02002af0
 func_02002b24 kind:function(arm,size=0x20) addr:0x02002b24
 func_02002b44 kind:function(arm,size=0x30) addr:0x02002b44
 func_02002b74 kind:function(arm,size=0x30) addr:0x02002b74
-func_02002ba4 kind:function(arm,size=0x20c) addr:0x02002ba4
-func_02002db0 kind:function(arm,size=0x1e4) addr:0x02002db0
-.L_02002db8 kind:label(arm) addr:0x02002db8
+_s32_div_f kind:function(arm,size=0x20c) addr:0x02002ba4
+_u32_div_f kind:function(arm,size=0x8) addr:0x02002db0
+_u32_div_not_0_f kind:function(arm,size=0x1dc) addr:0x02002db8
 func_02002f94 kind:function(arm,size=0x30) addr:0x02002f94
 func_02002fc4 kind:function(arm,size=0x4) addr:0x02002fc4
 func_02002fc8 kind:function(arm,size=0x24) addr:0x02002fc8
@@ -109,8 +117,7 @@ func_02005fec kind:function(arm,size=0x20) addr:0x02005fec
 func_0200600c kind:function(arm,size=0xbc) addr:0x0200600c
 func_020060c8 kind:function(arm,size=0x24c) addr:0x020060c8
 func_02006314 kind:function(arm,size=0x6c) addr:0x02006314
-func_02006380 kind:function(arm,size=0x4c) addr:0x02006380
-func_020063cc kind:function(arm,size=0x4) addr:0x020063cc
+func_02006380 kind:function(arm,size=0x50) addr:0x02006380
 func_020063d0 kind:function(arm,size=0x40) addr:0x020063d0
 func_02006410 kind:function(arm,size=0xcc) addr:0x02006410
 func_020064dc kind:function(arm,size=0x184) addr:0x020064dc
@@ -129,36 +136,32 @@ func_02006e18 kind:function(arm,size=0x10) addr:0x02006e18
 func_02006e28 kind:function(arm,size=0x50) addr:0x02006e28
 func_02006e78 kind:function(arm,size=0x34) addr:0x02006e78
 func_02006eac kind:function(arm,size=0x8) addr:0x02006eac
-func_02006eb4 kind:function(arm,size=0x8c) addr:0x02006eb4
-func_02006f40 kind:function(arm,size=0x8c) addr:0x02006f40
+_Z20__DecodeSignedNumberPcPl kind:function(arm,size=0x8c) addr:0x02006eb4
+_Z22__DecodeUnsignedNumberPcPm kind:function(arm,size=0x8c) addr:0x02006f40
 func_02006fcc kind:function(arm,size=0x64) addr:0x02006fcc
 func_02007030 kind:function(arm,size=0x108) addr:0x02007030
 func_02007138 kind:function(arm,size=0x1c) addr:0x02007138
 func_02007154 kind:function(arm,size=0x388) addr:0x02007154
-func_020074dc kind:function(arm,size=0x8a8) addr:0x020074dc
-func_02007d84 kind:function(arm,size=0x8) addr:0x02007d84
+func_020074dc kind:function(arm,size=0x8b0) addr:0x020074dc
 func_02007d8c kind:function(arm,size=0x154) addr:0x02007d8c
 func_02007ee0 kind:function(arm,size=0x84) addr:0x02007ee0
-func_02007f64 kind:function(arm,size=0xa8) addr:0x02007f64
+__unexpected kind:function(arm,size=0xa8) addr:0x02007f64
 func_0200800c kind:function(arm,size=0x4) addr:0x0200800c
 func_02008010 kind:function(arm,size=0x60) addr:0x02008010
 func_02008070 kind:function(arm,size=0x1dc) addr:0x02008070
 func_0200824c kind:function(arm,size=0x5c) addr:0x0200824c
 func_020082a8 kind:function(arm,size=0xec) addr:0x020082a8
-func_02008394 kind:function(arm,size=0x28) addr:0x02008394
+__end__catch kind:function(arm,size=0x28) addr:0x02008394
 func_020083bc kind:function(arm,size=0x14) addr:0x020083bc
 func_020083d0 kind:function(arm,size=0xc) addr:0x020083d0
 func_020083dc kind:function(arm,size=0x2c) addr:0x020083dc
 func_02008408 kind:function(arm,size=0x44) addr:0x02008408
-func_0200844c kind:function(arm,size=0x48) addr:0x0200844c
-func_02008494 kind:function(arm,size=0x14) addr:0x02008494
-func_020084a8 kind:function(arm,size=0xbc) addr:0x020084a8
+func_0200844c kind:function(arm,size=0x5c) addr:0x0200844c
+__cxa_vec_newinit kind:function(arm,size=0xbc) addr:0x020084a8
 func_02008564 kind:function(arm,size=0xb0) addr:0x02008564
-func_02008614 kind:function(arm,size=0x48) addr:0x02008614
-func_0200865c kind:function(arm,size=0x48) addr:0x0200865c
-func_020086a4 kind:function(arm,size=0x48) addr:0x020086a4
-func_020086ec kind:function(arm,size=0x14) addr:0x020086ec
-func_02008700 kind:function(arm,size=0x38) addr:0x02008700
+func_02008614 kind:function(arm,size=0x90) addr:0x02008614
+func_020086a4 kind:function(arm,size=0x5c) addr:0x020086a4
+__cxa_vec_delete2 kind:function(arm,size=0x38) addr:0x02008700
 func_02008738 kind:function(arm,size=0x4) addr:0x02008738
 func_0200873c kind:function(arm,size=0x30) addr:0x0200873c
 func_0200876c kind:function(arm,size=0x14) addr:0x0200876c
@@ -176,13 +179,13 @@ func_02008b28 kind:function(arm,size=0x18) addr:0x02008b28
 func_02008b40 kind:function(arm,size=0x18) addr:0x02008b40
 func_02008b58 kind:function(arm,size=0x20) addr:0x02008b58
 func_02008b78 kind:function(arm,size=0x1b0) addr:0x02008b78
-func_02008d28 kind:function(arm,size=0x5c) addr:0x02008d28
+_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo kind:function(arm,size=0x5c) addr:0x02008d28
 func_02008d84 kind:function(arm,size=0xa0) addr:0x02008d84
 __FindExceptionTable kind:function(arm,size=0x20) addr:0x02008e24
 func_02008e44 kind:function(arm,size=0x30) addr:0x02008e44
-func_02008e74 kind:function(arm,size=0x30) addr:0x02008e74
+_Z17__TransferControlP12ThrowContextP13ExceptionInfoPc kind:function(arm,size=0x30) addr:0x02008e74
 func_02008ea4 kind:function(arm,size=0x48) addr:0x02008ea4
-func_02008eec kind:function(arm,size=0x4c) addr:0x02008eec
+__rethrow kind:function(arm,size=0x4c) addr:0x02008eec
 func_02008f38 kind:function(arm,size=0xc) addr:0x02008f38
 func_02008f44 kind:function(arm,size=0x18) addr:0x02008f44
 func_02008f5c kind:function(thumb,size=0xc) addr:0x02008f5c
@@ -356,10 +359,10 @@ func_0200cb10 kind:function(arm,size=0x10) addr:0x0200cb10
 func_0200cb20 kind:function(arm,size=0x10) addr:0x0200cb20
 func_0200cb30 kind:function(arm,size=0x18) addr:0x0200cb30
 func_0200cb48 kind:function(arm,size=0x88) addr:0x0200cb48
-func_0200cbd0 kind:function(arm,size=0x48) addr:0x0200cbd0
-func_0200cc18 kind:function(arm,size=0x48) addr:0x0200cc18
+_Z24SetDMACompletionCallbackiPFviEi kind:function(arm,size=0x48) addr:0x0200cbd0
+_Z24SetTimerOverflowCallbackiPFviEi kind:function(arm,size=0x48) addr:0x0200cc18
 func_0200cc60 kind:function(arm,size=0x2c) addr:0x0200cc60
-func_0200cc8c kind:function(arm,size=0x30) addr:0x0200cc8c
+_Z24EnableSpecificInterruptsj kind:function(arm,size=0x30) addr:0x0200cc8c
 func_0200ccbc kind:function(arm,size=0x30) addr:0x0200ccbc
 func_0200ccec kind:function(arm,size=0x2c) addr:0x0200ccec
 func_0200cd18 kind:function(arm,size=0x34) addr:0x0200cd18
@@ -407,7 +410,7 @@ func_0200d914 kind:function(arm,size=0x10) addr:0x0200d914
 func_0200d924 kind:function(arm,size=0x34) addr:0x0200d924
 func_0200d958 kind:function(arm,size=0x34) addr:0x0200d958
 func_0200d98c kind:function(arm,size=0x8) addr:0x0200d98c
-func_0200d994 kind:function(arm,size=0x84) addr:0x0200d994
+_Z26InitializeContextRegistersP16ProcessorContextjj kind:function(arm,size=0x84) addr:0x0200d994
 func_0200da18 kind:function(arm,size=0x4c) addr:0x0200da18
 func_0200da64 kind:function(arm,size=0x44) addr:0x0200da64
 func_0200daa8 kind:function(arm,size=0x8) addr:0x0200daa8
@@ -653,7 +656,7 @@ func_02013518 kind:function(arm,size=0x94) addr:0x02013518
 func_020135ac kind:function(arm,size=0x128) addr:0x020135ac
 func_020136d4 kind:function(arm,size=0x100) addr:0x020136d4
 func_020137d4 kind:function(arm,size=0x9c) addr:0x020137d4
-func_02013870 kind:function(arm,size=0x144) addr:0x02013870
+_Z18GetTouchScreenDataP17TouchScreenSample kind:function(arm,size=0x144) addr:0x02013870
 func_020139b4 kind:function(arm,size=0x1c) addr:0x020139b4
 func_020139d0 kind:function(arm,size=0x10) addr:0x020139d0
 func_020139e0 kind:function(arm,size=0x1ec) addr:0x020139e0
@@ -1224,13 +1227,13 @@ func_02024168 kind:function(arm,size=0x8) addr:0x02024168
 func_02024170 kind:function(arm,size=0x18) addr:0x02024170
 func_02024188 kind:function(arm,size=0x18) addr:0x02024188
 func_020241a0 kind:function(arm,size=0x28) addr:0x020241a0
-func_020241c8 kind:function(arm,size=0x28) addr:0x020241c8
+_ZN12Cls_020242d0naEm kind:function(arm,size=0x28) addr:0x020241c8
 func_020241f0 kind:function(arm,size=0x28) addr:0x020241f0
-func_02024218 kind:function(arm,size=0x28) addr:0x02024218
-func_02024240 kind:function(arm,size=0x28) addr:0x02024240
+_ZN12Mem_02024218dlEPv kind:function(arm,size=0x28) addr:0x02024218
+_ZN12Cls_020242d0daEPv kind:function(arm,size=0x28) addr:0x02024240
 func_02024268 kind:function(arm,size=0x28) addr:0x02024268
-func_02024290 kind:function(arm,size=0x40) addr:0x02024290
-func_020242d0 kind:function(arm,size=0x14) addr:0x020242d0
+_ZN12Cls_020242d0C1Ev kind:function(arm,size=0x40) addr:0x02024290
+_ZN12Cls_020242d0D1Ev kind:function(arm,size=0x14) addr:0x020242d0
 func_020242e4 kind:function(arm,size=0x74) addr:0x020242e4
 func_02024358 kind:function(arm,size=0xe0) addr:0x02024358
 func_02024438 kind:function(arm,size=0x48) addr:0x02024438
@@ -1252,12 +1255,12 @@ func_02024954 kind:function(arm,size=0xd0) addr:0x02024954
 func_02024a24 kind:function(arm,size=0xd0) addr:0x02024a24
 func_02024af4 kind:function(arm,size=0x154) addr:0x02024af4
 func_02024c48 kind:function(arm,size=0x90) addr:0x02024c48
-func_02024cd8 kind:function(arm,size=0x18) addr:0x02024cd8
-func_02024cf0 kind:function(arm,size=0x18) addr:0x02024cf0
+_ZN5ValueC1Ev kind:function(arm,size=0x18) addr:0x02024cd8
+_ZN5ValueD1Ev kind:function(arm,size=0x18) addr:0x02024cf0
 func_02024d08 kind:function(arm,size=0x30) addr:0x02024d08
 func_02024d38 kind:function(arm,size=0x38) addr:0x02024d38
 func_02024d70 kind:function(arm,size=0x1d4) addr:0x02024d70
-func_02024f44 kind:function(arm,size=0xb4) addr:0x02024f44
+_ZN12Cls_02024f44D1Ev kind:function(arm,size=0xb4) addr:0x02024f44
 func_02024ff8 kind:function(arm,size=0xbc) addr:0x02024ff8
 func_020250b4 kind:function(arm,size=0x84) addr:0x020250b4
 func_02025138 kind:function(arm,size=0x1c) addr:0x02025138
@@ -1329,7 +1332,7 @@ func_02029c5c kind:function(arm,size=0x150) addr:0x02029c5c
 func_02029dac kind:function(arm,size=0x178) addr:0x02029dac
 func_02029f24 kind:function(arm,size=0xf4) addr:0x02029f24
 func_0202a018 kind:function(arm,size=0x54) addr:0x0202a018
-func_0202a06c kind:function(arm,size=0x38) addr:0x0202a06c
+_ZN12Cls_0202a06cD1Ev kind:function(arm,size=0x38) addr:0x0202a06c
 func_0202a0a4 kind:function(arm,size=0x40) addr:0x0202a0a4
 func_0202a0e4 kind:function(arm,size=0xc) addr:0x0202a0e4
 func_0202a0f0 kind:function(arm,size=0x30) addr:0x0202a0f0
@@ -1350,10 +1353,10 @@ func_0202a6dc kind:function(arm,size=0xc) addr:0x0202a6dc
 func_0202a6e8 kind:function(arm,size=0xa0) addr:0x0202a6e8
 func_0202a788 kind:function(arm,size=0x8c) addr:0x0202a788
 func_0202a814 kind:function(arm,size=0x80) addr:0x0202a814
-func_0202a894 kind:function(arm,size=0x70) addr:0x0202a894
+_ZN12Cls_0202a894D1Ev kind:function(arm,size=0x70) addr:0x0202a894
 func_0202a904 kind:function(arm,size=0x28) addr:0x0202a904
 func_0202a92c kind:function(arm,size=0x158) addr:0x0202a92c
-func_0202aa84 kind:function(arm,size=0x4) addr:0x0202aa84
+_ZN12Mem_0202aa84dlEPv kind:function(arm,size=0x4) addr:0x0202aa84
 func_0202aa88 kind:function(arm,size=0x30) addr:0x0202aa88
 func_0202aab8 kind:function(arm,size=0x30) addr:0x0202aab8
 func_0202aae8 kind:function(arm,size=0x30) addr:0x0202aae8
@@ -1535,7 +1538,7 @@ func_0202ca64 kind:function(arm,size=0x3c) addr:0x0202ca64
 func_0202caa0 kind:function(arm,size=0x84) addr:0x0202caa0
 func_0202cb24 kind:function(arm,size=0x70) addr:0x0202cb24
 func_0202cb94 kind:function(arm,size=0x78) addr:0x0202cb94
-func_0202cc0c kind:function(arm,size=0x70) addr:0x0202cc0c
+_ZN12Cls_0202cc0cD1Ev kind:function(arm,size=0x70) addr:0x0202cc0c
 func_0202cc7c kind:function(arm,size=0x10) addr:0x0202cc7c
 func_0202cc8c kind:function(arm,size=0x8) addr:0x0202cc8c
 func_0202cc94 kind:function(arm,size=0x8) addr:0x0202cc94
@@ -1554,8 +1557,8 @@ func_0202ceec kind:function(arm,size=0x60) addr:0x0202ceec
 func_0202cf4c kind:function(arm,size=0x94) addr:0x0202cf4c
 func_0202cfe0 kind:function(arm,size=0x7c) addr:0x0202cfe0
 func_0202d05c kind:function(arm,size=0x28) addr:0x0202d05c
-func_0202d084 kind:function(arm,size=0x28) addr:0x0202d084
-func_0202d0ac kind:function(arm,size=0x20) addr:0x0202d0ac
+_ZN4FileC1Ev kind:function(arm,size=0x28) addr:0x0202d084
+_ZN4FileD1Ev kind:function(arm,size=0x20) addr:0x0202d0ac
 func_0202d0cc kind:function(arm,size=0x28) addr:0x0202d0cc
 func_0202d0f4 kind:function(arm,size=0x20) addr:0x0202d0f4
 func_0202d114 kind:function(arm,size=0x8c) addr:0x0202d114
@@ -1579,12 +1582,12 @@ func_0202d4d8 kind:function(arm,size=0xc4) addr:0x0202d4d8
 func_0202d59c kind:function(arm,size=0x44) addr:0x0202d59c
 func_0202d5e0 kind:function(arm,size=0x44) addr:0x0202d5e0
 func_0202d624 kind:function(arm,size=0x70) addr:0x0202d624
-func_0202d694 kind:function(arm,size=0x1c) addr:0x0202d694
+_Znwm kind:function(arm,size=0x1c) addr:0x0202d694
 func_0202d6b0 kind:function(arm,size=0x20) addr:0x0202d6b0
-func_0202d6d0 kind:function(arm,size=0x1c) addr:0x0202d6d0
+_Znam kind:function(arm,size=0x1c) addr:0x0202d6d0
 func_0202d6ec kind:function(arm,size=0x20) addr:0x0202d6ec
-func_0202d70c kind:function(arm,size=0x38) addr:0x0202d70c
-func_0202d744 kind:function(arm,size=0x38) addr:0x0202d744
+_ZdlPv kind:function(arm,size=0x38) addr:0x0202d70c
+_ZdaPv kind:function(arm,size=0x38) addr:0x0202d744
 func_0202d77c kind:function(arm,size=0x10) addr:0x0202d77c
 func_0202d78c kind:function(arm,size=0x110) addr:0x0202d78c
 func_0202d89c kind:function(arm,size=0x10) addr:0x0202d89c
@@ -1592,7 +1595,7 @@ func_0202d8ac kind:function(arm,size=0xa8) addr:0x0202d8ac
 func_0202d954 kind:function(arm,size=0x20) addr:0x0202d954
 func_0202d974 kind:function(arm,size=0x4) addr:0x0202d974
 func_0202d978 kind:function(arm,size=0x14) addr:0x0202d978
-func_0202d98c kind:function(arm,size=0x4) addr:0x0202d98c
+_ZdlPvS_ kind:function(arm,size=0x4) addr:0x0202d98c
 func_0202d990 kind:function(arm,size=0x34) addr:0x0202d990
 func_0202d9c4 kind:function(arm,size=0x14) addr:0x0202d9c4
 func_0202d9d8 kind:function(arm,size=0x1c) addr:0x0202d9d8
@@ -2116,7 +2119,7 @@ func_0203e274 kind:function(arm,size=0x130) addr:0x0203e274
 func_0203e3a4 kind:function(arm,size=0x30) addr:0x0203e3a4
 func_0203e3d4 kind:function(arm,size=0x28) addr:0x0203e3d4
 func_0203e3fc kind:function(arm,size=0x30) addr:0x0203e3fc
-func_0203e42c kind:function(arm,size=0x28) addr:0x0203e42c
+_ZN12Cls_0203e42cD1Ev kind:function(arm,size=0x28) addr:0x0203e42c
 func_0203e454 kind:function(arm,size=0x100) addr:0x0203e454
 func_0203e554 kind:function(arm,size=0x50) addr:0x0203e554
 func_0203e5a4 kind:function(arm,size=0x40) addr:0x0203e5a4
@@ -2785,7 +2788,7 @@ func_02056fc0 kind:function(arm,size=0x98) addr:0x02056fc0
 func_02057058 kind:function(arm,size=0x98) addr:0x02057058
 func_020570f0 kind:function(arm,size=0x24) addr:0x020570f0
 func_02057114 kind:function(arm,size=0x2c) addr:0x02057114
-func_02057140 kind:function(arm,size=0x24) addr:0x02057140
+_ZN12Cls_02057140D1Ev kind:function(arm,size=0x24) addr:0x02057140
 func_02057164 kind:function(arm,size=0x24) addr:0x02057164
 func_02057188 kind:function(arm,size=0x40) addr:0x02057188
 func_020571c8 kind:function(arm,size=0x24) addr:0x020571c8
@@ -3026,7 +3029,7 @@ func_02059fc8 kind:function(arm,size=0x20c) addr:0x02059fc8
 func_0205a1d4 kind:function(arm,size=0x64) addr:0x0205a1d4
 func_0205a238 kind:function(arm,size=0x2c) addr:0x0205a238
 func_0205a264 kind:function(arm,size=0x34) addr:0x0205a264
-func_0205a298 kind:function(arm,size=0x2c) addr:0x0205a298
+_ZN12Cls_0205a298D1Ev kind:function(arm,size=0x2c) addr:0x0205a298
 func_0205a2c4 kind:function(arm,size=0x18) addr:0x0205a2c4
 func_0205a2dc kind:function(arm,size=0x18) addr:0x0205a2dc
 func_0205a2f4 kind:function(arm,size=0x18) addr:0x0205a2f4
@@ -3086,7 +3089,7 @@ func_0205bf88 kind:function(arm,size=0x4) addr:0x0205bf88
 func_0205bf8c kind:function(arm,size=0x9c) addr:0x0205bf8c
 func_0205c028 kind:function(arm,size=0x2c) addr:0x0205c028
 func_0205c054 kind:function(arm,size=0x34) addr:0x0205c054
-func_0205c088 kind:function(arm,size=0x2c) addr:0x0205c088
+_ZN12Cls_0205c088D1Ev kind:function(arm,size=0x2c) addr:0x0205c088
 func_0205c0b4 kind:function(arm,size=0x20) addr:0x0205c0b4
 func_0205c0d4 kind:function(arm,size=0xc) addr:0x0205c0d4
 func_0205c0e0 kind:function(arm,size=0x9c) addr:0x0205c0e0
@@ -3183,7 +3186,7 @@ func_0205e5b4 kind:function(arm,size=0x8) addr:0x0205e5b4
 func_0205e5bc kind:function(arm,size=0xc8) addr:0x0205e5bc
 func_0205e684 kind:function(arm,size=0x2c) addr:0x0205e684
 func_0205e6b0 kind:function(arm,size=0x34) addr:0x0205e6b0
-func_0205e6e4 kind:function(arm,size=0x2c) addr:0x0205e6e4
+_ZN12Cls_0205e6e4D1Ev kind:function(arm,size=0x2c) addr:0x0205e6e4
 func_0205e710 kind:function(arm,size=0xc) addr:0x0205e710
 func_0205e71c kind:function(arm,size=0xc) addr:0x0205e71c
 func_0205e728 kind:function(arm,size=0x1c) addr:0x0205e728
@@ -3818,7 +3821,7 @@ func_020736f0 kind:function(arm,size=0x6c) addr:0x020736f0
 func_0207375c kind:function(arm,size=0x40) addr:0x0207375c
 func_0207379c kind:function(arm,size=0x38) addr:0x0207379c
 func_020737d4 kind:function(arm,size=0x40) addr:0x020737d4
-func_02073814 kind:function(arm,size=0x38) addr:0x02073814
+_ZN12Cls_02073814D1Ev kind:function(arm,size=0x38) addr:0x02073814
 func_0207384c kind:function(arm,size=0x198) addr:0x0207384c
 func_020739e4 kind:function(arm,size=0x20) addr:0x020739e4
 func_02073a04 kind:function(arm,size=0x8) addr:0x02073a04
@@ -4286,17 +4289,17 @@ func_02082df0 kind:function(arm,size=0x10c) addr:0x02082df0
 func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @ET@020050e8 kind:data(any) addr:0x02083028
 @ET@02007154 kind:data(any) addr:0x02083030
-@ET@020074dc kind:data(any) addr:0x02083038
+@ET@020074dc kind:data(any) addr:0x02083038 local
 @ET@02007d8c kind:data(any) addr:0x02083048
-@ET@02007f64 kind:data(any) addr:0x02083050
-@ET@02008010 kind:data(any) addr:0x02083064
+@ET@02007f64 kind:data(any) addr:0x02083050 local
+@ET@02008010 kind:data(any) addr:0x02083064 local
 @ET@02008070 kind:data(any) addr:0x0208306c
-@ET@0200844c kind:data(any) addr:0x02083074
-@ET@020084a8 kind:data(any) addr:0x02083088
-@ET@02008564 kind:data(any) addr:0x0208309c
-@ET@02008614 kind:data(any) addr:0x020830b0
-@ET@020086a4 kind:data(any) addr:0x020830d8
-@ET@02024af4 kind:data(any) addr:0x020830ec
+@ET@0200844c kind:data(any) addr:0x02083074 local
+@ET@020084a8 kind:data(any) addr:0x02083088 local
+@ET@02008564 kind:data(any) addr:0x0208309c local
+@ET@02008614 kind:data(any) addr:0x020830b0 local
+@ET@020086a4 kind:data(any) addr:0x020830d8 local
+@ET@02024af4 kind:data(any) addr:0x020830ec local
 @ET@02024c48 kind:data(any) addr:0x020830fc
 @ET@02024d70 kind:data(any) addr:0x0208312c
 @ET@020251a4 kind:data(any) addr:0x02083168
@@ -4325,29 +4328,29 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @ET@01ffdc4d kind:data(any) addr:0x02083684
 @ET@01ffde71 kind:data(any) addr:0x020836b4
 @ET@01ffe089 kind:data(any) addr:0x020836dc
-@ET@0202522c kind:data(any) addr:0x02083704
-@ET@020253e4 kind:data(any) addr:0x0208372c
-@ET@0202559c kind:data(any) addr:0x02083754
-@ET@02025754 kind:data(any) addr:0x0208377c
-@ET@0202590c kind:data(any) addr:0x020837a4
-@ET@02025ac4 kind:data(any) addr:0x020837cc
-@ET@02025cb0 kind:data(any) addr:0x020837f4
-@ET@02025e9c kind:data(any) addr:0x0208381c
-@ET@02026088 kind:data(any) addr:0x02083844
-@ET@020262a4 kind:data(any) addr:0x0208386c
-@ET@020264d0 kind:data(any) addr:0x02083894
-@ET@020266ec kind:data(any) addr:0x020838bc
+@ET@0202522c kind:data(any) addr:0x02083704 local
+@ET@020253e4 kind:data(any) addr:0x0208372c local
+@ET@0202559c kind:data(any) addr:0x02083754 local
+@ET@02025754 kind:data(any) addr:0x0208377c local
+@ET@0202590c kind:data(any) addr:0x020837a4 local
+@ET@02025ac4 kind:data(any) addr:0x020837cc local
+@ET@02025cb0 kind:data(any) addr:0x020837f4 local
+@ET@02025e9c kind:data(any) addr:0x0208381c local
+@ET@02026088 kind:data(any) addr:0x02083844 local
+@ET@020262a4 kind:data(any) addr:0x0208386c local
+@ET@020264d0 kind:data(any) addr:0x02083894 local
+@ET@020266ec kind:data(any) addr:0x020838bc local
 @ET@02026918 kind:data(any) addr:0x020838e4
 @ET@02026a70 kind:data(any) addr:0x020838f4
 @ET@02026bc8 kind:data(any) addr:0x02083904
 @ET@02026d24 kind:data(any) addr:0x02083914
 @ET@01ffe415 kind:data(any) addr:0x02083924
 @ET@01ffe4e1 kind:data(any) addr:0x02083934
-@ET@02026e80 kind:data(any) addr:0x02083944
-@ET@02026fb0 kind:data(any) addr:0x02083958
-@ET@02027114 kind:data(any) addr:0x0208396c
+@ET@02026e80 kind:data(any) addr:0x02083944 local
+@ET@02026fb0 kind:data(any) addr:0x02083958 local
+@ET@02027114 kind:data(any) addr:0x0208396c local
 @ET@02027264 kind:data(any) addr:0x02083980
-@ET@0202745c kind:data(any) addr:0x020839a0
+@ET@0202745c kind:data(any) addr:0x020839a0 local
 @ET@020275c0 kind:data(any) addr:0x020839b0
 @ET@020276a8 kind:data(any) addr:0x020839c0
 @ET@02027b70 kind:data(any) addr:0x020839e8
@@ -4378,52 +4381,52 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @ET@0202d42c kind:data(any) addr:0x02083c08
 @ET@0202d4d8 kind:data(any) addr:0x02083c18
 @ET@0202d624 kind:data(any) addr:0x02083c28
-@ET@0202d70c kind:data(any) addr:0x02083c38
-@ET@0202d744 kind:data(any) addr:0x02083c4c
+@ET@0202d70c kind:data(any) addr:0x02083c38 local
+@ET@0202d744 kind:data(any) addr:0x02083c4c local
 @ET@0202dd60 kind:data(any) addr:0x02083c60
 @ET@0202e038 kind:data(any) addr:0x02083c70
 @ET@0202e39c kind:data(any) addr:0x02083c80
 @ET@0202e678 kind:data(any) addr:0x02083c90
 @ET@020306bc kind:data(any) addr:0x02083ca0
-@ET@0203339c kind:data(any) addr:0x02083cb8
-@ET@020338b4 kind:data(any) addr:0x02083cc8
+@ET@0203339c kind:data(any) addr:0x02083cb8 local
+@ET@020338b4 kind:data(any) addr:0x02083cc8 local
 @ET@0203680c kind:data(any) addr:0x02083cd8
-@ET@0203b14c kind:data(any) addr:0x02083ce8
+@ET@0203b14c kind:data(any) addr:0x02083ce8 local
 @ET@01ffee04 kind:data(any) addr:0x02083cf8
 @ET@0203dd8c kind:data(any) addr:0x02083d00
-@ET@0203dfb4 kind:data(any) addr:0x02083d10
+@ET@0203dfb4 kind:data(any) addr:0x02083d10 local
 @ET@0203f038 kind:data(any) addr:0x02083d20
 @ET@02040e5c kind:data(any) addr:0x02083d30
 @ET@02040fa8 kind:data(any) addr:0x02083d4c
 @ET@020410d4 kind:data(any) addr:0x02083d68
 @ET@020411ec kind:data(any) addr:0x02083d78
 @ET@0204128c kind:data(any) addr:0x02083d88
-@ET@020413e4 kind:data(any) addr:0x02083db8
+@ET@020413e4 kind:data(any) addr:0x02083db8 local
 @ET@01fff221 kind:data(any) addr:0x02083dc8
-@ET@02041ae4 kind:data(any) addr:0x02083dd8
+@ET@02041ae4 kind:data(any) addr:0x02083dd8 local
 @ET@020424f0 kind:data(any) addr:0x02083de8
 @ET@0204441c kind:data(any) addr:0x02083df0
 @ET@020444b8 kind:data(any) addr:0x02083e00
 @ET@0204455c kind:data(any) addr:0x02083e10
 @ET@020445ec kind:data(any) addr:0x02083e20
-@ET@020449d4 kind:data(any) addr:0x02083e30
+@ET@020449d4 kind:data(any) addr:0x02083e30 local
 @ET@02045924 kind:data(any) addr:0x02083e40
-@ET@02045b4c kind:data(any) addr:0x02083e6c
-@ET@02046110 kind:data(any) addr:0x02083ea4
+@ET@02045b4c kind:data(any) addr:0x02083e6c local
+@ET@02046110 kind:data(any) addr:0x02083ea4 local
 @ET@020464d8 kind:data(any) addr:0x02083ec0
 @ET@02046588 kind:data(any) addr:0x02083ed0
-@ET@02048c94 kind:data(any) addr:0x02083ee0
-@ET@0204cd48 kind:data(any) addr:0x02083ef0
-@ET@0204e574 kind:data(any) addr:0x02083f00
-@ET@0204ee6c kind:data(any) addr:0x02083f18
-@ET@0204f9dc kind:data(any) addr:0x02083f30
-@ET@02050254 kind:data(any) addr:0x02083f40
+@ET@02048c94 kind:data(any) addr:0x02083ee0 local
+@ET@0204cd48 kind:data(any) addr:0x02083ef0 local
+@ET@0204e574 kind:data(any) addr:0x02083f00 local
+@ET@0204ee6c kind:data(any) addr:0x02083f18 local
+@ET@0204f9dc kind:data(any) addr:0x02083f30 local
+@ET@02050254 kind:data(any) addr:0x02083f40 local
 @ET@020504a8 kind:data(any) addr:0x02083f6c
 @ET@020504e4 kind:data(any) addr:0x02083f7c
 @ET@02050520 kind:data(any) addr:0x02083f8c
 @ET@020508b0 kind:data(any) addr:0x02083f9c
-@ET@02052a30 kind:data(any) addr:0x02083fac
-@ET@0205462c kind:data(any) addr:0x02083fbc
+@ET@02052a30 kind:data(any) addr:0x02083fac local
+@ET@0205462c kind:data(any) addr:0x02083fbc local
 @ET@02054ab8 kind:data(any) addr:0x02083fcc
 @ET@020564d8 kind:data(any) addr:0x02083fdc
 @ET@020574a4 kind:data(any) addr:0x02083fec
@@ -4458,7 +4461,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @ET@02076f98 kind:data(any) addr:0x020841bc
 @ET@02077030 kind:data(any) addr:0x020841cc
 @ET@020770f8 kind:data(any) addr:0x020841dc
-@ET@020774b0 kind:data(any) addr:0x02084234
+@ET@020774b0 kind:data(any) addr:0x02084234 local
 @ET@02077950 kind:data(any) addr:0x02084284
 @ET@02077d58 kind:data(any) addr:0x02084294
 @ET@02077ea0 kind:data(any) addr:0x020842a4
@@ -4481,7 +4484,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @ET@02082154 kind:data(any) addr:0x020843dc
 @ET@0208254c kind:data(any) addr:0x020843f8
 @ET@020825cc kind:data(any) addr:0x02084408
-@ET@0208278c kind:data(any) addr:0x02084418
+@ET@0208278c kind:data(any) addr:0x02084418 local
 @ET@02082bc0 kind:data(any) addr:0x02084428
 @ET@02082d44 kind:data(any) addr:0x02084438
 @ET@021c29c0_02084448 kind:data(any) addr:0x02084448
@@ -4683,22 +4686,22 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02006e78 kind:data(word[3]) addr:0x02084eb0
 @EX@02007030 kind:data(word[3]) addr:0x02084ebc
 @EX@02007154 kind:data(word[3]) addr:0x02084ec8
-@EX@020074dc kind:data(word[3]) addr:0x02084ed4
+@EX@020074dc kind:data(word[3]) addr:0x02084ed4 local
 @EX@02007d8c kind:data(word[3]) addr:0x02084ee0
 @EX@02007ee0 kind:data(word[3]) addr:0x02084eec
-@EX@02007f64 kind:data(word[3]) addr:0x02084ef8
-@EX@02008010 kind:data(word[3]) addr:0x02084f04
+@EX@02007f64 kind:data(word[3]) addr:0x02084ef8 local
+@EX@02008010 kind:data(word[3]) addr:0x02084f04 local
 @EX@02008070 kind:data(word[3]) addr:0x02084f10
 @EX@020082a8 kind:data(word[3]) addr:0x02084f1c
 @EX@02008394 kind:data(word[3]) addr:0x02084f28
 @EX@020083bc kind:data(word[3]) addr:0x02084f34
 @EX@020083dc kind:data(word[3]) addr:0x02084f40
 @EX@02008408 kind:data(word[3]) addr:0x02084f4c
-@EX@0200844c kind:data(word[3]) addr:0x02084f58
-@EX@020084a8 kind:data(word[3]) addr:0x02084f64
-@EX@02008564 kind:data(word[3]) addr:0x02084f70
-@EX@02008614 kind:data(word[3]) addr:0x02084f7c
-@EX@020086a4 kind:data(word[3]) addr:0x02084f88
+@EX@0200844c kind:data(word[3]) addr:0x02084f58 local
+@EX@020084a8 kind:data(word[3]) addr:0x02084f64 local
+@EX@02008564 kind:data(word[3]) addr:0x02084f70 local
+@EX@02008614 kind:data(word[3]) addr:0x02084f7c local
+@EX@020086a4 kind:data(word[3]) addr:0x02084f88 local
 @EX@02008700 kind:data(word[3]) addr:0x02084f94
 @EX@0200873c kind:data(word[3]) addr:0x02084fa0
 @EX@0200876c kind:data(word[3]) addr:0x02084fac
@@ -4740,7 +4743,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02024884 kind:data(word[3]) addr:0x0208515c
 @EX@02024954 kind:data(word[3]) addr:0x02085168
 @EX@02024a24 kind:data(word[3]) addr:0x02085174
-@EX@02024af4 kind:data(word[3]) addr:0x02085180
+@EX@02024af4 kind:data(word[3]) addr:0x02085180 local
 @EX@02024c48 kind:data(word[3]) addr:0x0208518c
 @EX@02024cd8 kind:data(word[3]) addr:0x02085198
 @EX@02024cf0 kind:data(word[3]) addr:0x020851a4
@@ -4757,29 +4760,29 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02025204 kind:data(word[3]) addr:0x02085228
 @EX@02025210 kind:data(word[3]) addr:0x02085234
 @EX@0202521c kind:data(word[3]) addr:0x02085240
-@EX@0202522c kind:data(word[3]) addr:0x0208524c
-@EX@020253e4 kind:data(word[3]) addr:0x02085258
-@EX@0202559c kind:data(word[3]) addr:0x02085264
-@EX@02025754 kind:data(word[3]) addr:0x02085270
-@EX@0202590c kind:data(word[3]) addr:0x0208527c
-@EX@02025ac4 kind:data(word[3]) addr:0x02085288
-@EX@02025cb0 kind:data(word[3]) addr:0x02085294
-@EX@02025e9c kind:data(word[3]) addr:0x020852a0
-@EX@02026088 kind:data(word[3]) addr:0x020852ac
-@EX@020262a4 kind:data(word[3]) addr:0x020852b8
-@EX@020264d0 kind:data(word[3]) addr:0x020852c4
-@EX@020266ec kind:data(word[3]) addr:0x020852d0
+@EX@0202522c kind:data(word[3]) addr:0x0208524c local
+@EX@020253e4 kind:data(word[3]) addr:0x02085258 local
+@EX@0202559c kind:data(word[3]) addr:0x02085264 local
+@EX@02025754 kind:data(word[3]) addr:0x02085270 local
+@EX@0202590c kind:data(word[3]) addr:0x0208527c local
+@EX@02025ac4 kind:data(word[3]) addr:0x02085288 local
+@EX@02025cb0 kind:data(word[3]) addr:0x02085294 local
+@EX@02025e9c kind:data(word[3]) addr:0x020852a0 local
+@EX@02026088 kind:data(word[3]) addr:0x020852ac local
+@EX@020262a4 kind:data(word[3]) addr:0x020852b8 local
+@EX@020264d0 kind:data(word[3]) addr:0x020852c4 local
+@EX@020266ec kind:data(word[3]) addr:0x020852d0 local
 @EX@02026918 kind:data(word[3]) addr:0x020852dc
 @EX@02026a70 kind:data(word[3]) addr:0x020852e8
 @EX@02026bc8 kind:data(word[3]) addr:0x020852f4
 @EX@02026d24 kind:data(word[3]) addr:0x02085300
-@EX@02026e80 kind:data(word[3]) addr:0x0208530c
-@EX@02026fb0 kind:data(word[3]) addr:0x02085318
-@EX@02027114 kind:data(word[3]) addr:0x02085324
+@EX@02026e80 kind:data(word[3]) addr:0x0208530c local
+@EX@02026fb0 kind:data(word[3]) addr:0x02085318 local
+@EX@02027114 kind:data(word[3]) addr:0x02085324 local
 @EX@02027264 kind:data(word[3]) addr:0x02085330
 @EX@020273a8 kind:data(word[3]) addr:0x0208533c
 @EX@02027410 kind:data(word[3]) addr:0x02085348
-@EX@0202745c kind:data(word[3]) addr:0x02085354
+@EX@0202745c kind:data(word[3]) addr:0x02085354 local
 @EX@020275c0 kind:data(word[3]) addr:0x02085360
 @EX@020276a8 kind:data(word[3]) addr:0x0208536c
 @EX@02027830 kind:data(word[3]) addr:0x02085378
@@ -4996,8 +4999,8 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0202d6b0 kind:data(word[3]) addr:0x02085d5c
 @EX@0202d6d0 kind:data(word[3]) addr:0x02085d68
 @EX@0202d6ec kind:data(word[3]) addr:0x02085d74
-@EX@0202d70c kind:data(word[3]) addr:0x02085d80
-@EX@0202d744 kind:data(word[3]) addr:0x02085d8c
+@EX@0202d70c kind:data(word[3]) addr:0x02085d80 local
+@EX@0202d744 kind:data(word[3]) addr:0x02085d8c local
 @EX@0202d77c kind:data(word[3]) addr:0x02085d98
 @EX@0202d78c kind:data(word[3]) addr:0x02085da4
 @EX@0202d978 kind:data(word[3]) addr:0x02085db0
@@ -5138,8 +5141,8 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02033120 kind:data(word[3]) addr:0x02086404
 @EX@02033148 kind:data(word[3]) addr:0x02086410
 @EX@02033370 kind:data(word[3]) addr:0x0208641c
-@EX@0203339c kind:data(word[3]) addr:0x02086428
-@EX@020338b4 kind:data(word[3]) addr:0x02086434
+@EX@0203339c kind:data(word[3]) addr:0x02086428 local
+@EX@020338b4 kind:data(word[3]) addr:0x02086434 local
 @EX@02033c58 kind:data(word[3]) addr:0x02086440
 @EX@02033d58 kind:data(word[3]) addr:0x0208644c
 @EX@02033e58 kind:data(word[3]) addr:0x02086458
@@ -5263,7 +5266,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02039fd4 kind:data(word[3]) addr:0x020869e0
 @EX@0203a480 kind:data(word[3]) addr:0x020869ec
 @EX@0203b0f0 kind:data(word[3]) addr:0x020869f8
-@EX@0203b14c kind:data(word[3]) addr:0x02086a04
+@EX@0203b14c kind:data(word[3]) addr:0x02086a04 local
 @EX@0203b280 kind:data(word[3]) addr:0x02086a10
 @EX@0203b2b0 kind:data(word[3]) addr:0x02086a1c
 @EX@0203b2dc kind:data(word[3]) addr:0x02086a28
@@ -5347,7 +5350,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0203ded0 kind:data(word[3]) addr:0x02086dd0
 @EX@0203df1c kind:data(word[3]) addr:0x02086ddc
 @EX@0203df68 kind:data(word[3]) addr:0x02086de8
-@EX@0203dfb4 kind:data(word[3]) addr:0x02086df4
+@EX@0203dfb4 kind:data(word[3]) addr:0x02086df4 local
 @EX@0203e040 kind:data(word[3]) addr:0x02086e00
 @EX@0203e15c kind:data(word[3]) addr:0x02086e0c
 @EX@0203e274 kind:data(word[3]) addr:0x02086e18
@@ -5413,7 +5416,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@020410d4 kind:data(word[3]) addr:0x020870e8
 @EX@020411ec kind:data(word[3]) addr:0x020870f4
 @EX@0204128c kind:data(word[3]) addr:0x02087100
-@EX@020413e4 kind:data(word[3]) addr:0x0208710c
+@EX@020413e4 kind:data(word[3]) addr:0x0208710c local
 @EX@020414b4 kind:data(word[3]) addr:0x02087118
 @EX@02041528 kind:data(word[3]) addr:0x02087124
 @EX@020415a4 kind:data(word[3]) addr:0x02087130
@@ -5427,7 +5430,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@020419b8 kind:data(word[3]) addr:0x02087190
 @EX@020419cc kind:data(word[3]) addr:0x0208719c
 @EX@020419e8 kind:data(word[3]) addr:0x020871a8
-@EX@02041ae4 kind:data(word[3]) addr:0x020871b4
+@EX@02041ae4 kind:data(word[3]) addr:0x020871b4 local
 @EX@02041c94 kind:data(word[3]) addr:0x020871c0
 @EX@02041dbc kind:data(word[3]) addr:0x020871cc
 @EX@02041e7c kind:data(word[3]) addr:0x020871d8
@@ -5498,7 +5501,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@020447f4 kind:data(word[3]) addr:0x020874e4
 @EX@02044814 kind:data(word[3]) addr:0x020874f0
 @EX@02044824 kind:data(word[3]) addr:0x020874fc
-@EX@020449d4 kind:data(word[3]) addr:0x02087508
+@EX@020449d4 kind:data(word[3]) addr:0x02087508 local
 @EX@02044acc kind:data(word[3]) addr:0x02087514
 @EX@02044b64 kind:data(word[3]) addr:0x02087520
 @EX@02044b74 kind:data(word[3]) addr:0x0208752c
@@ -5529,10 +5532,10 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02045674 kind:data(word[3]) addr:0x02087658
 @EX@020456a0 kind:data(word[3]) addr:0x02087664
 @EX@02045924 kind:data(word[3]) addr:0x02087670
-@EX@02045b4c kind:data(word[3]) addr:0x0208767c
+@EX@02045b4c kind:data(word[3]) addr:0x0208767c local
 @EX@020460b0 kind:data(word[3]) addr:0x02087688
 @EX@020460e0 kind:data(word[3]) addr:0x02087694
-@EX@02046110 kind:data(word[3]) addr:0x020876a0
+@EX@02046110 kind:data(word[3]) addr:0x020876a0 local
 @EX@02046218 kind:data(word[3]) addr:0x020876ac
 @EX@0204646c kind:data(word[3]) addr:0x020876b8
 @EX@020464d8 kind:data(word[3]) addr:0x020876c4
@@ -5602,7 +5605,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@020489d4 kind:data(word[3]) addr:0x020879c4
 @EX@02048bd8 kind:data(word[3]) addr:0x020879d0
 @EX@02048c44 kind:data(word[3]) addr:0x020879dc
-@EX@02048c94 kind:data(word[3]) addr:0x020879e8
+@EX@02048c94 kind:data(word[3]) addr:0x020879e8 local
 @EX@02048f7c kind:data(word[3]) addr:0x020879f4
 @EX@02049158 kind:data(word[3]) addr:0x02087a00
 @EX@020491a8 kind:data(word[3]) addr:0x02087a0c
@@ -5714,7 +5717,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0204cc38 kind:data(word[3]) addr:0x02087f04
 @EX@0204cc60 kind:data(word[3]) addr:0x02087f10
 @EX@0204cce4 kind:data(word[3]) addr:0x02087f1c
-@EX@0204cd48 kind:data(word[3]) addr:0x02087f28
+@EX@0204cd48 kind:data(word[3]) addr:0x02087f28 local
 @EX@0204d134 kind:data(word[3]) addr:0x02087f34
 @EX@0204d434 kind:data(word[3]) addr:0x02087f40
 @EX@0204d760 kind:data(word[3]) addr:0x02087f4c
@@ -5741,12 +5744,12 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0204e1dc kind:data(word[3]) addr:0x02088048
 @EX@0204e238 kind:data(word[3]) addr:0x02088054
 @EX@0204e260 kind:data(word[3]) addr:0x02088060
-@EX@0204e574 kind:data(word[3]) addr:0x0208806c
+@EX@0204e574 kind:data(word[3]) addr:0x0208806c local
 @EX@0204eb3c kind:data(word[3]) addr:0x02088078
 @EX@0204ed40 kind:data(word[3]) addr:0x02088084
 @EX@0204edb0 kind:data(word[3]) addr:0x02088090
 @EX@0204edf8 kind:data(word[3]) addr:0x0208809c
-@EX@0204ee6c kind:data(word[3]) addr:0x020880a8
+@EX@0204ee6c kind:data(word[3]) addr:0x020880a8 local
 @EX@0204ef4c kind:data(word[3]) addr:0x020880b4
 @EX@0204f0fc kind:data(word[3]) addr:0x020880c0
 @EX@0204f190 kind:data(word[3]) addr:0x020880cc
@@ -5758,10 +5761,10 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0204f7ac kind:data(word[3]) addr:0x02088114
 @EX@0204f8d8 kind:data(word[3]) addr:0x02088120
 @EX@0204f9ac kind:data(word[3]) addr:0x0208812c
-@EX@0204f9dc kind:data(word[3]) addr:0x02088138
+@EX@0204f9dc kind:data(word[3]) addr:0x02088138 local
 @EX@02050038 kind:data(word[3]) addr:0x02088144
 @EX@020501f8 kind:data(word[3]) addr:0x02088150
-@EX@02050254 kind:data(word[3]) addr:0x0208815c
+@EX@02050254 kind:data(word[3]) addr:0x0208815c local
 @EX@020503cc kind:data(word[3]) addr:0x02088168
 @EX@02050400 kind:data(word[3]) addr:0x02088174
 @EX@0205043c kind:data(word[3]) addr:0x02088180
@@ -5794,7 +5797,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@0205288c kind:data(word[3]) addr:0x020882c4
 @EX@020528e0 kind:data(word[3]) addr:0x020882d0
 @EX@020529d0 kind:data(word[3]) addr:0x020882dc
-@EX@02052a30 kind:data(word[3]) addr:0x020882e8
+@EX@02052a30 kind:data(word[3]) addr:0x020882e8 local
 @EX@02052a88 kind:data(word[3]) addr:0x020882f4
 @EX@02052fa8 kind:data(word[3]) addr:0x02088300
 @EX@020530e0 kind:data(word[3]) addr:0x0208830c
@@ -5805,7 +5808,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02053c68 kind:data(word[3]) addr:0x02088348
 @EX@02053ec0 kind:data(word[3]) addr:0x02088354
 @EX@020544dc kind:data(word[3]) addr:0x02088360
-@EX@0205462c kind:data(word[3]) addr:0x0208836c
+@EX@0205462c kind:data(word[3]) addr:0x0208836c local
 @EX@020547c8 kind:data(word[3]) addr:0x02088378
 @EX@02054980 kind:data(word[3]) addr:0x02088384
 @EX@020549e4 kind:data(word[3]) addr:0x02088390
@@ -6457,7 +6460,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02070de8 kind:data(word[3]) addr:0x0208a1d8
 @EX@02070ed0 kind:data(word[3]) addr:0x0208a1e4
 @EX@02070fa0 kind:data(word[3]) addr:0x0208a1f0
-@EX@02070fcc kind:data(word[3]) addr:0x0208a1fc
+@EX@02070fcc kind:data(word[3]) addr:0x0208a1fc local
 @EX@02071054 kind:data(word[3]) addr:0x0208a208
 @EX@020710cc kind:data(word[3]) addr:0x0208a214
 @EX@0207118c kind:data(word[3]) addr:0x0208a220
@@ -6594,7 +6597,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02077434 kind:data(word[3]) addr:0x0208a844
 @EX@02077458 kind:data(word[3]) addr:0x0208a850
 @EX@02077498 kind:data(word[3]) addr:0x0208a85c
-@EX@020774b0 kind:data(word[3]) addr:0x0208a868
+@EX@020774b0 kind:data(word[3]) addr:0x0208a868 local
 @EX@02077950 kind:data(word[3]) addr:0x0208a874
 @EX@020779b4 kind:data(word[3]) addr:0x0208a880
 @EX@02077d58 kind:data(word[3]) addr:0x0208a88c
@@ -6815,7 +6818,7 @@ func_02082efc kind:function(arm,size=0x12c) addr:0x02082efc
 @EX@02082704 kind:data(word[3]) addr:0x0208b2a0
 @EX@02082734 kind:data(word[3]) addr:0x0208b2ac
 @EX@0208275c kind:data(word[3]) addr:0x0208b2b8
-@EX@0208278c kind:data(word[3]) addr:0x0208b2c4
+@EX@0208278c kind:data(word[3]) addr:0x0208b2c4 local
 @EX@020828c0 kind:data(word[3]) addr:0x0208b2d0
 @EX@020828f0 kind:data(word[3]) addr:0x0208b2dc
 @EX@02082920 kind:data(word[3]) addr:0x0208b2e8
@@ -7453,24 +7456,24 @@ data_020927a6 kind:data(any) addr:0x020927a6
 data_020927c8 kind:data(any) addr:0x020927c8
 .p__sinit_0208cae8 kind:data(word) addr:0x020927d8
 .p__sinit_0208cb58 kind:data(word) addr:0x020927dc
-.p__sinit_0208cbc4 kind:data(word) addr:0x020927e0
-.p__sinit_0208cbf0 kind:data(word) addr:0x020927e4
-.p__sinit_0208cc1c kind:data(word) addr:0x020927e8
-.p__sinit_0208cc4c kind:data(word) addr:0x020927ec
-.p__sinit_0208cc78 kind:data(word) addr:0x020927f0
-.p__sinit_0208cca4 kind:data(word) addr:0x020927f4
-.p__sinit_0208ccd0 kind:data(word) addr:0x020927f8
-.p__sinit_0208ccfc kind:data(word) addr:0x020927fc
-.p__sinit_0208cd28 kind:data(word) addr:0x02092800
-.p__sinit_0208cd64 kind:data(word) addr:0x02092804
-.p__sinit_0208cda0 kind:data(word) addr:0x02092808
+__sinit_0208cbc4_ctor kind:data(word) addr:0x020927e0
+__sinit_0208cbf0_ctor kind:data(word) addr:0x020927e4
+__sinit_0208cc1c_ctor kind:data(word) addr:0x020927e8
+__sinit_0208cc4c_ctor kind:data(word) addr:0x020927ec
+__sinit_0208cc78_ctor kind:data(word) addr:0x020927f0
+__sinit_0208cca4_ctor kind:data(word) addr:0x020927f4
+__sinit_0208ccd0_ctor kind:data(word) addr:0x020927f8
+__sinit_0208ccfc_ctor kind:data(word) addr:0x020927fc
+__sinit_0208cd28_ctor kind:data(word) addr:0x02092800
+__sinit_0208cd64_ctor kind:data(word) addr:0x02092804
+__sinit_0208cda0_ctor kind:data(word) addr:0x02092808
 .p__sinit_0208cdcc kind:data(word) addr:0x0209280c
-.p__sinit_0208ce0c kind:data(word) addr:0x02092810
-.p__sinit_0208ce38 kind:data(word) addr:0x02092814
-.p__sinit_0208ce64 kind:data(word) addr:0x02092818
-.p__sinit_0208ce90 kind:data(word) addr:0x0209281c
-.p__sinit_0208cebc kind:data(word) addr:0x02092820
-.p__sinit_0208cee8 kind:data(word) addr:0x02092824
+__sinit_0208ce0c_ctor kind:data(word) addr:0x02092810
+__sinit_0208ce38_ctor kind:data(word) addr:0x02092814
+__sinit_0208ce64_ctor kind:data(word) addr:0x02092818
+__sinit_0208ce90_ctor kind:data(word) addr:0x0209281c
+__sinit_0208cebc_ctor kind:data(word) addr:0x02092820
+__sinit_0208cee8_ctor kind:data(word) addr:0x02092824
 data_02092840 kind:data(any) addr:0x02092840
 data_0209288c kind:data(any) addr:0x0209288c
 data_02092924 kind:data(any) addr:0x02092924
@@ -7677,7 +7680,8 @@ data_020937a4 kind:data(any) addr:0x020937a4
 data_020937b8 kind:data(any) addr:0x020937b8
 data_020937c0 kind:data(any) addr:0x020937c0
 data_020937c8 kind:data(any) addr:0x020937c8
-data_020937dc kind:data(any) addr:0x020937dc
+data_020937d4 kind:data(any) addr:0x020937d4
+data_020937e4 kind:data(any) addr:0x020937e4
 data_020937ec kind:data(any) addr:0x020937ec
 data_020937f8 kind:data(any) addr:0x020937f8
 data_02093800 kind:data(any) addr:0x02093800
@@ -8220,7 +8224,7 @@ data_020a5e74 kind:bss addr:0x020a5e74
 data_020a5e9c kind:bss addr:0x020a5e9c
 data_020a5ea0 kind:bss addr:0x020a5ea0
 data_020a5ea4 kind:bss addr:0x020a5ea4
-data_020a5ecc kind:bss addr:0x020a5ecc
+inited$9 kind:bss addr:0x020a5ecc local
 data_020a5ed0 kind:bss addr:0x020a5ed0
 data_020a5ef4 kind:bss addr:0x020a5ef4
 data_020a5ef8 kind:bss addr:0x020a5ef8
@@ -8277,6 +8281,7 @@ data_020a88a0 kind:bss addr:0x020a88a0
 data_020a88a8 kind:bss addr:0x020a88a8
 data_020a88ac kind:bss addr:0x020a88ac
 data_020a88c0 kind:bss addr:0x020a88c0
+data_020a88c4 kind:bss addr:0x020a88c4
 data_020a88e0 kind:bss addr:0x020a88e0
 data_020a88e4 kind:bss addr:0x020a88e4
 data_020a89a0 kind:bss addr:0x020a89a0
@@ -8310,11 +8315,6 @@ data_020aae1c kind:bss addr:0x020aae1c
 data_020aae28 kind:bss addr:0x020aae28
 data_020aae44 kind:bss addr:0x020aae44
 data_020aae48 kind:bss addr:0x020aae48
-data_020aae50 kind:bss addr:0x020aae50
-data_020aae94 kind:bss addr:0x020aae94
-data_020aaec8 kind:bss addr:0x020aaec8
-data_020aaef0 kind:bss addr:0x020aaef0
-data_020aaf04 kind:bss addr:0x020aaf04
 data_020ab0ac kind:bss addr:0x020ab0ac
 data_020ab0b8 kind:bss addr:0x020ab0b8
 data_020ab0bc kind:bss addr:0x020ab0bc

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_02002344();                         /* extern */
+M2C_UNK _ll_sfrom_f();                         /* extern */
 
 void func_0202b5b4(void *arg0) {
-    func_02002344(M2C_FIELD(arg0, s32 *, 4));
+    _ll_sfrom_f(M2C_FIELD(arg0, s32 *, 4));
 }

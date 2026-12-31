@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_02002ba4();                        /* extern */
+s32 _s32_div_f();                        /* extern */
 
 void func_02074230(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 == ((s32) M2C_FIELD(arg0, s32 *, 0x48) >> 0x10)) {
@@ -13,5 +13,5 @@ void func_02074230(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x50) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x4C) = func_02002ba4((arg2 << 0x10) - M2C_FIELD(arg0, s32 *, 0x48), arg3);
+    M2C_FIELD(arg0, s32 *, 0x4C) = _s32_div_f((arg2 << 0x10) - M2C_FIELD(arg0, s32 *, 0x48), arg3);
 }

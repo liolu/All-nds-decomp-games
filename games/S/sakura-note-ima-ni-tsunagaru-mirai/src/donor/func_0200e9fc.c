@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p5  */
+/* func_02007ca8 from atama-de-do-kotencotenco/src/donor/func_02007ca8.c (same code in another game of this workspace), reused by tools/donor_match.py */
+// clang-format off
+#pragma cplusplus off
+asm void func_0200e9fc(void) {
+    mrs r0, cpsr
+    and r0, r0, #0x80
+    bx lr
+}
+// clang-format on

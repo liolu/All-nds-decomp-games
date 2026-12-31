@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_01ffe6fc();                         /* extern */
+M2C_UNK _ZN6StringD1Ev();                         /* extern */
 
 s32 func_0202b4cc(s32 arg0) {
-    func_01ffe6fc(arg0 + 4);
+    _ZN6StringD1Ev(arg0 + 4);
     return arg0;
 }

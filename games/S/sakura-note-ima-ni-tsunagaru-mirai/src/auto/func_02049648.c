@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_02002ba4();                    /* extern */
+s32 _s32_div_f();                    /* extern */
 s32 func_0202abf8();                /* extern */
 s32 func_02040d20();                  /* extern */
 M2C_UNK func_02049488(); /* extern */
@@ -27,6 +27,6 @@ s32 func_02049648(M2C_UNK arg0) {
         func_0205878c(temp_r5, temp_r7, temp_r8, 0);
         return 1;
     }
-    func_02049488(temp_r0, spC, sp8, temp_r7, temp_r8, func_02002ba4(0x1000, temp_r4));
+    func_02049488(temp_r0, spC, sp8, temp_r7, temp_r8, _s32_div_f(0x1000, temp_r4));
     return 1;
 }

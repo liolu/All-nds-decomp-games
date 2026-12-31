@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d694();                         /* extern */
+s32 _Znwm();                         /* extern */
 M2C_UNK func_020829cc();                            /* extern */
 
 void func_02082d44(void *arg0) {
@@ -9,7 +9,7 @@ void func_02082d44(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
         return;
     }
-    temp_r0 = func_0202d694(0x1D0);
+    temp_r0 = _Znwm(0x1D0);
     if (temp_r0 != 0) {
         func_020829cc();
     }
